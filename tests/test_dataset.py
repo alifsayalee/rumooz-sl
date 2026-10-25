@@ -243,3 +243,34 @@ def test_safe_pickle_loads_arrays_but_blocks_code(tmp_path):
     buf.seek(0)
     with pytest.raises(pickle.UnpicklingError):
         ds._safe_pickle_load(buf)
+
+
+# ---------------------------------------------------------------- review additions (M3)
+
+def test_take_difference_flags_a_copied_take():
+    rng = np.random.default_rng(7)
+    lm = np.full((120, 543, 3), np.nan, np.float32)
+    lm[:, :75, :2] = rng.uniform(0.3, 0.7, (120, 75, 2))
+    lm[70:110, :75] = lm[10:50, :75] + rng.normal(0, 2e-4, (40, 75, 3)).astype(np.float32)  # re-encoded copy
+    assert ds.take_difference(lm, [(10, 49), (70, 109)]) < ds.DUPLICATE_TAKE_TOL
+    assert ds.take_difference(lm, [(10, 49), (60, 99)]) > ds.DUPLICATE_TAKE_TOL           # a different stretch
+    assert ds.take_difference(lm, [(10, 49)]) == float("inf")
+
+
+@needs_oh
+def test_missing_xy_moves_only_missing_points():
+    rng = np.random.default_rng(8)
+    lm = rng.uniform(0.2, 0.8, (30, 75, 3)).astype(np.float32)
+    lm[5:25, LHAND] = np.nan
+    base, _ = ds.prepare_clip(lm, 25.0, 1280, 720)
+    fixed, _ = ds.prepare_clip(lm, 25.0, 1280, 720, cfg=ds.LoaderConfig(missing_xy=(-3.0, -2.0)))
+    lh_nodes = [i for i, j in enumerate(oh.OPENHANDS_27) if 33 <= j < 54]
+    assert torch.allclose(fixed[0, 5:25][:, lh_nodes], torch.tensor(-3.0))
+    assert torch.allclose(fixed[1, 5:25][:, lh_nodes], torch.tensor(-2.0))
+    keep = torch.ones_like(fixed, dtype=torch.bool)
+    keep[:, 5:25, lh_nodes] = False
+    assert torch.equal(fixed[keep], base[keep])                   # everything else unchanged
+
+
+def test_default_loader_has_no_gap_filling():
+    assert ds.LoaderConfig().max_gap_s == 0.0

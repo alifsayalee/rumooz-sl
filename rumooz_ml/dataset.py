@@ -16,12 +16,14 @@ Pipeline for one clip (`prepare_clip`), identical for every source:
    Converting to pixels instead would make the coordinates isotropic, which is cleaner in
    general but is NOT what the pretrained checkpoints saw (they would see bodies stretched
    by 16/9 in x), so we do not do that.
-3. Hand gaps of <= 0.3 s (internal runs of missing frames with a detection on both sides)
-   are filled by linear interpolation, BEFORE missing values become 0. Caveat measured on
-   INCLUDE: the released checkpoints were trained WITHOUT gap filling (missing hands = 0, which
-   after centring become large outliers that their batch-norm statistics absorbed), so filling
-   gaps lowers the unchanged checkpoint from ~90% to ~72% top-1. When fine-tuning (batch norm in
-   train mode) the statistics re-adapt; `max_gap_s: 0` switches it off for an ablation.
+3. Optional (`max_gap_s` > 0, default OFF): hand gaps of <= max_gap_s (internal runs of missing
+   frames with a detection on both sides) are filled by linear interpolation, BEFORE missing
+   values become 0. Default 0 = exactly OpenHands' pretraining input. Measured on INCLUDE test
+   with the unchanged checkpoints: ST-GCN 91.05% top-1 without filling vs 73.0% with 0.3 s
+   filling (SL-GCN 88.9 -> 77.9, include_dpc 75.0 -> 70.5). INCLUDE hands flicker: a 0.3 s fill
+   rewrites 10% (left) / 17% (right) of INCLUDE hand frames, so the checkpoints learned the
+   "missing = 0" pattern. On our data the same fill changes only 1-3% (PSL) / 1-5% (HFAD) of
+   hand frames, so there is little to gain; 0.3 s is kept as an ablation.
 4. Cut the clip's frame range (dictionary takes from the splitter), resample to 25 fps by
    linear interpolation in time (nearest neighbour where a neighbour is missing). Uses the
    per-frame timestamps `t_ms` if the npz has them (newer files), else frame / fps.
@@ -50,7 +52,7 @@ from .landmarks import LHAND, RHAND, POSE
 
 TARGET_FPS = 25.0
 CANVAS_ASPECT = 16 / 9
-MAX_GAP_S = 0.3
+MAX_GAP_S = 0.0  # hand-gap interpolation off by default (matches OpenHands pretraining); 0.3 = ablation
 
 # Fallbacks when the npz meta has no width/height/fps (meta values always win).
 SOURCE_GEOMETRY = {
@@ -79,6 +81,13 @@ class LoaderConfig:
     canvas_aspect: float = CANVAS_ASPECT
     xy_scale: tuple[float, float] = (1.0, 1.0)  # extra x/y factors after the canvas step (experiments only)
     vis_threshold: float | None = None  # if set and the npz has `vis`: pose points below it -> NaN
+    # Where missing points end up. None = upstream (0 before centring/scaling, so after
+    # normalisation they sit at (-centre) * scale: a spot that depends on where and how big the
+    # signer is in the frame; median missing-hand spot INCLUDE (-3.78, -2.94) vs PSL (-1.67, -2.21) vs
+    # HFAD (-2.13, -2.18) in shoulder widths). (x, y) = put them at this fixed normalised spot
+    # instead: framing-independent; unchanged include_stgcn on INCLUDE 90.69% with (-3.78, -2.94)
+    # vs 91.05% upstream (but 44.98% with (0, 0)). m3_grid.yaml uses (-3.78, -2.94).
+    missing_xy: tuple[float, float] | None = None
 
 
 # ---------------------------------------------------------------------------------------------
@@ -232,6 +241,14 @@ def prepare_clip(lm: np.ndarray, fps: float, width: int, height: int,
         xy = resample_time(xy, times, cfg.target_fps)
     filled_rates = hand_rates(xy)
     x = openhands_normalize(np.nan_to_num(xy, nan=0.0))
+    if cfg.missing_xy is not None:
+        import torch
+
+        from .openhands_compat import OPENHANDS_27
+
+        miss = torch.from_numpy(np.isnan(xy[:, OPENHANDS_27]).any(-1))  # (T, 27)
+        x[0][miss] = float(cfg.missing_xy[0])
+        x[1][miss] = float(cfg.missing_xy[1])
     stats = {"lh_raw": raw_rates[0], "rh_raw": raw_rates[1], "lh": filled_rates[0], "rh": filled_rates[1],
              "frames": int(x.shape[1])}
     return x, stats
@@ -303,13 +320,39 @@ def dictionary_takes(npz: Path, n_expected: int = 2) -> tuple[list[tuple[int, in
     return list(res.segments), res.method, d
 
 
+DUPLICATE_TAKE_TOL = 0.0015  # median |hand landmark difference| (image-normalised units)
+
+
+def take_difference(lm: np.ndarray, segs: list[tuple[int, int]], max_shift: int = 8) -> float:
+    """Median absolute difference between the hand landmarks of take 1 and take 2 (best alignment
+    within +-max_shift frames, frames where both takes have the hand). Genuine repetitions differ
+    by >= ~0.003; some psl.org.pk videos (all six 119.88 fps files seen so far, word ids 803x-806x)
+    show the SAME take twice (re-encoded copy: ~0.0001-0.0007, i.e. sub-pixel, identical lengths).
+    Returns inf if it cannot be measured (not 2 takes, too few hand frames)."""
+    if len(segs) != 2:
+        return float("inf")
+    (s1, e1), (s2, e2) = segs
+    n = min(e1 - s1, e2 - s2) + 1
+    hands = np.asarray(lm)[:, 33:75, :2]
+    best = float("inf")
+    for off in range(-max_shift, max_shift + 1):
+        b0 = s2 + off
+        if b0 < 0 or b0 + n > len(hands):
+            continue
+        a, b = hands[s1:s1 + n], hands[b0:b0 + n]
+        m = np.isfinite(a).all(-1) & np.isfinite(b).all(-1)
+        if m.sum() >= 20:
+            best = min(best, float(np.median(np.abs(a - b)[m])))
+    return best
+
+
 def build_examples(pairs: list[dict], cfg: LoaderConfig | None = None, with_test: bool = True,
                    signer_map: dict[str, str] | None = None, log=print) -> tuple[list[Example], list[Example], dict]:
     """Prepare all PSL dictionary takes (train pool) and HFAD clips (test) for the given pairs.
     Missing npz files are skipped and reported. Returns (train_pool, test, report)."""
     cfg = cfg or LoaderConfig()
     train, test = [], []
-    report: dict[str, Any] = {"missing_npz": [], "split_methods": defaultdict(int)}
+    report: dict[str, Any] = {"missing_npz": [], "split_methods": defaultdict(int), "duplicate_takes": []}
     for r in pairs:
         if not Path(r["psl_npz"]).exists():
             report["missing_npz"].append(str(r["psl_npz"]))
@@ -317,8 +360,14 @@ def build_examples(pairs: list[dict], cfg: LoaderConfig | None = None, with_test
         segs, method, d = dictionary_takes(Path(r["psl_npz"]))
         report["split_methods"][method] += 1
         w, h, fps = geometry(d["meta"], "psl_dictionary")
+        diff = take_difference(d["lm"], segs)
+        dup = diff < DUPLICATE_TAKE_TOL
+        if dup:
+            report["duplicate_takes"].append({"word_id": r["word_id"], "npz": Path(r["psl_npz"]).name,
+                                              "hand_diff": round(diff, 5), "fps": round(fps, 3)})
         for k, (s, e) in enumerate(segs):
             x, st = prepare_clip(d["lm"], fps, w, h, s, e, d["t_ms"], d["vis"], cfg)
+            st["duplicate_take"] = bool(dup)
             train.append(Example(r["word_id"], r["label"], "psl_dictionary", Path(r["psl_npz"]), s, e, k + 1,
                                  (signer_map or {}).get(str(r["word_id"]), ""), method, x, st))
         if with_test and r.get("hfad_npz") is not None:
@@ -331,6 +380,10 @@ def build_examples(pairs: list[dict], cfg: LoaderConfig | None = None, with_test
             test.append(Example(r["word_id"], r["label"], "hfad", Path(r["hfad_npz"]), None, None, 1,
                                 "hfad_m1", "whole", x, st))
     report["split_methods"] = dict(report["split_methods"])
+    if report["duplicate_takes"]:
+        log(f"[data] WARNING {len(report['duplicate_takes'])} dictionary videos show the same take twice "
+            f"(2-shot = 1 take duplicated; excluded from held-out-take evaluation): "
+            f"{[x['npz'] for x in report['duplicate_takes']]}")
     report["hand_presence"] = hand_presence_report(train + test)
     for src, v in report["hand_presence"].items():
         log(f"[hands] {src}: n={v['n']} left {v['lh_raw']:.2f}->{v['lh']:.2f}  right {v['rh_raw']:.2f}->{v['rh']:.2f} "

@@ -14,11 +14,15 @@ paths:                       # relative to the repo root unless absolute
 data:
   dictionary_only: false
   word_ids: null             # null = all 100 pairs; classes = all PSL words with landmarks
+  expect_classes: 100        # refuse to run on a partial extraction (set null for partial / pilot runs)
 
 loader:                      # rumooz_ml.dataset.LoaderConfig
   target_fps: 25.0
-  max_gap_s: 0.3             # hand-gap interpolation; 0 = off (ablation, see INCLUDE sanity check)
+  max_gap_s: 0.0             # no hand-gap interpolation = OpenHands' pretraining input (INCLUDE check: 91.1% vs 73.0% with 0.3); 0.3 = ablation in a separate out_dir
   canvas_aspect: 1.7777778   # 16:9-equivalent coordinates for every source
+  missing_xy: [-3.78, -2.94] # missing hand/pose points -> INCLUDE's median 'missing' spot after normalisation, for every
+                             # source (upstream null puts them at a framing-dependent spot: PSL (-1.67,-2.21) vs HFAD
+                             # (-2.13,-2.18)); unchanged include_stgcn on INCLUDE: 90.7% vs 91.05% upstream. null = ablation
 
 train:                       # rumooz_ml.train.TrainConfig defaults for every condition
   epochs: 100

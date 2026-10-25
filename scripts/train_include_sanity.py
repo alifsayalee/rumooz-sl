@@ -10,7 +10,8 @@ Variants (all with OpenHands' PoseSelect + CenterAndScaleNormalize):
               what OpenHands' INCLUDEDataset would feed from these Zenodo files
   normalised  our `prepare_clip` with gap filling OFF: 0 -> NaN, divide by vid_shape back to
               image-normalised coordinates, 16:9 canvas (no-op), 25 fps (no-op), NaN -> 0
-  loader      our default `prepare_clip` (as `normalised` plus <= 0.3 s hand-gap interpolation)
+  loader      `prepare_clip` with the max_gap_s=0.3 ablation (as `normalised` plus <= 0.3 s hand-gap
+              interpolation; the default is now max_gap_s=0, i.e. `normalised` IS the default loader)
 Evaluation: one clip per forward pass (no padding) and, for comparison, OpenHands' own
 validation batching (batch 64, zero-padded to the longest clip in the batch).
 """
@@ -68,7 +69,7 @@ def prepare(path: Path, variant: str):
     # the pickles hold x * vid_shape[0] and y * vid_shape[1] (see report); undo -> image-normalised
     lm[..., 0] /= h
     lm[..., 1] /= w
-    cfg = ds.LoaderConfig() if variant == "loader" else replace(ds.LoaderConfig(), max_gap_s=0.0)
+    cfg = replace(ds.LoaderConfig(), max_gap_s=0.3 if variant == "loader" else 0.0)  # loader = with the 0.3 s gap-fill ablation
     x, st = ds.prepare_clip(lm, 25.0, int(w), int(h), cfg=cfg)
     return x, st
 

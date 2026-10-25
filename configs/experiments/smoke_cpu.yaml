@@ -13,7 +13,7 @@ data:
   word_ids: [1273, 1306, 1448]
 loader:
   target_fps: 25.0
-  max_gap_s: 0.3
+  max_gap_s: 0.0
 train:
   epochs: 1
   batch_size: 2              # 6 training clips -> 3 optimiser steps per epoch
