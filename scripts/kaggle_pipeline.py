@@ -18,7 +18,7 @@
 Stages (to stay inside Kaggle's 12 h limit, run the pilot in one session and the grid in a second one):
 `--stage pilot` writes results/m3_selection.json, results/m3_pilot/, m3_pilot_summary.md and
 /kaggle/working/m3_results_pilot.zip; attach that output as a dataset (e.g. rumooz-pilot-results) to the next session
-and run `--stage grid`, which takes `--selection PATH` or searches /kaggle/input/**/m3_selection.json.
+and run `--stage grid`, which takes `--selection PATH` or searches <input root>/**/m3_selection.json (input root: $RUMOOZ_KAGGLE_INPUT, default /kaggle/input).
 On Kaggle it is started by scripts/kaggle_train.py, which passes --landmarks / --checkpoints / --out.
 Resumable: train_grid skips runs whose JSON already exists, and the selection is recomputed from the pilot
 JSONs, so after a restart (with the previous output folder copied back) it continues where it stopped.
@@ -31,6 +31,7 @@ import csv
 import datetime as dt
 import json
 import math
+import os
 import shutil
 import sys
 import time
@@ -159,9 +160,11 @@ def collect_pilot_scores(pilot_root: Path, budgets: list[int], conditions: list[
     return scores
 
 
-def find_selection(path: str | None, out: Path, search_root: Path = Path("/kaggle/input")) -> Path:
+def find_selection(path: str | None, out: Path, search_root: Path | None = None) -> Path:
     """m3_selection.json for --stage grid: the given path, else <out>/m3_selection.json, else the first
-    match under /kaggle/input (any depth)."""
+    match under the Kaggle input root (any depth; $RUMOOZ_KAGGLE_INPUT, default /kaggle/input)."""
+    if search_root is None:
+        search_root = Path(os.environ.get("RUMOOZ_KAGGLE_INPUT") or "/kaggle/input")
     if path:
         p = Path(path)
         if p.is_dir():
@@ -175,6 +178,9 @@ def find_selection(path: str | None, out: Path, search_root: Path = Path("/kaggl
     if not hits:
         raise SystemExit(f"--stage grid needs a selection: pass --selection PATH or attach a dataset containing "
                          f"m3_selection.json (searched {out} and {search_root}/**)")
+    if len(hits) > 1:
+        print(f"WARNING: {len(hits)} m3_selection.json files under {search_root}; using {hits[0]} "
+              f"(pass --selection PATH to choose): {[str(h) for h in hits]}", flush=True)
     return hits[0]
 
 

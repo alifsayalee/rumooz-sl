@@ -18,14 +18,10 @@ $Root = "D:\rumooz"
 Set-Location $Root
 
 $OpenHandsCommit = "b9ccf9eaf2a71301fc4601a64a6af06fdef04c9b"   # b9ccf9e, the commit M1 was checked against
-# sha256 of the checkpoints_v1 release zips (computed from models\openhands\*.zip on 25 Oct 2026)
-$CheckpointSha256 = @{
-    "include_stgcn"    = "bf79d52c168c5db98ad6c403846abd8712241eae7f5f1d40233eb3eae8c9346e"
-    "include_slgcn"    = "0aa8eb27091dff71e5ae721a648a7410abb827c495731d3da43c55f195757a52"
-    "include_dpc"      = "f93ba2e31369bcdf8580abdbcfec354ded5a8fab17eab6154ca787dd1ac99e24"
-    "raw_dpc"          = "9cee49383343e85c387f84dff5aee07132796acbbeaf6c0e3fbbd739403d53d4"
-    "include_metadata" = "f4d229aaf56cc85266feb9d8526407513382113294dbe75fc3772f881d0fc6e3"
-}
+# sha256 of the checkpoints_v1 release zips: one shared file, also read by rumooz_ml/kaggle_setup.py (Kaggle runtime)
+$CheckpointCfg = Get-Content (Join-Path $Root "configs\openhands_checkpoints.json") -Raw | ConvertFrom-Json
+$CheckpointSha256 = @{}
+foreach ($p in $CheckpointCfg.sha256.PSObject.Properties) { $CheckpointSha256[$p.Name] = $p.Value }
 
 function Assert-Exit([string]$What) {
     if ($LASTEXITCODE -ne 0) { throw "$What failed (exit code $LASTEXITCODE)" }
@@ -67,7 +63,7 @@ if ($head -ne $OpenHandsCommit) {
 Write-Host "OpenHands at $(git -C third_party\OpenHands rev-parse --short HEAD)"
 
 New-Item -ItemType Directory -Force models\openhands | Out-Null
-$base = "https://github.com/AI4Bharat/OpenHands/releases/download/checkpoints_v1"
+$base = $CheckpointCfg.base_url
 foreach ($n in $CheckpointSha256.Keys) {
     $zip = "models\openhands\$n.zip"
     if (-not (Test-Path $zip)) { Invoke-WebRequest "$base/$n.zip" -OutFile $zip }
