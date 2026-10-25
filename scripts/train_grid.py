@@ -58,7 +58,7 @@ def data_hash(pairs: list[dict], extra_files: list[Path]) -> str:
     return h.hexdigest()[:12]
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("config")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="dotted override")
@@ -67,7 +67,7 @@ def main() -> None:
     ap.add_argument("--seeds", nargs="*", type=int)
     ap.add_argument("--root", default=str(ROOT), help="base for relative paths (repo root)")
     ap.add_argument("--dry-run", action="store_true", help="prepare data and list runs only")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     cfg = yaml.safe_load(Path(a.config).read_text(encoding="utf-8"))
     for kv in a.set:

@@ -35,3 +35,4 @@ docs/**/*.pdf
 data/external/
 data/logs/
 results/*.log
+/results/dry_small/

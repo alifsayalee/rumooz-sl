@@ -10,6 +10,8 @@ Each folder gets a dataset-metadata.json for the Kaggle CLI:
     kaggle datasets create -p kaggle_upload/rumooz-code --dir-mode zip      (first time)
     kaggle datasets version -p kaggle_upload/rumooz-code --dir-mode zip -m "update"
 (or drag the folder into kaggle.com -> Datasets -> New dataset, visibility Private).
+Also writes kaggle_upload/zips/<folder>.zip (the folder's CONTENTS at the zip root, dataset-metadata.json
+included, no extra top-level folder) for uploading through the Kaggle web page; --no-zip skips that.
 `kaggle_upload/` is ignored by git through its own .gitignore (written here).
 
     .venv\\Scripts\\python scripts\\package_for_kaggle.py [--user KAGGLE_USERNAME] [--only code landmarks checkpoints]
@@ -20,6 +22,7 @@ import argparse
 import json
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +44,18 @@ def fresh(folder: Path) -> Path:
 
 def size_mb(folder: Path) -> float:
     return sum(f.stat().st_size for f in folder.rglob("*") if f.is_file()) / 1e6
+
+
+def zip_contents(folder: Path) -> Path:
+    """kaggle_upload/zips/<folder name>.zip with the folder's contents at the zip root."""
+    zdir = OUT / "zips"
+    zdir.mkdir(exist_ok=True)
+    target = zdir / f"{folder.name}.zip"
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for f in sorted(folder.rglob("*")):
+            if f.is_file():
+                z.write(f, f.relative_to(folder).as_posix())
+    return target
 
 
 def build_code(user: str) -> Path:
@@ -103,6 +118,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default="KAGGLE_USERNAME", help="Kaggle username for dataset-metadata.json")
     ap.add_argument("--only", nargs="*", default=["code", "landmarks", "checkpoints"])
+    ap.add_argument("--no-zip", action="store_true", help="do not write kaggle_upload/zips/*.zip")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     (OUT / ".gitignore").write_text("*\n", encoding="utf-8")  # never commit the upload folders
@@ -111,6 +127,9 @@ def main() -> None:
         print(f"building {k} ...", flush=True)
         d = builders[k](a.user)
         print(f"  -> {d} ({size_mb(d):.1f} MB)")
+        if not a.no_zip:
+            z = zip_contents(d)
+            print(f"  -> {z} ({z.stat().st_size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":
