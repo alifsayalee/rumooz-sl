@@ -1,11 +1,13 @@
 """Build the two folders to upload as PRIVATE Kaggle datasets, under D:\\rumooz\\kaggle_upload\\, and the zips for
-the Kaggle web uploader (which accepts at most 10 MB per file):
+the Kaggle web uploader (the browser bridge reliably handles only ~2 MB per file):
 
     rumooz-code/             rumooz_ml/, scripts/, configs/, notebooks/, requirements*, GIT_COMMIT,
                              third_party/OpenHands/{openhands/, examples/ssl/, examples/configs/include/, LICENSE}
                              (no venvs, no data, no caches)  ->  zips/rumooz-code.zip (one file, asserted < 9 MB)
     rumooz-psl-landmarks/    data/landmarks/**.npz (+ extraction reports), data/manifests/*.csv, parts_manifest.json;
-                             NO videos  ->  zips/landmarks_parts/rumooz-psl-landmarks.partNN.zip, each < 9.0 MB
+                             NO videos  ->  zips/landmarks_parts/rumooz-psl-landmarks.partNN.zip, each < 1.9 MB
+                             Packaged npz files have the face rows (75..542) set to NaN (training reads only the
+                             first 75 points; see strip_face_npz). Local data/landmarks/ is never modified.
 
 The landmark parts all have the same root (psl_dictionary/, hfad/, manifests/, extract_log.csv) with the files split
 across parts; part 01 also holds parts_manifest.json (every file: part, size, sha256). On Kaggle,
@@ -31,14 +33,18 @@ import zipfile
 import zlib
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from rumooz_ml.kaggle_setup import LANDMARKS_SLUG, MANIFEST_NAME  # noqa: E402
 
 OUT = ROOT / "kaggle_upload"
 PARTS_DIR = OUT / "zips" / "landmarks_parts"
-PART_LIMIT = 9_000_000            # hard limit per uploaded file (Kaggle web uploader: 10 MB)
-PART_TARGET = 8_700_000           # packing target (estimated zipped size); leaves slack for zip overhead
+PART_LIMIT = 1_900_000            # hard limit per landmark part (the upload bridge handles ~2 MB reliably)
+PART_TARGET = 1_800_000           # packing target (estimated zipped size); leaves slack for zip overhead
+CODE_ZIP_LIMIT = 9_000_000        # rumooz-code.zip is a single file for the Kaggle web uploader (10 MB)
+BODY_AND_HANDS = 75               # rows kept: pose 33 | left hand 21 | right hand 21; face = rows 75..542
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", ".ipynb_checkpoints")
 
 
@@ -59,7 +65,7 @@ def size_mb(folder: Path) -> float:
 
 
 def zip_contents(folder: Path) -> Path:
-    """kaggle_upload/zips/<folder name>.zip with the folder's contents at the zip root. Must stay < PART_LIMIT."""
+    """kaggle_upload/zips/<folder name>.zip with the folder's contents at the zip root. Must stay < CODE_ZIP_LIMIT."""
     zdir = OUT / "zips"
     zdir.mkdir(exist_ok=True)
     target = zdir / f"{folder.name}.zip"
@@ -68,7 +74,7 @@ def zip_contents(folder: Path) -> Path:
             if f.is_file():
                 z.write(f, f.relative_to(folder).as_posix())
     size = target.stat().st_size
-    assert size < PART_LIMIT, f"{target} is {size} bytes: over the {PART_LIMIT}-byte limit of one upload file"
+    assert size < CODE_ZIP_LIMIT, f"{target} is {size} bytes: over the {CODE_ZIP_LIMIT}-byte limit of one upload file"
     return target
 
 
@@ -184,7 +190,20 @@ def write_parts(folder: Path, out_dir: Path, limit: int = PART_LIMIT, target: in
         target = int(target * 0.97)   # the estimate was too optimistic: pack tighter and retry
 
 
-def build_landmarks(user: str) -> Path:
+def strip_face_npz(src: Path, dst: Path) -> None:
+    """Write a copy of the landmark file `src` at `dst` with the face rows (75..542) of `lm` set to NaN.
+    Same shape (T, 543, 3), same float16 dtype, every other key unchanged; saved with np.savez_compressed.
+    The NaN rows compress to almost nothing. `src` is not modified."""
+    with np.load(src, allow_pickle=False) as z:
+        arrays = {k: z[k] for k in z.files}
+    lm = arrays["lm"].copy()
+    lm[:, BODY_AND_HANDS:, :] = np.nan
+    arrays["lm"] = lm
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(dst, **arrays)
+
+
+def build_landmarks(user: str, strip_face: bool = True) -> Path:
     dst = fresh(OUT / LANDMARKS_SLUG)
     src = ROOT / "data" / "landmarks"
     n = 0
@@ -192,7 +211,10 @@ def build_landmarks(user: str) -> Path:
         if f.is_file() and f.suffix.lower() in {".npz", ".jsonl", ".csv", ".json"}:
             t = dst / f.relative_to(src)
             t.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(f, t)
+            if strip_face and f.suffix.lower() == ".npz":
+                strip_face_npz(f, t)
+            else:
+                shutil.copy2(f, t)
             n += f.suffix == ".npz"
     (dst / "manifests").mkdir(exist_ok=True)
     for f in (ROOT / "data" / "manifests").glob("*.csv"):
@@ -208,11 +230,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default="KAGGLE_USERNAME", help="Kaggle username for dataset-metadata.json")
     ap.add_argument("--only", nargs="*", choices=["code", "landmarks"], default=["code", "landmarks"])
+    ap.add_argument("--keep-face", action="store_true",
+                    help="keep the 468 face-mesh rows in the packaged landmarks (default: set them to NaN; training "
+                         "never reads them and the parts stay under ~2 MB)")
     ap.add_argument("--no-zip", action="store_true", help="do not write the zips under kaggle_upload/zips/")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     (OUT / ".gitignore").write_text("*\n", encoding="utf-8")  # never commit the upload folders
-    builders = {"code": build_code, "landmarks": build_landmarks}
+    builders = {"code": build_code, "landmarks": lambda user: build_landmarks(user, strip_face=not a.keep_face)}
     for k in a.only:
         print(f"building {k} ...", flush=True)
         d = builders[k](a.user)
@@ -224,7 +249,7 @@ def main() -> None:
             for z in parts:
                 print(f"  -> {z} ({z.stat().st_size / 1e6:.2f} MB)")
             print(f"  {len(parts)} parts, largest {max(z.stat().st_size for z in parts) / 1e6:.2f} MB "
-                  f"(limit {PART_LIMIT / 1e6:.1f} MB), {sum(z.stat().st_size for z in parts) / 1e6:.1f} MB in total")
+                  f"(limit {PART_LIMIT / 1e6:.2f} MB), {sum(z.stat().st_size for z in parts) / 1e6:.1f} MB in total")
         else:
             z = zip_contents(d)
             print(f"  -> {z} ({z.stat().st_size / 1e6:.2f} MB)")

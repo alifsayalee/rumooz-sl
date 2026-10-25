@@ -81,6 +81,30 @@ def test_plan_parts_fits_target_covers_all_and_reserves_for_manifest():
         pk.plan_parts({"big": 5000}, target=1200)
 
 
+def test_face_nan_packaging_preserves_the_first_75_points_exactly(tmp_path):
+    from rumooz_ml.dataset import load_npz
+    rng = np.random.default_rng(1)
+    lm = rng.uniform(0, 1, size=(20, 543, 3)).astype(np.float16)
+    lm[3, 10:20] = np.nan                                  # a gap in the kept rows survives as NaN too
+    src = tmp_path / "in" / "clip.npz"
+    src.parent.mkdir()
+    extras = {"t_ms": np.arange(20, dtype=np.float32) * 40, "vis": rng.uniform(0, 1, (20, 543)).astype(np.float16)}
+    np.savez_compressed(src, lm=lm, meta=json.dumps({"n_frames": 20, "fps": 25.0}), **extras)
+    before = src.read_bytes()
+    dst = tmp_path / "out" / "sub" / "clip.npz"
+    pk.strip_face_npz(src, dst)
+    assert src.read_bytes() == before                      # the original is untouched
+    with np.load(dst, allow_pickle=False) as a, np.load(src, allow_pickle=False) as b:
+        assert sorted(a.files) == sorted(b.files)
+        assert a["lm"].shape == (20, 543, 3) and a["lm"].dtype == np.float16
+        assert np.array_equal(a["lm"][:, :75], b["lm"][:, :75], equal_nan=True)
+        assert np.isnan(a["lm"][:, 75:]).all()
+        for k in set(b.files) - {"lm"}:
+            assert np.array_equal(a[k], b[k]) and a[k].dtype == b[k].dtype
+    assert dst.stat().st_size < src.stat().st_size
+    assert np.array_equal(load_npz(dst)["lm"][:, :75], load_npz(src)["lm"][:, :75], equal_nan=True)
+
+
 def test_parts_are_small_share_one_root_and_part01_has_the_manifest(parts):
     src, pdir, _ = parts
     zips = sorted(pdir.glob("rumooz-psl-landmarks.part*.zip"))

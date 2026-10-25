@@ -19,7 +19,7 @@ This rewrites, under `D:\rumooz\kaggle_upload\zips\` (git-ignored):
 | `landmarks_parts\rumooz-psl-landmarks.part01.zip` ... `part10.zip` | 6.9 to 8.7 MB each | `rumooz-psl-landmarks` |
 
 Every landmark part has the same root (`psl_dictionary/`, `hfad/`, `manifests/`, `extract_log.csv`) with the files split across parts.
-Part 01 also contains `parts_manifest.json`: every file with its part number, size and sha256. The script refuses to write a part of 9.0 MB or more.
+Part 01 also contains `parts_manifest.json`: every file with its part number, size and sha256. The script refuses to write a part of 1.9 MB or more (the browser upload bridge only handles ~2 MB reliably). Packaged npz files have the face rows (75-542) set to NaN (training reads only the first 75 points); use `--keep-face` to keep them. `data/landmarks/` is never modified.
 Re-run it after every code change, then upload a new version of `rumooz-code`.
 
 ## 2. Create the two private datasets (kaggle.com -> Datasets -> New Dataset)
