@@ -1,0 +1,3 @@
+variant,model,eval,n,top1,top5,strict_load
+normalised,dpc,none(bs=1),816,0.9497548937797546,0.9914215803146362,True
+loader,dpc,none(bs=1),816,0.8676470518112183,0.9779411554336548,True

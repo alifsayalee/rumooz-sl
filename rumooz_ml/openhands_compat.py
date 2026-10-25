@@ -210,10 +210,10 @@ def load_pretrained(config_path: str | Path, ckpt_path: str | Path, num_class: i
 # `model` block (pred_steps + encoder = ST-GCN "STModel", spatial partition, A = 3x27x27), the
 # pretrained `conv_encoder.*` (ST-GCN) and `agg.*` (GRU) weights are copied in, and a new
 # BatchNorm1d(256) + Dropout + Linear(256, num_class) head is trained (lr 1e-5..1e-4, Adam).
-# Input is windowed: (N, W=6, C=2, T=10, V=27). Each 10-frame window goes through the ST-GCN
+# Input is windowed: (N, W=10, C=2, T=10, V=27) (see DPC_NUM_SEQ). Each 10-frame window goes through the ST-GCN
 # (global-pooled to 256-d), ReLU, a GRU runs over the 6 window embeddings, and the last GRU
 # output -> BN -> FC. The isolated dataset builds the windows AFTER the clip-level transforms:
-# zero-pad at the front to 60 frames if shorter, keep the first 60 frames if longer
+# zero-pad at the front to seq_len*num_seq frames if shorter, keep the first ones if longer
 # (datasets/isolated/base.py). The pretext head `network_pred.*` is not used.
 #
 # Upstream dpc_rnn.py cannot be used as is (no file in third_party is changed):
@@ -227,7 +227,14 @@ def load_pretrained(config_path: str | Path, ckpt_path: str | Path, num_class: i
 # ---------------------------------------------------------------------------------------------
 
 DPC_PRETRAIN_CFG = OPENHANDS_DIR / "examples" / "ssl" / "pretrain_dpc_stgcn.yaml"
-DPC_SEQ_LEN, DPC_NUM_SEQ = 10, 6
+# Window count: the example YAML (examples/configs/include/pose_finetune_dpc.yaml) says num_seq 6
+# (60 frames), but the released include_dpc checkpoint was NOT trained / validated that way: on the
+# INCLUDE test split it scores 75.00% with 6 windows and 94.98% with 10 windows (100 frames, front
+# zero pad) = exactly the val_acc logged inside the checkpoint (ModelCheckpoint best_model_score
+# 0.9498). 10 is also WindowedDatasetPickle's default. Per-window normalisation (57.5%), back
+# padding (48.3%), resampling to 60 frames (61.4%) or 2x downsampling (56.3%), all tried with 6
+# windows, do not reproduce it.
+DPC_SEQ_LEN, DPC_NUM_SEQ = 10, 10
 DPC_FC_KEYS = frozenset({"final_fc.1.weight", "final_fc.1.bias"})
 DPC_BN_KEYS = frozenset({f"final_bn.{k}" for k in ("weight", "bias", "running_mean", "running_var")})  # torch fills num_batches_tracked itself
 DPC_PRED_KEYS = frozenset({f"network_pred.{i}.{k}" for i in (0, 2) for k in ("weight", "bias")})

@@ -21,7 +21,8 @@ released ST-GCN `data_bn` statistics imply ~41% padding):
     running statistics come from small zero-padded training batches and the eval-mode model can
     be far off its train-mode self (smoke test: training-set loss 16.2 in eval mode vs 0.006 in
     train mode; 0.005 after recalibration). Uses training clips only.
-  - DPC models always take a fixed 60 frames (6 windows x 10), as upstream.
+  - DPC models always take a fixed 100 frames (10 windows x 10, front zero padding), the input
+    that reproduces include_dpc's own logged INCLUDE val_acc (94.98%; 6 windows: 75.0%).
 """
 from __future__ import annotations
 

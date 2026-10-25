@@ -72,11 +72,14 @@ def test_dpc_windows_match_openhands_loop():
     w = oh.to_dpc_windows(x)
     # reference: datasets/isolated/base.py __getitem_pose windowing
     kps = x.permute(1, 2, 0).numpy()
-    kps = np.concatenate([np.zeros((60 - 37, 27, 2)), kps])
-    ref = torch.stack([torch.tensor(kps[i:i + 10], dtype=torch.float32) for i in range(0, 60, 10)]).permute(0, 3, 1, 2)
+    n = oh.DPC_SEQ_LEN * oh.DPC_NUM_SEQ
+    assert n == 100  # the window count that reproduces include_dpc's logged INCLUDE val_acc
+    kps = np.concatenate([np.zeros((n - 37, 27, 2)), kps])
+    ref = torch.stack([torch.tensor(kps[i:i + 10], dtype=torch.float32) for i in range(0, n, 10)]).permute(0, 3, 1, 2)
     assert torch.equal(w, ref)
-    long = torch.randn(2, 80, 27)
-    assert torch.equal(oh.to_dpc_windows(long).permute(1, 0, 2, 3).reshape(2, 60, 27), long[:, :60])
+    long = torch.randn(2, 130, 27)
+    assert torch.equal(oh.to_dpc_windows(long).permute(1, 0, 2, 3).reshape(2, n, 27), long[:, :n])
+    assert oh.to_dpc_windows(x, 10, 6).shape == (6, 2, 10, 27)  # upstream example YAML (6 windows) still available
 
 
 # ---------------------------------------------------------------- training utilities

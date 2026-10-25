@@ -120,7 +120,7 @@ def main() -> None:
                 model, info = oh.load_dpc(ckpt)
             for eval_pad, bs in [("none", 1), ("batch_max", 64)]:
                 if kind == "dpc" and eval_pad == "batch_max":
-                    continue  # DPC input is always 60 frames, batching cannot change it
+                    continue  # DPC input is always seq_len*num_seq = 100 frames, batching cannot change it
                 t1 = time.time()
                 if eval_pad == "none":
                     logits = tr.predict(model, xs, kind, "cpu", "none")

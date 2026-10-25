@@ -1,0 +1,20 @@
+[
+ {
+  "variant": "normalised",
+  "model": "dpc",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.9497548937797546,
+  "top5": 0.9914215803146362,
+  "strict_load": true
+ },
+ {
+  "variant": "loader",
+  "model": "dpc",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.8676470518112183,
+  "top5": 0.9779411554336548,
+  "strict_load": true
+ }
+]
