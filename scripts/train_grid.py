@@ -116,17 +116,29 @@ def main() -> None:
     if not classes:
         raise SystemExit("no training data found")
     eval_cfg = cfg.get("eval") or {}
-    if eval_cfg.get("test_on") == "train_pool":  # smoke only: no HFAD clips available
+    test_on = eval_cfg.get("test_on", "hfad")
+    if test_on == "train_pool":  # smoke only: no HFAD clips available
         test = [e for e in train_pool if e.take == max(x.take for x in train_pool if x.word_id == e.word_id)]
         log("[data] WARNING test_on=train_pool: evaluating on training takes (pipeline smoke test only)")
-    subsets = tr.load_subsets(subsets_json)
+    elif test_on == "heldout_take":  # pilot: pick epochs / lr on the unused dictionary take, never on HFAD
+        test = "heldout_take"
+        log("[data] test_on=heldout_take: each run is evaluated on the dictionary takes it did not train on "
+            "(HFAD clips are not used at all)")
+    elif test_on != "hfad":
+        raise SystemExit(f"unknown eval.test_on {test_on!r} (hfad | heldout_take | train_pool)")
+    subsets = tr.load_subsets(subsets_json) if test_on == "hfad" else {}
     if subsets:
         log(f"[data] test subsets from {subsets_json.name}: " +
             ", ".join(f"{k}={len(v)} words ({len({e.word_id for e in test} & v)} with an HFAD clip)"
                       for k, v in subsets.items()))
+    expect = data_cfg.get("expect_classes")
+    if expect and len(classes) != int(expect):
+        raise SystemExit(f"[data] {len(classes)} classes with landmarks, config expects {expect} "
+                         f"(missing npz: {report['missing_npz'][:5]}); finish extraction or change data.expect_classes")
     dh = data_hash(pairs, [p for p in (pairs_csv, subsets_json) if p])
     (out_dir / "data_report.json").write_text(json.dumps({**report, "n_classes": len(classes),
-                                                          "n_train_pool": len(train_pool), "n_test": len(test),
+                                                          "n_train_pool": len(train_pool),
+                                                          "n_test": len(test) if isinstance(test, list) else test,
                                                           "data_hash": dh}, indent=1, default=str), encoding="utf-8")
 
     # ---- runs ----
@@ -149,15 +161,24 @@ def main() -> None:
         return
     for c, s, sd in runs:
         stem = f"{c}__shots-{s}__seed-{sd}"
-        if (out_dir / f"{stem}.json").exists():
-            log(f"[grid] skip {stem} (done)")
-            continue
         spec = dict(conds[c])
         over = {**tdefaults, **(spec.pop("train", None) or {})}
         bad = set(over) - known
         if bad:
             raise SystemExit(f"unknown train keys {bad}")
         tcfg = tr.TrainConfig(**over)
+        done = out_dir / f"{stem}.json"
+        if done.exists():
+            # Resumable, but never silently mix runs made with different settings into one table.
+            old = json.loads(done.read_text(encoding="utf-8"))
+            now = json.loads(json.dumps({"train_cfg": asdict(tcfg), "spec": spec, "loader_cfg": asdict(lcfg),
+                                         "data_hash": dh}, default=str))
+            diff = [k for k in now if k in old and old[k] != now[k]]
+            if diff:
+                raise SystemExit(f"[grid] {done} was made with different {diff}; use a new paths.out_dir "
+                                 f"(or delete the old results) instead of mixing settings")
+            log(f"[grid] skip {stem} (done)")
+            continue
         tr.run_one(c, spec, s if s == "all" else int(s), sd, train_pool, test, classes, tcfg, models_root,
                    out_dir, device, log=log, meta=meta, subsets=subsets)
 

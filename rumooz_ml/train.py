@@ -11,9 +11,11 @@ released ST-GCN `data_bn` statistics imply ~41% padding):
   - training: batch norm in train mode (normal `model.train()`), batches padded the same way
     as upstream (`pad_mode: batch_max`, zeros appended at the end) or to a fixed length;
   - evaluation: `model.eval()` and one clip per forward pass, no padding (`eval_pad: none`),
-    so a test score never depends on which other clips share its batch (on INCLUDE this also
-    scores higher than OpenHands' padded batch-64 validation). A fixed padded length
-    (`eval_pad: fixed`) is available for comparison. The choice is recorded in every result.
+    so a test score never depends on which other clips share its batch. Unchanged INCLUDE
+    checkpoints, no recalibration: ST-GCN 91.05% (bs 1) vs 90.93% (OpenHands' padded batch-64
+    validation, = the checkpoint's own logged val_acc), but SL-GCN 88.85% vs 94.24%, so for
+    models trained on padded batches the recalibration below matters. A fixed padded length
+    (`pad_mode: fixed` + `eval_pad: fixed`) is available for comparison. Recorded in every result.
   - between the two: `recalibrate_bn` re-estimates every BN layer's running statistics on the
     training clips fed exactly like the evaluation (one unpadded clip at a time). Without it the
     running statistics come from small zero-padded training batches and the eval-mode model can
@@ -72,7 +74,12 @@ def auto_device(pref: str | None = None):
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def seed_everything(seed: int) -> None:
+def seed_everything(seed: int, deterministic: bool = True) -> None:
+    """Seed python / numpy / torch and (on GPU) ask for deterministic cuDNN / cuBLAS kernels, so a
+    rerun of the same (condition, shots, seed) gives the same numbers. `warn_only` keeps ops without
+    a deterministic CUDA kernel running (they only warn)."""
+    import os
+
     import torch
 
     random.seed(seed)
@@ -80,13 +87,35 @@ def seed_everything(seed: int) -> None:
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
+    if deterministic:
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # needed by deterministic cuBLAS
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+        torch.use_deterministic_algorithms(True, warn_only=True)
+
+
+def env_info() -> dict:
+    """Library versions and device, stored with every run."""
+    import platform
+
+    import torch
+
+    info = {"python": platform.python_version(), "torch": torch.__version__, "numpy": np.__version__,
+            "cuda": torch.version.cuda if torch.cuda.is_available() else None}
+    if torch.cuda.is_available():
+        info["gpu"] = torch.cuda.get_device_name(0)
+    return info
 
 
 def git_commit(repo: Path | None = None) -> str:
+    """Short commit hash, with '-dirty' if tracked files have uncommitted changes."""
     repo = Path(repo or oh.REPO_ROOT)
     try:
-        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=repo,
-                                       stderr=subprocess.DEVNULL, text=True).strip()
+        h = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=repo,
+                                    stderr=subprocess.DEVNULL, text=True).strip()
+        dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=repo,
+                                        stderr=subprocess.DEVNULL, text=True).strip()
+        return h + ("-dirty" if dirty else "")
     except Exception:
         f = repo / "GIT_COMMIT"  # written by scripts/package_for_kaggle.py
         return f.read_text(encoding="utf-8").strip() if f.exists() else "unknown"
@@ -374,8 +403,14 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
     device = device or auto_device()
     seed_everything(seed)
     cid = {c: i for i, c in enumerate(classes)}
-    test = [e for e in test if e.word_id in cid]
     tr = select_shots(train_pool, shots, seed)
+    if isinstance(test, str) and test == "heldout_take":
+        # Pilot protocol (choosing epochs / lr without touching HFAD): evaluate on the dictionary
+        # takes NOT selected for training (e.g. the other take in 1-shot mode). Same signer and
+        # video, so optimistic; use it only for relative decisions.
+        chosen = {id(e) for e in tr}
+        test = [e for e in train_pool if id(e) not in chosen and not e.stats.get("duplicate_take")]
+    test = [e for e in test if e.word_id in cid]
     t0 = time.time()
     model, input_kind, info = build_condition(spec, len(classes), models_root)
     log(f"[run] {condition} shots={shots} seed={seed} n_train={len(tr)} n_test={len(test)} "
@@ -407,7 +442,7 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
         out_dir.mkdir(parents=True, exist_ok=True)
         stem = f"{condition}__shots-{shots}__seed-{seed}"
         rec = {**res, "loss_curve": curve, "step_losses": losses["step"], "train_cfg": asdict(cfg), "spec": spec,
-               "load_info": info, **(meta or {})}
+               "load_info": info, "env": env_info(), **(meta or {})}
         (out_dir / f"{stem}.json").write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
         pred = logits.topk(min(5, logits.shape[1]), dim=1).indices.tolist() if len(test) else []
         with open(out_dir / f"{stem}__pred.csv", "w", encoding="utf-8", newline="") as f:

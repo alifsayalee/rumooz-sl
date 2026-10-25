@@ -1,0 +1,51 @@
+# M3 pilot: choose the epoch budget / learning rate WITHOUT looking at HFAD.
+# 1-shot runs train on one dictionary take per word and are scored on the other take
+# (eval.test_on: heldout_take). Same signer and same video, so the numbers are optimistic:
+# use them only to compare settings, then freeze the settings for the HFAD grid (m3_grid.yaml).
+# Words whose video shows the same take twice (data_report.json "duplicate_takes") are not scored.
+#
+#   python scripts/train_grid.py configs/experiments/m3_pilot.yaml --set train.epochs=30  --set paths.out_dir=results/m3_pilot/e30
+#   python scripts/train_grid.py configs/experiments/m3_pilot.yaml --set train.epochs=100 --set paths.out_dir=results/m3_pilot/e100
+#   python scripts/train_grid.py configs/experiments/m3_pilot.yaml --set train.epochs=200 --set paths.out_dir=results/m3_pilot/e200
+# Pick, per condition, the smallest budget within ~1 point of the best mean; repeat for lr if needed.
+name: m3_pilot
+device: auto
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: null
+  out_dir: results/m3_pilot/default
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: null       # pilot may run on a partial extraction
+loader:                      # keep identical to m3_grid.yaml
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy: [-3.78, -2.94]
+train:                       # keep identical to m3_grid.yaml except the setting being piloted
+  epochs: 100
+  batch_size: 32
+  lr: 1.0e-3
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 10
+conditions:
+  stgcn_scratch: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: null}
+  include_stgcn: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: include_stgcn/include/st_gcn/epoch=215-step=23543.ckpt}
+  include_slgcn: {kind: openhands, config: include_slgcn/include/sl_gcn/config.yaml, ckpt: include_slgcn/include/sl_gcn/epoch=112-step=12203.ckpt}
+  raw_dpc: {kind: dpc, ckpt: raw_dpc/epoch=499-step=308499.ckpt}
+  include_dpc: {kind: dpc, ckpt: include_dpc/epoch=153-step=8315.ckpt}
+shots: [1]
+seeds: [0, 1, 2]
+skip_duplicate_shots: false
+eval:
+  test_on: heldout_take

@@ -137,3 +137,31 @@ def test_tiny_training_reduces_loss():
     cfg = tr.TrainConfig(epochs=15, batch_size=4, augment=False, log_every=0)
     losses = tr.train_model(model, xs, ys, "full", cfg, torch.device("cpu"), pretrained=False, log=lambda *_: None)
     assert np.mean(losses["epoch"][-3:]) < losses["epoch"][0]
+
+
+@needs_oh
+def test_run_one_heldout_take_never_tests_on_training_takes(tmp_path):
+    from rumooz_ml.dataset import Example
+
+    rng = np.random.default_rng(0)
+    pool = [Example(str(w), str(w), "psl_dictionary", tmp_path / f"{w}.npz", 0, 1, k,
+                    x=torch.tensor(rng.normal(size=(2, 20, 27)), dtype=torch.float32) + w,
+                    stats={"duplicate_take": w == 2})
+            for w in range(3) for k in (1, 2)]
+    spec = {"kind": "openhands", "config": str(INCLUDE_STGCN_CFG), "ckpt": None}
+    cfg = tr.TrainConfig(epochs=1, batch_size=3, augment=False, log_every=0, bn_recalibrate=False)
+    res = tr.run_one("s", spec, 1, 0, pool, "heldout_take", ["0", "1", "2"], cfg, tmp_path, out_dir=tmp_path,
+                     device=torch.device("cpu"), log=lambda *_: None)
+    assert res["n_train"] == 3 and res["n_test"] == 2              # word 2 (duplicated take) not tested
+    import csv as _csv
+    rows = list(_csv.DictReader(open(tmp_path / "s__shots-1__seed-0__pred.csv", encoding="utf-8")))
+    assert {r["word_id"] for r in rows} == {"0", "1"}
+
+
+def test_seed_everything_is_reproducible():
+    tr.seed_everything(3)
+    a = (torch.rand(3), np.random.rand(), __import__("random").random())
+    tr.seed_everything(3)
+    b = (torch.rand(3), np.random.rand(), __import__("random").random())
+    assert torch.equal(a[0], b[0]) and a[1:] == b[1:]
+    assert torch.backends.cudnn.deterministic and not torch.backends.cudnn.benchmark
