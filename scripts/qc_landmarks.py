@@ -9,10 +9,13 @@ For every .npz (searched recursively) it writes
                        (signer's LEFT hand = orange, RIGHT hand = cyan; MediaPipe labels)
   <stem>_motion.png    over the whole clip: detection flags (pose / left / right hand),
                        wrist height above the shoulder line and wrist speed (shoulder widths),
-                       plus the repetition split from rumooz_ml.splitter
+                       plus the repetition split from rumooz_ml.splitter (its activity h(t),
+                       threshold and the fade-trimmed range)
   <stem>_oh27.png      (first video, or --oh27-all) one frame with OpenHands' 27 points drawn,
                        numbered 0..26 with names, plus the 27-point graph edges
-The video path is read from the npz meta (`source_video`).
+The video path is read from the npz meta (`source_video`). Per-frame brightness for the
+splitter's fade trimming comes from the npz `luma` array (v2 files) or, if absent, from the video.
+`--motion-only` skips the contact sheets and OpenHands-27 frames.
 """
 from __future__ import annotations
 
@@ -27,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from rumooz_ml.landmarks import LHAND, POSE, RHAND, P, hand_presence, load_clip  # noqa: E402
 from rumooz_ml.openhands_compat import OPENHANDS_27, OPENHANDS_27_EDGES, OPENHANDS_27_NAMES  # noqa: E402
+from rumooz_ml.landmarks_io import load_extras, video_luma  # noqa: E402
 from rumooz_ml.splitter import split_repetitions  # noqa: E402
 
 # MediaPipe connection lists (copied so this script does not need mediapipe).
@@ -109,7 +113,22 @@ def contact_sheet(lm, meta, out_png, n=12, cols=4):
     cv2.imwrite(str(out_png), np.vstack([head, grid]))
 
 
-def motion_plot(lm, meta, out_png):
+def frame_brightness(npz_path, meta, n_frames):
+    """Per-frame mean grey level: npz `luma` if stored, else read from the video; None if unavailable."""
+    ex = load_extras(npz_path)
+    if "luma" in ex and len(ex["luma"]) == n_frames:
+        return ex["luma"].astype(np.float32)
+    src = meta.get("source_video")
+    if src and Path(src).exists():
+        try:
+            b = video_luma(src)
+            return b if len(b) == n_frames else None
+        except Exception as exc:  # noqa: BLE001
+            print("brightness from video failed:", exc)
+    return None
+
+
+def motion_plot(lm, meta, out_png, brightness=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -135,7 +154,7 @@ def motion_plot(lm, meta, out_png):
         return vs
 
     try:
-        sr = split_repetitions(lm, fps)
+        sr = split_repetitions(lm, fps, brightness=brightness)
     except Exception as exc:  # noqa: BLE001
         sr = None
         print("splitter failed:", exc)
@@ -152,7 +171,12 @@ def motion_plot(lm, meta, out_png):
     ax[1].plot(t, height(P["r_wrist"]), color="tab:cyan", label="right wrist (pose 16)")
     if sr is not None:
         ax[1].plot(t, sr.activity, color="k", lw=1, ls="--", label="splitter activity h(t)")
-        ax[1].axhline(-1.0, color="grey", lw=0.8, ls=":")
+        ax[1].axhline(sr.threshold, color="grey", lw=0.8, ls=":", label=f"threshold {sr.threshold:g}")
+        if sr.valid_range is not None:  # grey out the fade frames the splitter excluded
+            lo, hi = sr.valid_range
+            for a in ax:
+                a.axvspan(t[0], lo / fps, color="0.6", alpha=0.35, zorder=0)
+                a.axvspan(hi / fps, t[-1], color="0.6", alpha=0.35, zorder=0)
         for k, (s, e) in enumerate(sr.segments):
             for a in ax:
                 a.axvspan(s / fps, e / fps, color=["#d0e8ff", "#ffe0c0", "#e0ffe0"][k % 3], alpha=0.5, zorder=0)
@@ -241,6 +265,7 @@ def main() -> None:
     ap.add_argument("--npz", required=True, help=".npz file or folder")
     ap.add_argument("--out", required=True)
     ap.add_argument("--oh27-all", action="store_true")
+    ap.add_argument("--motion-only", action="store_true", help="only the motion plots (+ qc_summary.json)")
     a = ap.parse_args()
     src = Path(a.npz)
     files = sorted(src.rglob("*.npz")) if src.is_dir() else [src]
@@ -250,15 +275,18 @@ def main() -> None:
     for n, f in enumerate(files):
         lm, meta = load_clip(f)
         stem = f.stem
-        contact_sheet(lm, meta, out / f"{stem}_contact.png")
-        sr = motion_plot(lm, meta, out / f"{stem}_motion.png")
+        if not a.motion_only:
+            contact_sheet(lm, meta, out / f"{stem}_contact.png")
+        sr = motion_plot(lm, meta, out / f"{stem}_motion.png", frame_brightness(f, meta, len(lm)))
         row = {"npz": str(f), "fps": meta["fps"], "n_frames": meta["n_frames"],
                "duration_s": round(meta["n_frames"] / meta["fps"], 2),
                "pose_rate": meta["pose_rate"], "left_hand_rate": meta["left_hand_rate"],
                "right_hand_rate": meta["right_hand_rate"], "face_rate": meta.get("face_rate"),
                "split_method": sr.method if sr else None, "segments": sr.segments if sr else None,
+               "split_threshold": sr.threshold if sr else None,
+               "valid_range": sr.valid_range if sr else None,
                "anatomy": anatomy_checks(lm)}
-        if n == 0 or a.oh27_all:
+        if not a.motion_only and (n == 0 or a.oh27_all):
             row["oh27_frame"] = oh27_frame(lm, meta, out / f"{stem}_oh27.png")
         summary.append(row)
         print(json.dumps(row, indent=1, default=str))

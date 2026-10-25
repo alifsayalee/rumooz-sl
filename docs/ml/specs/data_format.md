@@ -1,6 +1,6 @@
 # Data format spec
 
-## Folder layout (repo root `D:\rumooz`; `data/raw`, `data/landmarks`, `models/` are gitignored; manifests and QC images are committed)
+## Folder layout (repo root `D:\rumooz`; `data/raw`, `data/landmarks`, `models/` are gitignored; manifests and text QC outputs such as `qc_summary.json` are committed; QC images `data/qc/**/*.png|jpg` are NOT, because they show identifiable signers, including a child)
 ```
 data/
   raw/                         # original videos, NEVER in git
@@ -26,6 +26,23 @@ models/                        # .task / checkpoint files, NOT in git
 - One file per SOURCE VIDEO. Clips are frame ranges into it (manifest
   `start_frame` / `end_frame`), so splitting never duplicates data.
 - Normalise (shoulder-centred, shoulder-width scaled) at load time, not on disk.
+
+### Format v2 extras (`scripts/extract_landmarks_v2.py`, `rumooz_ml/landmarks_io.py`)
+v2 keeps `lm` and `meta` exactly as above (so `landmarks.load_clip` reads v2 files unchanged)
+and adds OPTIONAL per-frame arrays; `meta` gains `"format_version": 2` and `"extras"`:
+
+| key | dtype, shape | meaning |
+|---|---|---|
+| `vis` | float16 `(T, 33)` | BlazePose visibility per pose landmark; NaN when no pose was detected |
+| `t_ms` | float64 `(T,)` | frame timestamp from OpenCV `CAP_PROP_POS_MSEC` (exposes dropped / irregular frames; the M1 videos are 24.78 fps, not 25) |
+| `luma` | uint8 `(T,)` | mean grey level of the frame, 0-255 (fade-in / fade-out and dark-frame trimming in `splitter.split_repetitions(brightness=...)`) |
+
+**Loaders must treat these keys as optional**: files written by `scripts/extract_landmarks.py`
+(M1 and the current bulk extraction) do not have them. Use `landmarks_io.load_extras(path)`,
+which returns only the keys present. `landmarks_io.validate_clip(path)` checks a file
+(np.load, `lm` float16 `(T, 543, 3)`, meta JSON, `n_frames == T`, extras shapes); v2 resumes with it.
+v2 writes atomically (`<name>.npz.tmp` then `os.replace`) and appends one CSV row per video to
+`<out>/_extraction_report_v2.csv`.
 
 ## Manifest `clips.csv` (`rumooz_ml/manifest.py`)
 | field | meaning |

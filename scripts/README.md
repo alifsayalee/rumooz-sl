@@ -5,6 +5,7 @@
 | `crawl_dictionary.py` | 1 | **Exists (M1)**, word-page URLs or category pages -> index + MP4s (download built in). Originally planned: Build `data/manifests/psl_dictionary_index.csv` (category, ids, gloss, Urdu, page URL, video URL). Polite, cached, resumable. `--limit 20` for the pilot |
 | `download_videos.py` | 2 | Download from an index CSV into `data/raw/...`; skip existing; checksum; log failures |
 | `extract_landmarks.py` | 2 | **Exists**, run on 3 videos in M1 (legacy Holistic, model_complexity=2). Run on 3 videos, check by eye, then batch |
+| `extract_landmarks_v2.py` | 2 | **Exists (review fix, not yet the default)**: same landmarks; atomic writes, validated resume, per-video CSV report, pool restart on worker crash, extra `vis` / `t_ms` / `luma` arrays |
 | `qc_landmarks.py` | 2-3 | **Exists (M1)** contact sheets, motion plots, OpenHands-27 check |
 | `openhands_smoke.py` | 5 | **Exists (M1)** load INCLUDE checkpoints, forward pass |
 | `split_dictionary.py` | 3 | Run `splitter.split_repetitions` on each dictionary npz; write manifest rows + QC plots |

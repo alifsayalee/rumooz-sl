@@ -1,0 +1,116 @@
+[
+ {
+  "npz": "data\\landmarks\\psl_dictionary\\24-classroom\\1273-book.npz",
+  "fps": 24.78902953586498,
+  "n_frames": 235,
+  "duration_s": 9.48,
+  "pose_rate": 0.9829787234042553,
+  "left_hand_rate": 0.251063829787234,
+  "right_hand_rate": 0.451063829787234,
+  "face_rate": 0.9829787234042553,
+  "split_method": "rest",
+  "segments": [
+   [
+    35,
+    102
+   ],
+   [
+    131,
+    195
+   ]
+  ],
+  "split_threshold": -1.0,
+  "valid_range": [
+   6,
+   229
+  ],
+  "anatomy": {
+   "l_shoulder_x_minus_r_shoulder_x": 0.210693359375,
+   "l_eye_x_minus_r_eye_x": 0.045654296875,
+   "eyes_above_shoulders": true,
+   "nose_between_shoulders": true,
+   "lh_wrist_to_pose_lwrist": 0.01485049445182085,
+   "lh_wrist_to_pose_rwrist": 0.20313864946365356,
+   "rh_wrist_to_pose_rwrist": 0.020997583866119385,
+   "rh_wrist_to_pose_lwrist": 0.23321539163589478,
+   "l_elbow_to_lh_wrist": 0.17829754948616028,
+   "l_elbow_to_rh_wrist": 0.3024754226207733
+  }
+ },
+ {
+  "npz": "data\\landmarks\\psl_dictionary\\24-classroom\\1306-pen.npz",
+  "fps": 24.77578475336323,
+  "n_frames": 221,
+  "duration_s": 8.92,
+  "pose_rate": 0.9773755656108597,
+  "left_hand_rate": 0.0,
+  "right_hand_rate": 0.3665158371040724,
+  "face_rate": 0.9773755656108597,
+  "split_method": "rest",
+  "segments": [
+   [
+    41,
+    95
+   ],
+   [
+    135,
+    179
+   ]
+  ],
+  "split_threshold": -1.0,
+  "valid_range": [
+   5,
+   213
+  ],
+  "anatomy": {
+   "l_shoulder_x_minus_r_shoulder_x": 0.21142578125,
+   "l_eye_x_minus_r_eye_x": 0.044677734375,
+   "eyes_above_shoulders": true,
+   "nose_between_shoulders": true,
+   "lh_wrist_to_pose_lwrist": NaN,
+   "lh_wrist_to_pose_rwrist": NaN,
+   "rh_wrist_to_pose_rwrist": 0.015602572821080685,
+   "rh_wrist_to_pose_lwrist": 0.5382654666900635,
+   "l_elbow_to_lh_wrist": NaN,
+   "l_elbow_to_rh_wrist": 0.3355966806411743
+  }
+ },
+ {
+  "npz": "data\\landmarks\\psl_dictionary\\27-colors\\1448-red.npz",
+  "fps": 24.78540772532189,
+  "n_frames": 231,
+  "duration_s": 9.32,
+  "pose_rate": 0.987012987012987,
+  "left_hand_rate": 0.6493506493506493,
+  "right_hand_rate": 0.6796536796536796,
+  "face_rate": 0.987012987012987,
+  "split_method": "rest",
+  "segments": [
+   [
+    37,
+    85
+   ],
+   [
+    130,
+    181
+   ]
+  ],
+  "split_threshold": -1.0,
+  "valid_range": [
+   5,
+   225
+  ],
+  "anatomy": {
+   "l_shoulder_x_minus_r_shoulder_x": 0.18585205078125,
+   "l_eye_x_minus_r_eye_x": 0.04443359375,
+   "eyes_above_shoulders": true,
+   "nose_between_shoulders": true,
+   "lh_wrist_to_pose_lwrist": 0.012667111121118069,
+   "lh_wrist_to_pose_rwrist": 0.35741156339645386,
+   "rh_wrist_to_pose_rwrist": 0.010636240243911743,
+   "rh_wrist_to_pose_lwrist": 0.3473297357559204,
+   "l_elbow_to_lh_wrist": 0.23160672187805176,
+   "l_elbow_to_rh_wrist": 0.2704625427722931
+  }
+ }
+]

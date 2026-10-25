@@ -43,6 +43,10 @@ and a JSON blob (Urdu, roman Urdu, `videos` list), so a plain GET works as well 
 | 1273-book | 9.48 s | 24.79 | 235 | 98% | 25% | 45% | rest (9-102, 131-195): rep 1 starts too early |
 | 1448-red | 9.32 s | 24.79 | 231 | 99% | 65% | 68% | rest (37-85, 130-181) |
 
+Fix after review: the splitter now uses a wrist only while that hand is detected (gaps of 0.3 s or less closed, then
+widened by 0.2 s; other frames get h = -3.0) and trims fade frames. book is now rest (35-102, 131-195); pen and red
+are unchanged. Plots: `data/qc/m1_fixed/*_motion.png` (local only: QC images are no longer committed).
+
 Extraction speed: ~250 s per 9 s clip per process with 3 workers in parallel (model_complexity=2 on 720p, CPU).
 
 Oddities (from the contact sheets): fade from / to black (first and last frames black: pose 0); a picture of the object

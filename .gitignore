@@ -20,3 +20,13 @@ models/
 *.mov
 *.webm
 *.zip
+
+# QC images show identifiable signers (including a child): never push them.
+# qc_summary.json and other text QC outputs stay tracked.
+data/qc/**/*.png
+data/qc/**/*.jpg
+# papers: copyrighted PDFs stay local
+docs/**/*.pdf
+
+# small test fixtures are the exception to *.npz
+!tests/fixtures/*.npz
