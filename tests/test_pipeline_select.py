@@ -85,3 +85,19 @@ def test_collect_pilot_scores_reads_json_and_reports_missing(tmp_path):
     assert sc["c"][30] == pytest.approx([0.2, 0.21]) and sc["c"][100] == pytest.approx([0.3, 0.31])
     with pytest.raises(FileNotFoundError):
         collect_pilot_scores(tmp_path, [30, 200], ["c"], [0, 1])
+
+
+def test_find_selection_explicit_default_and_search(tmp_path):
+    from kaggle_pipeline import find_selection
+    out, kin = tmp_path / "out", tmp_path / "input"
+    (kin / "ds" / "sub").mkdir(parents=True)
+    out.mkdir()
+    hit = kin / "ds" / "sub" / "m3_selection.json"
+    hit.write_text("{}")
+    assert find_selection(None, out, kin) == hit                      # searched under the input root
+    (out / "m3_selection.json").write_text("{}")
+    assert find_selection(None, out, kin) == out / "m3_selection.json"  # local copy wins
+    assert find_selection(str(hit), out, kin) == hit                  # explicit path wins
+    assert find_selection(str(hit.parent), out, kin) == hit           # a folder is accepted
+    with pytest.raises(SystemExit):
+        find_selection(None, tmp_path / "none", tmp_path / "empty")

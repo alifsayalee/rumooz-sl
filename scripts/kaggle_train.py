@@ -13,6 +13,9 @@ Kaggle sometimes nests an extra folder level when it unpacks an upload, so each 
     !python /kaggle/input/rumooz-code/scripts/kaggle_train.py --budgets 30 100 --conditions include_stgcn --seeds 0
     !python /kaggle/input/rumooz-code/scripts/kaggle_train.py --grid-only --conditions include_stgcn --seeds 0 --set train.epochs=50
 
+STAGE / BUDGETS (top of this file, or --stage / --budgets) split the work over two sessions: run STAGE = "pilot",
+attach its output as a dataset (e.g. rumooz-pilot-results), then run STAGE = "grid" (the selection is searched under
+/kaggle/input/**/m3_selection.json, or pass --selection PATH).
 Unknown flags go to kaggle_pipeline.py (or to train_grid.py with --grid-only, the old single-grid mode).
 Results go to /kaggle/working/results/ (m3_selection.json, m3_grid/, m3_pilot/, m3_final_aggregate.csv/.md,
 m3_summary.md) plus /kaggle/working/m3_results.zip. Resumable: re-running skips finished runs found in the
@@ -26,6 +29,12 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+# ---- edit these two when running this file as a Kaggle "script" (the notebook has the same variables) ----
+STAGE = "all"                    # "pilot": pilot runs + epoch selection (writes m3_selection.json, zips the output)
+                                 # "grid":  HFAD grid + merge, reading m3_selection.json from an attached dataset
+                                 # "all":   both in one session (needs the whole 12 h)
+BUDGETS = [30, 100, 200]         # pilot epoch budgets (ignored by STAGE = "grid")
 
 INPUT = Path("/kaggle/input")
 WORK = Path("/kaggle/working")
@@ -61,6 +70,8 @@ def pip_install_missing(mods: dict[str, str]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", choices=["all", "pilot", "grid"], default=STAGE)
+    ap.add_argument("--budgets", nargs="+", type=int, default=BUDGETS)
     ap.add_argument("--grid-only", action="store_true",
                     help="old mode: run only one train_grid config (--config), no pilot / selection / merge")
     ap.add_argument("--config", default="configs/experiments/m3_grid.yaml",
@@ -99,7 +110,8 @@ def main() -> None:
                "--set", f"paths.models_root={ck_root}", "--set", f"paths.out_dir={Path(a.out) / name}", *rest]
     else:
         cmd = [sys.executable, "-u", str(code / "scripts" / "kaggle_pipeline.py"), "--landmarks", str(lm_root),
-               "--checkpoints", str(ck_root), "--out", str(a.out), *rest]
+               "--checkpoints", str(ck_root), "--out", str(a.out), "--stage", a.stage,
+               "--budgets", *map(str, a.budgets), *rest]
     print(" ".join(cmd), flush=True)
     subprocess.check_call(cmd)
 
