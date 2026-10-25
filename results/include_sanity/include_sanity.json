@@ -1,0 +1,137 @@
+[
+ {
+  "variant": "as_stored",
+  "model": "st_gcn",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.22549019753932953,
+  "top5": 0.40808823704719543,
+  "strict_load": true
+ },
+ {
+  "variant": "as_stored",
+  "model": "st_gcn",
+  "eval": "batch_max(bs=64)",
+  "n": 816,
+  "top1": 0.18995098769664764,
+  "top5": 0.375,
+  "strict_load": true
+ },
+ {
+  "variant": "as_stored",
+  "model": "sl_gcn",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.45588234066963196,
+  "top5": 0.7242646813392639,
+  "strict_load": true
+ },
+ {
+  "variant": "as_stored",
+  "model": "sl_gcn",
+  "eval": "batch_max(bs=64)",
+  "n": 816,
+  "top1": 0.5257353186607361,
+  "top5": 0.8014705777168274,
+  "strict_load": true
+ },
+ {
+  "variant": "as_stored",
+  "model": "dpc",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.3125,
+  "top5": 0.5821078419685364,
+  "strict_load": true
+ },
+ {
+  "variant": "normalised",
+  "model": "st_gcn",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.9105392098426819,
+  "top5": 0.9803921580314636,
+  "strict_load": true
+ },
+ {
+  "variant": "normalised",
+  "model": "st_gcn",
+  "eval": "batch_max(bs=64)",
+  "n": 816,
+  "top1": 0.9093137383460999,
+  "top5": 0.9816176295280457,
+  "strict_load": true
+ },
+ {
+  "variant": "normalised",
+  "model": "sl_gcn",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.8884803652763367,
+  "top5": 0.9803921580314636,
+  "strict_load": true
+ },
+ {
+  "variant": "normalised",
+  "model": "sl_gcn",
+  "eval": "batch_max(bs=64)",
+  "n": 816,
+  "top1": 0.9424019455909729,
+  "top5": 0.9889705777168274,
+  "strict_load": true
+ },
+ {
+  "variant": "normalised",
+  "model": "dpc",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.75,
+  "top5": 0.938725471496582,
+  "strict_load": true
+ },
+ {
+  "variant": "loader",
+  "model": "st_gcn",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.7303921580314636,
+  "top5": 0.905637264251709,
+  "strict_load": true
+ },
+ {
+  "variant": "loader",
+  "model": "st_gcn",
+  "eval": "batch_max(bs=64)",
+  "n": 816,
+  "top1": 0.718137264251709,
+  "top5": 0.905637264251709,
+  "strict_load": true
+ },
+ {
+  "variant": "loader",
+  "model": "sl_gcn",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.779411792755127,
+  "top5": 0.9558823704719543,
+  "strict_load": true
+ },
+ {
+  "variant": "loader",
+  "model": "sl_gcn",
+  "eval": "batch_max(bs=64)",
+  "n": 816,
+  "top1": 0.8480392098426819,
+  "top5": 0.9791666865348816,
+  "strict_load": true
+ },
+ {
+  "variant": "loader",
+  "model": "dpc",
+  "eval": "none(bs=1)",
+  "n": 816,
+  "top1": 0.7046568393707275,
+  "top5": 0.8946078419685364,
+  "strict_load": true
+ }
+]

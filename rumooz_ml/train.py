@@ -1,0 +1,444 @@
+"""Training / evaluation loop for fine-tuning OpenHands pose models on PSL (CPU or GPU).
+
+Conditions are described by a small spec (from the experiment YAML), so new backbones
+(e.g. an ASL-pretrained model, step d) only need a new `kind` in `build_condition`:
+
+    kind: openhands   config: <OpenHands config.yaml>   ckpt: <.ckpt> or null (= from scratch)
+    kind: dpc         ckpt: <raw_dpc or include_dpc .ckpt>   pretrain_cfg: <optional yaml>
+
+Batch norm and padding (OpenHands pads every batch with zero frames to the longest clip; the
+released ST-GCN `data_bn` statistics imply ~41% padding):
+  - training: batch norm in train mode (normal `model.train()`), batches padded the same way
+    as upstream (`pad_mode: batch_max`, zeros appended at the end) or to a fixed length;
+  - evaluation: `model.eval()` and one clip per forward pass, no padding (`eval_pad: none`),
+    so a test score never depends on which other clips share its batch (on INCLUDE this also
+    scores higher than OpenHands' padded batch-64 validation). A fixed padded length
+    (`eval_pad: fixed`) is available for comparison. The choice is recorded in every result.
+  - between the two: `recalibrate_bn` re-estimates every BN layer's running statistics on the
+    training clips fed exactly like the evaluation (one unpadded clip at a time). Without it the
+    running statistics come from small zero-padded training batches and the eval-mode model can
+    be far off its train-mode self (smoke test: training-set loss 16.2 in eval mode vs 0.006 in
+    train mode; 0.005 after recalibration). Uses training clips only.
+  - DPC models always take a fixed 60 frames (6 windows x 10), as upstream.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import random
+import subprocess
+import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from . import openhands_compat as oh
+
+
+# ---------------------------------------------------------------------------------------------
+# Config
+# ---------------------------------------------------------------------------------------------
+
+@dataclass
+class TrainConfig:
+    epochs: int = 100
+    batch_size: int = 32
+    lr: float = 1e-3                 # head (and whole model when training from scratch)
+    backbone_lr_mult: float = 0.1    # pretrained backbone lr = lr * mult
+    weight_decay: float = 0.0
+    label_smoothing: float = 0.0
+    pad_mode: str = "batch_max"      # batch_max (OpenHands collate) | fixed
+    fixed_len: int = 64
+    eval_pad: str = "none"           # none (batch size 1) | fixed
+    # augmentation (applied after normalisation, like OpenHands' configs)
+    shear_std: float = 0.1
+    rotation_std: float = 0.1
+    scale_std: float = 0.1
+    time_stretch: float = 0.2        # factor drawn from U(1-x, 1+x), nearest-frame resampling
+    augment: bool = True
+    bn_recalibrate: bool = True      # after training, re-estimate BN running stats in the eval input format
+    grad_clip: float = 5.0
+    log_every: int = 1
+
+
+def auto_device(pref: str | None = None):
+    import torch
+
+    if pref and pref != "auto":
+        return torch.device(pref)
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def seed_everything(seed: int) -> None:
+    import torch
+
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def git_commit(repo: Path | None = None) -> str:
+    repo = Path(repo or oh.REPO_ROOT)
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=repo,
+                                       stderr=subprocess.DEVNULL, text=True).strip()
+    except Exception:
+        f = repo / "GIT_COMMIT"  # written by scripts/package_for_kaggle.py
+        return f.read_text(encoding="utf-8").strip() if f.exists() else "unknown"
+
+
+# ---------------------------------------------------------------------------------------------
+# Models
+# ---------------------------------------------------------------------------------------------
+
+def resolve(p: str | None, root: Path) -> Path | None:
+    if p is None:
+        return None
+    q = Path(p)
+    return q if q.is_absolute() else Path(root) / q
+
+
+def build_condition(spec: dict, num_class: int, models_root: Path) -> tuple[Any, str, dict]:
+    """-> (model, input_kind 'full'|'dpc', load info). Every pretrained load goes through the
+    strict loaders in openhands_compat (only the classifier may be missing)."""
+    kind = spec.get("kind", "openhands")
+    if kind == "openhands":
+        cfg = resolve(spec["config"], models_root)
+        if spec.get("ckpt"):
+            model, info = oh.load_pretrained(cfg, resolve(spec["ckpt"], models_root), num_class=num_class)
+            info["pretrained"] = True
+        else:
+            model, info = oh.build_model(cfg, num_class), {"pretrained": False}
+        return model, "full", info
+    if kind == "dpc":
+        kw = {}
+        if spec.get("pretrain_cfg"):
+            kw["pretrain_cfg"] = resolve(spec["pretrain_cfg"], oh.REPO_ROOT)
+        if spec.get("ckpt"):
+            model, info = oh.load_dpc(resolve(spec["ckpt"], models_root), num_class=num_class,
+                                      head_dropout=spec.get("head_dropout", 0.5), **kw)
+            info["pretrained"] = True
+        else:
+            model = oh.build_dpc_finetuner(num_class, head_dropout=spec.get("head_dropout", 0.5), **kw)
+            info = {"pretrained": False}
+        return model, "dpc", info
+    raise ValueError(f"unknown model kind {kind!r} (add it in rumooz_ml/train.py build_condition)")
+
+
+def head_parameters(model) -> tuple[list, list]:
+    """(head params, backbone params). Head = OpenHands FC classifier or DPC final_bn/final_fc."""
+    head, body = [], []
+    for name, p in model.named_parameters():
+        (head if name.startswith(("decoder.", "final_fc.", "final_bn.")) else body).append(p)
+    return head, body
+
+
+# ---------------------------------------------------------------------------------------------
+# Augmentation and batching
+# ---------------------------------------------------------------------------------------------
+
+def time_stretch(x, factor: float):
+    """(C, T, V) -> (C, round(T*factor), V) by nearest-frame index sampling (no blending, so
+    OpenHands' 'missing' points are never mixed with real ones)."""
+    import torch
+
+    t = x.shape[1]
+    n = max(2, int(round(t * factor)))
+    idx = torch.linspace(0, t - 1, n).round().long()
+    return x[:, idx]
+
+
+def augment(x, cfg: TrainConfig):
+    """Temporal + spatial augmentation on a normalised (2, T, 27) clip. Shear and rotation are
+    OpenHands' own transforms (same as their INCLUDE configs). Their ScaleTransform draws the
+    y-scale from N(0, std) (mean 0, a bug), so scaling is done here: isotropic N(1, std)."""
+    import torch
+
+    oh.install_stubs()
+    from openhands.datasets.pose_transforms import RotatationTransform, ShearTransform
+
+    if cfg.time_stretch > 0:
+        x = time_stretch(x, float(np.random.uniform(1 - cfg.time_stretch, 1 + cfg.time_stretch)))
+    d = {"frames": x.clone()}
+    if cfg.shear_std > 0:
+        d = ShearTransform(cfg.shear_std)(d)
+    if cfg.rotation_std > 0:
+        d = RotatationTransform(cfg.rotation_std)(d)
+    x = d["frames"]
+    if cfg.scale_std > 0:
+        x = x * float(np.random.normal(1.0, cfg.scale_std))
+    return x.to(torch.float32)
+
+
+def pad_to(x, n: int):
+    """(C, T, V) -> (C, n, V): zeros appended at the end (OpenHands collate) or uniform
+    temporal subsampling if longer (PoseUniformSubsampling)."""
+    import torch
+
+    c, t, v = x.shape
+    if t == n:
+        return x
+    if t > n:
+        idx = torch.linspace(0, t - 1, n).long()
+        return x[:, idx]
+    return torch.cat([x, torch.zeros(c, n - t, v, dtype=x.dtype)], dim=1)
+
+
+def collate(xs: list, input_kind: str, pad_mode: str, fixed_len: int):
+    import torch
+
+    if input_kind == "dpc":
+        return torch.stack([oh.to_dpc_windows(x) for x in xs])
+    if pad_mode == "fixed":
+        return torch.stack([pad_to(x, fixed_len) for x in xs])
+    if pad_mode in ("batch_max", "none"):
+        n = max(x.shape[1] for x in xs)
+        return torch.stack([pad_to(x, n) for x in xs])
+    raise ValueError(pad_mode)
+
+
+# ---------------------------------------------------------------------------------------------
+# Train / evaluate
+# ---------------------------------------------------------------------------------------------
+
+def train_model(model, train_x: list, train_y: list[int], input_kind: str, cfg: TrainConfig,
+                device, pretrained: bool, log=print) -> dict[str, list[float]]:
+    """Plain supervised fine-tuning; returns {"epoch": mean loss per epoch, "step": loss per step}."""
+    import torch
+
+    model.to(device)
+    head, body = head_parameters(model)
+    groups = [{"params": head, "lr": cfg.lr}]
+    if body:
+        groups.append({"params": body, "lr": cfg.lr * (cfg.backbone_lr_mult if pretrained else 1.0)})
+    opt = torch.optim.Adam(groups, weight_decay=cfg.weight_decay)
+    n = len(train_x)
+    steps_per_epoch = max(1, math.ceil(n / cfg.batch_size))
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, cfg.epochs * steps_per_epoch))
+    loss_fn = torch.nn.CrossEntropyLoss(label_smoothing=cfg.label_smoothing)
+    y_all = torch.tensor(train_y, dtype=torch.long)
+    curve, steps = [], []
+    bns = [m for m in model.modules() if isinstance(m, torch.nn.modules.batchnorm._BatchNorm)]
+    n_skipped = 0
+    for ep in range(cfg.epochs):
+        model.train()  # batch norm in train mode while fine-tuning
+        perm = np.random.permutation(n)
+        tot, cnt = 0.0, 0
+        for b in range(steps_per_epoch):
+            idx = perm[b * cfg.batch_size:(b + 1) * cfg.batch_size]
+            if len(idx) < 2:  # BatchNorm cannot train on a single sample
+                continue
+            xs = [augment(train_x[i], cfg) if cfg.augment else train_x[i] for i in idx]
+            xb = collate(xs, input_kind, cfg.pad_mode, cfg.fixed_len).to(device)
+            yb = y_all[idx].to(device)
+            bn_state = [(m.running_mean.clone(), m.running_var.clone()) for m in bns]
+            loss = loss_fn(model(xb), yb)
+            opt.zero_grad(set_to_none=True)
+            if not torch.isfinite(loss):
+                # OpenHands' SL-GCN DropGraph divides by mask.sum(), which is 0 when every joint of
+                # the batch is dropped (likely with tiny batches) -> NaN. Skip the step and undo the
+                # BN running-stat update of that forward pass.
+                for m, (rm, rv) in zip(bns, bn_state):
+                    m.running_mean.copy_(rm)
+                    m.running_var.copy_(rv)
+                n_skipped += 1
+                sched.step()
+                continue
+            loss.backward()
+            if cfg.grad_clip:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
+            opt.step()
+            sched.step()
+            steps.append(float(loss))
+            tot += float(loss) * len(idx)
+            cnt += len(idx)
+        curve.append(tot / max(cnt, 1))
+        if cfg.log_every and (ep % cfg.log_every == 0 or ep == cfg.epochs - 1):
+            log(f"  epoch {ep + 1}/{cfg.epochs} loss {curve[-1]:.4f}")
+    if n_skipped:
+        log(f"  WARNING skipped {n_skipped} steps with a non-finite loss")
+    return {"epoch": curve, "step": steps, "skipped": n_skipped}
+
+
+def predict(model, xs: list, input_kind: str, device, eval_pad: str = "none", fixed_len: int = 64,
+            batch_size: int = 1):
+    """Logits (N, K) with the model in eval mode. eval_pad 'none' runs one clip at a time."""
+    import torch
+
+    model.to(device).eval()
+    out = []
+    bs = 1 if (eval_pad == "none" and input_kind != "dpc") else batch_size
+    with torch.no_grad():
+        for i in range(0, len(xs), bs):
+            xb = collate(xs[i:i + bs], input_kind, "fixed" if eval_pad == "fixed" else "batch_max", fixed_len)
+            out.append(model(xb.to(device)).float().cpu())
+    return torch.cat(out) if out else torch.zeros(0)
+
+
+def recalibrate_bn(model, xs: list, input_kind: str, device, cfg: TrainConfig) -> int:
+    """Exact batch-norm recalibration ("precise BN") for the evaluation protocol.
+
+    During fine-tuning BN runs in train mode on zero-padded batches, so its running statistics
+    mix padding frames and batch-to-batch noise, while evaluation feeds one unpadded clip at a
+    time. Here every BN layer, in forward order, gets the exact population mean/variance of its
+    input over all (clip, frame, joint) positions of the (un-augmented) training clips, fed one
+    at a time exactly as in `predict`, with all earlier layers already recalibrated. One pass
+    over the training clips per BN layer. Returns the number of BN layers updated."""
+    import torch
+
+    bns = [m for m in model.modules() if isinstance(m, torch.nn.modules.batchnorm._BatchNorm)]
+    if not xs or not bns:
+        return 0
+    model.to(device).eval()
+    pad = "fixed" if cfg.eval_pad == "fixed" else "batch_max"
+    batches = [collate([x], input_kind, pad, cfg.fixed_len).to(device) for x in xs]
+    for bn in bns:
+        acc = {"s": 0.0, "ss": 0.0, "n": 0}
+
+        def hook(mod, inp, acc=acc):
+            x = inp[0].detach().double()
+            dims = [0] + list(range(2, x.dim()))
+            acc["s"] = acc["s"] + x.sum(dims)
+            acc["ss"] = acc["ss"] + (x * x).sum(dims)
+            acc["n"] += x.numel() // x.shape[1]
+
+        h = bn.register_forward_pre_hook(hook)
+        with torch.no_grad():
+            for xb in batches:
+                model(xb)
+        h.remove()
+        mean = acc["s"] / acc["n"]
+        var = (acc["ss"] / acc["n"] - mean * mean).clamp_min(0) * acc["n"] / max(acc["n"] - 1, 1)
+        bn.running_mean.copy_(mean.to(bn.running_mean.dtype))
+        bn.running_var.copy_(var.to(bn.running_var.dtype))
+    return len(bns)
+
+
+def eval_loss(model, xs: list, y: list[int], input_kind: str, device, cfg: TrainConfig) -> float:
+    """Cross-entropy on (xs, y) in eval mode, without augmentation (deterministic)."""
+    import torch
+
+    if not xs:
+        return float("nan")
+    logits = predict(model, xs, input_kind, device, cfg.eval_pad, cfg.fixed_len)
+    return float(torch.nn.functional.cross_entropy(logits, torch.tensor(y)))
+
+
+def topk_accuracy(logits, y: list[int], ks=(1, 5)) -> dict[str, float]:
+    import torch
+
+    if len(y) == 0:
+        return {f"top{k}": float("nan") for k in ks}
+    yt = torch.tensor(y)
+    res = {}
+    for k in ks:
+        kk = min(k, logits.shape[1])
+        hit = (logits.topk(kk, dim=1).indices == yt[:, None]).any(dim=1).float().mean()
+        res[f"top{k}"] = float(hit)
+    return res
+
+
+def load_subsets(path: str | Path | None) -> dict[str, set[str]]:
+    """configs/test_subsets.json -> {"clean": {...word_ids}, "full": {...}} (lists of word ids
+    only; other keys such as `note` / `excluded` are ignored). Missing file -> {}."""
+    if not path or not Path(path).exists():
+        return {}
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {k: {str(w) for w in v} for k, v in d.items() if isinstance(v, list)}
+
+
+def subset_metrics(logits, y: list[int], word_ids: list[str], subsets: dict[str, set[str]]) -> dict:
+    """top1/top5/n_test on all test clips, plus top1_<name>/top5_<name>/n_test_<name> per subset.
+    The classifier always scores all training classes; a subset only filters the test clips."""
+    acc = topk_accuracy(logits, y)
+    out = {"top1": acc["top1"], "top5": acc["top5"], "n_test": len(y)}
+    for name, ids in subsets.items():
+        keep = [i for i, w in enumerate(word_ids) if w in ids]
+        a = topk_accuracy(logits[keep], [y[i] for i in keep]) if keep else {"top1": float("nan"), "top5": float("nan")}
+        out.update({f"top1_{name}": a["top1"], f"top5_{name}": a["top5"], f"n_test_{name}": len(keep)})
+    return out
+
+
+def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test: list, classes: list[str],
+            cfg: TrainConfig, models_root: Path, out_dir: Path | None = None, device=None,
+            log=print, meta: dict | None = None, subsets: dict[str, set[str]] | None = None) -> dict:
+    """Train one (condition, shots, seed) and evaluate top-1/top-5 on `test` (and its subsets).
+    `classes` are word ids; returns a flat result dict (also written as JSON if out_dir)."""
+    from .dataset import select_shots
+
+    device = device or auto_device()
+    seed_everything(seed)
+    cid = {c: i for i, c in enumerate(classes)}
+    test = [e for e in test if e.word_id in cid]
+    tr = select_shots(train_pool, shots, seed)
+    t0 = time.time()
+    model, input_kind, info = build_condition(spec, len(classes), models_root)
+    log(f"[run] {condition} shots={shots} seed={seed} n_train={len(tr)} n_test={len(test)} "
+        f"classes={len(classes)} device={device} load={ {k: v for k, v in info.items() if k != 'dropped'} }")
+    tr_x, tr_y = [e.x for e in tr], [cid[e.word_id] for e in tr]
+    loss_before = eval_loss(model, tr_x, tr_y, input_kind, device, cfg)
+    losses = train_model(model, tr_x, tr_y, input_kind, cfg, device, info.get("pretrained", False), log=log)
+    loss_after_raw = eval_loss(model, tr_x, tr_y, input_kind, device, cfg)
+    n_bn = recalibrate_bn(model, tr_x, input_kind, device, cfg) if cfg.bn_recalibrate else 0
+    loss_after = eval_loss(model, tr_x, tr_y, input_kind, device, cfg) if n_bn else loss_after_raw
+    curve = losses["epoch"]
+    logits = predict(model, [e.x for e in test], input_kind, device, cfg.eval_pad, cfg.fixed_len)
+    y = [cid[e.word_id] for e in test]
+    res = {"condition": condition, "shots": str(shots), "seed": seed,
+           **subset_metrics(logits, y, [e.word_id for e in test], subsets or {}),
+           "n_train": len(tr), "n_classes": len(classes),
+           "first_loss": curve[0] if curve else float("nan"), "final_loss": curve[-1] if curve else float("nan"),
+           "skipped_steps": losses["skipped"], "train_loss_before": loss_before, "train_loss_after": loss_after,
+           "train_loss_after_no_recal": loss_after_raw, "bn_recalibrated_layers": n_bn,
+           "first_step_loss": losses["step"][0] if losses["step"] else float("nan"),
+           "last_step_loss": losses["step"][-1] if losses["step"] else float("nan"),
+           "seconds": round(time.time() - t0, 1), "eval_pad": cfg.eval_pad, "device": str(device)}
+    subs = " ".join(f"{n}: {res[f'top1_{n}']:.3f}/{res[f'top5_{n}']:.3f} (n={res[f'n_test_{n}']})" for n in (subsets or {}))
+    log(f"[result] {condition} shots={shots} seed={seed}: all top1/top5 {res['top1']:.3f}/{res['top5']:.3f} "
+        f"(n={res['n_test']}) {subs} | train-set loss (eval mode, no aug) {loss_before:.3f}->{loss_after_raw:.3f} (after BN recal {loss_after:.3f}); epoch loss {res['first_loss']:.3f}->{res['final_loss']:.3f}, "
+        f"step loss {res['first_step_loss']:.3f}->{res['last_step_loss']:.3f} ({res['seconds']}s)")
+    if out_dir is not None:
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        stem = f"{condition}__shots-{shots}__seed-{seed}"
+        rec = {**res, "loss_curve": curve, "step_losses": losses["step"], "train_cfg": asdict(cfg), "spec": spec,
+               "load_info": info, **(meta or {})}
+        (out_dir / f"{stem}.json").write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
+        pred = logits.topk(min(5, logits.shape[1]), dim=1).indices.tolist() if len(test) else []
+        with open(out_dir / f"{stem}__pred.csv", "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["word_id", "label", "npz", "correct_top1", "top5_pred_word_ids"])
+            for e, p in zip(test, pred):
+                w.writerow([e.word_id, e.label, e.npz.name, int(classes[p[0]] == e.word_id),
+                            "|".join(classes[i] for i in p)])
+    return res
+
+
+def aggregate(rows: list[dict], subsets: list[str] = ()) -> list[dict]:
+    """mean +- sd (sample sd, ddof=1) over seeds per (condition, shots), for all test clips and
+    every subset (columns top1_<subset>_mean etc.)."""
+    from collections import defaultdict
+
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["condition"], str(r["shots"]))].append(r)
+    sd = (lambda a: float(a.std(ddof=1)) if len(a) > 1 else 0.0)
+    out = []
+    for (c, s), rs in sorted(by.items()):
+        row = {"condition": c, "shots": s, "n_seeds": len(rs)}
+        for suffix in [""] + [f"_{n}" for n in subsets]:
+            if f"top1{suffix}" not in rs[0]:
+                continue
+            row[f"n_test{suffix}"] = rs[0].get(f"n_test{suffix}")
+            for k in ("top1", "top5"):
+                a = np.array([float(r[f"{k}{suffix}"]) for r in rs])
+                row[f"{k}{suffix}_mean"] = float(a.mean())
+                row[f"{k}{suffix}_sd"] = sd(a)
+                row[f"{k}{suffix}"] = f"{100 * a.mean():.1f} ± {100 * sd(a):.1f}"
+        out.append(row)
+    return out

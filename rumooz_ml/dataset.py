@@ -1,0 +1,414 @@
+"""Load landmark clips into the exact input format of the OpenHands (AI4Bharat) pose models.
+
+Pipeline for one clip (`prepare_clip`), identical for every source:
+
+1. Take the 75 body+hand points (pose 33 | left hand 21 | right hand 21 = the first 75 rows of
+   our (T, 543, 3) layout), x and y only. Missing = NaN.
+2. Aspect: convert image-normalised x/y to "16:9-equivalent" coordinates (`to_canvas`).
+   MediaPipe's x is a fraction of the frame WIDTH and y of the HEIGHT, so the numbers are
+   anisotropic and the anisotropy depends on the frame shape. INCLUDE (the data behind the
+   OpenHands checkpoints) is 1920x1080, so the checkpoints only ever saw 16:9-normalised
+   coordinates (one x unit = 16/9 y units). psl.org.pk is 1280x720 (already 16:9, no-op).
+   HFAD is 640x480 (4:3): we place the 4:3 frame in the middle of a 16:9 canvas of the same
+   height (pillarbox): x' = 0.5 + (x - 0.5) * (4/3) / (16/9), y' = y. This keeps the body
+   geometry exactly as a 16:9 camera would have recorded it, and keeps the position of
+   OpenHands' "missing = 0" points (the canvas corner) comparable across sources.
+   Converting to pixels instead would make the coordinates isotropic, which is cleaner in
+   general but is NOT what the pretrained checkpoints saw (they would see bodies stretched
+   by 16/9 in x), so we do not do that.
+3. Hand gaps of <= 0.3 s (internal runs of missing frames with a detection on both sides)
+   are filled by linear interpolation, BEFORE missing values become 0. Caveat measured on
+   INCLUDE: the released checkpoints were trained WITHOUT gap filling (missing hands = 0, which
+   after centring become large outliers that their batch-norm statistics absorbed), so filling
+   gaps lowers the unchanged checkpoint from ~90% to ~72% top-1. When fine-tuning (batch norm in
+   train mode) the statistics re-adapt; `max_gap_s: 0` switches it off for an ablation.
+4. Cut the clip's frame range (dictionary takes from the splitter), resample to 25 fps by
+   linear interpolation in time (nearest neighbour where a neighbour is missing). Uses the
+   per-frame timestamps `t_ms` if the npz has them (newer files), else frame / fps.
+   (The INCLUDE sanity check confirms that the checkpoints expect exactly this geometry: a
+   4:3-like x:y distortion costs 10-15 top-1 points.)
+5. NaN -> 0 (OpenHands' convention), then OpenHands' own `PoseSelect(mediapipe_holistic_minimal_27)`
+   and `CenterAndScaleNormalize(shoulder_mediapipe_holistic_minimal_27)` (clip level, shoulders
+   = 27-pt indices 3, 4). Note that, exactly as upstream, the zeros of missing points are
+   centred and scaled too (they end up at a fixed, clip-specific spot, not at 0).
+
+Output: float32 tensor (2, T, 27).
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from .landmarks import LHAND, RHAND, POSE
+
+TARGET_FPS = 25.0
+CANVAS_ASPECT = 16 / 9
+MAX_GAP_S = 0.3
+
+# Fallbacks when the npz meta has no width/height/fps (meta values always win).
+SOURCE_GEOMETRY = {
+    "psl_dictionary": (1280, 720, 24.8),
+    "hfad": (640, 480, 25.0),
+    "include": (1920, 1080, 25.0),
+}
+
+PARTS = {"pose": POSE, "lhand": LHAND, "rhand": RHAND}
+
+# Note on OpenHands' INCLUDE pose pickles (Zenodo 6674324): they store x * vid_shape[0] and
+# y * vid_shape[1] with vid_shape = (1080, 1920) = (H, W), i.e. image-normalised x times the frame
+# HEIGHT and y times the WIDTH (x never exceeds ~810, y reaches ~3000). The released checkpoints
+# were NOT trained on that geometry: the INCLUDE sanity check (scripts/train_include_sanity.py)
+# scores 28% on the pickles as stored and ~90% after dividing back to image-normalised
+# coordinates, with a clear peak at the plain 16:9-normalised x:y ratio (y/x scale 0.75 or 1.33
+# lose 10-15 points). So the target geometry is plain 16:9 image-normalised; `xy_scale` stays
+# (1, 1) and exists only for such experiments.
+
+
+@dataclass
+class LoaderConfig:
+    target_fps: float = TARGET_FPS
+    max_gap_s: float = MAX_GAP_S
+    interp_parts: tuple[str, ...] = ("lhand", "rhand")
+    canvas_aspect: float = CANVAS_ASPECT
+    xy_scale: tuple[float, float] = (1.0, 1.0)  # extra x/y factors after the canvas step (experiments only)
+    vis_threshold: float | None = None  # if set and the npz has `vis`: pose points below it -> NaN
+
+
+# ---------------------------------------------------------------------------------------------
+# npz I/O
+# ---------------------------------------------------------------------------------------------
+
+def load_npz(path: str | Path) -> dict[str, Any]:
+    """lm (T, 543, 3) float32, meta dict, and the optional newer keys t_ms (T,) and vis."""
+    out: dict[str, Any] = {}
+    with np.load(path, allow_pickle=False) as z:
+        out["lm"] = z["lm"].astype(np.float32)
+        out["meta"] = json.loads(str(z["meta"])) if "meta" in z.files else {}
+        out["t_ms"] = z["t_ms"].astype(np.float64) if "t_ms" in z.files else None
+        out["vis"] = z["vis"].astype(np.float32) if "vis" in z.files else None
+    return out
+
+
+def geometry(meta: dict, source: str) -> tuple[int, int, float]:
+    w0, h0, f0 = SOURCE_GEOMETRY.get(source, (1280, 720, 25.0))
+    return int(meta.get("width") or w0), int(meta.get("height") or h0), float(meta.get("fps") or f0)
+
+
+# ---------------------------------------------------------------------------------------------
+# Steps
+# ---------------------------------------------------------------------------------------------
+
+def to_canvas(xy: np.ndarray, width: int, height: int, aspect: float = CANVAS_ASPECT) -> np.ndarray:
+    """Image-normalised (x, y) of a width x height frame -> coordinates normalised to a centred
+    canvas of aspect `aspect` (pillarbox for narrower frames, letterbox for wider ones).
+    A no-op for frames that already have that aspect. NaNs stay NaN."""
+    out = np.array(xy, dtype=np.float32, copy=True)
+    a = width / height
+    if abs(a - aspect) < 1e-6:
+        return out
+    if a < aspect:
+        out[..., 0] = 0.5 + (out[..., 0] - 0.5) * (a / aspect)
+    else:
+        out[..., 1] = 0.5 + (out[..., 1] - 0.5) * (aspect / a)
+    return out
+
+
+def interpolate_gaps(xy: np.ndarray, max_gap: int, cols: slice | list[int] | None = None) -> np.ndarray:
+    """Linearly fill internal NaN runs of at most `max_gap` frames, per landmark and channel.
+    Runs touching the start or end of the sequence, and longer runs, stay NaN.
+    xy: (T, V, C). `cols`: which landmarks to treat (default all)."""
+    out = np.array(xy, dtype=np.float32, copy=True)
+    if max_gap <= 0:
+        return out
+    t = out.shape[0]
+    idx = np.arange(out.shape[1])[cols] if cols is not None else np.arange(out.shape[1])
+    for v in np.atleast_1d(idx):
+        for c in range(out.shape[2]):
+            s = out[:, v, c]
+            nan = np.isnan(s)
+            if not nan.any() or nan.all():
+                continue
+            i = 0
+            while i < t:
+                if not nan[i]:
+                    i += 1
+                    continue
+                j = i
+                while j < t and nan[j]:
+                    j += 1
+                # run [i, j)
+                if i > 0 and j < t and (j - i) <= max_gap:
+                    a, b = s[i - 1], s[j]
+                    w = (np.arange(i, j) - (i - 1)) / (j - (i - 1))
+                    s[i:j] = a + (b - a) * w
+                i = j
+            out[:, v, c] = s
+    return out
+
+
+def interpolate_hand_gaps(xy75: np.ndarray, fps: float, max_gap_s: float = MAX_GAP_S,
+                          parts: tuple[str, ...] = ("lhand", "rhand")) -> np.ndarray:
+    max_gap = int(np.floor(max_gap_s * fps + 1e-6))
+    out = xy75
+    for p in parts:
+        out = interpolate_gaps(out, max_gap, PARTS[p])
+    return out
+
+
+def resample_time(xy: np.ndarray, times_s: np.ndarray, target_fps: float = TARGET_FPS) -> np.ndarray:
+    """Resample (T, V, C) samples taken at `times_s` onto a regular grid at `target_fps`,
+    starting at the first sample. Linear where both neighbours exist, nearest neighbour
+    where one of them is NaN (so missing hands are not smeared into valid ones)."""
+    times_s = np.asarray(times_s, dtype=np.float64)
+    if len(times_s) < 2:
+        return np.array(xy, dtype=np.float32, copy=True)
+    t0, t1 = times_s[0], times_s[-1]
+    n = int(np.floor((t1 - t0) * target_fps + 1e-6)) + 1
+    grid = t0 + np.arange(n) / target_fps
+    i1 = np.clip(np.searchsorted(times_s, grid, side="right"), 1, len(times_s) - 1)
+    i0 = i1 - 1
+    span = np.maximum(times_s[i1] - times_s[i0], 1e-9)
+    w = np.clip((grid - times_s[i0]) / span, 0.0, 1.0)[:, None, None]
+    a, b = xy[i0], xy[i1]
+    lin = a * (1 - w) + b * w
+    near = np.where(w < 0.5, a, b)
+    return np.where(np.isnan(lin), near, lin).astype(np.float32)
+
+
+def openhands_normalize(xy75_filled: np.ndarray):
+    """(T, 75, 2) with missing = 0 -> (2, T, 27) via OpenHands' own PoseSelect + CenterAndScaleNormalize."""
+    import torch
+
+    from . import openhands_compat as oh
+
+    oh.install_stubs()
+    from openhands.datasets.pose_transforms import CenterAndScaleNormalize, PoseSelect
+
+    data = {"frames": torch.tensor(np.ascontiguousarray(xy75_filled, dtype=np.float32)).permute(2, 0, 1)}
+    data = PoseSelect(preset="mediapipe_holistic_minimal_27")(data)
+    data = CenterAndScaleNormalize(reference_points_preset="shoulder_mediapipe_holistic_minimal_27")(data)
+    return data["frames"].contiguous()
+
+
+def hand_rates(xy75: np.ndarray) -> tuple[float, float]:
+    if len(xy75) == 0:
+        return 0.0, 0.0
+    lh = ~np.isnan(xy75[:, LHAND, 0]).all(axis=1)
+    rh = ~np.isnan(xy75[:, RHAND, 0]).all(axis=1)
+    return float(lh.mean()), float(rh.mean())
+
+
+def prepare_clip(lm: np.ndarray, fps: float, width: int, height: int,
+                 start: int | None = None, end: int | None = None,
+                 t_ms: np.ndarray | None = None, vis: np.ndarray | None = None,
+                 cfg: LoaderConfig | None = None):
+    """Whole-video landmarks (T, 543|75, 2|3) -> OpenHands tensor (2, T', 27) for frames
+    [start, end] (inclusive), plus a stats dict (hand presence before/after gap filling)."""
+    cfg = cfg or LoaderConfig()
+    xy = np.array(lm[:, :75, :2], dtype=np.float32, copy=True)
+    if cfg.vis_threshold is not None and vis is not None:
+        v = np.asarray(vis)[:, :33] if np.ndim(vis) == 2 else np.asarray(vis)[:, :33, 0]
+        xy[:, :33][v < cfg.vis_threshold] = np.nan
+    xy = to_canvas(xy, width, height, cfg.canvas_aspect)
+    xy[..., 0] *= cfg.xy_scale[0]
+    xy[..., 1] *= cfg.xy_scale[1]
+    s = 0 if start is None else int(start)
+    e = len(xy) - 1 if end is None else int(end)
+    raw_rates = hand_rates(xy[s:e + 1])
+    xy = interpolate_hand_gaps(xy, fps, cfg.max_gap_s, cfg.interp_parts)  # whole video: gaps at cut edges get context
+    xy = xy[s:e + 1]
+    if t_ms is not None and len(t_ms) == len(lm):
+        times = np.asarray(t_ms, dtype=np.float64)[s:e + 1] / 1000.0
+    else:
+        times = np.arange(s, e + 1) / float(fps)
+    if cfg.target_fps:
+        xy = resample_time(xy, times, cfg.target_fps)
+    filled_rates = hand_rates(xy)
+    x = openhands_normalize(np.nan_to_num(xy, nan=0.0))
+    stats = {"lh_raw": raw_rates[0], "rh_raw": raw_rates[1], "lh": filled_rates[0], "rh": filled_rates[1],
+             "frames": int(x.shape[1])}
+    return x, stats
+
+
+# ---------------------------------------------------------------------------------------------
+# Examples: PSL dictionary takes + HFAD test clips
+# ---------------------------------------------------------------------------------------------
+
+@dataclass
+class Example:
+    word_id: str
+    label: str
+    source: str
+    npz: Path
+    start: int | None = None
+    end: int | None = None
+    take: int = 0
+    signer_id: str = ""
+    split_method: str = ""
+    x: Any = None            # prepared tensor (2, T, 27)
+    stats: dict = field(default_factory=dict)
+
+
+def raw_to_npz(raw_path: str, landmarks_root: Path) -> Path:
+    """'data/raw/hfad/x.mp4' or 'raw/hfad/x.mp4' -> <landmarks_root>/hfad/x.npz"""
+    p = raw_path.replace("\\", "/")
+    p = re.sub(r"^(data/)?raw/", "", p)
+    return Path(landmarks_root) / Path(p).with_suffix(".npz")
+
+
+def _slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+
+
+def read_pairs(pairs_csv: Path | None, landmarks_root: Path) -> list[dict]:
+    """Word pairs (word_id, label, psl_npz, hfad_npz). From configs/test_pairs_100.csv
+    (columns word_id, english_label, psl_path, hfad_path, ...) if it exists; otherwise a
+    fallback that matches HFAD file names (pk-hfad-1_<gloss>.npz) to dictionary file
+    names (<wordId>-<slug>.npz) by exact slug."""
+    landmarks_root = Path(landmarks_root)
+    rows = []
+    if pairs_csv is not None and Path(pairs_csv).exists():
+        with open(pairs_csv, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                rows.append({"word_id": r["word_id"], "label": r.get("english_label") or r["word_id"],
+                             "psl_npz": raw_to_npz(r["psl_path"], landmarks_root),
+                             "hfad_npz": raw_to_npz(r["hfad_path"], landmarks_root) if r.get("hfad_path") else None,
+                             "flag": r.get("flag", "")})
+        return rows
+    hfad = {}
+    for p in sorted((landmarks_root / "hfad").glob("*.npz")):
+        hfad[_slug(p.stem.split("_", 1)[-1])] = p
+    for p in sorted((landmarks_root / "psl_dictionary").glob("*/*.npz")):
+        wid, _, slug = p.stem.partition("-")
+        if _slug(slug) in hfad:
+            rows.append({"word_id": wid, "label": slug, "psl_npz": p, "hfad_npz": hfad[_slug(slug)],
+                         "flag": "fallback_slug_match"})
+    return rows
+
+
+def dictionary_takes(npz: Path, n_expected: int = 2) -> tuple[list[tuple[int, int]], str, dict]:
+    """Split a dictionary video into its takes with the public splitter API."""
+    from .splitter import split_repetitions
+
+    d = load_npz(npz)
+    _, _, fps = geometry(d["meta"], "psl_dictionary")
+    res = split_repetitions(d["lm"], fps, n_expected=n_expected)
+    return list(res.segments), res.method, d
+
+
+def build_examples(pairs: list[dict], cfg: LoaderConfig | None = None, with_test: bool = True,
+                   signer_map: dict[str, str] | None = None, log=print) -> tuple[list[Example], list[Example], dict]:
+    """Prepare all PSL dictionary takes (train pool) and HFAD clips (test) for the given pairs.
+    Missing npz files are skipped and reported. Returns (train_pool, test, report)."""
+    cfg = cfg or LoaderConfig()
+    train, test = [], []
+    report: dict[str, Any] = {"missing_npz": [], "split_methods": defaultdict(int)}
+    for r in pairs:
+        if not Path(r["psl_npz"]).exists():
+            report["missing_npz"].append(str(r["psl_npz"]))
+            continue
+        segs, method, d = dictionary_takes(Path(r["psl_npz"]))
+        report["split_methods"][method] += 1
+        w, h, fps = geometry(d["meta"], "psl_dictionary")
+        for k, (s, e) in enumerate(segs):
+            x, st = prepare_clip(d["lm"], fps, w, h, s, e, d["t_ms"], d["vis"], cfg)
+            train.append(Example(r["word_id"], r["label"], "psl_dictionary", Path(r["psl_npz"]), s, e, k + 1,
+                                 (signer_map or {}).get(str(r["word_id"]), ""), method, x, st))
+        if with_test and r.get("hfad_npz") is not None:
+            if not Path(r["hfad_npz"]).exists():
+                report["missing_npz"].append(str(r["hfad_npz"]))
+                continue
+            d = load_npz(r["hfad_npz"])
+            w, h, fps = geometry(d["meta"], "hfad")
+            x, st = prepare_clip(d["lm"], fps, w, h, None, None, d["t_ms"], d["vis"], cfg)
+            test.append(Example(r["word_id"], r["label"], "hfad", Path(r["hfad_npz"]), None, None, 1,
+                                "hfad_m1", "whole", x, st))
+    report["split_methods"] = dict(report["split_methods"])
+    report["hand_presence"] = hand_presence_report(train + test)
+    for src, v in report["hand_presence"].items():
+        log(f"[hands] {src}: n={v['n']} left {v['lh_raw']:.2f}->{v['lh']:.2f}  right {v['rh_raw']:.2f}->{v['rh']:.2f} "
+            f"(raw -> after <= {cfg.max_gap_s}s gap fill); mean frames {v['frames']:.1f}")
+    return train, test, report
+
+
+def hand_presence_report(examples: list[Example]) -> dict:
+    by = defaultdict(list)
+    for ex in examples:
+        by[ex.source].append(ex.stats)
+    return {src: {"n": len(v), **{k: float(np.mean([s[k] for s in v])) for k in ("lh_raw", "rh_raw", "lh", "rh", "frames")}}
+            for src, v in by.items()}
+
+
+def select_shots(pool: list[Example], shots: int | str, seed: int) -> list[Example]:
+    """k examples per word (random, seeded) from the training pool; 'all' = everything."""
+    if shots == "all":
+        return list(pool)
+    k = int(shots)
+    rng = np.random.default_rng(seed)
+    by = defaultdict(list)
+    for ex in pool:
+        by[ex.word_id].append(ex)
+    out = []
+    for wid in sorted(by):
+        items = by[wid]
+        pick = rng.choice(len(items), size=min(k, len(items)), replace=False)
+        out.extend(items[i] for i in sorted(pick))
+    return out
+
+
+def loso_splits(pool: list[Example]) -> list[tuple[str, list[Example], list[Example]]]:
+    """Leave-one-signer-out inside the dictionary (optional; needs signer_id). For each signer s:
+    test = clips by s of words that some other signer also signs; train = all clips not by s."""
+    signers = sorted({ex.signer_id for ex in pool if ex.signer_id})
+    out = []
+    for s in signers:
+        others = {ex.word_id for ex in pool if ex.signer_id and ex.signer_id != s}
+        test = [ex for ex in pool if ex.signer_id == s and ex.word_id in others]
+        train = [ex for ex in pool if ex.signer_id != s]
+        if test:
+            out.append((s, train, test))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# OpenHands' own preprocessed pose pickles (INCLUDE sanity check)
+# ---------------------------------------------------------------------------------------------
+
+_PICKLE_ALLOWED = {
+    ("numpy", "ndarray"), ("numpy", "dtype"), ("numpy.core.multiarray", "_reconstruct"),
+    ("numpy._core.multiarray", "_reconstruct"), ("numpy.core.multiarray", "scalar"),
+    ("numpy._core.multiarray", "scalar"), ("builtins", "dict"), ("builtins", "list"),
+    ("collections", "OrderedDict"),
+}
+
+
+def _safe_pickle_load(f):
+    """Unpickler that only reconstructs numpy arrays / plain containers (downloaded pickles are
+    untrusted data: a normal pickle.load would run any code they reference)."""
+    import pickle
+
+    class _Safe(pickle.Unpickler):
+        def find_class(self, module, name):
+            if (module, name) in _PICKLE_ALLOWED:
+                return super().find_class(module, name)
+            raise pickle.UnpicklingError(f"blocked global {module}.{name}")
+
+    return _Safe(f).load()
+
+
+def load_openhands_pickle(path: str | Path) -> np.ndarray:
+    """OpenHands pose pickle -> (T, 75, C) keypoints exactly as their dataset reads them
+    (`data["keypoints"]`; missing = 0). Raises if the layout is not 75 points."""
+    with open(path, "rb") as f:
+        d = _safe_pickle_load(f)
+    kps = np.asarray(d["keypoints"], dtype=np.float32)
+    if kps.ndim != 3 or kps.shape[1] != 75:
+        raise ValueError(f"{path}: expected (T, 75, C) keypoints, got {kps.shape}")
+    return kps
