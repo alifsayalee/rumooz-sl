@@ -28,7 +28,12 @@ WORK = Path("/kaggle/working")
 
 
 def find_dir(base: Path, marker: str, max_depth: int = 3) -> Path:
-    """First directory under `base` (depth <= max_depth) that contains `marker`."""
+    """First directory under `base` (depth <= max_depth) that contains `marker`. If `base` does not
+    exist (Kaggle has changed its mount layout before, e.g. /kaggle/input/<owner>/<slug>), search
+    all of /kaggle/input one level deeper instead."""
+    if not base.exists() and INPUT.exists():
+        print(f"{base} not found: searching {INPUT} for {marker!r}", flush=True)
+        base, max_depth = INPUT, max_depth + 2
     if (base / marker).exists():
         return base
     frontier = [base]
@@ -56,7 +61,9 @@ def main() -> None:
     ap.add_argument("--code", default=str(INPUT / "rumooz-code"))
     ap.add_argument("--landmarks", default=str(INPUT / "rumooz-psl-landmarks"))
     ap.add_argument("--checkpoints", default=str(INPUT / "openhands-checkpoints"))
-    ap.add_argument("--work", default=str(WORK), help="writable folder for the code copy")
+    ap.add_argument("--work", default="/tmp/rumooz_code",
+                    help="writable folder for the code copy (outside /kaggle/working, so the notebook "
+                         "output holds only results)")
     ap.add_argument("--out", default=str(WORK / "results"))
     a, rest = ap.parse_known_args()
 
@@ -66,8 +73,8 @@ def main() -> None:
     ck_root = find_dir(Path(a.checkpoints).resolve(), "include_stgcn")
     # /kaggle/input is read-only: work on a copy (OpenHands is imported from third_party/ in it)
     code = Path(a.work) / "rumooz"
-    if not code.exists():
-        shutil.copytree(code_src, code, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    # always refresh, so a new version of the code dataset is never shadowed by an old copy
+    shutil.copytree(code_src, code, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"), dirs_exist_ok=True)
     import torch
 
     print(f"code {code_src} -> {code}\nlandmarks {lm_root}\ncheckpoints {ck_root}\n"
