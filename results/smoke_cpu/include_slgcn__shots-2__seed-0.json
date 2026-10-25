@@ -1,0 +1,87 @@
+{
+ "condition": "include_slgcn",
+ "shots": "2",
+ "seed": 0,
+ "top1": 0.3333333432674408,
+ "top5": 1.0,
+ "n_test": 3,
+ "top1_clean": 0.5,
+ "top5_clean": 1.0,
+ "n_test_clean": 2,
+ "top1_full": 0.3333333432674408,
+ "top5_full": 1.0,
+ "n_test_full": 3,
+ "n_train": 6,
+ "n_classes": 3,
+ "first_loss": 19.94923958182335,
+ "final_loss": 19.94923958182335,
+ "train_loss_before": 29.22818946838379,
+ "train_loss_after": 27.011507034301758,
+ "first_step_loss": 9.975146293640137,
+ "last_step_loss": 0.3697037994861603,
+ "seconds": 10.6,
+ "eval_pad": "none",
+ "device": "cpu",
+ "loss_curve": [
+  19.94923958182335
+ ],
+ "step_losses": [
+  9.975146293640137,
+  49.50286865234375,
+  0.3697037994861603
+ ],
+ "train_cfg": {
+  "epochs": 1,
+  "batch_size": 2,
+  "lr": 0.001,
+  "backbone_lr_mult": 0.1,
+  "weight_decay": 0.0,
+  "label_smoothing": 0.0,
+  "pad_mode": "batch_max",
+  "fixed_len": 64,
+  "eval_pad": "none",
+  "shear_std": 0.1,
+  "rotation_std": 0.1,
+  "scale_std": 0.1,
+  "time_stretch": 0.2,
+  "augment": true,
+  "grad_clip": 5.0,
+  "log_every": 1
+ },
+ "spec": {
+  "kind": "openhands",
+  "config": "include_slgcn/include/sl_gcn/config.yaml",
+  "ckpt": "include_slgcn/include/sl_gcn/epoch=112-step=12203.ckpt"
+ },
+ "load_info": {
+  "missing": [
+   "decoder.classifier.bias",
+   "decoder.classifier.weight"
+  ],
+  "unexpected": [],
+  "dropped": [
+   "decoder.classifier.bias",
+   "decoder.classifier.weight"
+  ],
+  "ckpt_classes": 263,
+  "pretrained": true
+ },
+ "date": "2026-10-25T20:21:12",
+ "git_commit": "93f439b",
+ "data_hash": "51a7654ae268",
+ "config_file": "configs/experiments/smoke_cpu.yaml",
+ "loader_cfg": {
+  "target_fps": 25.0,
+  "max_gap_s": 0.3,
+  "interp_parts": [
+   "lhand",
+   "rhand"
+  ],
+  "canvas_aspect": 1.7777777777777777,
+  "xy_scale": [
+   1.0,
+   1.0
+  ],
+  "vis_threshold": null
+ }
+}

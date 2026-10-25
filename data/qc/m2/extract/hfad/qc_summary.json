@@ -1,0 +1,36 @@
+[
+ {
+  "npz": "data\\landmarks\\hfad\\pk-hfad-1_peacock.npz",
+  "fps": 25.0,
+  "n_frames": 76,
+  "duration_s": 3.04,
+  "pose_rate": 1.0,
+  "left_hand_rate": 0.32894736842105265,
+  "right_hand_rate": 0.6578947368421053,
+  "face_rate": 1.0,
+  "split_method": "dip",
+  "segments": [
+   [
+    0,
+    45
+   ],
+   [
+    46,
+    70
+   ]
+  ],
+  "anatomy": {
+   "l_shoulder_x_minus_r_shoulder_x": 0.309326171875,
+   "l_eye_x_minus_r_eye_x": 0.068115234375,
+   "eyes_above_shoulders": true,
+   "nose_between_shoulders": true,
+   "lh_wrist_to_pose_lwrist": 0.04514423385262489,
+   "lh_wrist_to_pose_rwrist": 0.26455482840538025,
+   "rh_wrist_to_pose_rwrist": 0.024793356657028198,
+   "rh_wrist_to_pose_lwrist": 0.9944502711296082,
+   "l_elbow_to_lh_wrist": 0.14483775198459625,
+   "l_elbow_to_rh_wrist": 0.6607498526573181
+  },
+  "oh27_frame": 49
+ }
+]

@@ -1,0 +1,101 @@
+word_id,slug,verdict,confidence,one_handed_top,one_handed_bottom,reason,issues
+1015,library,unsure,low,y,n,top one hand index/L near shoulder-face; bottom L-shape then two palms-up (open book) then flat sweep; only partial overlap,
+1052,university,unsure,low,?,n,top small hand movements at chest not resolvable; bottom two hands crossing at chest then hand at chin,top handshapes small/blurry
+1157,day,unsure,low,y,y,top hand at forehead level then arm sweep across body; bottom open hand arcing overhead then forearm across chest; arc may match but unconfirmed,
+1160,evening,unsure,low,y,y,top raised curved/claw hand at head level; bottom open flat 5-palm raised at head level then fist; handshape differs in sampled frames,
+1162,friday,same,medium,n,n,both: two hands beside head/ears then lowered to cross at chest,
+1173,minute,same,medium,n,n,both: one forearm across chest as watch with other index tapping/pointing at wrist,
+1175,month,same,medium,y,y,"index finger near cheek/chin moving; bottom starts with fist then index at cheek, top index near chin",
+1176,morning,unsure,low,y,y,top hand beside eye/face; bottom spread-finger hand at chest-shoulder rising; location differs,
+1178,night,unsure,medium,n,n,both two hands horizontal at chest one over other; bottom adds raised flat hand and fist; plausibly same but sequence differs,
+1193,today,same,medium,y,y,both: single hand pointing/dropping downward at hip level repeatedly,
+1199,year,different,medium,y,n,top one hand index raised near face/shoulder; bottom two index fingers crossed at chest (X),
+1273,book,same,medium,n,n,both: two palms together at chest opening like a book; bottom adds small pinch near face,
+1278,classroom,unsure,low,n,n,top two hands hooked fingers forming roof/triangle at chest; bottom one hand C near face then crossed fingers at chest; partial,top last frame fades to black
+1281,desk,same,medium,n,n,both: two flat loose hands at waist level moving in horizontal surface motion,
+1288,examination,same,medium,n,n,both: two fists/thumb hands at chest,
+1289,fail,unsure,low,y,y,"top small hand near shoulder with head tilt, handshape unclear; bottom thumbs-down swinging down at hip",
+1303,notebook,same,medium,n,n,both: one palm held flat at waist/chest while other hand writes on it,top first/last frames dark (fade)
+1306,pen,unsure,low,y,y,both one hand at chest height with pinch/curled fingers (writing grip?) but handshape unresolvable,
+1307,pencil,unsure,low,y,y,top curled hand at shoulder; bottom fist raised at shoulder; handshape unclear,
+1313,school,unsure,low,y,n,top flat hand to chin/mouth only; bottom two hands at waist/wrist then hand at chin then open palm; partial overlap,
+1317,sharpener,same,medium,n,n,both: one fist/forearm held at chest while other hand cranks/twists around it,
+1435,black,same,high,y,y,both: index finger at temple/head,
+1436,blue,unsure,low,y,y,both one hand near shoulder/face with finger raised; top child low-res,
+1437,brown,unsure,low,?,n,top child hand at chin/chest; bottom forearm across chest plus spread hand beside face (two-handed); cannot match,
+1442,grey,unsure,low,y,y,bottom index tip on temple; top child hand at eye/forehead in one frame only; low-res,
+1446,pink,same,medium,y,y,both: index finger on cheek,
+1448,red,same,medium,y,y,both: index finger on lips/chin,
+1450,white,same,medium,y,y,both: finger at teeth/lower lip area,
+1451,yellow,unsure,low,y,y,bottom index on side of nose; top child hand at cheek/jaw; nose vs cheek ambiguous,
+1606,boy,unsure,low,y,y,top hand raised near side of head; bottom pinch at mustache then flat hand lowered; location differs,
+1608,brother,unsure,medium,?,y,bottom mustache pinch then flat arm extended horizontally at chest; top flat arm horizontal at chest without mustache marker; relation part similar,
+162,airplane,unsure,low,y,y,"top bent hand/fist at shoulder, no clear arm sweep; bottom flat hand arcing up then horizontal at face level",
+1622,daughter,unsure,medium,n,y,top two hands horizontal at chest plus finger at nose; bottom finger at nose then one flat hand lowered; nose marker matches but relation part differs,
+1650,girl,unsure,low,y,y,top hand raised at head side and near nose/mouth; bottom index at nose then flat hand lowered,top first/last frames dark (fade)
+1670,husband,same,medium,n,n,top two hands together at chest with thumbs; bottom same two hands at chest after a mustache marker,bottom has extra mustache gesture
+1696,mother,same,high,y,y,both: flat hand on forehead plus finger at nose,
+1715,people,same,medium,y,y,both: hand/finger at mouth-chin then open palm sweep outward,
+1728,sister,same,medium,y,y,both: flat hand extended horizontally at chest; bottom adds nose marker,bottom has extra nose gesture
+1732,son,unsure,medium,n,y,top two hands at chest (flat over palm-up); bottom mustache pinch then single flat hand low; relation part differs,
+1745,wife,same,high,n,n,both: finger at nose then two hands together at chest,
+248,now,unsure,low,y,y,top hand low palm-up at waist small movement; bottom hand raised palm-up then lowered; unclear,
+2857,cow,unsure,medium,y,n,top one hand at temple (horn?); bottom two hands as horns at head then hands at chest; hand count differs,
+2861,dog,same,medium,n,n,both: two hands fingers pointing down/paw-like at chest-waist,
+2863,elephant,same,high,y,y,both: arm hanging from face level with limp hand as trunk,
+2943,calculator,unsure,low,n,n,top two hands flat vertical at chest with fingertip tapping; bottom raised palm then fist against flat hand; partial,
+3622,science,unsure,low,y,n,top hand at mouth/chin; bottom hand at chin then two hands pinching at chest,top has different studio (light green background)
+3702,10,same,medium,y,y,both: index up at chest then curl to fist,
+3719,first,unsure,low,y,n,top hand at chest/chin; bottom hand at chin then index over flat palm (two-handed),
+3862,urdu,unsure,low,y,y,top hand at chin/chest; bottom flat hand wave near shoulder then pinch at chest; no clear match,
+3957,doctor,unsure,medium,?,n,both involve hand placed across opposite arm/chest (pulse-taking?) but top ambiguous,bottom signer in profile view
+4043,principal,same,medium,n,n,both: flat horizontal forearm resting over fist at chest (T-shape),
+4072,student,same,medium,y,y,both: flat palm-down hand at chest-waist moving horizontally; bottom adds hand at chin,
+4079,teacher,same,medium,n,n,"both: two hands at chest with index fingers pointing, crossing",
+4092,all,unsure,medium,n,y,top two hands at chest fingers entwined; bottom single hand wide sweep then index; hand count differs,
+4106,mine,different,medium,y,y,top index finger raised at chest/chin; bottom thumb (A-shape) to chest then thumb up,
+4113,our,same,medium,y,y,both: hand on chest then fist raised at shoulder,
+4123,we,same,medium,y,y,both: hand/fist on chest,
+4124,you,unsure,medium,y,y,top index pointing toward viewer; bottom palm-up open hand extended to viewer; both deictic but handshape differs,
+421,garden,unsure,low,y,n,top one hand raised cupped/pinch near face; bottom pinch near face then spread hand then two thumb-pointing hands,
+4324,how-question,different,medium,n,y,top two open palm-up hands at chest; bottom single curled hand then raised fist,
+435,cartoon,same,high,n,n,both: two hands with pinched fingers at chest,
+4380,welcome,same,high,n,n,both: two palm-up hands sweeping at waist,
+4386,what,unsure,low,y,y,top finger raised at chest; bottom open 5-hand then palm-up wobble,
+4387,when,same,medium,y,y,both: index finger at cheek,
+4391,who,unsure,low,y,y,top hand at cheek/eye level; bottom hand to top of head then hooked finger at chest,
+4909,come,unsure,low,y,y,top hand at chin curled; bottom arm waving toward body with hooking fist,bottom signer turned slightly sideways; top has dissolving image panel
+4981,do,unsure,low,y,y,"top pinch near chest then fist; bottom hand wave, flat hand then pinch at chest",top has different studio/framing (small figure grey background)
+5058,give,same,high,y,y,both: hand extended palm-up forward at waist,
+5059,go,unsure,low,y,y,top flat hand sweeping forward at chest; bottom hand raised with pinched fingers,
+5071,help,same,high,n,n,both: two pinch hands at chest/chin,top has different studio (light green background)
+5124,make,same,medium,n,n,both: two fists together at chest,
+5312,wait,different,medium,y,y,top open spread hand raised palm-out; bottom index finger raised at chin,bottom signer in profile view; top gloss is wait (orange light)
+5314,walk,different,medium,y,n,top spread hand raised near head with pinch at ear; bottom two fingers walking on palm of other hand at chest,top gloss is walk (green light) traffic-light sense
+5322,work,unsure,low,y,y,top open spread palm waved at shoulder; bottom curled fingers at shoulder; handshape unclear,
+5456,beautiful,same,medium,y,y,both: OK/circle handshape near cheek,
+5478,busy,same,medium,n,n,both: two flat hands rubbing/sliding at chest,
+5539,difficult,same,high,y,y,both: fist raised at chest,
+5558,easy,unsure,low,y,y,both one hand palm-up at chest/waist; weak evidence,
+5751,new,same,medium,?,n,"both: palm-up flat hand(s) at waist, stacked",
+5937,TRUE,same,medium,y,y,both: finger at chin; bottom then points forward,bottom signer in profile view
+5990,wrong,different,medium,n,y,top two hands pointing horizontally at chest throughout; bottom single hand raised to face/head then low,
+600,name,same,medium,y,y,both: index finger raised near chin/shoulder,
+6006,one,same,high,y,y,both: index finger raised (digit 1),weak synonym (digit)
+7378,eight,same,medium,y,y,both: curled ring-like hand at chest-chin,weak synonym (digit)
+7387,english,unsure,low,y,y,top hand at chest then raised flat at chin in one frame; bottom fist at chin then flat hand horizontal; partial,
+742,crow,same,medium,n,n,both: two open palms at shoulder level; bottom adds head-touch before,bottom has extra head-touch component
+7426,five,same,high,y,y,both: open 5-hand raised,weak synonym (digit)
+7483,here,same,medium,y,y,both: hand low with fingers pointing down,
+7598,nine,unsure,low,y,y,"both hand pointing down at hip but handshape unclear (top thumb/fist, bottom fingers)",weak synonym (digit)
+761,peacock,unsure,medium,n,n,top fanned hand held on forearm at chest; bottom hand at head (crest) then both hands fanned; partial,
+7708,seven,unsure,low,y,y,both pointing down at waist; top index vs bottom two fingers unresolved,weak synonym (digit)
+7764,timetable,unsure,medium,n,n,top hand pointing at wrist (watch) at chest; bottom watch gesture then crossed forearms; partial,
+8032,four_number,same,high,y,y,both: four fingers raised palm out,weak synonym (digit)
+8033,six_number,unsure,low,y,y,top hand at shoulder-chest with pinch/thumb; bottom fist with thumb at chest; location differs,weak synonym (digit)
+8037,good,same,high,y,y,both: thumbs up,
+8041,week,same,medium,y,y,both: hand horizontal at chest and pointing at shoulder,
+8043,tomorrow,unsure,medium,y,y,top hand at chest with index; bottom thumb at shoulder then horizontal hand at chest; unresolved,
+8046,start,same,medium,n,n,both: two palm-up hands at chest opening/flicking,
+8060,house,unsure,low,n,n,top hands beside face; bottom roof shape at chest; sampled top frames do not show roof,"bottom row is a different signer (bearded man, dark t-shirt, TV logo), not the striped-shirt man"
+8102,see,same,medium,y,y,both: hand/finger at nose,

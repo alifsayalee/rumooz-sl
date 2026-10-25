@@ -1,0 +1,4 @@
+word_id,label,npz,correct_top1,top5_pred_word_ids
+1306,pen,pk-hfad-1_pen.npz,0,1273|1448|1306
+1273,book,pk-hfad-1_book.npz,1,1273|1448|1306
+1448,red,pk-hfad-1_red.npz,1,1448|1273|1306

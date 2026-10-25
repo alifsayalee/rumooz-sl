@@ -30,3 +30,8 @@ docs/**/*.pdf
 
 # small test fixtures are the exception to *.npz
 !tests/fixtures/*.npz
+
+# large external datasets (INCLUDE pose pickles etc.)
+data/external/
+data/logs/
+results/*.log

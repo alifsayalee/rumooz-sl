@@ -1,0 +1,86 @@
+{
+ "date": "2026-10-25T20:37:23",
+ "git_commit": "93f439b",
+ "data_hash": "51a7654ae268",
+ "config_file": "configs/experiments/smoke_cpu.yaml",
+ "loader_cfg": {
+  "target_fps": 25.0,
+  "max_gap_s": 0.3,
+  "interp_parts": [
+   "lhand",
+   "rhand"
+  ],
+  "canvas_aspect": 1.7777777777777777,
+  "xy_scale": [
+   1.0,
+   1.0
+  ],
+  "vis_threshold": null
+ },
+ "config": {
+  "name": "smoke_cpu",
+  "device": "cpu",
+  "paths": {
+   "landmarks_root": "data/landmarks",
+   "models_root": "models/openhands",
+   "pairs_csv": "configs/test_pairs_100.csv",
+   "subsets_json": "configs/test_subsets.json",
+   "out_dir": "results/smoke_cpu_overfit"
+  },
+  "data": {
+   "word_ids": [
+    1273,
+    1306,
+    1448
+   ]
+  },
+  "loader": {
+   "target_fps": 25.0,
+   "max_gap_s": 0.3
+  },
+  "train": {
+   "epochs": 30,
+   "batch_size": 2,
+   "lr": 0.001,
+   "backbone_lr_mult": 0.1,
+   "pad_mode": "batch_max",
+   "eval_pad": "none",
+   "log_every": 0,
+   "augment": false
+  },
+  "conditions": {
+   "stgcn_scratch": {
+    "kind": "openhands",
+    "config": "include_stgcn/include/st_gcn/config.yaml",
+    "ckpt": null
+   },
+   "include_stgcn": {
+    "kind": "openhands",
+    "config": "include_stgcn/include/st_gcn/config.yaml",
+    "ckpt": "include_stgcn/include/st_gcn/epoch=215-step=23543.ckpt"
+   },
+   "include_slgcn": {
+    "kind": "openhands",
+    "config": "include_slgcn/include/sl_gcn/config.yaml",
+    "ckpt": "include_slgcn/include/sl_gcn/epoch=112-step=12203.ckpt"
+   },
+   "raw_dpc": {
+    "kind": "dpc",
+    "ckpt": "raw_dpc/epoch=499-step=308499.ckpt"
+   },
+   "include_dpc": {
+    "kind": "dpc",
+    "ckpt": "include_dpc/epoch=153-step=8315.ckpt"
+   }
+  },
+  "shots": [
+   2
+  ],
+  "seeds": [
+   0
+  ],
+  "eval": {
+   "test_on": "hfad"
+  }
+ }
+}

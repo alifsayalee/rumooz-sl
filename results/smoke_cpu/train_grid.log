@@ -1,0 +1,30 @@
+=== 2026-10-25T20:21:11 smoke_cpu device=cpu commit=93f439b landmarks=D:\rumooz\data\landmarks models=D:\rumooz\models\openhands
+[data] 3 word pairs
+[hands] psl_dictionary: n=6 left 0.44->0.52  right 0.83->0.99 (raw -> after <= 0.3s gap fill); mean frames 55.7
+[hands] hfad: n=3 left 0.11->0.12  right 0.63->0.67 (raw -> after <= 0.3s gap fill); mean frames 48.3
+[data] train pool 6 takes, splitter methods {'rest': 3}; HFAD test 3
+[data] test subsets from test_subsets.json: clean=48 words (2 with an HFAD clip), full=93 words (3 with an HFAD clip)
+[grid] 5 runs: conditions=['stgcn_scratch', 'include_stgcn', 'include_slgcn', 'raw_dpc', 'include_dpc'] shots=['2'] seeds=[0]
+[run] stgcn_scratch shots=2 seed=0 n_train=6 n_test=3 classes=3 device=cpu load={'pretrained': False}
+  epoch 1/1 loss 29.1095
+[result] stgcn_scratch shots=2 seed=0: all top1/top5 0.333/1.000 (n=3) clean: 0.000/1.000 (n=2) full: 0.333/1.000 (n=3) | train-set loss (eval mode, no aug) 1.484->13.555; epoch loss 29.109->29.109, step loss 0.873->41.424 (13.1s)
+[run] include_stgcn shots=2 seed=0 n_train=6 n_test=3 classes=3 device=cpu load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 263, 'pretrained': True}
+  epoch 1/1 loss 9.9441
+[result] include_stgcn shots=2 seed=0: all top1/top5 0.333/1.000 (n=3) clean: 0.500/1.000 (n=2) full: 0.333/1.000 (n=3) | train-set loss (eval mode, no aug) 5.001->1.661; epoch loss 9.944->9.944, step loss 11.862->14.424 (4.4s)
+[run] include_slgcn shots=2 seed=0 n_train=6 n_test=3 classes=3 device=cpu load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 263, 'pretrained': True}
+  epoch 1/1 loss 19.9492
+[result] include_slgcn shots=2 seed=0: all top1/top5 0.333/1.000 (n=3) clean: 0.500/1.000 (n=2) full: 0.333/1.000 (n=3) | train-set loss (eval mode, no aug) 29.228->27.012; epoch loss 19.949->19.949, step loss 9.975->0.370 (10.6s)
+[run] raw_dpc shots=2 seed=0 n_train=6 n_test=3 classes=3 device=cpu load={'missing': ['final_bn.bias', 'final_bn.running_mean', 'final_bn.running_var', 'final_bn.weight', 'final_fc.1.bias', 'final_fc.1.weight'], 'unexpected': [], 'ckpt_classes': 0, 'pretrained': True}
+  epoch 1/1 loss 1.2101
+[result] raw_dpc shots=2 seed=0: all top1/top5 0.000/1.000 (n=3) clean: 0.000/1.000 (n=2) full: 0.000/1.000 (n=3) | train-set loss (eval mode, no aug) 1.184->1.241; epoch loss 1.210->1.210, step loss 1.676->1.612 (5.4s)
+[run] include_dpc shots=2 seed=0 n_train=6 n_test=3 classes=3 device=cpu load={'missing': ['final_fc.1.bias', 'final_fc.1.weight'], 'unexpected': [], 'ckpt_classes': 263, 'pretrained': True}
+  epoch 1/1 loss 1.1290
+[result] include_dpc shots=2 seed=0: all top1/top5 0.333/1.000 (n=3) clean: 0.000/1.000 (n=2) full: 0.333/1.000 (n=3) | train-set loss (eval mode, no aug) 0.988->0.890; epoch loss 1.129->1.129, step loss 1.207->1.428 (5.2s)
+
+| condition | shots | seeds | top1_all (n=3) | top5_all (n=3) | top1_clean (n=2) | top5_clean (n=2) | top1_full (n=3) | top5_full (n=3) |
+|---|---|---|---|---|---|---|---|---|
+| include_dpc | 2 | 1 | 33.3 ± 0.0 | 100.0 ± 0.0 | 0.0 ± 0.0 | 100.0 ± 0.0 | 33.3 ± 0.0 | 100.0 ± 0.0 |
+| include_slgcn | 2 | 1 | 33.3 ± 0.0 | 100.0 ± 0.0 | 50.0 ± 0.0 | 100.0 ± 0.0 | 33.3 ± 0.0 | 100.0 ± 0.0 |
+| include_stgcn | 2 | 1 | 33.3 ± 0.0 | 100.0 ± 0.0 | 50.0 ± 0.0 | 100.0 ± 0.0 | 33.3 ± 0.0 | 100.0 ± 0.0 |
+| raw_dpc | 2 | 1 | 0.0 ± 0.0 | 100.0 ± 0.0 | 0.0 ± 0.0 | 100.0 ± 0.0 | 0.0 ± 0.0 | 100.0 ± 0.0 |
+| stgcn_scratch | 2 | 1 | 33.3 ± 0.0 | 100.0 ± 0.0 | 0.0 ± 0.0 | 100.0 ± 0.0 | 33.3 ± 0.0 | 100.0 ± 0.0 |
