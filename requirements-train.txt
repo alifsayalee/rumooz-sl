@@ -1,0 +1,10 @@
+# extra packages for .venv (Python 3.12), installed after CPU torch:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+playwright>=1.45
+matplotlib>=3.8
+opencv-python>=4.9
+requests>=2.31
+beautifulsoup4>=4.12
+tqdm>=4.66
+pyyaml>=6
+omegaconf>=2.1   # needed by OpenHands' st_gcn.py (see rumooz_ml/openhands_compat.py)

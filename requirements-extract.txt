@@ -1,0 +1,9 @@
+# landmark extraction env (.venv-extract, Python 3.11)
+# mediapipe 0.10.21 = legacy mp.solutions.holistic API (what OpenHands used, model_complexity=2).
+# Newer mediapipe (0.10.3x) dropped mp.solutions; the phone-side model is still to be decided (Phase 0 CHECKPOINT).
+mediapipe==0.10.21
+opencv-python>=4.9
+numpy<2
+requests>=2.31
+beautifulsoup4>=4.12
+tqdm>=4.66

@@ -1,0 +1,17 @@
+# Scripts still to write (in phase order, see docs/ml/HANDOFF_BRIEF.md)
+
+| Script | Phase | Does |
+|---|---|---|
+| `crawl_dictionary.py` | 1 | **Exists (M1)**, word-page URLs or category pages -> index + MP4s (download built in). Originally planned: Build `data/manifests/psl_dictionary_index.csv` (category, ids, gloss, Urdu, page URL, video URL). Polite, cached, resumable. `--limit 20` for the pilot |
+| `download_videos.py` | 2 | Download from an index CSV into `data/raw/...`; skip existing; checksum; log failures |
+| `extract_landmarks.py` | 2 | **Exists**, run on 3 videos in M1 (legacy Holistic, model_complexity=2). Run on 3 videos, check by eye, then batch |
+| `qc_landmarks.py` | 2-3 | **Exists (M1)** contact sheets, motion plots, OpenHands-27 check |
+| `openhands_smoke.py` | 5 | **Exists (M1)** load INCLUDE checkpoints, forward pass |
+| `split_dictionary.py` | 3 | Run `splitter.split_repetitions` on each dictionary npz; write manifest rows + QC plots |
+| `cluster_signers.py` | 4 | Group dictionary videos by signer (face + clothing); contact sheet for human review |
+| `import_signspeak.py` | 5 | Convert SignSpeak hand landmarks into our layout (pose/face NaN) + manifest rows |
+| `crawl_psl_stories.py` | 6 | Story/tutorial index + subtitle format check (text track vs burned-in) |
+| `train_isolated.py` | 7, 9 | Small landmark model (GRU/transformer, then ST-GCN); configs for scratch / augment / pretrained |
+| `eval_isolated.py` | 7, 9 | top-1/top-5, per-sign confusion, signer-independent by default |
+| `record_test_set.py` (or app screen) | 8 | Prompt gloss → record 2 takes → save video + landmarks + manifest (`is_test_only=1`) |
+| `train_continuous.py`, `eval_continuous.py` | 10 | Stitched training + Zuo windows; sliding-window decode; WER on glossed story lines |

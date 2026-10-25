@@ -1,0 +1,22 @@
+# environments and caches (all kept on D:, never in git)
+.venv*/
+.cache/
+.playwright/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# third-party code (cloned, not vendored)
+third_party/
+
+# data and models live outside git
+data/raw/
+data/landmarks/
+models/
+*.task
+*.ckpt
+*.npz
+*.mp4
+*.mov
+*.webm
+*.zip
