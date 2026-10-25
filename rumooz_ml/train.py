@@ -14,13 +14,15 @@ released ST-GCN `data_bn` statistics imply ~41% padding):
     so a test score never depends on which other clips share its batch. Unchanged INCLUDE
     checkpoints, no recalibration: ST-GCN 91.05% (bs 1) vs 90.93% (OpenHands' padded batch-64
     validation, = the checkpoint's own logged val_acc), but SL-GCN 88.85% vs 94.24%, so for
-    models trained on padded batches the recalibration below matters. A fixed padded length
-    (`pad_mode: fixed` + `eval_pad: fixed`) is available for comparison. Recorded in every result.
-  - between the two: `recalibrate_bn` re-estimates every BN layer's running statistics on the
-    training clips fed exactly like the evaluation (one unpadded clip at a time). Without it the
-    running statistics come from small zero-padded training batches and the eval-mode model can
-    be far off its train-mode self (smoke test: training-set loss 16.2 in eval mode vs 0.006 in
-    train mode; 0.005 after recalibration). Uses training clips only.
+    models trained on padded batches the padding is part of what they learned. A fixed padded
+    length (`pad_mode: fixed` + `eval_pad: fixed`) is available for comparison. Recorded in every result.
+  - optional (`bn_recalibrate`, default OFF): `recalibrate_bn` re-estimates every BN layer's running
+    statistics on the training clips fed exactly like the evaluation (one unpadded clip at a time;
+    training clips only, so no leakage). It looked good on the 3-word overfit smoke test, but on a
+    real pilot (include_stgcn, 100 words, 1-shot, 30 epochs, scored on the unused dictionary take)
+    it HALVED accuracy: 26.1% top-1 / 51.1% top-5 with the running statistics from training vs
+    13.0% / 33.7% recalibrated (training-set loss 2.38 vs 3.24): the layers after each BN were
+    trained on padded-batch statistics, and swapping in unpadded ones shifts every feature.
   - DPC models always take a fixed 100 frames (10 windows x 10, front zero padding), the input
     that reproduces include_dpc's own logged INCLUDE val_acc (94.98%; 6 windows: 75.0%).
 """
@@ -62,7 +64,7 @@ class TrainConfig:
     scale_std: float = 0.1
     time_stretch: float = 0.2        # factor drawn from U(1-x, 1+x), nearest-frame resampling
     augment: bool = True
-    bn_recalibrate: bool = True      # after training, re-estimate BN running stats in the eval input format
+    bn_recalibrate: bool = False     # re-estimate BN running stats on unpadded training clips (hurt in the pilot)
     grad_clip: float = 5.0
     log_every: int = 1
 
@@ -158,6 +160,27 @@ def build_condition(spec: dict, num_class: int, models_root: Path) -> tuple[Any,
             info = {"pretrained": False}
         return model, "dpc", info
     raise ValueError(f"unknown model kind {kind!r} (add it in rumooz_ml/train.py build_condition)")
+
+
+def init_new_head(model, how: str | None) -> None:
+    """Optional re-initialisation of the freshly created classifier (spec `head_init`).
+    Upstream FC init is N(0, sqrt(2/num_class)) = std 0.14 for 100 classes; on top of a trained
+    encoder that gives a first-epoch loss of ~9-13 (chance = 4.6), i.e. large early gradients into
+    the pretrained backbone. 'zero' starts every class at equal logits (loss = ln K)."""
+    if how in (None, "upstream"):
+        return
+    import torch
+
+    lin = model.decoder.classifier if hasattr(model, "decoder") else model.final_fc[1]
+    with torch.no_grad():
+        if how == "zero":
+            lin.weight.zero_()
+            lin.bias.zero_()
+        elif how.startswith("normal:"):
+            lin.weight.normal_(0.0, float(how.split(":", 1)[1]))
+            lin.bias.zero_()
+        else:
+            raise ValueError(f"head_init {how!r} (upstream | zero | normal:<std>)")
 
 
 def head_parameters(model) -> tuple[list, list]:
@@ -414,6 +437,7 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
     test = [e for e in test if e.word_id in cid]
     t0 = time.time()
     model, input_kind, info = build_condition(spec, len(classes), models_root)
+    init_new_head(model, spec.get("head_init"))
     log(f"[run] {condition} shots={shots} seed={seed} n_train={len(tr)} n_test={len(test)} "
         f"classes={len(classes)} device={device} load={ {k: v for k, v in info.items() if k != 'dropped'} }")
     tr_x, tr_y = [e.x for e in tr], [cid[e.word_id] for e in tr]

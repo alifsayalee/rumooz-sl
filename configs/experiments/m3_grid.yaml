@@ -32,6 +32,7 @@ train:                       # rumooz_ml.train.TrainConfig defaults for every co
   weight_decay: 0.0
   pad_mode: batch_max        # OpenHands collate: zero frames appended to the longest clip in the batch
   eval_pad: none             # evaluation one clip at a time, no padding
+  bn_recalibrate: false      # pilot: recalibration halved held-out-take accuracy (26.1% -> 13.0% top-1)
   shear_std: 0.1
   rotation_std: 0.1
   scale_std: 0.1

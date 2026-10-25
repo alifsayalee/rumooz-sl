@@ -168,3 +168,18 @@ def test_seed_everything_is_reproducible():
     b = (torch.rand(3), np.random.rand(), __import__("random").random())
     assert torch.equal(a[0], b[0]) and a[1:] == b[1:]
     assert torch.backends.cudnn.deterministic and not torch.backends.cudnn.benchmark
+
+
+@needs_oh
+def test_init_new_head_zero_and_normal():
+    m = oh.build_model(INCLUDE_STGCN_CFG, 5)
+    tr.init_new_head(m, "zero")
+    assert m.decoder.classifier.weight.abs().sum() == 0 and m.decoder.classifier.bias.abs().sum() == 0
+    tr.init_new_head(m, "normal:0.01")
+    assert 0.002 < float(m.decoder.classifier.weight.std()) < 0.03
+    d = oh.build_dpc_finetuner(5)
+    tr.init_new_head(d, "zero")
+    assert d.final_fc[1].weight.abs().sum() == 0
+    before = m.decoder.classifier.weight.clone()
+    tr.init_new_head(m, None)
+    assert torch.equal(before, m.decoder.classifier.weight)

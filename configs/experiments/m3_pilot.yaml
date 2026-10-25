@@ -8,6 +8,10 @@
 #   python scripts/train_grid.py configs/experiments/m3_pilot.yaml --set train.epochs=100 --set paths.out_dir=results/m3_pilot/e100
 #   python scripts/train_grid.py configs/experiments/m3_pilot.yaml --set train.epochs=200 --set paths.out_dir=results/m3_pilot/e200
 # Pick, per condition, the smallest budget within ~1 point of the best mean; repeat for lr if needed.
+# Then, at the chosen budget, pilot (one at a time, new out_dir each): train.lr 3e-3, train.backbone_lr_mult 1.0,
+# conditions.<c>.head_init zero (first-epoch loss is ~9 with the upstream head init, chance = 4.6).
+# Reference (CPU, seed 0, include_stgcn, 30 epochs): held-out take top-1 26.1% / top-5 51.1% (n=92);
+# training loss was still 2.9, so 30 epochs is clearly too short.
 name: m3_pilot
 device: auto
 paths:
@@ -33,6 +37,7 @@ train:                       # keep identical to m3_grid.yaml except the setting
   weight_decay: 0.0
   pad_mode: batch_max
   eval_pad: none
+  bn_recalibrate: false      # pilot: recalibration halved held-out-take accuracy (26.1% -> 13.0% top-1)
   shear_std: 0.1
   rotation_std: 0.1
   scale_std: 0.1
