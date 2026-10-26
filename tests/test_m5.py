@@ -484,3 +484,12 @@ def test_save_checkpoint_round_trip_and_off_by_default(tmp_path, kind):
     lg = tr.predict(model, [e.x for e in test], ik, CPU)
     saved = np.load(tmp_path / "on__shots-1__seed-0__logits.npy")
     assert np.allclose(lg.numpy(), saved, atol=0.01)          # fp16 weights: same scores up to rounding
+
+
+def test_m5_kernel_command_lines_parse():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import m5_kaggle_kernels as K
+
+    toks = K.CONFIGS.split()
+    assert toks[:2] == ["--tag", "m5"] and "--pilot-config" in toks and "--grid-config" in toks
+    assert "--grid-shots" in (ROOT / "scripts" / "kaggle_pipeline.py").read_text(encoding="utf-8")

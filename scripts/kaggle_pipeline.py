@@ -217,6 +217,8 @@ def main() -> None:
     ap.add_argument("--budgets", nargs="+", type=int, default=list(DEFAULT_BUDGETS), help="pilot epoch budgets")
     ap.add_argument("--conditions", nargs="*", help="default: all conditions in the config")
     ap.add_argument("--seeds", nargs="*", type=int, help="default: seeds of the config (0 1 2)")
+    ap.add_argument("--grid-shots", nargs="+", help="grid stage: only these shots (e.g. 2, or 1 2), overriding the "
+                    "global and per-condition shot lists (default: the grid config's)")
     ap.add_argument("--max-words", type=int, help="quick tests: use only N word pairs (spread over the list)")
     ap.add_argument("--dry-small", action="store_true",
                     help="1 epoch, 1 seed, 2 conditions, 10 words; writes to <out>/dry_small")
@@ -368,12 +370,14 @@ def main() -> None:
     grid_out = out / f"{T}_grid"
     log(f"GRID epochs per condition {chosen}")
     tg.main([str(grid_cfg_path), *common, "--seeds", *map(str, grid_seeds),
+             *(["--shots", *a.grid_shots] if a.grid_shots else []),
              *sum((["--set", f"conditions.{c}.train.epochs={n}"] for c, n in chosen.items()), []),
              "--set", f"paths.out_dir={q(grid_out)}"])
 
     # ---- 4. merge ----
     grid_rows = read_runs(grid_out)
     subsets = [s for s in SUBSET_ORDER if s != "all"]
+    grid_rows = [r for r in grid_rows if r["condition"] in conditions]  # this session's conditions only
     table = merge_final(grid_rows, subsets, conditions, [str(s) for s in grid_cfg.get("shots", [])], chosen)
     if table:
         with open(out / f"{T}_final_aggregate.csv", "w", newline="", encoding="utf-8") as fh:

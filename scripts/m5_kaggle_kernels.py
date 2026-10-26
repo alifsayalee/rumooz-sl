@@ -69,7 +69,7 @@ print("selection", sel[0], "-> include_dpc_Bgen epochs", EPOCHS)
 !ls /kaggle/working/results/m5_ablation_crop | head -40
 '''
 
-CONFIGS = "--tag m5--pilot-config configs/experiments/m5_pilot.yaml --grid-config configs/experiments/m5_grid.yaml"
+CONFIGS = "--tag m5 --pilot-config configs/experiments/m5_pilot.yaml --grid-config configs/experiments/m5_grid.yaml"
 GROUPS = {
     "dpc_scratch": ["include_dpc_A", "include_dpc_B", "include_dpc_C", "stgcn_scratch_A", "stgcn_scratch_B"],
     "slgcn": ["include_slgcn_A", "include_slgcn_B", "include_slgcn_C"],
@@ -110,6 +110,10 @@ def main() -> None:
     ap.add_argument("--workers", default="auto")
     ap.add_argument("--grid-split", default="dpc_scratch,slgcn",
                     help="'dpc_scratch,slgcn' = two grid kernels; 'all' = one kernel with every condition")
+    ap.add_argument("--dpc-conditions", default=",".join(GROUPS["dpc_scratch"]),
+                    help="conditions of the rumooz-m5-grid kernel (comma-separated)")
+    ap.add_argument("--dpc-shots", default="", help="shots of the rumooz-m5-grid kernel, e.g. '2' or '1 2' "
+                    "(default: the config's: 1, 2, and 'all' for the C rungs)")
     ap.add_argument("--no-crop-ablation", action="store_true",
                     help="leave out the extra include_dpc_Bgen run (PSL-only crop range) after the dpc grid")
     a = ap.parse_args()
@@ -127,6 +131,7 @@ def main() -> None:
     ])
     write(OUT / "kernel_m5_pilot", meta(u, pilot, []), nb)
 
+    GROUPS["dpc_scratch"] = [c for c in a.dpc_conditions.split(",") if c]
     groups = {"all": GROUPS["dpc_scratch"] + GROUPS["slgcn"]} if a.grid_split == "all" else \
         {g: GROUPS[g] for g in a.grid_split.split(",")}
     for g, conds in groups.items():
@@ -138,9 +143,10 @@ def main() -> None:
                  "kaggle_pipeline.py finds m5_selection.json under /kaggle/input).", "markdown"),
             cell(SETUP),
             cell(FIND_CODE + f'!python -u {{SCRIPT}} --stage grid --workers {a.workers} {CONFIGS} '
-                 f'--conditions {" ".join(conds)}\n'),
+                 f'--conditions {" ".join(conds)}'
+                 + (f' --grid-shots {a.dpc_shots}' if a.dpc_shots and g == "dpc_scratch" else "") + '\n'),
             cell(SUMMARY),
-        ] + ([cell(CROP_ABLATION.replace("WORKERS", "4" if a.workers == "auto" else str(a.workers)))]
+        ] +([cell(CROP_ABLATION.replace("WORKERS", "4" if a.workers == "auto" else str(a.workers)))]
              if "include_dpc_B" in conds and not a.no_crop_ablation else []))
         write(folder, meta(u, slug, [f"{u}/{pilot}"]), nb)
 
