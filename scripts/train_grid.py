@@ -304,9 +304,9 @@ def main(argv: list[str] | None = None) -> None:
         write_atomic(out_dir / "run_meta.json", json.dumps({**meta, "config": cfg}, indent=1, default=str))
     known = {f.name for f in fields(tr.TrainConfig)}
 
-    def cond_shots(c: str) -> list[str]:  # optional per-condition shot list (M5); filtered like the global one
+    def cond_shots(c: str) -> list[str]:  # optional per-condition shot list (M5), intersected with --shots
         own = (conds[c] or {}).get("shots")
-        if own is None or a.shots:
+        if own is None:
             return shots_list
         own = [str(x) for x in own]
         bad_s = [x for x in own if x not in [str(y) for y in cfg.get("shots", [1, 2, "all"])]]

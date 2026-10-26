@@ -75,8 +75,30 @@ def main() -> None:
     ap.add_argument("--gislr", default="carolineyyy/merged-islr-data", help="GISLR mirror dataset (owner/slug)")
     ap.add_argument("--competition", action="store_true", help="attach the asl-signs competition instead of the mirror")
     ap.add_argument("--pretrain-args", default="--max-missing 500", help="extra flags for asl_pretrain.py")
+    ap.add_argument("--split-prep", action="store_true",
+                    help="two kernels: a CPU kernel rumooz-m4-asl-prep reads the parquets (no GPU quota) and saves "
+                         "asl_prepared.npz; the GPU pretrain kernel attaches its output and trains from it")
     a = ap.parse_args()
     u = a.user
+    gislr_sources = dict(dataset_sources=[] if a.competition else [a.gislr],
+                         competition_sources=["asl-signs"] if a.competition else [])
+
+    prep_slug = "rumooz-m4-asl-prep"
+    if a.split_prep:
+        nb = notebook([
+            cell("# Rumooz M4 (d): GISLR parquets -> prepared ST-GCN input (CPU only)\n\n"
+                 "Reads every train.csv sequence once (scripts/asl_pretrain.py --prep-only) and saves "
+                 "`/kaggle/working/asl_prepared.npz` for the GPU kernel rumooz-m4-asl-pretrain.", "markdown"),
+            cell(SETUP),
+            cell(FIND_CODE.format(script="asl_pretrain.py") +
+                 f'!python -u {{SCRIPT}} --out /kaggle/working/asl_prep --prep-only '
+                 f'--save-prepared /kaggle/working/asl_prepared.npz {a.pretrain_args}\n'),
+        ])
+        meta = {"id": f"{u}/{prep_slug}", "title": prep_slug, "code_file": "asl_prep.ipynb", "language": "python",
+                "kernel_type": "notebook", "is_private": True, "enable_gpu": False, "enable_internet": True,
+                "dataset_sources": [f"{u}/rumooz-code"] + gislr_sources["dataset_sources"],
+                "competition_sources": gislr_sources["competition_sources"], "kernel_sources": []}
+        write(OUT / "kernel_m4_asl_prep", meta, nb, "asl_prep.ipynb")
 
     pre_slug = "rumooz-m4-asl-pretrain"
     nb = notebook([
@@ -87,15 +109,17 @@ def main() -> None:
              "summary. See scripts/asl_pretrain.py and docs/ml/M4_asl_pretraining.md.", "markdown"),
         cell(SETUP),
         cell(FIND_CODE.format(script="asl_pretrain.py") +
-             f'!python -u {{SCRIPT}} --out /kaggle/working/asl_pretrain {a.pretrain_args}\n'),
+             f'!python -u {{SCRIPT}} --out /kaggle/working/asl_pretrain '
+             f'{"--prepared auto" if a.split_prep else a.pretrain_args}\n'),
         cell('import os\np = "/kaggle/working/asl_pretrain/summary.md"\n'
              'print(open(p).read() if os.path.exists(p) else "no summary: see the log above")\n'
              '!ls -la /kaggle/working/asl_pretrain /kaggle/working/asl_pretrain/asl_stgcn\n'),
     ])
     meta = {"id": f"{u}/{pre_slug}", "title": pre_slug, "code_file": "asl_pretrain.ipynb", "language": "python",
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [f"{u}/rumooz-code"] + ([] if a.competition else [a.gislr]),
-            "competition_sources": ["asl-signs"] if a.competition else [], "kernel_sources": []}
+            "dataset_sources": [f"{u}/rumooz-code"] + ([] if a.split_prep else gislr_sources["dataset_sources"]),
+            "competition_sources": [] if a.split_prep else gislr_sources["competition_sources"],
+            "kernel_sources": [f"{u}/{prep_slug}"] if a.split_prep else []}
     write(OUT / "kernel_m4_asl_pretrain", meta, nb, "asl_pretrain.ipynb")
 
     grid_slug = "rumooz-m4-grid"

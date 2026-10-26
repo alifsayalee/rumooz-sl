@@ -1,9 +1,12 @@
 """Write the M5 Kaggle kernel folders (notebook + kernel-metadata.json) under kaggle_upload/ (git-ignored):
 
     kaggle_upload/kernel_m5_pilot/        rumooz-m5-pilot: m5_pilot.yaml at budgets 200/400/600, seeds 0-1 (-> m5_selection.json)
-    kaggle_upload/kernel_m5_grid/         rumooz-m5-grid: HFAD grid for include_dpc_{A,B,C} + stgcn_scratch_{A,B}
-    kaggle_upload/kernel_m5_grid_slgcn/   rumooz-m5-grid-slgcn: HFAD grid for include_slgcn_{A,B,C}
-                                          (both grid kernels read the pilot's output through kernel_sources)
+    kaggle_upload/kernel_m5_grid/         rumooz-m5-grid: include_dpc_{A,B,C} + stgcn_scratch_B, 2-shot, + crop ablation
+    kaggle_upload/kernel_m5_grid_1shot/   rumooz-m5-grid-1shot: the same at 1-shot (+ 'all' for include_dpc_C)
+                                          + stgcn_scratch_A (1, 2)
+    kaggle_upload/kernel_m5_grid_slgcn/   rumooz-m5-grid-slgcn: include_slgcn_{A,B,C}, shots 1 / 2 / 'all' (C)
+                                          (grid kernels read the pilot's output through kernel_sources;
+                                          push them in this order, one at a time, as GPU quota allows)
 
     .venv\\Scripts\\python scripts\\m5_kaggle_kernels.py [--user alifsayali] [--grid-split dpc_scratch,slgcn | all]
     .venv\\Scripts\\kaggle.exe kernels push -p D:\\rumooz\\kaggle_upload\\kernel_m5_pilot
@@ -108,12 +111,12 @@ def main() -> None:
     ap.add_argument("--budgets", default="200 400 600")
     ap.add_argument("--pilot-seeds", default="0 1")
     ap.add_argument("--workers", default="auto")
-    ap.add_argument("--grid-split", default="dpc_scratch,slgcn",
-                    help="'dpc_scratch,slgcn' = two grid kernels; 'all' = one kernel with every condition")
-    ap.add_argument("--dpc-conditions", default=",".join(GROUPS["dpc_scratch"]),
-                    help="conditions of the rumooz-m5-grid kernel (comma-separated)")
-    ap.add_argument("--dpc-shots", default="", help="shots of the rumooz-m5-grid kernel, e.g. '2' or '1 2' "
-                    "(default: the config's: 1, 2, and 'all' for the C rungs)")
+    ap.add_argument("--plan", choices=["priority", "two"], default="priority",
+                    help="priority = 3 grid kernels: (1) include_dpc A/B/C + stgcn_scratch_B 2-shot + crop ablation, "
+                         "(2) their 1-shot (+ 'all' for include_dpc_C) + stgcn_scratch_A, (3) include_slgcn; "
+                         "two = dpc+scratch | slgcn with every planned shot")
+    ap.add_argument("--data-owner", help="owner of rumooz-code / rumooz-psl-landmarks (default --user)")
+    ap.add_argument("--pilot-owner", help="owner of the rumooz-m5-pilot kernel (default --user)")
     ap.add_argument("--no-crop-ablation", action="store_true",
                     help="leave out the extra include_dpc_Bgen run (PSL-only crop range) after the dpc grid")
     a = ap.parse_args()
@@ -131,25 +134,33 @@ def main() -> None:
     ])
     write(OUT / "kernel_m5_pilot", meta(u, pilot, []), nb)
 
-    GROUPS["dpc_scratch"] = [c for c in a.dpc_conditions.split(",") if c]
-    groups = {"all": GROUPS["dpc_scratch"] + GROUPS["slgcn"]} if a.grid_split == "all" else \
-        {g: GROUPS[g] for g in a.grid_split.split(",")}
-    for g, conds in groups.items():
-        slug = "rumooz-m5-grid" if g in ("all", "dpc_scratch") else f"rumooz-m5-grid-{g}"
-        folder = OUT / ("kernel_m5_grid" if slug == "rumooz-m5-grid" else f"kernel_m5_grid_{g}")
+    data_owner, pilot_owner = a.data_owner or u, a.pilot_owner or u
+    dpc = GROUPS["dpc_scratch"]
+    dpc_main = [c for c in dpc if c != "stgcn_scratch_A"]
+    if a.plan == "priority":   # GPU-quota order (orchestrator): 2-shot first, then 1-shot / 'all' / scratch A, then SL-GCN
+        plan = [("rumooz-m5-grid", "kernel_m5_grid", [(dpc_main, "2")], True),
+                ("rumooz-m5-grid-1shot", "kernel_m5_grid_1shot", [(dpc_main, "1 all"), (["stgcn_scratch_A"], "1 2")], False),
+                ("rumooz-m5-grid-slgcn", "kernel_m5_grid_slgcn", [(GROUPS["slgcn"], "")], False)]
+    else:                      # two kernels with every planned run
+        plan = [("rumooz-m5-grid", "kernel_m5_grid", [(dpc, "")], True),
+                ("rumooz-m5-grid-slgcn", "kernel_m5_grid_slgcn", [(GROUPS["slgcn"], "")], False)]
+    for slug, fname, calls, ablation in plan:
+        cmds = "".join(f'!python -u {{SCRIPT}} --stage grid --workers {a.workers} {CONFIGS} --conditions {" ".join(c)}'
+                       + (f" --grid-shots {sh}" if sh else "") + "\n" for c, sh in calls)
+        desc = "; ".join(f"{', '.join(c)} (shots {sh or 'from the config'})" for c, sh in calls)
         nb = notebook([
-            cell(f"# Rumooz M5 grid ({', '.join(conds)})\n\nHFAD test pairs, shots 1 / 2 (+ 'all' for the C rungs), "
-                 "seeds 0-2, at the epoch budgets chosen by the rumooz-m5-pilot kernel (attached as kernel output; "
-                 "kaggle_pipeline.py finds m5_selection.json under /kaggle/input).", "markdown"),
+            cell(f"# Rumooz M5 grid: {desc}\n\nHFAD test pairs, seeds 0-2, at the epoch budgets chosen by the "
+                 "rumooz-m5-pilot kernel (attached as kernel output; kaggle_pipeline.py finds m5_selection.json under "
+                 "/kaggle/input). Every run saves its class scores and weights (__logits.npy, __model.pt)."
+                 + (" Then the include_dpc_Bgen ablation (PSL-only bottom-crop range)." if ablation else ""), "markdown"),
             cell(SETUP),
-            cell(FIND_CODE + f'!python -u {{SCRIPT}} --stage grid --workers {a.workers} {CONFIGS} '
-                 f'--conditions {" ".join(conds)}'
-                 + (f' --grid-shots {a.dpc_shots}' if a.dpc_shots and g == "dpc_scratch" else "") + '\n'),
+            cell(FIND_CODE + cmds),
             cell(SUMMARY),
-        ] +([cell(CROP_ABLATION.replace("WORKERS", "4" if a.workers == "auto" else str(a.workers)))]
-             if "include_dpc_B" in conds and not a.no_crop_ablation else []))
-        write(folder, meta(u, slug, [f"{u}/{pilot}"]), nb)
-
+        ] + ([cell(CROP_ABLATION.replace("WORKERS", "4" if a.workers == "auto" else str(a.workers)))]
+             if ablation and not a.no_crop_ablation else []))
+        m = meta(u, slug, [f"{pilot_owner}/{pilot}"])
+        m["dataset_sources"] = [f"{data_owner}/rumooz-code", f"{data_owner}/rumooz-psl-landmarks"]
+        write(OUT / fname, m, nb)
 
 if __name__ == "__main__":
     main()

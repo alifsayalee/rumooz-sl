@@ -289,75 +289,23 @@ def plot_curves(hist: list[dict], out: Path) -> None:
     plt.close(fig)
 
 
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data-root", help="folder with train_landmark_files/ (default: searched under the input root)")
-    ap.add_argument("--train-csv", help="default <data-root>/train.csv")
-    ap.add_argument("--input-root", help="Kaggle input root (default $RUMOOZ_KAGGLE_INPUT, else /kaggle/input)")
-    ap.add_argument("--models-root", help="folder with include_stgcn/ (default: local models/openhands, else "
-                                          "downloaded to <scratch>/models/openhands)")
-    ap.add_argument("--out", help="output folder")
-    ap.add_argument("--allow-missing", action="store_true", help="skip train.csv rows whose parquet is missing")
-    ap.add_argument("--max-missing", type=int, default=0,
-                    help="tolerate up to N missing parquet files (skipped, reported); more -> stop")
-    ap.add_argument("--limit", type=int, help="use only N sequences (smoke tests)")
-    ap.add_argument("--val-signers", type=int, default=3)
-    ap.add_argument("--split-seed", type=int, default=0)
-    ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--mirror", choices=["signer", "none", "all"], default="signer")
-    ap.add_argument("--epochs", type=int, default=120)
-    ap.add_argument("--patience", type=int, default=20, help="early stopping on val top-1 (epochs)")
-    ap.add_argument("--time-budget-h", type=float, default=8.0, help="stop starting epochs after this (training)")
-    ap.add_argument("--batch-size", type=int, default=64)
-    ap.add_argument("--lr", type=float, default=1e-3)
-    ap.add_argument("--weight-decay", type=float, default=0.0)
-    ap.add_argument("--label-smoothing", type=float, default=0.1)
-    ap.add_argument("--warmup-epochs", type=float, default=1.0)
-    ap.add_argument("--max-frames", type=int, default=256, help="longer clips are uniformly subsampled (rare)")
-    ap.add_argument("--batching", choices=["bucket", "random"], default="bucket",
-                    help="bucket = batches of similar length (fast); random = OpenHands-style random batches")
-    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
-    ap.add_argument("--no-amp", action="store_true")
-    a = ap.parse_args(argv)
+PREPARED_NAME = "asl_prepared.npz"
 
-    import torch
 
-    from rumooz_ml import kaggle_setup as ks
-    from rumooz_ml import openhands_compat as oh
-    from rumooz_ml import train as tr
-
-    out = Path(a.out) if a.out else (Path("/kaggle/working/asl_pretrain") if ON_KAGGLE else ROOT / "results/asl_pretrain")
-    out.mkdir(parents=True, exist_ok=True)
-    log_f = open(out / "asl_pretrain.log", "a", encoding="utf-8")
-
-    def log(msg: str) -> None:
-        line = f"[{dt.datetime.now().strftime('%H:%M:%S')}] {msg}"
-        print(line, flush=True)
-        log_f.write(line + "\n")
-        log_f.flush()
-
-    t_start = time.time()
-    device = tr.auto_device()
-    log(f"=== asl_pretrain commit={tr.git_commit()} device={device} args={vars(a)}")
-
-    # ---- inputs ----
-    input_root = ks.kaggle_input_root(a.input_root)
-    data_root = Path(a.data_root) if a.data_root else find_gislr_root(input_root)
-    train_csv = Path(a.train_csv) if a.train_csv else data_root / "train.csv"
-    if a.models_root:
-        models_root = Path(a.models_root)
-    elif (ROOT / "models/openhands" / STGCN_CONFIG_REL).exists():
-        models_root = ROOT / "models/openhands"
-    else:
-        models_root = ks.prepare_checkpoints(ks.scratch_root() / "models" / "openhands", names=["include_stgcn"], log=log)
-    cfg_path = models_root / STGCN_CONFIG_REL
-    log(f"data {data_root} csv {train_csv} config {cfg_path}")
-
+def load_parquets(a, data_root: Path, train_csv: Path, log):
+    """train.csv + parquets -> (xs list of (2, T, 27) float32, ys, pids, classes, report), mirror decision applied."""
     rows_all = asl.read_train_csv(train_csv)
     report: dict = {"train_csv": str(train_csv), "n_rows_csv": len(rows_all),
                     "n_signs_csv": len(asl.sign_classes(rows_all)),
                     "n_participants_csv": len({r["participant_id"] for r in rows_all})}
-    exists = [(data_root / r["path"]).is_file() for r in rows_all]
+    # one directory listing per participant folder instead of 94k stat calls (slow on a mounted dataset)
+    listed: dict[str, set] = {}
+    for d in sorted({str(Path(r["path"]).parent) for r in rows_all}):
+        try:
+            listed[d] = {e.name for e in os.scandir(data_root / d) if e.is_file()}
+        except FileNotFoundError:
+            listed[d] = set()
+    exists = [Path(r["path"]).name in listed[str(Path(r["path"]).parent)] for r in rows_all]
     missing = [r["path"] for r, e in zip(rows_all, exists) if not e]
     report["n_missing_files"] = len(missing)
     report["missing_examples"] = missing[:20]
@@ -394,6 +342,124 @@ def main(argv: list[str] | None = None) -> None:
                                          "min": int(lens.min()), "capped_at": a.max_frames}
     log(f"[data] {len(xs)} sequences ready; frames at 25 fps mean {lens.mean():.1f} median {np.median(lens):.0f} "
         f"p95 {np.percentile(lens, 95):.0f} max {lens.max()}")
+
+    report["mirror_mode"] = a.mirror
+    return xs, ys, pids, classes, report
+
+
+def save_prepared(path: Path, xs, ys, pids, classes, report) -> None:
+    """Prepared tensors in one npz (float16, concatenated over time) so a GPU session can skip the parquets."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lens = np.array([x.shape[1] for x in xs], dtype=np.int32)
+    X = np.concatenate([x.transpose(1, 0, 2) for x in xs]).astype(np.float16)  # (sum T, 2, 27)
+    np.savez(path, X=X, lens=lens, y=np.array(ys, dtype=np.int16), pid=np.array(pids),
+             classes=np.array(classes), report=json.dumps(report))
+
+
+def load_prepared(path: Path):
+    with np.load(path, allow_pickle=False) as z:
+        X, lens = z["X"].astype(np.float32), z["lens"]
+        ys, pids, classes = z["y"].astype(int).tolist(), [str(p) for p in z["pid"]], [str(c) for c in z["classes"]]
+        report = json.loads(str(z["report"]))
+    offs = np.concatenate([[0], np.cumsum(lens)])
+    xs = [np.ascontiguousarray(X[offs[i]:offs[i + 1]].transpose(1, 0, 2)) for i in range(len(lens))]
+    report["prepared_from"] = str(path)
+    return xs, ys, pids, classes, report
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data-root", help="folder with train_landmark_files/ (default: searched under the input root)")
+    ap.add_argument("--train-csv", help="default <data-root>/train.csv")
+    ap.add_argument("--input-root", help="Kaggle input root (default $RUMOOZ_KAGGLE_INPUT, else /kaggle/input)")
+    ap.add_argument("--models-root", help="folder with include_stgcn/ (default: local models/openhands, else "
+                                          "downloaded to <scratch>/models/openhands)")
+    ap.add_argument("--out", help="output folder")
+    ap.add_argument("--allow-missing", action="store_true", help="skip train.csv rows whose parquet is missing")
+    ap.add_argument("--max-missing", type=int, default=0,
+                    help="tolerate up to N missing parquet files (skipped, reported); more -> stop")
+    ap.add_argument("--limit", type=int, help="use only N sequences (smoke tests)")
+    ap.add_argument("--val-signers", type=int, default=3)
+    ap.add_argument("--split-seed", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--mirror", choices=["signer", "none", "all"], default="signer")
+    ap.add_argument("--epochs", type=int, default=120)
+    ap.add_argument("--patience", type=int, default=20, help="early stopping on val top-1 (epochs)")
+    ap.add_argument("--time-budget-h", type=float, default=8.0, help="stop starting epochs after this (training)")
+    ap.add_argument("--batch-size", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--weight-decay", type=float, default=0.0)
+    ap.add_argument("--label-smoothing", type=float, default=0.1)
+    ap.add_argument("--warmup-epochs", type=float, default=1.0)
+    ap.add_argument("--max-frames", type=int, default=256, help="longer clips are uniformly subsampled (rare)")
+    ap.add_argument("--batching", choices=["bucket", "random"], default="bucket",
+                    help="bucket = batches of similar length (fast); random = OpenHands-style random batches")
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
+    ap.add_argument("--no-amp", action="store_true")
+    ap.add_argument("--save-prepared", help=f"also write the prepared tensors to this file ({PREPARED_NAME})")
+    ap.add_argument("--prep-only", action="store_true", help="stop after preparing (CPU session: no GPU quota)")
+    ap.add_argument("--prepared", help=f"train from a {PREPARED_NAME} instead of the parquets ('auto' = search the "
+                                        "input root, e.g. an attached prep kernel output)")
+    a = ap.parse_args(argv)
+
+    import torch
+
+    from rumooz_ml import kaggle_setup as ks
+    from rumooz_ml import openhands_compat as oh
+    from rumooz_ml import train as tr
+
+    out = Path(a.out) if a.out else (Path("/kaggle/working/asl_pretrain") if ON_KAGGLE else ROOT / "results/asl_pretrain")
+    out.mkdir(parents=True, exist_ok=True)
+    log_f = open(out / "asl_pretrain.log", "a", encoding="utf-8")
+
+    def log(msg: str) -> None:
+        line = f"[{dt.datetime.now().strftime('%H:%M:%S')}] {msg}"
+        print(line, flush=True)
+        log_f.write(line + "\n")
+        log_f.flush()
+
+    t_start = time.time()
+    device = tr.auto_device()
+    log(f"=== asl_pretrain commit={tr.git_commit()} device={device} args={vars(a)}")
+
+    # ---- inputs ----
+    input_root = ks.kaggle_input_root(a.input_root)
+    prepared = None
+    if a.prepared:
+        prepared = Path(a.prepared) if a.prepared != "auto" else next(iter(ks.find_files(input_root, PREPARED_NAME)), None)
+        if prepared is None or not prepared.is_file():
+            raise SystemExit(f"--prepared {a.prepared}: no {PREPARED_NAME} found (under {input_root})")
+    data_root = train_csv = None
+    if prepared is None:
+        data_root = Path(a.data_root) if a.data_root else find_gislr_root(input_root)
+        train_csv = Path(a.train_csv) if a.train_csv else data_root / "train.csv"
+    if a.models_root:
+        models_root = Path(a.models_root)
+    elif (ROOT / "models/openhands" / STGCN_CONFIG_REL).exists():
+        models_root = ROOT / "models/openhands"
+    else:
+        models_root = ks.prepare_checkpoints(ks.scratch_root() / "models" / "openhands", names=["include_stgcn"], log=log)
+    cfg_path = models_root / STGCN_CONFIG_REL
+    log(f"data {prepared or data_root} csv {train_csv} config {cfg_path}")
+
+    if prepared is not None:
+        xs, ys, pids, classes, report = load_prepared(prepared)
+        log(f"[data] {len(xs)} prepared sequences from {prepared} (mirror mode {report.get('mirror_mode')})")
+    else:
+        xs, ys, pids, classes, report = load_parquets(a, data_root, train_csv, log)
+        if a.save_prepared:
+            save_prepared(Path(a.save_prepared), xs, ys, pids, classes, report)
+            log(f"[data] prepared data saved to {a.save_prepared}")
+    if a.prep_only:
+        (out / "prep_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+        log(f"[data] --prep-only: done in {(time.time() - t_start) / 60:.1f} min")
+        return
+    cid = {c: i for i, c in enumerate(classes)}
+    lens = np.array([x.shape[1] for x in xs])
+
+    # ---- split ----
+    if False:
+        pass
 
     # ---- split ----
     split_rows = [{"participant_id": p} for p in pids]
@@ -439,8 +505,9 @@ def main(argv: list[str] | None = None) -> None:
     ck_dir.mkdir(exist_ok=True)
     shutil.copy2(cfg_path, ck_dir / "config.yaml")
     meta_common = {"classes": classes, "num_class": len(classes), "source": "GISLR asl-signs (CC BY 4.0)",
-                   "architecture_config": STGCN_CONFIG_REL, "loader": LOADER, "mirror_mode": a.mirror,
-                   "mirrored_signers": [p for p, m in dec.items() if m], "split": report["split"],
+                   "architecture_config": STGCN_CONFIG_REL, "loader": LOADER, "mirror_mode": report.get("mirror_mode"),
+                   "mirrored_signers": [p for p, v in report.get("signers", {}).items() if v.get("mirrored")],
+                   "split": report["split"],
                    "gislr_frame": list(asl.GISLR_FRAME), "gislr_fps": asl.GISLR_FPS, "args": vars(a),
                    "git_commit": tr.git_commit(), "train_cfg": asdict(tcfg)}
     hist, best, best_ep, bad = [], -1.0, -1, 0
@@ -497,6 +564,10 @@ def main(argv: list[str] | None = None) -> None:
     (out / "history.json").write_text(json.dumps(hist, indent=1), encoding="utf-8")
     plot_curves(hist, out / "curves.png")
 
+    if not hist or best_ep < 1:
+        msg = f"no epoch finished (time budget {a.time_budget_h} h used up by data preparation?): no checkpoint"
+        (out / "summary.md").write_text("# M4 ASL pretraining FAILED\n\n" + msg + "\n", encoding="utf-8")
+        raise SystemExit(msg)
     # ---- check the checkpoint loads exactly like the INCLUDE ones (strict head swap to 100 classes) ----
     m100, info = oh.load_pretrained(cfg_path, ck_dir / "asl_stgcn.ckpt", num_class=100)
     m250, info250 = oh.load_pretrained(cfg_path, ck_dir / "asl_stgcn.ckpt")
@@ -508,7 +579,7 @@ def main(argv: list[str] | None = None) -> None:
              f"Generated {dt.datetime.now().isoformat(timespec='seconds')}, commit {tr.git_commit()}, device "
              f"{torch.cuda.get_device_name(0) if device.type == 'cuda' else device}", "",
              f"- data: {len(xs)} sequences ({report['n_rows_csv']} in train.csv, {report['n_missing_files']} files missing, "
-             f"{report['n_errors']} unreadable), {len(classes)} signs",
+             f"{report.get('n_errors')} unreadable), {len(classes)} signs",
              f"- split: signer-independent, val signers {val_signers}: {len(tr_i)} train / {len(va_i)} val sequences",
              f"- mirror mode `{a.mirror}`: mirrored signers {meta_common['mirrored_signers']}",
              f"- model: OpenHands ST-GCN, include_stgcn config, {n_params / 1e6:.2f} M params",
@@ -516,7 +587,8 @@ def main(argv: list[str] | None = None) -> None:
              f"cosine, label smoothing {a.label_smoothing}, amp {amp}",
              f"- **best val top-1 {100 * best:.2f}%** (top-5 {100 * hist[best_ep - 1]['val_top5']:.2f}%) at epoch {best_ep}; "
              f"reloaded checkpoint val top-1 {100 * re['top1']:.2f}%",
-             f"- time: data preparation {report['prep_seconds'] / 60:.1f} min, training {train_s / 3600:.2f} h, "
+             f"- time: data preparation {report.get('prep_seconds', 0) / 60:.1f} min (this session: "
+             f"{'loaded prepared file' if prepared else 'from parquets'}), training {train_s / 3600:.2f} h, "
              f"wall {wall / 3600:.2f} h", "",
              "Checkpoint: `asl_stgcn/asl_stgcn.ckpt` (+ `asl_stgcn/config.yaml`), loadable with "
              "`openhands_compat.load_pretrained(config, ckpt, num_class=100)` (strict head swap).", ""]
