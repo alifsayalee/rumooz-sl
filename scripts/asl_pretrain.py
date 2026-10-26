@@ -450,6 +450,11 @@ def main(argv: list[str] | None = None) -> int:
             tot += loss.item() * len(yb)
             hit += int((logits.argmax(1) == yb).sum())
             n += len(yb)
+            steps_done = n // max(1, a.batch_size)
+            if steps_done % (100 if ep == start_ep else 500) == 0:  # heartbeat: a stall shows up in the log
+                el = time.time() - t_ep
+                log(f"  [epoch {ep}] step {steps_done}/{spe} ({el:.0f} s, ~{el / max(steps_done, 1) * spe / 60:.1f} min/epoch) "
+                    f"loss {tot / max(n, 1):.3f}")
         v = evaluate(model, val_x, val_y, device, amp)
         last_ep_s = time.time() - t_ep
         h = {"epoch": ep, "train_loss": tot / max(n, 1), "train_top1": hit / max(n, 1), "val_loss": v["loss"],
