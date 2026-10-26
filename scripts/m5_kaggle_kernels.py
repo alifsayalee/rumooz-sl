@@ -62,7 +62,13 @@ if need:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *need])
 import torch
 print("pip installed", need or "nothing", "| torch", torch.__version__, "| cuda", torch.cuda.is_available(),
-      "| GPUs", torch.cuda.device_count(), "| CPUs", os.cpu_count())
+      "| GPUs", torch.cuda.device_count(), "| CPUs", os.cpu_count(), flush=True)
+# fail fast (minutes, not hours) when the account / session has no GPU or no internet
+if not torch.cuda.is_available():
+    raise RuntimeError("NO GPU in this session: Settings -> Accelerator -> GPU T4 x2 (the account may need phone verification)")
+import urllib.request
+urllib.request.urlopen("https://github.com", timeout=30)   # raises without internet (checkpoint download needs it)
+subprocess.call(["nvidia-smi", "-L"])
 '''
 
 SUMMARY = '''import os
@@ -134,6 +140,9 @@ def main() -> None:
                          "two = dpc+scratch | slgcn with every planned shot")
     ap.add_argument("--data-owner", help="owner of rumooz-code / rumooz-psl-landmarks (default --user)")
     ap.add_argument("--pilot-owner", help="owner of the rumooz-m5-pilot kernel (default --user)")
+    ap.add_argument("--selection-dataset", help="owner/slug of a dataset holding m5_selection.json, attached INSTEAD of "
+                    "the pilot kernel output (for another account, e.g. wania1/rumooz-m5-selection)")
+    ap.add_argument("--out", help="folder for the kernel folders (default kaggle_upload/; e.g. kaggle_upload/wania1)")
     ap.add_argument("--no-crop-ablation", action="store_true",
                     help="leave out the extra include_dpc_Bgen run (PSL-only crop range) after the dpc grid")
     a = ap.parse_args()
@@ -149,7 +158,8 @@ def main() -> None:
              f'--workers {a.workers} {CONFIGS}")\n'),
         cell(SUMMARY),
     ])
-    write(OUT / "kernel_m5_pilot", meta(u, pilot, []), nb)
+    out = Path(a.out) if a.out else OUT
+    write(out / "kernel_m5_pilot", meta(u, pilot, []), nb)
 
     data_owner, pilot_owner = a.data_owner or u, a.pilot_owner or u
     dpc = GROUPS["dpc_scratch"]
@@ -175,9 +185,9 @@ def main() -> None:
             cell(SUMMARY),
         ] + ([cell(CROP_ABLATION.replace("WORKERS", "4" if a.workers == "auto" else str(a.workers)))]
              if ablation and not a.no_crop_ablation else []))
-        m = meta(u, slug, [f"{pilot_owner}/{pilot}"])
-        m["dataset_sources"] = [f"{data_owner}/rumooz-code", f"{data_owner}/rumooz-psl-landmarks"]
-        write(OUT / fname, m, nb)
+        m = meta(u, slug, [] if a.selection_dataset else [f"{pilot_owner}/{pilot}"])
+        m["dataset_sources"] = [f"{data_owner}/rumooz-code", f"{data_owner}/rumooz-psl-landmarks"] +             ([a.selection_dataset] if a.selection_dataset else [])
+        write(out / fname, m, nb)
 
 if __name__ == "__main__":
     main()
