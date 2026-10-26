@@ -1,0 +1,18 @@
+{
+ "read_ms_per_file_single_process": {
+  "raw_bytes": 8.35,
+  "pyarrow_filter": 28.63,
+  "pyarrow_columns": 9.27,
+  "pyarrow_full_table": 6.55
+ },
+ "files_per_s": 49.13,
+ "projected_total_h_all_94477": 0.53,
+ "n_files": 950,
+ "workers": 4,
+ "projected_prep_h_all_94477": 0.53,
+ "cpu_epoch_s": 70.4,
+ "cpu_train_sequences": 801,
+ "cpu_s_per_1k_sequences": 87.9,
+ "projected_cpu_epoch_full_h": 1.98,
+ "train_probe_wall_s": 158.4
+}

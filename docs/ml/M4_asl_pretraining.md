@@ -122,6 +122,25 @@ nothing was visible because the notebook's `!python` cell showed no output while
   strict head swap: the only missing keys are `decoder.classifier.*`. The script checks this at the end, and so does
   a unit test.
 
+### Result (kernel `wania1/rumooz-m4-asl-pretrain`, T4, 26-27 Oct 2026)
+
+- **Probe** (CPU, 4 cores, 950 files): pyarrow reading only the needed columns takes 9.3 ms per file (28.6 ms with
+  the type filter used before). Preparation runs at 49 files/s, 0.53 h projected. CPU training: 88 s per 1k
+  sequences.
+- **Preparation** (`wania1/rumooz-m4-asl-prep`, CPU): 94,477 sequences, 0 missing, 0 unreadable, 40 min at
+  39 files/s. The mirror is complete.
+- **Handedness on all sequences.** Mirrored signers: 16069, 22343, 27610, 32319, 34503, 36257, 37055 (0.56),
+  55372 and 61333. Left-dominant shares are 0.82 to 1.00, except 37055.
+- **Training.**
+  - Validation signers 30680, 34503 and 49445: 81,626 train and 12,851 val sequences.
+  - 1.8 min per epoch, 2.6 h in total.
+  - Early stop after 88 of 120 planned epochs (20 epochs without improvement).
+- **Best val top-1 47.4%, top-5 69.5%, at epoch 68.** The checkpoint reloads with the strict head swap.
+- **Below the 60-70% target, with strong overfitting.** Training top-1 reaches 99.9% while val top-1 swings
+  between 32% and 47% from epoch to epoch. The probable causes are the small landmarks-only input (27 points: no
+  lips or face, which GISLR solutions rely on) and 18 training signers.
+- **Caveat.** The checkpoint was chosen on the same noisy validation set, so 47.4% is slightly optimistic.
+
 ## Fine-tuning (kernel `rumooz-m4-grid`)
 
 - **Configs.** `configs/experiments/m4_pilot.yaml` and `m4_grid.yaml` are the M3 settings with only two
