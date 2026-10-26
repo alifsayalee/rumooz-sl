@@ -1,0 +1,7 @@
+condition,spearman_class_no_hand_vs_times_wrongly_predicted,p_perm,n_wrong,mean_no_hand_pred_minus_true_pp,share_pred_class_more_missing_pct,p_sign,pct_wrong_preds_on_7_fallback_split_classes
+stgcn_scratch,0.6774,0.0002,569,14.328,82.9525,0.0,13.181
+include_stgcn,0.5413,0.0002,545,8.0181,66.7283,0.0,8.9908
+include_slgcn,0.4052,0.0002,527,6.2797,61.7308,0.0,9.2979
+raw_dpc,0.5089,0.0002,551,11.9457,75.592,0.0,15.245
+include_dpc,0.3223,0.0016,498,5.7353,55.0813,0.0271,19.2771
+all conditions,0.6613,0.0002,2690,9.3941,68.8881,0.0,13.1227

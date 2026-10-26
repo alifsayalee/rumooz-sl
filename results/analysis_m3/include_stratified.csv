@@ -1,0 +1,11 @@
+stratum,concept_in_INCLUDE,n_words,include_dpc_2s_top1_pct,scratch_2s_top1_pct,diff_pp
+all words,yes,46,13.7681,7.971,5.7971
+all words,no,54,20.9877,4.321,16.6667
+without the boy-signed words,yes,39,16.2393,9.4017,6.8376
+without the boy-signed words,no,53,21.3836,4.4025,16.9811
+clean,yes,21,20.6349,12.6984,7.9365
+clean,no,27,34.5679,6.1728,28.3951
+PSL signer woman,yes,23,20.2899,8.6957,11.5942
+PSL signer woman,no,28,15.4762,0.0,15.4762
+PSL signer man,yes,16,10.4167,10.4167,0.0
+PSL signer man,no,25,28.0,9.3333,18.6667

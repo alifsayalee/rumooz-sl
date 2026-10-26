@@ -1,0 +1,72 @@
+{
+ "stgcn_scratch": {
+  "n_words": 92,
+  "pilot_pct": 55.79710144927537,
+  "hfad_1shot_same_words_pct": 4.710144927536232,
+  "pilot_maj_and_hfad_maj": 4,
+  "pilot_maj_not_hfad": 46,
+  "hfad_maj_not_pilot": 0,
+  "neither": 42,
+  "pilot_by_signer_group_pct": {
+   "boy": 12.5,
+   "man": 71.7,
+   "woman": 52.3
+  }
+ },
+ "include_stgcn": {
+  "n_words": 92,
+  "pilot_pct": 79.71014492753623,
+  "hfad_1shot_same_words_pct": 9.782608695652174,
+  "pilot_maj_and_hfad_maj": 8,
+  "pilot_maj_not_hfad": 64,
+  "hfad_maj_not_pilot": 1,
+  "neither": 19,
+  "pilot_by_signer_group_pct": {
+   "boy": 66.7,
+   "man": 86.9,
+   "woman": 77.1
+  }
+ },
+ "include_slgcn": {
+  "n_words": 92,
+  "pilot_pct": 72.10144927536233,
+  "hfad_1shot_same_words_pct": 11.594202898550723,
+  "pilot_maj_and_hfad_maj": 9,
+  "pilot_maj_not_hfad": 59,
+  "hfad_maj_not_pilot": 1,
+  "neither": 23,
+  "pilot_by_signer_group_pct": {
+   "boy": 75.0,
+   "man": 82.8,
+   "woman": 64.7
+  }
+ },
+ "raw_dpc": {
+  "n_words": 92,
+  "pilot_pct": 78.6231884057971,
+  "hfad_1shot_same_words_pct": 7.608695652173912,
+  "pilot_maj_and_hfad_maj": 4,
+  "pilot_maj_not_hfad": 68,
+  "hfad_maj_not_pilot": 2,
+  "neither": 18,
+  "pilot_by_signer_group_pct": {
+   "boy": 54.2,
+   "man": 78.8,
+   "woman": 82.4
+  }
+ },
+ "include_dpc": {
+  "n_words": 92,
+  "pilot_pct": 90.21739130434783,
+  "hfad_1shot_same_words_pct": 17.028985507246375,
+  "pilot_maj_and_hfad_maj": 14,
+  "pilot_maj_not_hfad": 71,
+  "hfad_maj_not_pilot": 0,
+  "neither": 7,
+  "pilot_by_signer_group_pct": {
+   "boy": 87.5,
+   "man": 93.9,
+   "woman": 88.2
+  }
+ }
+}

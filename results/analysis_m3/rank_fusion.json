@@ -1,0 +1,44 @@
+{
+ "include_dpc 2-shot, 3 seeds": {
+  "all": {
+   "top1_pct": 22.0,
+   "top5_pct": 42.0
+  },
+  "full": {
+   "top1_pct": 23.655913978494624,
+   "top5_pct": 45.16129032258064
+  },
+  "clean": {
+   "top1_pct": 35.41666666666667,
+   "top5_pct": 64.58333333333334
+  }
+ },
+ "include_dpc 1+2-shot, 6 runs": {
+  "all": {
+   "top1_pct": 22.0,
+   "top5_pct": 42.0
+  },
+  "full": {
+   "top1_pct": 23.655913978494624,
+   "top5_pct": 45.16129032258064
+  },
+  "clean": {
+   "top1_pct": 33.33333333333333,
+   "top5_pct": 64.58333333333334
+  }
+ },
+ "4 pretrained x 2-shot x 3 seeds (12 runs)": {
+  "all": {
+   "top1_pct": 17.0,
+   "top5_pct": 41.0
+  },
+  "full": {
+   "top1_pct": 18.27956989247312,
+   "top5_pct": 44.086021505376344
+  },
+  "clean": {
+   "top1_pct": 29.166666666666668,
+   "top5_pct": 56.25
+  }
+ }
+}

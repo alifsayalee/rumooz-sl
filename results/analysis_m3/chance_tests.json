@@ -1,0 +1,222 @@
+[
+ {
+  "condition": "stgcn_scratch",
+  "shots": "1",
+  "metric": "top1",
+  "hits_per_seed": [
+   4,
+   4,
+   5
+  ],
+  "p_vs_chance_worst_seed": 0.018374036444649643
+ },
+ {
+  "condition": "stgcn_scratch",
+  "shots": "1",
+  "metric": "top5",
+  "hits_per_seed": [
+   18,
+   18,
+   13
+  ],
+  "p_vs_chance_worst_seed": 0.0014643480080344517
+ },
+ {
+  "condition": "stgcn_scratch",
+  "shots": "2",
+  "metric": "top1",
+  "hits_per_seed": [
+   6,
+   6,
+   6
+  ],
+  "p_vs_chance_worst_seed": 0.0005345344639930329
+ },
+ {
+  "condition": "stgcn_scratch",
+  "shots": "2",
+  "metric": "top5",
+  "hits_per_seed": [
+   20,
+   15,
+   18
+  ],
+  "p_vs_chance_worst_seed": 0.00013585423899229062
+ },
+ {
+  "condition": "include_stgcn",
+  "shots": "1",
+  "metric": "top1",
+  "hits_per_seed": [
+   6,
+   10,
+   11
+  ],
+  "p_vs_chance_worst_seed": 0.0005345344639930329
+ },
+ {
+  "condition": "include_stgcn",
+  "shots": "1",
+  "metric": "top5",
+  "hits_per_seed": [
+   26,
+   19,
+   19
+  ],
+  "p_vs_chance_worst_seed": 5.012689424280655e-07
+ },
+ {
+  "condition": "include_stgcn",
+  "shots": "2",
+  "metric": "top1",
+  "hits_per_seed": [
+   10,
+   9,
+   9
+  ],
+  "p_vs_chance_worst_seed": 8.385109673047417e-07
+ },
+ {
+  "condition": "include_stgcn",
+  "shots": "2",
+  "metric": "top5",
+  "hits_per_seed": [
+   28,
+   21,
+   21
+  ],
+  "p_vs_chance_worst_seed": 2.081060771106701e-08
+ },
+ {
+  "condition": "include_slgcn",
+  "shots": "1",
+  "metric": "top1",
+  "hits_per_seed": [
+   15,
+   13,
+   5
+  ],
+  "p_vs_chance_worst_seed": 0.003432321587754513
+ },
+ {
+  "condition": "include_slgcn",
+  "shots": "1",
+  "metric": "top5",
+  "hits_per_seed": [
+   30,
+   27,
+   19
+  ],
+  "p_vs_chance_worst_seed": 5.012689424280655e-07
+ },
+ {
+  "condition": "include_slgcn",
+  "shots": "2",
+  "metric": "top1",
+  "hits_per_seed": [
+   14,
+   14,
+   12
+  ],
+  "p_vs_chance_worst_seed": 4.654062390512712e-10
+ },
+ {
+  "condition": "include_slgcn",
+  "shots": "2",
+  "metric": "top5",
+  "hits_per_seed": [
+   32,
+   34,
+   28
+  ],
+  "p_vs_chance_worst_seed": 5.3271545045797815e-14
+ },
+ {
+  "condition": "raw_dpc",
+  "shots": "1",
+  "metric": "top1",
+  "hits_per_seed": [
+   6,
+   7,
+   8
+  ],
+  "p_vs_chance_worst_seed": 0.0005345344639930329
+ },
+ {
+  "condition": "raw_dpc",
+  "shots": "1",
+  "metric": "top5",
+  "hits_per_seed": [
+   25,
+   25,
+   21
+  ],
+  "p_vs_chance_worst_seed": 2.081060771106701e-08
+ },
+ {
+  "condition": "raw_dpc",
+  "shots": "2",
+  "metric": "top1",
+  "hits_per_seed": [
+   7,
+   14,
+   7
+  ],
+  "p_vs_chance_worst_seed": 7.108366137124738e-05
+ },
+ {
+  "condition": "raw_dpc",
+  "shots": "2",
+  "metric": "top5",
+  "hits_per_seed": [
+   25,
+   25,
+   23
+  ],
+  "p_vs_chance_worst_seed": 6.855551438923807e-10
+ },
+ {
+  "condition": "include_dpc",
+  "shots": "1",
+  "metric": "top1",
+  "hits_per_seed": [
+   14,
+   16,
+   19
+  ],
+  "p_vs_chance_worst_seed": 1.975654001458175e-12
+ },
+ {
+  "condition": "include_dpc",
+  "shots": "1",
+  "metric": "top5",
+  "hits_per_seed": [
+   35,
+   37,
+   38
+  ],
+  "p_vs_chance_worst_seed": 1.254852207363214e-20
+ },
+ {
+  "condition": "include_dpc",
+  "shots": "2",
+  "metric": "top1",
+  "hits_per_seed": [
+   18,
+   18,
+   17
+  ],
+  "p_vs_chance_worst_seed": 3.02830960877995e-16
+ },
+ {
+  "condition": "include_dpc",
+  "shots": "2",
+  "metric": "top5",
+  "hits_per_seed": [
+   39,
+   37,
+   42
+  ],
+  "p_vs_chance_worst_seed": 1.07646002837498e-22
+ }
+]

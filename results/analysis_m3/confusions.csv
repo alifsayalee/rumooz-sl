@@ -1,0 +1,48 @@
+table,condition,shots,distinct_pred_classes_of_100,max_clips_one_class_per_seed,norm_entropy,top3_predicted,share_pred_man_signed_classes_pct,share_pred_woman_signed_pct,share_pred_boy_signed_pct,true,true_id,predicted,pred_id,runs_of_30,same_signer_cluster,times_of_300,of_which_correct,signer_group
+summary,stgcn_scratch,1,40,27,0.6623,people 54/300; girl 41/300; you 18/300,45.3333,50.3333,4.3333,,,,,,,,,
+summary,stgcn_scratch,2,37,30,0.6442,people 71/300; pencil 30/300; book 24/300,46.6667,49.6667,3.6667,,,,,,,,,
+summary,include_stgcn,1,70,13,0.8507,people 30/300; easy 13/300; you 10/300,42.0,53.3333,4.6667,,,,,,,,,
+summary,include_stgcn,2,66,16,0.8299,people 30/300; you 14/300; month 13/300,42.3333,53.0,4.6667,,,,,,,,,
+summary,include_slgcn,1,72,11,0.8568,people 21/300; minute 16/300; brother 16/300,36.3333,57.6667,6.0,,,,,,,,,
+summary,include_slgcn,2,65,13,0.8283,month 23/300; people 22/300; minute 17/300,34.6667,61.0,4.3333,,,,,,,,,
+summary,raw_dpc,1,47,24,0.7283,fail 36/300; people 27/300; Start 19/300,51.0,45.6667,3.3333,,,,,,,,,
+summary,raw_dpc,2,52,29,0.7523,month 33/300; people 24/300; black 23/300,46.3333,51.6667,2.0,,,,,,,,,
+summary,include_dpc,1,80,9,0.8826,how? 17/300; science 17/300; all 13/300,42.6667,54.6667,2.6667,,,,,,,,,
+summary,include_dpc,2,66,9,0.8566,how? 18/300; all 15/300; science 14/300,40.3333,56.0,3.6667,,,,,,,,,
+top_pairs_all_runs,,,,,,,,,,Urdu,3862,month,1175,19,0,,,
+top_pairs_all_runs,,,,,,,,,,minute,1173,all,4092,15,0,,,
+top_pairs_all_runs,,,,,,,,,,TRUE,5937,sister,1728,15,1,,,
+top_pairs_all_runs,,,,,,,,,,fail,1289,today,1193,15,0,,,
+top_pairs_all_runs,,,,,,,,,,10,3702,eight,7378,15,0,,,
+top_pairs_all_runs,,,,,,,,,,daughter,1622,people,1715,14,0,,,
+top_pairs_all_runs,,,,,,,,,,wrong,5990,people,1715,14,0,,,
+top_pairs_all_runs,,,,,,,,,,House,8060,classroom,1278,14,0,,,
+top_pairs_all_runs,,,,,,,,,,busy,5478,all,4092,13,1,,,
+top_pairs_all_runs,,,,,,,,,,who?,4391,people,1715,13,0,,,
+top_pairs_all_runs,,,,,,,,,,grey,1442,black,1435,13,0,,,
+top_pairs_all_runs,,,,,,,,,,student,4072,school,1313,13,0,,,
+top_pairs_all_runs,,,,,,,,,,Four,8032,five,7426,13,0,,,
+top_pairs_all_runs,,,,,,,,,,cow,2857,Friday,1162,12,0,,,
+top_pairs_all_runs,,,,,,,,,,calculator,2943,brother,1608,12,1,,,
+top_pairs_all_runs,,,,,,,,,,sister,1728,people,1715,12,0,,,
+top_pairs_all_runs,,,,,,,,,,morning,1176,student,4072,12,0,,,
+top_pairs_all_runs,,,,,,,,,,you,4124,school,1313,12,0,,,
+top_pairs_all_runs,,,,,,,,,,sharpener,1317,how?,4324,12,0,,,
+top_pairs_all_runs,,,,,,,,,,new,5751,all,4092,11,1,,,
+top_pairs_all_runs,,,,,,,,,,doctor,3957,easy,5558,11,0,,,
+top_pairs_all_runs,,,,,,,,,,timetable,7764,sister,1728,11,0,,,
+top_pairs_all_runs,,,,,,,,,,pencil,1307,girl,1650,10,0,,,
+top_pairs_all_runs,,,,,,,,,,red,1448,you,4124,10,0,,,
+top_pairs_all_runs,,,,,,,,,,white,1450,you,4124,10,0,,,
+include_dpc_2shot_most_predicted,,,,,,,,,,,,how?,4324,,,18,0,woman
+include_dpc_2shot_most_predicted,,,,,,,,,,,,all,4092,,,15,0,woman
+include_dpc_2shot_most_predicted,,,,,,,,,,,,science,3622,,,14,0,man
+include_dpc_2shot_most_predicted,,,,,,,,,,,,elephant,2863,,,10,3,man
+include_dpc_2shot_most_predicted,,,,,,,,,,,,pen,1306,,,10,0,woman
+include_dpc_2shot_most_predicted,,,,,,,,,,,,student,4072,,,9,0,woman
+include_dpc_2shot_most_predicted,,,,,,,,,,,,month,1175,,,9,0,woman
+include_dpc_2shot_most_predicted,,,,,,,,,,,,Start,8046,,,8,0,man
+include_dpc_2shot_most_predicted,,,,,,,,,,,,doctor,3957,,,8,0,man
+include_dpc_2shot_most_predicted,,,,,,,,,,,,people,1715,,,8,1,man
+include_dpc_2shot_most_predicted,,,,,,,,,,,,school,1313,,,7,2,man
+include_dpc_2shot_most_predicted,,,,,,,,,,,,seven,7708,,,7,3,man
