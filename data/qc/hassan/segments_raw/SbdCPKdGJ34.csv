@@ -1,0 +1,18 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+SbdCPKdGJ34,0,Pakistan Sign Language Social Media Signs,0.0,1.0,0.862,1,Pakistan Sign Language Social Media Signs:0.85 | Pakistan Sign Language Social Media Signs:0.85 | Pakistan Sign Language Social Media Signs:0.86,5,1.0,5995
+SbdCPKdGJ34,1,Facebook,16.4,24.2,1.0,1,Facebook:1.00 | Facebook:1.00 | Facebook:1.00,39,0.992,2610
+SbdCPKdGJ34,2,Instagram,24.2,34.4,1.0,1,Instagram:1.00 | Instagram:0.90 | Instagram:0.90,51,0.998,2772
+SbdCPKdGJ34,3,YouTube,34.4,44.0,1.0,1,YouTube:0.96 | YouTube:0.72 | YouTube:1.00,48,0.993,2295
+SbdCPKdGJ34,4,Twitter,44.0,51.6,1.0,1,Twitter:1.00 | Twitter:1.00 | Twitter:1.00,38,0.995,1759
+SbdCPKdGJ34,5,Linkedin,51.6,59.2,1.0,1,Linkedin:1.00 | Linkedin:1.00 | Linkedin:1.00,38,0.997,2325
+SbdCPKdGJ34,6,Snapchat,59.2,67.0,1.0,1,Snapchat:1.00 | Snapchat:1.00 | Snapchat:1.00,39,0.995,2639
+SbdCPKdGJ34,7,WhatsApp,67.0,75.6,0.993,1,WhatsApp:0.99 | WhatsApp:0.98 | WhatsApp:0.98,43,0.994,2994
+SbdCPKdGJ34,8,Messenger,75.6,84.8,1.0,1,Messenger:1.00 | Messenger:1.00 | Messenger:1.00,46,0.996,3137
+SbdCPKdGJ34,9,TikTok,84.8,91.2,0.795,1,TikTok:0.80 | TikTok:0.80 | TikTok:0.80,32,0.99,1777
+SbdCPKdGJ34,10,Email,91.2,101.0,1.0,1,Email:1.00 | Email:1.00 | Email:1.00,49,0.998,1599
+SbdCPKdGJ34,11,Google,101.0,109.6,1.0,1,Google:1.00 | Google:1.00 | Google:1.00,43,0.994,2043
+SbdCPKdGJ34,12,Link,109.6,117.8,1.0,1,Link:1.00 | Link:1.00 | Link:1.00,41,0.996,1052
+SbdCPKdGJ34,13,Send,117.8,124.0,1.0,1,Send:1.00 | Send:1.00 | Send:1.00,31,0.995,1446
+SbdCPKdGJ34,14,iOS,124.0,132.8,0.971,1,iOS:0.95 | iOS:0.97 | iOS:0.97,44,0.997,1022
+SbdCPKdGJ34,15,Android,132.8,140.8,1.0,1,Android:0.68 | Android:0.68 | Android:1.00,40,0.995,2128
+SbdCPKdGJ34,16,"""iad F0 in",154.8,155.733,0.361,1,"""iad F0 in:0.36 | ""iad F0 in:0.36 | ""iad F0 in:0.36",5,1.0,2002

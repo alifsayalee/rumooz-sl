@@ -1,0 +1,42 @@
+word_id,slug,hassan_caption,match_quality,verdict,confidence,one_handed_psl,one_handed_hassan,reason,issues
+1696,mother,Mother,strong,same,medium,y,y,both: hand at nose/mouth then flat hand saluting at the forehead,
+1608,brother,Brother,strong,same,medium,y,y,both: hand at chin/mustache then flat hand held horizontally at chest,
+1728,sister,Sister,strong,unsure,low,y,y,both end with a flat hand horizontal at chest; Hassan first touches his nose (female marker) which no sampled psl.org.pk frame shows,psl frames look like its brother clip
+1745,wife,Wife,strong,same,medium,n,n,both: finger at nose then the two hands meet / clasp at chest,
+1670,husband,Husband,strong,same,medium,n,n,both: two hands joined at chest; Hassan first touches his mustache (as HFAD); psl marker not in sampled frames,marker not visible in psl frames
+1622,daughter,Daughter,strong,same,medium,n,n,both: index at nose then flat hand held above a palm-up hand at chest,
+1732,son,Son,strong,same,medium,n,n,both: flat hand held above a palm-up hand at chest; Hassan adds a chin marker,marker not visible in psl frames
+1435,black,Black,strong,same,medium,y,y,both: index finger at the temple / side of the head,
+1436,blue,Blue,strong,unsure,low,y,y,Hassan: fingers at chin / mouth; psl child: hand near chin-shoulder in low-res frames; HFAD differs (raised twisting index),psl child low-res
+1437,brown,Brown,strong,unsure,low,y,n,both have a hand at the mouth / chin; Hassan also raises the other hand; handshapes not resolvable,psl child low-res
+1442,grey,Gray,strong,unsure,low,y,y,Hassan: fingers at the eye / temple; psl child: hand at the eye in one frame only; leaning same,psl child low-res
+1446,pink,Pink,strong,same,medium,y,y,both: finger at the lips,
+1448,red,Red,strong,same,medium,y,y,both: finger / hand at the lips-chin,
+1450,white,White,strong,unsure,low,y,y,Hassan (and HFAD): finger at the teeth; psl child: hand at chin then collar; location ambiguous,psl child low-res
+1451,yellow,Yellow,strong,unsure,low,y,y,Hassan (and HFAD): index on the nose; psl child: hand at cheek / ear; nose vs cheek,psl child low-res
+6006,one,1,strong,same,high,y,y,both: index finger raised in front of the chest,
+8032,four,4,strong,same,high,y,y,both: four fingers raised palm-out,
+7426,five,5,strong,same,high,y,y,both: open five hand raised palm-out,
+8033,six,6,strong,unsure,low,y,y,psl: hand at shoulder with thumb + finger; Hassan: bunched fingers / thumb in front of the chest; handshape and height differ in still frames,
+7708,seven,7,strong,same,medium,y,y,both: index pointing down from a horizontal forearm at chest,
+7378,eight,8,strong,unsure,low,y,y,both: pinched / hooked fingers; Hassan holds it out at shoulder height and psl at the chest; leaning same,
+7598,nine,9,strong,unsure,low,y,y,psl: hand pointing down at the hip; Hassan: thumb pointing down from a raised horizontal forearm then lowered; handshape unclear,
+3702,10,10,strong,unsure,low,y,n,psl: index at chin then curl (one hand); Hassan: index then an O shape near the eye with the other hand also raised; may be two-handed,
+162,airplane,Airplane,strong,unsure,low,y,y,Hassan (and HFAD): flat hand / forearm sweeping horizontally at shoulder level; psl: bent hand at the shoulder; no clear sweep in sampled frames,
+1289,fail,Fail,strong,same,medium,y,y,both: thumb pointing down moved downward at chest,
+1606,boy,Boy,strong,unsure,low,y,y,Hassan: pinch at the mustache then bent hand raised beside the head; psl: hand raised beside the head (marker not seen),
+1650,girl,Girl,strong,unsure,low,y,y,both: hand at the nose and a hand raised beside the head; order / handshape unclear; leaning same,psl first / last frames dark (fade)
+1157,day,Day,strong,unsure,low,y,y,Hassan: spread hand raised high then passed over the face; psl: hand at the face then arm sweep across the body,Hassan active part short (1.4 s)
+8041,week,1 Week,weak,unsure,low,y,y,"Hassan shows ""1 week"" (index at chin then sliding); psl: index pointing forward at chest then at the shoulder",numeral incorporation possible
+1175,month,1 Month,weak,unsure,low,y,y,"both: index at cheek / chin moving; Hassan's is ""1 month""; leaning same",numeral incorporation possible
+1199,year,1 Year,weak,different,medium,y,n,"Hassan ""1 year"": two index fingers crossing at chest (as HFAD); psl: one index raised near the face",numeral incorporation possible
+1162,friday,Friday,strong,same,medium,n,n,both: two hands raised beside the head then brought together horizontally at chest,
+1173,minute,Min,strong,same,medium,n,n,both: forearm across the chest (watch) and the other hand at the wrist,
+4909,come,Come,strong,unsure,low,y,y,both: curled hand near the chin / cheek; movement not resolvable in still frames; HFAD differs,
+5059,go,Go,strong,unsure,low,y,y,psl: flat hand sweeping forward at chest; Hassan: fist / thumb moved forward then pinched fingers near the face,
+5058,give,Give,strong,unsure,low,y,n,psl (and HFAD): one palm-up hand moved forward; Hassan: two palm-up hands moved forward,
+5322,work,Work,strong,unsure,low,y,y,psl: open spread palm at the shoulder; Hassan (and HFAD): curled fingers at the shoulder; handshape differs or unclear,
+5312,wait,Wait,strong,different,medium,y,y,"Hassan (and HFAD): index finger raised at the chin; psl ""wait (orange light)"": open spread hand palm-out",psl sense is the traffic light
+8037,good,Good,strong,same,high,y,y,both: thumbs up,
+4380,welcome,Welcome,weak,same,medium,n,n,both: palm-up hands sweeping toward the body at the waist (reception sense),"caption sense was unclear, the sign matches"
+8060,house,Home,weak,unsure,low,n,n,"both: two flat hands beside the face; leaning same, but the caption is Home and HFAD shows a roof sign",HFAD clip is a different signer

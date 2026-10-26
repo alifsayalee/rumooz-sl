@@ -305,13 +305,25 @@ def active_runs(d: np.ndarray, fps: float, threshold: float = 0.5, min_len_s: fl
     return [r for r in runs if r[1] - r[0] + 1 >= max(1, int(round(min_len_s * fps)))]
 
 
-def active_range(lm: np.ndarray, fps: float, rest_ref: np.ndarray | None = None, threshold: float = 0.5,
+def adaptive_threshold(d: np.ndarray, frac: float = 0.3, floor: float = 0.35) -> float:
+    """Activity threshold of one clip: `frac` of the way from its quiet level (5th percentile) to its signing
+    level (95th percentile), at least `floor` shoulder widths. A fixed 0.5 merged the two repetitions of signs
+    whose hands stay half-raised between them ("1 Month", "1 Year") and missed small signs near the rest pose
+    ("Good")."""
+    d = np.asarray(d, float)
+    if not len(d):
+        return floor
+    lo, hi = np.percentile(d, 5), np.percentile(d, 95)
+    return float(max(floor, lo + frac * (hi - lo)))
+
+
+def active_range(lm: np.ndarray, fps: float, rest_ref: np.ndarray | None = None, threshold: float | None = None,
                  min_len_s: float = 0.25, merge_gap_s: float = 0.5, pad_s: float = 0.15, smooth: int = 5,
                  pick: str = "span") -> tuple[int, int, str, int]:
     """(start, end, method, n_runs): inclusive frame range of the signing inside one caption segment.
 
     Activity = distance of the wrists from the rest pose (rest_distance; hand-gated), smoothed over
-    `smooth` frames; active runs from active_runs. pick="span": first to last run (the whole signing,
+    `smooth` frames; active runs from active_runs with `threshold` (None = adaptive_threshold of the clip). pick="span": first to last run (the whole signing,
     repetitions included); "first": the first run only; "longest": the longest run. Padded by pad_s.
     method "rest" normally; "whole" when nothing is active or there is no pose (whole segment)."""
     t = len(lm)
@@ -323,7 +335,8 @@ def active_range(lm: np.ndarray, fps: float, rest_ref: np.ndarray | None = None,
     if smooth > 1 and t >= smooth:
         k = np.ones(smooth) / smooth
         d = np.convolve(np.pad(d, (smooth // 2, smooth - 1 - smooth // 2), mode="edge"), k, mode="valid")
-    runs = active_runs(d, fps, threshold, min_len_s, merge_gap_s)
+    thr = adaptive_threshold(d) if threshold is None else threshold
+    runs = active_runs(d, fps, thr, min_len_s, merge_gap_s)
     if not runs:
         return 0, t - 1, "whole", 0
     if pick == "first":

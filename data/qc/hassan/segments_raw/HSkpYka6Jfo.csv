@@ -1,0 +1,23 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+HSkpYka6Jfo,0,Pakistan Sign Language Office Related Signs,0.0,0.8,0.884,1,Pakistan Sign Language Office Related Signs:0.88 | Pakistan Sign Language Office Related Signs:0.88 | Pakistan Sign Language Office Related Signs:0.88,4,1.0,4235
+HSkpYka6Jfo,1,Work,27.0,40.8,1.0,1,Work:1.00 | Work:1.00 | Work:1.00,69,0.99,1152
+HSkpYka6Jfo,2,Office,40.8,54.8,0.755,1,Office:0.76 | Office:0.71 | Office:0.61,70,0.983,1324
+HSkpYka6Jfo,3,Manager,54.8,67.6,0.982,1,Manager:0.98 | Manager:0.98 | Manager:0.96,64,0.981,1979
+HSkpYka6Jfo,4,CEO,67.6,81.0,0.999,1,CEO:1.00 | CEO:1.00 | CEO:1.00,67,0.993,948
+HSkpYka6Jfo,5,CXOs,81.0,93.0,0.951,1,CXOs:0.95 | CXOs:0.95 | CXOs:0.84,60,0.987,1179
+HSkpYka6Jfo,6,Head,93.0,105.8,1.0,1,Head:1.00 | Head:1.00 | Head:1.00,64,0.997,1175
+HSkpYka6Jfo,7,Team,105.8,118.4,1.0,1,Team:1.00 | Team:1.00 | Team:1.00,63,0.994,1037
+HSkpYka6Jfo,8,Meeting,118.4,129.8,1.0,1,Meeting:1.00 | Meeting:0.52 | Meeting:1.00,57,0.988,1917
+HSkpYka6Jfo,9,E-mail,129.8,140.4,0.974,1,E-mail:0.81 | E-mail:0.86 | E-mail:0.97,53,0.998,1280
+HSkpYka6Jfo,10,Printer,140.4,152.6,1.0,1,Printer:1.00 | Printer:1.00 | Printer:0.77,61,0.992,1352
+HSkpYka6Jfo,11,Page,152.6,163.8,1.0,1,Page:1.00 | Page:1.00 | Page:1.00,56,0.994,1144
+HSkpYka6Jfo,12,Laptop,163.8,175.4,0.719,1,Laptop:0.68 | Laptop:0.69 | Laptop:0.72,58,0.989,1473
+HSkpYka6Jfo,13,Cabin,175.4,187.2,0.998,1,Cabin:1.00 | Cabin:1.00 | Cabin:0.97,59,0.998,1257
+HSkpYka6Jfo,14,Meeting Room,187.2,199.0,1.0,1,Meeting Room:1.00 | Meeting Room:0.98 | Meeting Room:0.99,59,0.99,3142
+HSkpYka6Jfo,15,LCD Screen,199.0,210.6,1.0,1,LCD Screen:1.00 | LCD Screen:1.00 | LCD Screen:1.00,58,0.992,2247
+HSkpYka6Jfo,16,Play Area,210.6,220.2,1.0,1,Play Area:0.90 | Play Area:0.81 | Play Area:1.00,48,0.995,1924
+HSkpYka6Jfo,17,Smoking Area,220.2,230.2,1.0,1,Smoking Area:0.85 | Smoking Area:0.96 | Smoking Area:1.00,50,0.996,2896
+HSkpYka6Jfo,18,Cafe,230.2,241.0,1.0,1,Cafe:1.00 | Cafe:0.82 | Cafe:1.00,54,0.986,966
+HSkpYka6Jfo,19,USB,241.0,252.6,1.0,1,USB:1.00 | USB:1.00 | USB:1.00,58,0.993,1039
+HSkpYka6Jfo,20,Escalator,252.6,263.6,1.0,1,Escalator:1.00 | Escalator:1.00 | Escalator:1.00,55,0.99,1917
+HSkpYka6Jfo,21,"""md F0 in 'd",272.6,277.48,0.169,1,"""md F0 in 'd:0.17 | ""md F0 in 'd:0.17 | ""md F0 in 'd:0.17",25,0.976,1973

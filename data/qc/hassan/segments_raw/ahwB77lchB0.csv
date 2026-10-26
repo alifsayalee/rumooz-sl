@@ -1,0 +1,23 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+ahwB77lchB0,0,Pakistan Sign Language 20 Basic Words in Sign Language Part 2,0.0,0.8,0.914,1,Pakistan Sign Language 20 Basic Words in Sign Language Part 2:0.91 | Pakistan Sign Language 20 Basic Words in Sign Language Part 2:0.91 | Pakistan Sign Language 20 Basic Words in Sign Language Part 2:0.91,4,1.0,4773
+ahwB77lchB0,1,Again,24.0,34.8,0.674,1,Again:0.67 | Again:0.67 | Again:0.66,54,0.993,1259
+ahwB77lchB0,2,Also,34.8,45.8,1.0,1,Also:1.00 | Also:1.00 | Also:1.00,55,0.988,940
+ahwB77lchB0,3,Ask,45.8,55.8,1.0,1,Ask:1.00 | Ask:1.00 | Ask:1.00,50,0.992,796
+ahwB77lchB0,4,Boy,55.8,66.4,1.0,1,Boy:1.00 | Boy:1.00 | Boy:1.00,53,0.995,885
+ahwB77lchB0,5,But,66.4,76.4,1.0,1,But:0.71 | But:0.71 | But:1.00,50,0.997,795
+ahwB77lchB0,6,Come,76.4,86.2,1.0,1,Come:1.00 | Come:1.00 | Come:1.00,49,0.995,1138
+ahwB77lchB0,7,Deaf,86.2,95.8,1.0,1,Deaf:1.00 | Deaf:1.00 | Deaf:1.00,48,0.991,1018
+ahwB77lchB0,8,Different,95.8,106.4,1.0,1,Different:1.00 | Different:1.00 | Different:0.71,53,0.998,1895
+ahwB77lchB0,9,Drink,106.4,116.2,1.0,1,Drink:1.00 | Drink:1.00 | Drink:1.00,49,0.999,1141
+ahwB77lchB0,10,Email ID,116.2,126.0,0.979,1,Email ID:0.98 | Email ID:0.98 | Email ID:0.65,49,0.983,1717
+ahwB77lchB0,11,Excuse Me,126.0,135.4,0.999,1,Excuse Me:1.00 | Excuse Me:1.00 | Excuse Me:1.00,47,0.992,2192
+ahwB77lchB0,12,Family,135.4,147.0,0.995,1,Family:0.97 | Family:0.80 | Family:0.99,58,0.989,1397
+ahwB77lchB0,13,Food,147.0,159.0,1.0,1,Food:1.00 | Food:1.00 | Food:0.90,60,0.99,1012
+ahwB77lchB0,14,For,159.0,169.6,1.0,1,For:1.00 | For:1.00 | For:1.00,53,0.994,621
+ahwB77lchB0,15,Girl,169.6,180.6,0.999,1,Girl:1.00 | Girl:1.00 | Girl:1.00,55,0.956,748
+ahwB77lchB0,16,Give,180.6,190.2,0.829,1,Give:0.49 | Give:0.83 | Give:0.80,48,0.982,903
+ahwB77lchB0,17,Go,190.2,198.8,1.0,1,Go:0.94 | Go:1.00 | Go:1.00,43,0.998,594
+ahwB77lchB0,18,Good,198.8,208.6,0.971,1,Good:0.92 | Good:0.62 | Good:0.97,49,0.992,1109
+ahwB77lchB0,19,Hearing,208.6,219.8,1.0,1,Hearing:1.00 | Hearing:0.66 | Hearing:1.00,56,0.996,1662
+ahwB77lchB0,20,Hello,219.8,230.4,1.0,1,Hello:0.99 | Hello:1.00 | Hello:1.00,53,0.967,1091
+ahwB77lchB0,21,"""iad F0 in J",237.6,242.56,0.406,0,"""iad F0 in J:0.41 | ""iad F0 in J:0.41 | ""Zbt :0 in 1J:0.20",25,0.976,1923

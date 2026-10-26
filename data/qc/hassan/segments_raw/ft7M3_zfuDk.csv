@@ -1,0 +1,9 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+ft7M3_zfuDk,0,Pakistan Sign Language Time Duration Signs,0.0,1.0,0.875,1,Pakistan Sign Language Time Duration Signs:0.88 | Pakistan Sign Language Time Duration Signs:0.88 | Pakistan Sign Language Time Duration Signs:0.88,5,1.0,4008
+ft7M3_zfuDk,1,Sec,8.8,16.8,1.0,1,Sec:1.00 | Sec:1.00 | Sec:1.00,40,0.991,1377
+ft7M3_zfuDk,2,Min,16.8,26.0,1.0,1,Min:1.00 | Min:1.00 | Min:1.00,46,0.996,1627
+ft7M3_zfuDk,3,Half Hour,26.0,34.6,1.0,1,Half Hour:0.67 | Half Hour:0.67 | Half Hour:1.00,43,0.997,3363
+ft7M3_zfuDk,4,1 Hour,34.6,42.6,1.0,1,1 Hour:1.00 | 1 Hour:1.00 | 1 Hour:1.00,40,0.997,2055
+ft7M3_zfuDk,5,12 Hours,42.6,50.8,0.997,1,12 Hours:1.00 | 12 Hours:1.00 | 12 Hours:0.98,41,0.997,2875
+ft7M3_zfuDk,6,24 Hours,50.8,59.6,0.965,1,24 Hours:0.64 | 24 Hours:0.96 | 24 Hours:0.96,44,0.976,3091
+ft7M3_zfuDk,7,"""hsd F0in J",72.2,73.167,0.385,1,"""hsd F0in J:0.38 | ""hsd F0in J:0.38 | ""hsd F0in J:0.38",5,0.998,2524

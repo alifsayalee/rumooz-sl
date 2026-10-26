@@ -1,0 +1,15 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+p7tkjqLvSds,0,Pakistan Sign Language Calendar and Unit of Time,0.0,1.0,0.89,1,Pakistan Sign Language Calendar and Unit of Time:0.89 | Pakistan Sign Language Calendar and Unit of Time:0.89 | Pakistan Sign Language Calendar and Unit of Time:0.89,5,1.0,5246
+p7tkjqLvSds,1,1 Week,14.2,25.6,0.789,1,1 Week:0.79 | 1 Week:0.79 | 1 Week:0.77,57,0.993,2340
+p7tkjqLvSds,2,2 Weeks,25.6,37.2,1.0,1,2 Weeks:1.00 | 2 Weeks:1.00 | 2 Weeks:1.00,58,0.992,2871
+p7tkjqLvSds,3,can cont. like 3 weeks 4 weeks .,37.2,39.6,0.782,1,can cont. like 3 weeks 4 weeks .:0.78 | can cont. like 3 weeks 4 weeks .:0.78 | can cont. like 3 weeks 4 weeks .:0.78,12,0.977,1661
+p7tkjqLvSds,4,5 Weeks,39.6,45.8,1.0,1,5 Weeks:1.00 | 5 Weeks:1.00 | 5 Weeks:1.00,31,0.992,2861
+p7tkjqLvSds,5,and SO on.,45.8,48.8,0.99,1,and SO on.:0.99 | and SO on.:0.99 | and SO on.:0.99,15,0.985,1515
+p7tkjqLvSds,6,1 Month,48.8,56.6,0.998,1,1 Month:1.00 | 1 Month:0.87 | 1 Month:0.96,39,0.993,2676
+p7tkjqLvSds,7,6 Months,56.6,66.8,0.996,1,6 Months:0.79 | 6 Months:0.79 | 6 Months:1.00,51,0.995,3225
+p7tkjqLvSds,8,9 Months,66.8,77.2,0.682,1,9 Months:0.68 | 9 Months:0.68 | 9 Months:0.68,52,0.997,3214
+p7tkjqLvSds,9,1 Year,77.2,89.4,0.999,1,1 Year:1.00 | 1 Year:1.00 | 1 Year:0.64,61,0.99,1718
+p7tkjqLvSds,10,2 Years,89.4,101.2,0.733,1,2 Years:0.64 | 2 Years:0.64 | 2 Years:0.73,59,0.991,2223
+p7tkjqLvSds,11,7 Years,101.2,113.8,0.992,1,7 Years:0.99 | 7 Years:0.93 | 7 Years:0.93,63,0.994,2118
+p7tkjqLvSds,12,10 Years,113.8,126.0,1.0,1,10 Years:1.00 | 10 Years:1.00 | 10 Years:1.00,61,0.995,2556
+p7tkjqLvSds,13,SSZut :0 in 1d,141.2,142.067,0.249,0,(aZmd :0 in 1d:0.24 | SSZut :0 in 1d:0.25 | SSZut :0 in 1d:0.25,5,0.994,1944

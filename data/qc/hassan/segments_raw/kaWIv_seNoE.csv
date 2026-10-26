@@ -1,0 +1,15 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+kaWIv_seNoE,0,Pakistan Sign Language Fruit Signs,0.0,1.0,0.796,1,Pakistan Sign Language Fruit Signs:0.80 | Pakistan Sign Language Fruit Signs:0.80 | Pakistan Sign Language Fruit Signs:0.80,5,1.0,3848
+kaWIv_seNoE,1,Apple,20.2,28.2,0.882,1,Apple:0.88 | Apple:0.88 | Apple:0.88,40,0.996,1002
+kaWIv_seNoE,2,Banana,28.2,37.2,1.0,1,Banana:1.00 | Banana:1.00 | Banana:1.00,45,0.996,1227
+kaWIv_seNoE,3,Orange,37.4,46.6,1.0,1,Orange:1.00 | Orange:0.70 | Orange:1.00,46,0.999,1203
+kaWIv_seNoE,4,Grapes,46.6,56.0,0.991,1,Grapes:0.99 | Grapes:0.99 | Grapes:0.97,47,0.995,1141
+kaWIv_seNoE,5,Pineapple,56.0,65.2,0.99,1,Pineapple:0.99 | Pineapple:0.98 | Pineapple:0.97,46,0.997,1709
+kaWIv_seNoE,6,Pomegranate,65.2,73.6,1.0,1,Pomegranate:1.00 | Pomegranate:1.00 | Pomegranate:1.00,42,0.999,2152
+kaWIv_seNoE,7,Mango,73.6,82.2,0.633,1,Mango:0.63 | Mango:0.60 | Mango:0.59,43,0.997,1212
+kaWIv_seNoE,8,Guava,82.2,90.2,0.657,1,Guava:0.66 | Guava:0.62 | Guava:0.62,40,0.994,956
+kaWIv_seNoE,9,Strawberry,90.2,99.8,0.75,1,Strawberry:0.75 | Strawberry:0.66 | Strawberry:0.72,48,0.996,1707
+kaWIv_seNoE,10,Apricot,99.8,107.4,1.0,1,Apricot:1.00 | Apricot:1.00 | Apricot:1.00,38,0.996,1127
+kaWIv_seNoE,11,(Plum) Aloo Bukhara,107.4,116.0,1.0,1,(Plum) Aloo Bukhara:1.00 | (Plum) Aloo Bukhara:1.00 | (Plum) Aloo Bukhara:0.81,43,0.996,3176
+kaWIv_seNoE,12,Melon,116.0,125.2,1.0,1,Melon:1.00 | Melon:1.00 | Melon:1.00,46,0.998,1052
+kaWIv_seNoE,13,md F0 in J,133.2,134.1,0.236,1,md F0 in J:0.24 | md F0 in J:0.24 | md F0 in J:0.24,5,1.0,2107

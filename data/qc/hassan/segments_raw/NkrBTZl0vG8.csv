@@ -1,0 +1,20 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+NkrBTZl0vG8,0,Pakistan Sign Language Family Signs,0.0,1.0,0.838,1,Pakistan Sign Language Family Signs:0.84 | Pakistan Sign Language Family Signs:0.83 | Pakistan Sign Language Family Signs:0.83,5,1.0,3368
+NkrBTZl0vG8,1,Mother,19.4,27.6,1.0,1,Mother:1.00 | Mother:1.00 | Mother:1.00,41,0.976,1186
+NkrBTZl0vG8,2,Father,27.6,35.2,1.0,1,Father:1.00 | Father:1.00 | Father:1.00,38,0.991,994
+NkrBTZl0vG8,3,Brother,35.2,44.2,0.993,1,Brother:0.99 | Brother:0.99 | Brother:0.99,45,0.976,1205
+NkrBTZl0vG8,4,Sister,44.2,54.6,1.0,1,Sister:1.00 | Sister:1.00 | Sister:1.00,52,0.991,886
+NkrBTZl0vG8,5,Elder Brother,54.6,61.8,1.0,1,Elder Brother:1.00 | Elder Brother:0.99 | Elder Brother:0.70,36,0.972,2001
+NkrBTZl0vG8,6,Elder Sister,61.8,65.8,0.969,1,Elder Sister:0.97 | Elder Sister:0.93 | Elder Sister:0.80,20,0.989,1753
+NkrBTZl0vG8,7,Younger Sister,65.8,68.2,1.0,1,Younger Sister:1.00 | Younger Sister:1.00 | Younger Sister:1.00,12,0.995,2131
+NkrBTZl0vG8,8,Younger Brother,68.2,71.8,0.994,1,Younger Brother:0.89 | Younger Brother:0.99 | Younger Brother:0.99,18,0.982,2447
+NkrBTZl0vG8,9,Uncle,71.8,79.4,1.0,1,Uncle:1.00 | Uncle:1.00 | Uncle:1.00,38,0.984,860
+NkrBTZl0vG8,10,Cousin,79.4,87.4,1.0,1,Cousin:0.61 | Cousin:0.61 | Cousin:1.00,40,0.971,961
+NkrBTZl0vG8,11,Mamu,87.4,95.4,1.0,1,Mamu:1.00 | Mamu:1.00 | Mamu:1.00,40,0.989,1011
+NkrBTZl0vG8,12,Grand Mother,95.4,104.2,0.921,1,Grand Mother:0.92 | Grand Mother:0.92 | Grand Mother:0.90,44,0.987,2145
+NkrBTZl0vG8,13,Grand Father,104.2,113.6,1.0,1,Grand Father:1.00 | Grand Father:1.00 | Grand Father:1.00,47,0.992,1941
+NkrBTZl0vG8,14,Wife,113.6,125.0,1.0,1,Wife:1.00 | Wife:1.00 | Wife:1.00,57,0.981,775
+NkrBTZl0vG8,15,Husband,125.0,136.2,0.954,1,Husband:0.66 | Husband:0.95 | Husband:0.95,56,0.971,1403
+NkrBTZl0vG8,16,Daughter,136.2,146.2,1.0,1,Daughter:0.77 | Daughter:1.00 | Daughter:1.00,50,0.985,1486
+NkrBTZl0vG8,17,Son,146.2,156.6,1.0,1,Son:1.00 | Son:1.00 | Son:1.00,52,0.983,581
+NkrBTZl0vG8,18,""" vat 0 in 1J",177.2,178.2,0.275,1,""" vat 0 in 1J:0.28 | "" vat 0 in 1J:0.28 | "" vat 0 in 1J:0.28",5,1.0,1931

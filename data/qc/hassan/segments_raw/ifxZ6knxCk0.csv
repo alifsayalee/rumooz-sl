@@ -1,0 +1,10 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+ifxZ6knxCk0,0,Pakistan Sign Language City Signs,0.0,1.0,0.935,1,Pakistan Sign Language City Signs:0.94 | Pakistan Sign Language City Signs:0.94 | Pakistan Sign Language City Signs:0.94,5,1.0,4079
+ifxZ6knxCk0,1,Islamabad,28.4,40.0,0.999,1,Islamabad:1.00 | Islamabad:1.00 | Islamabad:1.00,58,0.984,2306
+ifxZ6knxCk0,2,Rawalpindi,40.0,51.4,0.989,1,Rawalpindi:0.99 | Rawalpindi:0.99 | Rawalpindi:0.99,57,0.995,2459
+ifxZ6knxCk0,3,Lahore,51.4,62.8,1.0,1,Lahore:1.00 | Lahore:1.00 | Lahore:1.00,57,0.995,1385
+ifxZ6knxCk0,4,Multan,62.8,75.0,1.0,1,Multan:0.69 | Multan:1.00 | Multan:0.68,61,0.994,1543
+ifxZ6knxCk0,5,Karachi,75.0,86.0,0.813,1,Karachi:0.67 | Karachi:0.62 | Karachi:0.81,55,0.996,1583
+ifxZ6knxCk0,6,Peshawar,86.0,97.4,0.924,1,Peshawar:0.92 | Peshawar:0.92 | Peshawar:0.81,57,0.988,2002
+ifxZ6knxCk0,7,Faisalabad,97.4,108.8,0.922,1,Faisalabad:0.92 | Faisalabad:0.89 | Faisalabad:0.61,57,0.996,2319
+ifxZ6knxCk0,8,"""2nad F0 in J",117.4,122.28,0.376,1,"""2nad F0 in J:0.38 | ""2nad F0 in J:0.38 | ""2nad F0 in J:0.38",25,0.973,2006

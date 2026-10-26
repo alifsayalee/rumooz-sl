@@ -242,3 +242,74 @@ def test_run_one_extra_tests_add_metrics_without_changing_main_results(tmp_path)
     assert [r["word_id"] for r in rows] == ["0", "2"]
     agg = tr.aggregate([b], ["hassan", "hassan_clean"])
     assert "top1_hassan_mean" in agg[0] and "top1_hassan_clean_mean" in agg[0]
+
+
+def test_adaptive_threshold_splits_half_raised_repetitions():
+    """Hands only half-lowered between the two repetitions (\"1 Month\") must still split them."""
+    d = np.full(200, 0.3)
+    d[20:80] = 1.6
+    d[80:120] = 0.6     # between repetitions: hand half-raised, above a fixed 0.5 threshold
+    d[120:180] = 1.6
+    s, e, _, n = active_range_from_signal(d)
+    assert n == 2 and abs(s - 20) <= 1 and abs(e - 79) <= 1
+
+
+def active_range_from_signal(d, fps=30.0):
+    from rumooz_ml.hassan import adaptive_threshold
+
+    runs = active_runs(d, fps, adaptive_threshold(d), 0.25, 0.5)
+    return runs[0][0], runs[0][1], "rest", len(runs)
+
+
+def test_hassan_eval_score_matches_in_run_extra_test(tmp_path, monkeypatch):
+    """Re-scoring a saved <run>__model.pt (scripts/hassan_eval.py score) gives the same Hassan scores as the
+    in-run eval.extra_test_sets hook."""
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("omegaconf")
+    import importlib.util
+    from pathlib import Path
+
+    from rumooz_ml import openhands_compat as oh
+    from rumooz_ml import train as tr
+    from rumooz_ml.dataset import Example, LoaderConfig
+    from rumooz_ml.extra_tests import load_test_set
+    from rumooz_ml.landmarks_io import save_clip_v2
+
+    if not oh.OPENHANDS_DIR.exists():
+        pytest.skip("third_party/OpenHands not cloned")
+    root = tmp_path / "lm"
+    (root / "hassan").mkdir(parents=True)
+    pairs = tmp_path / "pairs.csv"
+    with open(pairs, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["word_id", "english_label", "npz_path", "start_frame", "end_frame"])
+        for k, wid in enumerate(["0", "2"]):
+            lm = _hassan_clip(active=(20 + 5 * k, 60))
+            save_clip_v2(root / "hassan" / f"v_{k}.npz", lm, {"fps": 30.0, "width": 1920, "height": 1080,
+                                                             "n_frames": len(lm)})
+            w.writerow([wid, wid, f"data/landmarks/hassan/v_{k}.npz", "10", "70"])
+    spec = {"name": "hassan", "pairs_csv": str(pairs), "source": "hassan", "signer_id": "hassan"}
+    lcfg = {"missing_xy": [-3.78, -2.94]}
+    ts = load_test_set(spec, tmp_path, root, LoaderConfig(missing_xy=(-3.78, -2.94)), log=lambda *_: None)
+    rng = np.random.default_rng(2)
+    pool = [Example(str(w), str(w), "psl_dictionary", tmp_path / f"{w}.npz", 0, 1, k,
+                    x=torch.tensor(rng.normal(size=(2, 20, 27)), dtype=torch.float32) + w) for w in range(3) for k in (1, 2)]
+    cfg_path = oh.OPENHANDS_DIR / "examples" / "configs" / "include" / "st_gcn.yaml"
+    mspec = {"kind": "openhands", "config": str(cfg_path), "ckpt": None}
+    cfg = tr.TrainConfig(epochs=1, batch_size=3, augment=False, log_every=0, save_checkpoint=True)
+    out = tmp_path / "run"
+    tr.run_one("s", mspec, 1, 0, pool, pool[:1], ["0", "1", "2"], cfg, tmp_path, out_dir=out,
+               device=torch.device("cpu"), log=lambda *_: None, meta={"loader_cfg": lcfg},
+               extra_tests={"hassan": ts})
+    in_run = np.load(out / "s__shots-1__seed-0__hassan__logits.npy")
+    (out / "s__shots-1__seed-0__hassan__pred.csv").unlink()
+    sp = importlib.util.spec_from_file_location("hassan_eval", Path(__file__).resolve().parents[1] / "scripts" / "hassan_eval.py")
+    he = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(he)
+    monkeypatch.setattr(he, "SPEC", spec)
+    he.score(out, tmp_path, root)
+    rescored = np.load(out / "s__shots-1__seed-0__hassan__logits.npy")
+    assert rescored.shape == in_run.shape == (2, 3)
+    assert np.allclose(rescored, in_run, atol=0.02)           # fp16 weights
+    res = json.loads((out / "s__shots-1__seed-0__hassan.json").read_text(encoding="utf-8"))
+    assert res["n_test"] == 2

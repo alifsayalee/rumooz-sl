@@ -16,3 +16,13 @@
 | `eval_isolated.py` | 7, 9 | top-1/top-5, per-sign confusion, signer-independent by default |
 | `record_test_set.py` (or app screen) | 8 | Prompt gloss → record 2 takes → save video + landmarks + manifest (`is_test_only=1`) |
 | `train_continuous.py`, `eval_continuous.py` | 10 | Stitched training + Zuo windows; sliding-window decode; WER on glossed story lines |
+
+## Hassan Ahmad second new-signer test set (see docs/ml/hassan_test_set.md)
+| Script | Does |
+|---|---|
+| `hassan_download.py` | yt-dlp, video only, best H.264 resolution -> `data/raw/hassan/` (local only) + `hassan_index.csv` |
+| `hassan_segment.py` | caption text mask every 0.2 s + easyocr -> caption segments, contact sheets |
+| `hassan_match.py` | overrides + aliases -> `configs/hassan_segments.csv`, `configs/hassan_test_pairs.csv` |
+| `hassan_clips.py` | frame-exact cuts, landmark extraction (`.venv-extract`), active part, QC |
+| `hassan_pair_sheets.py` | psl.org.pk / HFAD / Hassan "same sign?" sheets |
+| `hassan_eval.py` | `check`, `config`, `score` (saved `__model.pt`), `summarize` |

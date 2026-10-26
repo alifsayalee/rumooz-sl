@@ -1,0 +1,23 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+YyUS7Aw9aiA,0,Pakistan Sign Language 20 Basic Words in Sign Language Part 1,0.0,1.6,0.86,1,Pakistan Sign Language 20 Basic Words in Sign Language Part 1:0.84 | Pakistan Sign Language 20 Basic Words in Sign Language Part 1:0.84 | Pakistan Sign Language 20 Basic Words in Sign Language Part 1:0.86,8,1.0,4703
+YyUS7Aw9aiA,1,Hi,24.8,36.4,1.0,1,Hi:1.00 | Hi:1.00 | Hi:1.00,58,0.998,507
+YyUS7Aw9aiA,2,Thank you,36.4,48.2,0.822,1,Thank you:0.74 | Thank you:0.82 | Thank you:0.82,59,0.993,1980
+YyUS7Aw9aiA,3,Sorry,48.2,60.0,1.0,1,Sorry:1.00 | Sorry:1.00 | Sorry:1.00,59,0.991,1050
+YyUS7Aw9aiA,4,Welcome,60.0,71.6,1.0,1,Welcome:1.00 | Welcome:1.00 | Welcome:1.00,58,0.992,1948
+YyUS7Aw9aiA,5,Meet,71.6,82.8,1.0,1,Meet:1.00 | Meet:1.00 | Meet:1.00,56,0.992,1177
+YyUS7Aw9aiA,6,Best,82.8,94.6,0.639,1,Best:0.58 | Best:0.64 | Best:0.64,59,0.99,1046
+YyUS7Aw9aiA,7,Fail,94.6,106.0,1.0,1,Fail:1.00 | Fail:1.00 | Fail:1.00,57,0.992,775
+YyUS7Aw9aiA,8,Free,106.0,116.8,1.0,1,Free:1.00 | Free:1.00 | Free:1.00,54,0.991,849
+YyUS7Aw9aiA,9,Wait,116.8,128.8,1.0,1,Wait:1.00 | Wait:1.00 | Wait:1.00,60,0.975,1048
+YyUS7Aw9aiA,10,Home,128.8,143.8,1.0,1,Home:1.00 | Home:1.00 | Home:1.00,75,0.996,1218
+YyUS7Aw9aiA,11,Friend,143.8,156.6,1.0,1,Friend:0.68 | Friend:1.00 | Friend:1.00,64,0.995,1320
+YyUS7Aw9aiA,12,Fine,156.6,169.2,1.0,1,Fine:0.89 | Fine:0.89 | Fine:1.00,63,0.992,857
+YyUS7Aw9aiA,13,Wedding Marriage,169.2,181.6,0.939,1,Wedding Marriage:0.92 | Wedding Marriage:0.94 | Wedding Marriage:0.94,62,0.991,4173
+YyUS7Aw9aiA,14,Allow,181.6,194.4,1.0,1,Allow:1.00 | Allow:1.00 | Allow:1.00,64,0.988,1209
+YyUS7Aw9aiA,15,Eat,194.4,206.8,0.995,1,Eat:0.57 | Eat:1.00 | Eat:0.64,62,0.997,736
+YyUS7Aw9aiA,16,Water,206.8,219.6,1.0,1,Water:1.00 | Water:1.00 | Water:1.00,64,0.992,1289
+YyUS7Aw9aiA,17,Clean,219.6,232.6,1.0,1,Clean:1.00 | Clean:1.00 | Clean:1.00,65,0.997,1178
+YyUS7Aw9aiA,18,Sleep,232.6,242.8,1.0,1,Sleep:1.00 | Sleep:1.00 | Sleep:1.00,51,0.992,1294
+YyUS7Aw9aiA,19,Wake Up,242.8,254.0,1.0,1,Wake Up:1.00 | Wake Up:1.00 | Wake Up:1.00,56,0.99,1877
+YyUS7Aw9aiA,20,Day,254.0,264.4,0.977,1,Day:0.98 | Day:0.98 | Day:0.95,52,0.988,835
+YyUS7Aw9aiA,21,"""Zbd :0 in 1J",280.0,284.96,0.372,0,"4bd {0 in 'J:0.21 | ""Zbd :0 in 1J:0.37 | ""Zbd :0 in 1J:0.37",25,0.975,2005

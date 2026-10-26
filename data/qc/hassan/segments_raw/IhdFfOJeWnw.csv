@@ -1,0 +1,26 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+IhdFfOJeWnw,0,Pakistan Sign Language Vegetable Signs,0.0,1.6,0.948,1,Pakistan Sign Language Vegetable Signs:0.92 | Pakistan Sign Language Vegetable Signs:0.95 | Pakistan Sign Language Vegetable Signs:0.92,8,1.0,6293
+IhdFfOJeWnw,1,Onion,38.0,52.6,1.0,1,Onion:1.00 | Onion:1.00,2,1.0,839
+IhdFfOJeWnw,2,Tomato,52.6,65.0,0.999,1,Tomato:0.99 | Tomato:1.00 | Tomato:1.00,62,0.994,8625
+IhdFfOJeWnw,3,Peas,65.0,78.2,0.996,1,Peas:0.99 | Peas:1.00 | Peas:0.98,66,0.995,11634
+IhdFfOJeWnw,4,Potato,78.2,93.4,1.0,1,Potato:1.00 | Potato:1.00 | Potato:0.61,76,0.99,7930
+IhdFfOJeWnw,5,Mint,93.4,106.6,1.0,1,Mint:1.00 | Mint:1.00 | Mint:1.00,66,0.996,10029
+IhdFfOJeWnw,6,Spinach,106.6,119.6,1.0,1,Spinach:1.00 | Spinach:1.00 | Spinach:1.00,65,0.995,9248
+IhdFfOJeWnw,7,Coriander,119.6,133.8,1.0,1,Coriander:1.00 | Coriander:1.00 | Coriander:1.00,71,0.996,14593
+IhdFfOJeWnw,8,Turnip,133.8,148.6,1.0,1,Turnip:1.00 | Turnip:1.00 | Turnip:1.00,74,0.995,12952
+IhdFfOJeWnw,9,Beetroot,148.6,162.8,1.0,1,Beetroot:1.00 | Beetroot:1.00 | Beetroot:1.00,71,0.998,9359
+IhdFfOJeWnw,10,Bitter Gourd 1 2eala,162.8,175.6,0.312,0,Bitter Gourd 1 A0lz:0.28 | Bitter Gourd 1 2eala:0.31 | Bitter Gourd 1 A0lz:0.31,64,0.997,12181
+IhdFfOJeWnw,11,Radish,175.6,185.2,1.0,1,Radish:0.93 | Radish:1.00 | Radish:1.00,48,0.995,14947
+IhdFfOJeWnw,12,Carrot,185.2,194.6,0.878,1,Carrot:0.77 | Carrot:0.88 | Carrot:0.82,47,0.996,12988
+IhdFfOJeWnw,13,Lettuce,194.6,204.6,1.0,1,Lettuce:1.00 | Lettuce:1.00 | Lettuce:0.99,50,0.997,11047
+IhdFfOJeWnw,14,Sweet Potato,204.6,214.4,1.0,1,Sweet Potato:1.00 | Sweet Potato:1.00 | Sweet Potato:1.00,49,0.993,10728
+IhdFfOJeWnw,15,Cabbage,214.4,226.4,0.939,1,Cabbage:0.78 | Cabbage:0.94 | Cabbage:0.94,60,0.994,10436
+IhdFfOJeWnw,16,Eggplant Dec:,226.4,238.6,0.668,1,Eggplant Dec::0.55 | Eggplant Dec::0.67 | Eggplant Dec::0.67,61,0.997,13587
+IhdFfOJeWnw,17,Pumpkin,238.6,250.8,1.0,1,Pumpkin:1.00 | Pumpkin:1.00 | Pumpkin:1.00,61,0.995,9438
+IhdFfOJeWnw,18,Lemon,250.8,262.6,1.0,1,Lemon:1.00 | Lemon:1.00 | Lemon:1.00,59,0.991,8423
+IhdFfOJeWnw,19,Okra / 7e Cic,262.6,274.8,0.392,0,Okra 1 7e Ctr N:0.31 | Okra 1 7 C;c -:0.34 | Okra / 7e Cic:0.39,61,0.998,14931
+IhdFfOJeWnw,20,Cucumber,274.8,290.4,1.0,0,Cucumber:1.00 | 6= Cucumber:0.51 | Cucumber:1.00,78,0.993,9679
+IhdFfOJeWnw,21,Chili,290.4,303.6,1.0,1,Chili:1.00 | Chili:1.00 | Chili:1.00,66,0.996,13650
+IhdFfOJeWnw,22,Capsicum / 0w2ir Dccri,303.6,318.4,0.283,0,Capsicum / 0w2ir Dccri:0.28 | Capsicum / 0w2ir Darrir:0.27 | Capsicum / 0w2ir Dicr[r:0.27,74,0.996,11498
+IhdFfOJeWnw,23,Cauliflower,318.6,330.6,1.0,1,Cauliflower:1.00 | Cauliflower:1.00 | Cauliflower:1.00,60,0.992,8323
+IhdFfOJeWnw,24,"""2iad Fo in J",359.4,364.36,0.496,1,"""2iad Fo in J:0.50 | ""2iad Fo in J:0.50 | ""2iad Fo in J:0.50",25,1.0,2076

@@ -1,0 +1,13 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+1EGZBpO4MWI,0,Pakistan Sign Language City Signs,0.0,1.6,0.918,1,Pakistan Sign Language City Signs:0.91 | Pakistan Sign Language City Signs:0.91 | Pakistan Sign Language City Signs:0.92,8,1.0,4073
+1EGZBpO4MWI,1,Murree,32.2,42.2,0.979,1,Murree:0.98 | Murree:0.70 | Murree:0.59,50,0.994,1481
+1EGZBpO4MWI,2,Hyderabad,42.2,53.0,1.0,1,Hyderabad:1.00 | Hyderabad:1.00 | Hyderabad:1.00,54,0.993,2394
+1EGZBpO4MWI,3,Abbottabad,53.0,65.6,1.0,1,Abbottabad:0.96 | Abbottabad:1.00 | Abbottabad:1.00,63,0.985,2570
+1EGZBpO4MWI,4,Quetta,65.6,78.0,0.905,1,Quetta:0.83 | Quetta:0.90 | Quetta:0.90,62,0.989,1445
+1EGZBpO4MWI,5,Wah Cantt,78.0,90.2,1.0,1,Wah Cantt:1.00 | Wah Cantt:1.00 | Wah Cantt:1.00,61,0.987,2148
+1EGZBpO4MWI,6,Sialkot,90.2,102.0,1.0,1,Sialkot:1.00 | Sialkot:1.00 | Sialkot:0.66,59,0.988,1477
+1EGZBpO4MWI,7,Jhang,102.0,112.2,1.0,1,Jhang:1.00 | Jhang:1.00 | Jhang:1.00,51,0.994,1309
+1EGZBpO4MWI,8,Rawat,112.2,122.8,0.764,1,Rawat:0.76 | Rawat:0.76 | Rawat:0.70,53,0.993,1352
+1EGZBpO4MWI,9,Swat,122.8,133.2,1.0,1,Swat:1.00 | Swat:0.99 | Swat:0.99,52,0.986,1041
+1EGZBpO4MWI,10,Kashmir,133.2,143.0,1.0,1,Kashmir:1.00 | Kashmir:1.00 | Kashmir:1.00,49,0.994,1716
+1EGZBpO4MWI,11,'axad ; 0 in J,161.8,166.64,0.369,0,"'axad ; 0 in J:0.37 | ""Sbct ; 0 in 1 j:0.32 | ""Sbct ; 0 in 1 j:0.32",25,0.97,1957

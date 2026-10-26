@@ -1,0 +1,15 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+YdlxIOQgmdM,0,Pakistan Sign Language Month Signs,0.0,1.2,0.817,1,Pakistan Sign Language Month Signs:0.82 | Pakistan Sign Language Month Signs:0.82 | Pakistan Sign Language Month Signs:0.82,6,1.0,3515
+YdlxIOQgmdM,1,Janurary,38.4,49.0,1.0,1,Janurary:1.00 | Janurary:1.00 | Janurary:0.70,53,0.993,2217
+YdlxIOQgmdM,2,February,49.0,59.8,1.0,1,February:1.00 | February:1.00 | February:1.00,54,0.997,2329
+YdlxIOQgmdM,3,March,59.8,71.6,1.0,1,March:1.00 | March:1.00 | March:1.00,59,0.992,1789
+YdlxIOQgmdM,4,April,71.6,83.8,1.0,1,April:1.00 | April:1.00 | April:1.00,61,0.994,1404
+YdlxIOQgmdM,5,May,83.8,97.8,0.799,1,May:0.80 | May:0.80 | May:0.58,70,0.989,1298
+YdlxIOQgmdM,6,June,97.8,109.2,0.999,1,June:1.00 | June:0.73 | June:0.72,57,0.988,1223
+YdlxIOQgmdM,7,July,109.2,120.6,0.976,1,July:0.87 | July:0.98 | July:0.98,57,0.998,1079
+YdlxIOQgmdM,8,August,120.6,134.0,1.0,1,August:1.00 | August:1.00 | August:1.00,67,0.988,2013
+YdlxIOQgmdM,9,September,134.0,146.4,1.0,1,September:1.00 | September:1.00 | September:1.00,62,0.991,3121
+YdlxIOQgmdM,10,October,146.4,158.0,1.0,1,October:1.00 | October:1.00 | October:1.00,58,0.992,2126
+YdlxIOQgmdM,11,November,158.0,169.0,1.0,1,November:0.99 | November:0.99 | November:1.00,55,0.992,2794
+YdlxIOQgmdM,12,December,169.0,179.8,0.825,1,December:0.77 | December:0.82 | December:0.80,54,0.996,2748
+YdlxIOQgmdM,13,"""bat 0 in J",192.0,193.04,0.577,0,"""bct 0 in 'J:0.46 | ""Sndt 0 in J:0.56 | ""bat 0 in J:0.58",6,1.0,1955

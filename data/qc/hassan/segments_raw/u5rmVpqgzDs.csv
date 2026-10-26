@@ -1,0 +1,18 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+u5rmVpqgzDs,0,Pakistan Sign Language Transportation Signs,0.0,1.0,0.966,1,Pakistan Sign Language Transportation Signs:0.94 | Pakistan Sign Language Transportation Signs:0.92 | Pakistan Sign Language Transportation Signs:0.97,5,1.0,3860
+u5rmVpqgzDs,1,Small Car,26.6,36.6,1.0,1,Small Car:1.00 | Small Car:1.00 | Small Car:1.00,50,0.993,1364
+u5rmVpqgzDs,2,Business Car,36.6,47.8,1.0,1,Business Car:1.00 | Business Car:1.00 | Business Car:1.00,56,0.999,1810
+u5rmVpqgzDs,3,Land Cruiser Jeep,47.8,59.2,0.91,1,Land Cruiser Jeep:0.81 | Land Cruiser Jeep:0.91 | Land Cruiser Jeep:0.91,57,0.985,2497
+u5rmVpqgzDs,4,Bolan / Van,59.2,69.2,0.78,0,Bolan I Van:0.77 | Bolan I Van:0.76 | Bolan / Van:0.78,50,0.991,1492
+u5rmVpqgzDs,5,Van,69.2,79.2,1.0,1,Van:1.00 | Van:1.00 | Van:1.00,50,0.994,535
+u5rmVpqgzDs,6,Bus,79.2,87.8,1.0,1,Bus:1.00 | Bus:1.00 | Bus:1.00,43,0.998,603
+u5rmVpqgzDs,7,Motorbike,87.8,97.2,1.0,1,Motorbike:0.91 | Motorbike:1.00 | Motorbike:1.00,47,0.985,1605
+u5rmVpqgzDs,8,Cycle,97.2,105.6,1.0,1,Cycle:1.00 | Cycle:1.00 | Cycle:1.00,42,0.994,802
+u5rmVpqgzDs,9,Rikshaw,105.6,114.8,0.98,1,Rikshaw:0.98 | Rikshaw:0.98 | Rikshaw:0.98,46,0.995,1300
+u5rmVpqgzDs,10,Tanga / Gora Gari,114.8,122.4,0.732,1,Tanga / Gora Gari:0.73 | Tanga / Gora Gari:0.68 | Tanga / Gora Gari:0.67,38,0.99,2305
+u5rmVpqgzDs,11,Airplane,122.4,133.2,1.0,1,Airplane:1.00 | Airplane:1.00 | Airplane:0.94,54,0.991,1267
+u5rmVpqgzDs,12,Helicopter,133.2,143.4,1.0,1,Helicopter:1.00 | Helicopter:1.00 | Helicopter:0.96,51,0.999,1564
+u5rmVpqgzDs,13,Boat Ship,143.4,154.2,1.0,1,Boat Ship:0.96 | Boat Ship:1.00 | Boat Ship:1.00,54,0.998,1559
+u5rmVpqgzDs,14,Train,154.2,164.6,1.0,1,Train:1.00 | Train:0.74 | Train:0.73,52,0.994,662
+u5rmVpqgzDs,15,Ambulance,164.6,175.2,1.0,1,Ambulance:1.00 | Ambulance:1.00 | Ambulance:1.00,53,0.994,1652
+u5rmVpqgzDs,16,"""Znat F0 in",184.2,185.2,0.467,1,"""Znat F0 in:0.47 | ""Znat F0 in:0.47 | ""Znat F0 in:0.47",5,0.99,1983

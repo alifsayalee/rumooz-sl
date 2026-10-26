@@ -1,0 +1,10 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+Qw5aj9Y0k8U,0,Pakistan Sign Language Sport Signs,0.0,1.0,0.978,1,Pakistan Sign Language Sport Signs:0.98 | Pakistan Sign Language Sport Signs:0.98 | Pakistan Sign Language Sport Signs:0.98,5,1.0,3582
+Qw5aj9Y0k8U,1,Bat / Cricket,33.4,44.2,0.985,1,Bat / Cricket:0.99 | Bat / Cricket:0.73 | Bat / Cricket:0.73,54,0.981,2379
+Qw5aj9Y0k8U,2,Ball,44.2,52.4,0.84,1,Ball:0.84 | Ball:0.84 | Ball:0.84,41,0.988,943
+Qw5aj9Y0k8U,3,Football,52.4,61.4,0.98,1,Football:0.98 | Football:0.50 | Football:0.50,45,0.988,1732
+Qw5aj9Y0k8U,4,Table Tennis,61.4,70.4,1.0,1,Table Tennis:1.00 | Table Tennis:1.00 | Table Tennis:1.00,45,0.989,1956
+Qw5aj9Y0k8U,5,Hockey,70.4,80.0,0.949,1,Hockey:0.95 | Hockey:0.95 | Hockey:0.66,48,0.982,1508
+Qw5aj9Y0k8U,6,Badminton,80.0,89.2,0.882,1,Badminton:0.88 | Badminton:0.88 | Badminton:0.86,46,0.994,2351
+Qw5aj9Y0k8U,7,Golf,89.2,98.8,0.739,1,Golf:0.73 | Golf:0.74 | Golf:0.74,48,0.983,883
+Qw5aj9Y0k8U,8,"""nct 0 in )J",110.4,115.4,0.465,0,"""a//iad 0 in 1J:0.36 | ""nct 0 in )J:0.47 | ""nct 0 in )J:0.47",25,0.972,1937

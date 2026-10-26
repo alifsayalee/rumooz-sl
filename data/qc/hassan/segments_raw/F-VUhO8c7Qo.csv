@@ -1,0 +1,10 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+F-VUhO8c7Qo,0,Pakistan Sign Language Week Days Signs,0.0,1.0,0.855,1,Pakistan Sign Language Week Days Signs:0.85 | Pakistan Sign Language Week Days Signs:0.85 | Pakistan Sign Language Week Days Signs:0.85,5,1.0,5488
+F-VUhO8c7Qo,1,Monday,11.2,21.8,1.0,1,Monday:1.00 | Monday:0.61 | Monday:0.61,53,0.992,1818
+F-VUhO8c7Qo,2,Tuesday,21.8,34.0,1.0,1,Tuesday:0.80 | Tuesday:0.91 | Tuesday:1.00,61,0.997,1737
+F-VUhO8c7Qo,3,Wednesday,34.0,46.4,0.804,1,Wednesday:0.80 | Wednesday:0.67 | Wednesday:0.70,62,0.983,2509
+F-VUhO8c7Qo,4,Thursday,46.4,56.6,1.0,1,Thursday:1.00 | Thursday:1.00 | Thursday:1.00,51,0.993,1894
+F-VUhO8c7Qo,5,Friday,56.6,69.8,0.654,1,Friday:0.61 | Friday:0.61 | Friday:0.65,66,0.997,1338
+F-VUhO8c7Qo,6,Saturday,69.8,80.2,1.0,1,Saturday:1.00 | Saturday:1.00 | Saturday:1.00,52,0.995,1936
+F-VUhO8c7Qo,7,Sunday,80.2,93.0,1.0,1,Sunday:1.00 | Sunday:0.83 | Sunday:0.83,64,0.994,1624
+F-VUhO8c7Qo,8,"""Zhad F0 in J",113.2,114.1,0.429,1,"""Zhad F0 in J:0.43 | ""Zhad F0 in J:0.43 | ""Zhad F0 in J:0.43",5,1.0,2047

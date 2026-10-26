@@ -1,0 +1,25 @@
+caption,label,quality,note
+Elder Brother,brother,weak,"compound sign (ELDER + BROTHER); used only if no plain ""Brother"" caption exists"
+Younger Brother,brother,weak,compound sign; fallback only
+Elder Sister,sister,weak,compound sign; fallback only
+Younger Sister,sister,weak,compound sign; fallback only
+Grand Father,,block,different concept (grandfather is not father)
+Grand Mother,,block,different concept (grandmother is not mother)
+Grandfather,,block,different concept
+Grandmother,,block,different concept
+Gray,grey,strong,spelling variant
+Home,house,weak,"home vs house: related concept, possibly a different sign"
+Time Table,timetable,strong,spelling variant
+Note Book,notebook,strong,spelling variant
+Class Room,classroom,strong,spelling variant
+Exam,examination,strong,same concept
+Aeroplane,airplane,strong,spelling variant
+Plane,airplane,strong,same concept
+Thank you,,block,not one of our words
+Good Morning,,block,greeting phrase; not our word good/morning alone
+Good Night,,block,greeting phrase
+Min,minute,strong,"abbreviation in the Time Duration video (unit of time, as our 1173 minute)"
+1 Week,week,weak,"""one week"": the number may be incorporated into the sign"
+1 Month,month,weak,"""one month"": the number may be incorporated into the sign"
+1 Year,year,weak,"""one year"": the number may be incorporated into the sign"
+Welcome,welcome,weak,"sense unclear: shown after Thank you / Sorry (""you're welcome""?) while our 4380 is welcome (reception)"

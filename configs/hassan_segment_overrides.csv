@@ -1,0 +1,13 @@
+video_id,start_s,action,caption_text,new_start_s,new_end_s,note
+9cS3RpxvRRY,118.6,relabel,10,,,OCR read '7 0'; checked on the frame
+9cS3RpxvRRY,131.0,relabel,11,,,OCR read '1 T'; checked on the frame
+9cS3RpxvRRY,211.2,relabel,17,,,OCR read '1 7'; checked on the frame
+p7tkjqLvSds,37.2,other,"can cont. like 3 weeks, 4 weeks...",,,explanatory text between words
+p7tkjqLvSds,45.8,other,and so on.....,,,explanatory text between words
+IhdFfOJeWnw,162.8,relabel,Bitter Gourd / Karela,,,OCR garbled the second line; checked on the frame
+IhdFfOJeWnw,226.4,relabel,Eggplant / Brinjal,,,OCR garbled the second line; checked on the frame
+IhdFfOJeWnw,262.6,relabel,Okra / Lady Finger,,,OCR garbled the second line; checked on the frame
+IhdFfOJeWnw,303.6,relabel,Capsicum / Green Pepper,,,OCR garbled the second line; checked on the frame
+XGwle5z4ny0,72.8,relabel,Shaving Machine,,,OCR garbled; checked on the frame
+XGwle5z4ny0,85.8,relabel,Talcum Powder,,,OCR garbled; checked on the frame
+XGwle5z4ny0,98.0,relabel,Face Lotion,,,OCR read a brand name off the product picture; checked on the frame

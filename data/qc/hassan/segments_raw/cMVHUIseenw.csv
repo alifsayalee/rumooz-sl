@@ -1,0 +1,13 @@
+video_id,seg_idx,caption_text,start_s,end_s,ocr_confidence,ocr_agree,ocr_alt,n_samples,min_iou,mask_pixels
+cMVHUIseenw,0,Pakistan Sign Language Weather Signs,0.0,1.4,0.856,1,Pakistan Sign Language Weather Signs:0.86 | Pakistan Sign Language Weather Signs:0.84 | Pakistan Sign Language Weather Signs:0.84,7,1.0,3189
+cMVHUIseenw,1,Summer,26.2,38.2,1.0,1,Summer:1.00 | Summer:1.00 | Summer:1.00,60,0.99,1645
+cMVHUIseenw,2,Winter,38.2,50.0,1.0,1,Winter:1.00 | Winter:1.00 | Winter:0.88,59,0.991,1393
+cMVHUIseenw,3,Autumn,50.0,61.0,0.999,1,Autumn:0.96 | Autumn:0.96 | Autumn:1.00,55,0.996,1574
+cMVHUIseenw,4,Spring,61.0,71.8,1.0,1,Spring:1.00 | Spring:1.00 | Spring:1.00,54,0.98,1459
+cMVHUIseenw,5,Rain,71.8,81.8,1.0,1,Rain:0.68 | Rain:1.00 | Rain:1.00,50,0.999,966
+cMVHUIseenw,6,Thunder,81.8,93.2,1.0,1,Thunder:1.00 | Thunder:1.00 | Thunder:1.00,57,0.995,1740
+cMVHUIseenw,7,Snow Fall,93.2,101.8,1.0,1,Snow Fall:1.00 | Snow Fall:1.00 | Snow Fall:1.00,43,0.993,1892
+cMVHUIseenw,8,Rainbow,101.8,111.4,1.0,1,Rainbow:0.70 | Rainbow:0.70 | Rainbow:1.00,48,0.99,1853
+cMVHUIseenw,9,Fresh Air,111.4,121.4,0.928,1,Fresh Air:0.90 | Fresh Air:0.93 | Fresh Air:0.88,50,0.994,1699
+cMVHUIseenw,10,Heavy Rain,121.4,132.2,0.998,1,Heavy Rain:1.00 | Heavy Rain:0.93 | Heavy Rain:0.96,54,0.987,2286
+cMVHUIseenw,11,"""aZmd {0 in 1J",144.0,148.92,0.153,0,"Siad {0 in 1J:0.13 | Siad {0 in 1J:0.13 | ""aZmd {0 in 1J:0.15",25,0.998,1977
