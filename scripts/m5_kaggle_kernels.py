@@ -40,7 +40,24 @@ print("script", SCRIPT, "| code commit", open(os.path.join(os.path.dirname(os.pa
 '''
 
 SETUP = '''import importlib.util, os, subprocess, sys
-need = [pkg for mod, pkg in {"omegaconf": "omegaconf", "yaml": "pyyaml"}.items() if importlib.util.find_spec(mod) is None]
+os.environ["PYTHONUNBUFFERED"] = "1"   # live output in the Kaggle Logs tab (child processes inherit it)
+
+
+def run(cmd, log="/kaggle/working/m5_console.log"):
+    """Run a shell command, streaming every line to the notebook (flushed) AND to a log file in /kaggle/working."""
+    print("$", cmd, flush=True)
+    with open(log, "a", encoding="utf-8") as f:
+        p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for line in p.stdout:
+            print(line, end="", flush=True)
+            f.write(line)
+            f.flush()
+        rc = p.wait()
+    if rc:
+        raise RuntimeError(f"command failed (exit code {rc}): {cmd}")
+
+
+need =[pkg for mod, pkg in {"omegaconf": "omegaconf", "yaml": "pyyaml"}.items() if importlib.util.find_spec(mod) is None]
 if need:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *need])
 import torch
@@ -68,8 +85,8 @@ sel = sorted(glob.glob("/kaggle/working/results/m5_selection.json")) or \\
     sorted(glob.glob("/kaggle/input/**/m5_selection.json", recursive=True))
 EPOCHS = json.load(open(sel[0]))["chosen_epochs"]["include_dpc_B"]
 print("selection", sel[0], "-> include_dpc_Bgen epochs", EPOCHS)
-!python -u {SCRIPT} --grid-only --config configs/experiments/m5_ablation_crop.yaml --workers WORKERS --set conditions.include_dpc_Bgen.train.epochs={EPOCHS}
-!ls /kaggle/working/results/m5_ablation_crop | head -40
+run(f"python -u {SCRIPT} --grid-only --config configs/experiments/m5_ablation_crop.yaml --workers WORKERS "
+    f"--set conditions.include_dpc_Bgen.train.epochs={EPOCHS}")
 '''
 
 CONFIGS = "--tag m5 --pilot-config configs/experiments/m5_pilot.yaml --grid-config configs/experiments/m5_grid.yaml"
@@ -128,8 +145,8 @@ def main() -> None:
              "C (+ two-stage fine-tuning), stgcn_scratch A / B; 1-shot, budgets "
              f"{a.budgets}, seeds {a.pilot_seeds}. Output: results/m5_selection.json for the grid kernels.", "markdown"),
         cell(SETUP),
-        cell(FIND_CODE + f'!python -u {{SCRIPT}} --stage pilot --budgets {a.budgets} --seeds {a.pilot_seeds} '
-             f'--workers {a.workers} {CONFIGS}\n'),
+        cell(FIND_CODE + f'run(f"python -u {{SCRIPT}} --stage pilot --budgets {a.budgets} --seeds {a.pilot_seeds} '
+             f'--workers {a.workers} {CONFIGS}")\n'),
         cell(SUMMARY),
     ])
     write(OUT / "kernel_m5_pilot", meta(u, pilot, []), nb)
@@ -145,8 +162,8 @@ def main() -> None:
         plan = [("rumooz-m5-grid", "kernel_m5_grid", [(dpc, "")], True),
                 ("rumooz-m5-grid-slgcn", "kernel_m5_grid_slgcn", [(GROUPS["slgcn"], "")], False)]
     for slug, fname, calls, ablation in plan:
-        cmds = "".join(f'!python -u {{SCRIPT}} --stage grid --workers {a.workers} {CONFIGS} --conditions {" ".join(c)}'
-                       + (f" --grid-shots {sh}" if sh else "") + "\n" for c, sh in calls)
+        cmds = "".join(f'run(f"python -u {{SCRIPT}} --stage grid --workers {a.workers} {CONFIGS} --conditions {" ".join(c)}'
+                       + (f" --grid-shots {sh}" if sh else "") + '")\n' for c, sh in calls)
         desc = "; ".join(f"{', '.join(c)} (shots {sh or 'from the config'})" for c, sh in calls)
         nb = notebook([
             cell(f"# Rumooz M5 grid: {desc}\n\nHFAD test pairs, seeds 0-2, at the epoch budgets chosen by the "

@@ -354,6 +354,27 @@ def main(argv: list[str] | None = None) -> None:
         spawn_workers([x for x in raw_argv if x not in ("--claim", "--no-collect")], a.workers, out_dir, log)
     if a.claim:  # longest runs first, so the workers finish at about the same time
         runs.sort(key=lambda r: -run_cost(conds[r[0]], r[1], tcfg_for(r[0])[1].epochs, max_per_word))
+    import time as _time
+
+    stems = [f"{c}__shots-{s}__seed-{sd}" for c, s, sd in runs]
+    n_done0 = sum((out_dir / f"{x}.json").exists() for x in stems)
+    t_loop = _time.time()
+
+    def progress() -> None:
+        """'[k/N runs done, elapsed, ETA]' after every finished run (all workers count; rate = runs finished since
+        this process started / its elapsed time), also written to <out_dir>/progress.txt."""
+        k = sum((out_dir / f"{x}.json").exists() for x in stems)
+        el = _time.time() - t_loop
+        rate = (k - n_done0) / el if el > 0 else 0.0
+        eta = (len(stems) - k) / rate if rate > 0 else float("nan")
+        hm = (lambda x: "?" if x != x else f"{int(x // 3600)}:{int(x % 3600 // 60):02d}")
+        line = f"[progress] [{k}/{len(stems)} runs done, elapsed {hm(el)}, ETA {hm(eta)}]"
+        log(line)
+        try:
+            write_atomic(out_dir / "progress.txt", f"{dt.datetime.now().isoformat(timespec='seconds')} {line}\n")
+        except OSError:
+            pass
+
     for c, s, sd in runs:
         stem = f"{c}__shots-{s}__seed-{sd}"
         spec, tcfg = tcfg_for(c)
@@ -374,6 +395,7 @@ def main(argv: list[str] | None = None) -> None:
         tr.run_one(c, spec, s if s == "all" else int(s), sd, train_pool, test, classes, tcfg, models_root,
                    out_dir, device, log=log, meta=meta, subsets=subsets, **({"select_kw": select_kw} if select_kw else {}),
                    **({"extra_tests": extra_tests} if extra_tests else {}))
+        progress()
     if a.no_collect:
         return
 
