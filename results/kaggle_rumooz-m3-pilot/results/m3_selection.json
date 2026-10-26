@@ -1,0 +1,139 @@
+{
+ "protocol": {
+  "config": "configs/experiments/m3_pilot.yaml",
+  "shots": 1,
+  "scored_on": "held-out dictionary take (not HFAD)",
+  "metric": "top-1, mean over seeds",
+  "rule": "smallest budget within 1.0 percentage point(s) of the condition's best mean",
+  "budgets": [
+   30,
+   100,
+   200
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "date": "2026-10-25T22:35:47"
+ },
+ "conditions": {
+  "stgcn_scratch": {
+   "budgets": {
+    "30": {
+     "mean_top1_pct": 31.884058316548664,
+     "sd_top1_pct": 2.735447988569723,
+     "n_seeds": 3
+    },
+    "100": {
+     "mean_top1_pct": 51.44927501678467,
+     "sd_top1_pct": 2.73544660697462,
+     "n_seeds": 3
+    },
+    "200": {
+     "mean_top1_pct": 55.79710006713867,
+     "sd_top1_pct": 2.73544660697462,
+     "n_seeds": 3
+    }
+   },
+   "best_budget": 200,
+   "best_mean_top1_pct": 55.79710006713867,
+   "chosen": 200
+  },
+  "include_stgcn": {
+   "budgets": {
+    "30": {
+     "mean_top1_pct": 19.565217693646748,
+     "sd_top1_pct": 2.875816801629829,
+     "n_seeds": 3
+    },
+    "100": {
+     "mean_top1_pct": 67.3913061618805,
+     "sd_top1_pct": 1.8826634724084617,
+     "n_seeds": 3
+    },
+    "200": {
+     "mean_top1_pct": 79.71014380455017,
+     "sd_top1_pct": 2.262679894737264,
+     "n_seeds": 3
+    }
+   },
+   "best_budget": 200,
+   "best_mean_top1_pct": 79.71014380455017,
+   "chosen": 200
+  },
+  "include_slgcn": {
+   "budgets": {
+    "30": {
+     "mean_top1_pct": 19.927536447842915,
+     "sd_top1_pct": 3.3207068839521074,
+     "n_seeds": 3
+    },
+    "100": {
+     "mean_top1_pct": 61.956520875295006,
+     "sd_top1_pct": 7.60869681835194,
+     "n_seeds": 3
+    },
+    "200": {
+     "mean_top1_pct": 72.10144996643066,
+     "sd_top1_pct": 0.6275544908028206,
+     "n_seeds": 3
+    }
+   },
+   "best_budget": 200,
+   "best_mean_top1_pct": 72.10144996643066,
+   "chosen": 200
+  },
+  "raw_dpc": {
+   "budgets": {
+    "30": {
+     "mean_top1_pct": 40.217391649881996,
+     "sd_top1_pct": 7.530655610271732,
+     "n_seeds": 3
+    },
+    "100": {
+     "mean_top1_pct": 76.0869562625885,
+     "sd_top1_pct": 2.875815956813394,
+     "n_seeds": 3
+    },
+    "200": {
+     "mean_top1_pct": 78.62318754196167,
+     "sd_top1_pct": 4.115149994089141,
+     "n_seeds": 3
+    }
+   },
+   "best_budget": 200,
+   "best_mean_top1_pct": 78.62318754196167,
+   "chosen": 200
+  },
+  "include_dpc": {
+   "budgets": {
+    "30": {
+     "mean_top1_pct": 57.60869383811951,
+     "sd_top1_pct": 1.086956262588501,
+     "n_seeds": 3
+    },
+    "100": {
+     "mean_top1_pct": 89.13043737411499,
+     "sd_top1_pct": 0.0,
+     "n_seeds": 3
+    },
+    "200": {
+     "mean_top1_pct": 90.21739363670349,
+     "sd_top1_pct": 2.173912525177002,
+     "n_seeds": 3
+    }
+   },
+   "best_budget": 200,
+   "best_mean_top1_pct": 90.21739363670349,
+   "chosen": 200
+  }
+ },
+ "chosen_epochs": {
+  "stgcn_scratch": 200,
+  "include_stgcn": 200,
+  "include_slgcn": 200,
+  "raw_dpc": 200,
+  "include_dpc": 200
+ }
+}
