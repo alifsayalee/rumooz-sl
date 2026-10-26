@@ -50,10 +50,10 @@ if need:
 # no recursive glob over /kaggle/input: the GISLR input has more than 100k files
 LEVELS = ("", "*/", "*/*/", "*/*/*/")
 hits = sorted(h for d in LEVELS for e in ("", "*/")
-              for h in glob.glob(f"/kaggle/input/{{d}}rumooz-code/{{e}}scripts/{script}"))
+              for h in glob.glob(f"/kaggle/input/{{d}}{code_slug}/{{e}}scripts/{script}"))
 if not hits:
-    zips = sorted(z for d in LEVELS for z in glob.glob(f"/kaggle/input/{{d}}rumooz-code*/*.zip")
-                  + glob.glob(f"/kaggle/input/{{d}}rumooz-code*.zip"))
+    zips = sorted(z for d in LEVELS for z in glob.glob(f"/kaggle/input/{{d}}{code_slug}*/*.zip")
+                  + glob.glob(f"/kaggle/input/{{d}}{code_slug}*.zip"))
     assert zips, "attach the rumooz-code dataset"
     zipfile.ZipFile(zips[0]).extractall("/kaggle/tmp/code_unzipped")
     hits = ["/kaggle/tmp/code_unzipped/scripts/{script}"]
@@ -68,9 +68,10 @@ sys.exit(rc)
 '''
 
 
-def write_script_kernel(folder: Path, meta: dict, script: str, args: list[str], summaries: list[str]) -> None:
+def write_script_kernel(folder: Path, meta: dict, script: str, args: list[str], summaries: list[str],
+                        code_slug: str = "rumooz-code") -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    code = SCRIPT_KERNEL.format(title=meta["title"], script=script, args=args, summaries=summaries)
+    code = SCRIPT_KERNEL.format(title=meta["title"], script=script, args=args, summaries=summaries, code_slug=code_slug)
     compile(code, meta["code_file"], "exec")  # never write a kernel that does not parse
     (folder / meta["code_file"]).write_text(code, encoding="utf-8")
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
@@ -91,6 +92,8 @@ def main() -> None:
     ap.add_argument("--prep-owner", default="alifsayali", help="owner of the rumooz-m4-asl-prep kernel")
     ap.add_argument("--pretrain-owner", help="owner of the rumooz-m4-asl-pretrain kernel (default --user)")
     ap.add_argument("--resume-kernel", help="OWNER/SLUG of an earlier pretrain run to resume from (its output is attached)")
+    ap.add_argument("--code-dataset", default="rumooz-code",
+                    help="slug of the code dataset (owned by --data-owner) for the probe / prep / pretrain kernels")
     ap.add_argument("--gislr", default="carolineyyy/merged-islr-data", help="GISLR mirror dataset (owner/slug)")
     ap.add_argument("--competition", action="store_true", help="attach the asl-signs competition instead of the mirror")
     ap.add_argument("--probe-n", type=int, default=950)
@@ -105,20 +108,21 @@ def main() -> None:
                 "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_internet": True,
                 "dataset_sources": datasets, "competition_sources": list(competitions), "kernel_sources": kernels}
 
-    code = f"{do}/rumooz-code"
+    code = f"{do}/{a.code_dataset}"
+    cs = a.code_dataset
     write_script_kernel(OUT / "kernel_m4_asl_probe",
                         meta("rumooz-m4-asl-probe", False, [code] + gislr["dataset_sources"], [], gislr["competition_sources"]),
                         "asl_prep.py", ["--probe", str(a.probe_n), "--out", "/kaggle/working/asl_probe"],
-                        ["/kaggle/working/asl_probe/summary.md"])
+                        ["/kaggle/working/asl_probe/summary.md"], cs)
     write_script_kernel(OUT / "kernel_m4_asl_prep",
                         meta("rumooz-m4-asl-prep", False, [code] + gislr["dataset_sources"], [], gislr["competition_sources"]),
                         "asl_prep.py", ["--out", "/kaggle/working/asl_prep", "--budget-h", "11"],
-                        ["/kaggle/working/asl_prep/summary.md"])
+                        ["/kaggle/working/asl_prep/summary.md"], cs)
     kernels = [f"{a.prep_owner}/rumooz-m4-asl-prep"] + ([a.resume_kernel] if a.resume_kernel else [])
     write_script_kernel(OUT / "kernel_m4_asl_pretrain", meta("rumooz-m4-asl-pretrain", True, [code], kernels),
                         "asl_pretrain.py", ["--prepared", "auto", "--resume", "auto", "--out", "/kaggle/working/asl_pretrain",
                                             "--time-budget-h", "9.5", "--hard-stop-h", "10.5", *a.pretrain_args.split()],
-                        ["/kaggle/working/asl_pretrain/summary.md"])
+                        ["/kaggle/working/asl_pretrain/summary.md"], cs)
 
     # grid: notebook as for M3 (it ran fine as a notebook); the ASL checkpoint comes from the pretrain kernel output
     pre_owner = a.pretrain_owner or u
@@ -147,7 +151,7 @@ def main() -> None:
     (g / "kaggle_train.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     m = {"id": f"{u}/rumooz-m4-grid", "title": "rumooz-m4-grid", "code_file": "kaggle_train.ipynb", "language": "python",
          "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
-         "dataset_sources": [code, f"{do}/rumooz-psl-landmarks"], "competition_sources": [],
+         "dataset_sources": [f"{do}/rumooz-code", f"{do}/rumooz-psl-landmarks"], "competition_sources": [],
          "kernel_sources": [f"{pre_owner}/rumooz-m4-asl-pretrain"]}
     (g / "kernel-metadata.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
     print("wrote", g)
