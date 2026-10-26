@@ -392,9 +392,11 @@ def test_m5_pilot_and_grid_configs_agree_and_load():
 
     p = yaml.safe_load(open(ROOT / "configs/experiments/m5_pilot.yaml", encoding="utf-8"))
     g = yaml.safe_load(open(ROOT / "configs/experiments/m5_grid.yaml", encoding="utf-8"))
+    assert g["train"].get("save_checkpoint") is True and "save_checkpoint" not in p["train"]
     for k in ("data", "loader", "train"):
         dp, dg = dict(p[k]), dict(g[k])
         dp.pop("expect_classes", None), dg.pop("expect_classes", None)
+        dg.pop("save_checkpoint", None)
         assert dp == dg, k
     assert set(p["conditions"]) == set(g["conditions"])
     for c, spec in g["conditions"].items():
@@ -403,7 +405,7 @@ def test_m5_pilot_and_grid_configs_agree_and_load():
         assert spec == p["conditions"][c], c
         tr.TrainConfig(**{**g["train"], **(spec.get("train") or {})})   # every key is a TrainConfig field
     m3 = yaml.safe_load(open(ROOT / "configs/experiments/m3_grid.yaml", encoding="utf-8"))
-    assert {k: v for k, v in g["train"].items() if k not in ("epochs", "log_every")} == \
+    assert {k: v for k, v in g["train"].items() if k not in ("epochs", "log_every", "save_checkpoint")} == \
         {k: v for k, v in m3["train"].items() if k not in ("epochs", "log_every")}       # rung A = M3 training
     assert g["loader"] == m3["loader"]
 
@@ -454,3 +456,31 @@ def test_crop_ablation_differs_from_rung_b_only_in_the_crop_range():
     tb, tg_ = dict(b.pop("train")), dict(bg.pop("train"))
     assert b == bg and tb.pop("bottom_crop_y") == [0.8, 2.2] and tg_.pop("bottom_crop_y") == [1.4, 2.6]
     assert tb == tg_
+
+
+@needs_oh
+@pytest.mark.parametrize("kind", ["openhands", "dpc"])
+def test_save_checkpoint_round_trip_and_off_by_default(tmp_path, kind):
+    rng = np.random.default_rng(1)
+    pool = [ds.Example(str(w), str(w), "psl_dictionary", tmp_path / f"{w}.npz", 0, 1, k,
+                       x=torch.tensor(rng.normal(size=(2, 20, 27)), dtype=torch.float32) + w, stats={})
+            for w in range(3) for k in (1, 2)]
+    spec = {"kind": "openhands", "config": str(INCLUDE_STGCN_CFG), "ckpt": None} if kind == "openhands" else \
+        {"kind": "dpc", "ckpt": None}
+    off = tr.TrainConfig(epochs=1, batch_size=3, augment=False, log_every=0)
+    tr.run_one("off", spec, 1, 0, pool, "heldout_take", ["0", "1", "2"], off, tmp_path, out_dir=tmp_path,
+               device=CPU, log=lambda *_: None)
+    assert not list(tmp_path.glob("*__model.pt")) and not tr.TrainConfig().save_checkpoint
+    on = tr.TrainConfig(epochs=1, batch_size=3, augment=False, log_every=0, save_checkpoint=True)
+    tr.run_one("on", spec, 1, 0, pool, "heldout_take", ["0", "1", "2"], on, tmp_path, out_dir=tmp_path,
+               device=CPU, log=lambda *_: None, meta={"loader_cfg": {"missing_xy": SPOT}})
+    f = tmp_path / "on__shots-1__seed-0__model.pt"
+    rec = json.loads((tmp_path / "on__shots-1__seed-0.json").read_text(encoding="utf-8"))
+    assert f.exists() and rec["model_file"] == f.name
+    model, ik, classes, blob = tr.load_run_model(f, tmp_path)
+    assert classes == ["0", "1", "2"] and blob["loader_cfg"] == {"missing_xy": SPOT} and blob["train_cfg"]["save_checkpoint"]
+    assert all(v.dtype in (torch.float16, torch.int64) for v in blob["state_dict"].values())
+    test = [e for e in pool if f"{e.npz.name}#{e.take}" not in set(rec["train_clips"])]   # the held-out takes
+    lg = tr.predict(model, [e.x for e in test], ik, CPU)
+    saved = np.load(tmp_path / "on__shots-1__seed-0__logits.npy")
+    assert np.allclose(lg.numpy(), saved, atol=0.01)          # fp16 weights: same scores up to rounding

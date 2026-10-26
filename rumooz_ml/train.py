@@ -90,6 +90,9 @@ class TrainConfig:
     freeze_frac: float = 0.0
     stage1_lr: float | None = None   # head lr in stage 1 (default: lr)
     stage1_bn_eval: bool = True      # stage 1: frozen backbone in eval mode (its BN statistics stay fixed)
+    # save the final weights as <run>__model.pt (fp16 state_dict + class order + spec + configs), to score new
+    # test sets later without retraining (load with train.load_run_model). Off by default.
+    save_checkpoint: bool = False
 
 
 def n_freeze_epochs(cfg: TrainConfig) -> int:
@@ -555,6 +558,10 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
                "train_clips": [f"{e.npz.name}#{e.take}" for e in tr], **(meta or {})}
         if select_kw:
             rec["select_kw"] = dict(select_kw)
+        if cfg.save_checkpoint:
+            save_run_model(out_dir / f"{stem}__model.pt", model, input_kind, classes, condition, spec, cfg,
+                           meta=meta, shots=shots, seed=seed)
+            rec["model_file"] = f"{stem}__model.pt"
         np.save(out_dir / f"{stem}__logits.npy", logits.numpy().astype(np.float32) if len(test) else
                 np.zeros((0, len(classes)), np.float32))
         (out_dir / f"{stem}.json").write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
@@ -566,6 +573,39 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
                 w.writerow([e.word_id, e.label, e.npz.name, int(classes[p[0]] == e.word_id),
                             "|".join(classes[i] for i in p)])
     return res
+
+
+def save_run_model(path: Path, model, input_kind: str, classes: list[str], condition: str, spec: dict,
+                   cfg: TrainConfig, meta: dict | None = None, shots=None, seed=None) -> None:
+    """Final weights of a run: floating-point tensors as fp16 (integer buffers, e.g. BN num_batches_tracked,
+    unchanged), plus what is needed to rebuild and use the model: class order, condition spec, input kind,
+    train / loader config, commit and data hash. Written via a temp file + rename."""
+    import torch
+
+    sd = {k: (v.detach().to("cpu", torch.float16) if v.is_floating_point() else v.detach().cpu())
+          for k, v in model.state_dict().items()}
+    blob = {"format": "rumooz-run-model/1", "state_dict": sd, "class_order": list(classes), "condition": condition,
+            "spec": spec, "input_kind": input_kind, "train_cfg": asdict(cfg), "shots": str(shots), "seed": seed,
+            "loader_cfg": (meta or {}).get("loader_cfg"), "git_commit": (meta or {}).get("git_commit"),
+            "data_hash": (meta or {}).get("data_hash")}
+    tmp = Path(path).with_name(Path(path).name + ".tmp")
+    torch.save(blob, tmp)
+    tmp.replace(path)
+
+
+def load_run_model(path: str | Path, models_root: Path | None = None, device=None):
+    """<run>__model.pt -> (model in eval mode, float32, on device; input_kind; class_order; the saved dict).
+    The architecture is rebuilt from the saved spec WITHOUT its pretrained checkpoint (every weight comes from
+    the file); models_root is only needed to find an OpenHands config.yaml given relative to it. Prepare test
+    clips with dataset.prepare_clip(..., cfg=LoaderConfig(**blob["loader_cfg"])) and score with train.predict."""
+    import torch
+
+    blob = torch.load(str(path), map_location="cpu", weights_only=False)
+    spec = dict(blob["spec"], ckpt=None)
+    model, kind, _ = build_condition(spec, len(blob["class_order"]), Path(models_root or "."))
+    model.load_state_dict({k: (v.float() if v.is_floating_point() else v) for k, v in blob["state_dict"].items()})
+    model.to(device or "cpu").eval()
+    return model, kind, blob["class_order"], blob
 
 
 def aggregate(rows: list[dict], subsets: list[str] = ()) -> list[dict]:

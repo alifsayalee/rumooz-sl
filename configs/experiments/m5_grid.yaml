@@ -45,6 +45,7 @@ train:                       # identical to m3_grid.yaml (rung A); rungs B / C a
   scale_std: 0.1
   time_stretch: 0.2
   log_every: 50
+  save_checkpoint: true      # <run>__model.pt (fp16 weights + class order + configs) for scoring new test sets later
 
 m5_presets:                  # YAML anchors only (train_grid ignores this key)
   aug: &aug                  # rung B: augmentations on the normalised 27-point clip, before the M3 ones
