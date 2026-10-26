@@ -137,7 +137,7 @@ def main() -> None:
              "need = [p for m, p in {'omegaconf': 'omegaconf', 'yaml': 'pyyaml'}.items() if importlib.util.find_spec(m) is None]\n"
              "if need:\n    subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', *need])\n"
              "LEVELS = ('', '*/', '*/*/', '*/*/*/')\n"
-             "hits = sorted(h for d in LEVELS for e in ('', '*/') for h in glob.glob(f'/kaggle/input/{d}rumooz-code/{e}scripts/kaggle_train.py'))\n"
+             "hits = sorted(h for d in LEVELS for e in ('', '*/') for h in glob.glob(f'/kaggle/input/{d}" + cs + "/{e}scripts/kaggle_train.py'))\n"
              "SCRIPT = hits[0]\nprint(SCRIPT, flush=True)\n"),
         cell('STAGE = "all"\nBUDGETS = [30, 100, 200]\nBUDGET_ARGS = " ".join(map(str, BUDGETS))\n'
              '!python -u {SCRIPT} --stage {STAGE} --budgets {BUDGET_ARGS} --own-checkpoint asl_stgcn --tag m4 '
@@ -151,7 +151,7 @@ def main() -> None:
     (g / "kaggle_train.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     m = {"id": f"{u}/rumooz-m4-grid", "title": "rumooz-m4-grid", "code_file": "kaggle_train.ipynb", "language": "python",
          "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
-         "dataset_sources": [f"{do}/rumooz-code", f"{do}/rumooz-psl-landmarks"], "competition_sources": [],
+         "dataset_sources": [code, f"{do}/rumooz-psl-landmarks"], "competition_sources": [],
          "kernel_sources": [f"{pre_owner}/rumooz-m4-asl-pretrain"]}
     (g / "kernel-metadata.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
     print("wrote", g)
