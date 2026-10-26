@@ -76,6 +76,29 @@ portrait. We use 3:4 portrait (480 x 640, W/H 0.75), the nearest standard frame.
 After the canvas step and normalisation, the eye-to-shoulder height is 1.14 shoulder widths on GISLR, 1.13 on PSL
 and 1.21 on HFAD. The median skeletons overlap, with the dominant hand on the same side.
 
+## Run 1 failed: lessons (26 Oct 2026)
+
+The first pretrain kernel (one GPU notebook: read all parquets, then train) ran for the full 12 h with an empty
+log and 0 B of output. Most likely the 94k small parquet reads from the mounted 53 GB mirror never finished, and
+nothing was visible because the notebook's `!python` cell showed no output while running. Changes:
+
+- **Speed probe** (`scripts/asl_prep.py --probe 950`, CPU kernel `rumooz-m4-asl-probe`): benchmarks the read paths
+  (raw bytes, pyarrow with a type filter, pyarrow with the needed columns only), prepares about 1% of the files with
+  `os.cpu_count()` workers and trains 2 CPU epochs. It prints files/s and the projected totals (`probe.json`).
+- **Preparation as its own CPU kernel** (`rumooz-m4-asl-prep`, no GPU quota). It writes chunks of 10k sequences
+  (`asl_prep_chunk_NNN.npz`, both the recorded and the mirrored version) plus a manifest.
+  - It reports a running count and ETA, and stops (keeping finished chunks, with the reason in `summary.md`) if
+    the projected time after 2,000 files or after any chunk exceeds the budget.
+  - Chunks from an earlier session's attached output are reused.
+- **GPU training** reads the chunks (`--prepared auto`).
+  - After every epoch it writes `status.json` (epoch, val top-1, elapsed, ETA), `asl_stgcn_last.ckpt` (model,
+    optimiser, scheduler) and the best checkpoint.
+  - The budget is counted from the training start (9.5 h), with a hard wall stop at 10.5 h. After epoch 1 the
+    planned epochs are cut to fit the budget (the cosine schedule follows); if fewer than 15 fit, the run stops.
+  - `--resume auto` continues from an attached earlier output.
+- **Kernels.** Probe, prep and pretrain are Kaggle *script* kernels run with `PYTHONUNBUFFERED=1`, with every log
+  line flushed. `asl_kaggle_kernels.py --user/--data-owner/--prep-owner` writes them for any account.
+
 ## Pretraining (`scripts/asl_pretrain.py`, Kaggle kernel `rumooz-m4-asl-pretrain`)
 
 - **Model.** OpenHands ST-GCN built from the include_stgcn `config.yaml`: 27 nodes, x/y, 2.92 M parameters, FC head

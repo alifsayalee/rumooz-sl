@@ -171,7 +171,7 @@ def test_pretrain_checkpoint_loads_with_strict_head_swap(tmp_path):
 
 
 def test_find_gislr_root(tmp_path):
-    ap = _load_script("asl_pretrain")
+    ap = _load_script("asl_prep")
     d = tmp_path / "datasets" / "someone" / "mirror" / "asl-signs"
     (d / "train_landmark_files" / "1").mkdir(parents=True)
     (d / "train.csv").write_text("path,participant_id,sequence_id,sign\n")
@@ -189,3 +189,46 @@ def test_bucket_batch_sampler_covers_and_groups_lengths():
     spread = np.mean([lengths[b].max() - lengths[b].min() for b in batches])
     assert spread < 40  # random batches of 16 from U(4, 200) spread ~170
     assert list(s) != batches  # a new order every epoch
+
+
+def test_prep_chunks_and_prepared_loading_with_per_signer_mirroring(tmp_path, parquet_file):
+    """asl_prep.py writes chunks (as recorded + mirrored); asl_pretrain.load_prepared picks the mirrored version
+    for signers whose sequences are mostly left-dominant."""
+    pytest.importorskip("torch")
+    pytest.importorskip("omegaconf")
+    from rumooz_ml import openhands_compat as oh
+
+    if not oh.OPENHANDS_DIR.exists():
+        pytest.skip("third_party/OpenHands not cloned")
+    import shutil
+
+    root = parquet_file.parents[2]  # .../<tmp>/ holding train_landmark_files/123/456.parquet
+    lines = ["path,participant_id,sequence_id,sign"]
+    # synthetic sequence: left hand missing in frame 13, right hand in frame 11 -> 2 left / 2 right frames: a tie;
+    # make signer 7 left-dominant by dropping the right hand everywhere in its copy
+    import pyarrow.parquet as pq
+
+    tab = pq.read_table(parquet_file).to_pandas()
+    left_only = tab.copy()
+    left_only.loc[left_only["type"] == "right_hand", ["x", "y", "z"]] = np.nan
+    for pid, df in (("7", left_only), ("8", tab)):
+        for k in range(3):
+            f = root / "train_landmark_files" / pid / f"{k}.parquet"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            df.to_parquet(f)
+            lines.append(f"train_landmark_files/{pid}/{k}.parquet,{pid},{k},sign{k}")
+    shutil.rmtree(root / "train_landmark_files" / "123")
+    (root / "train.csv").write_text("\n".join(lines) + "\n")
+    prep = _load_script("asl_prep")
+    out = tmp_path / "prep"
+    assert prep.main(["--data-root", str(root), "--out", str(out), "--chunk-size", "4", "--workers", "0",
+                      "--read-path", "columns", "--max-missing", "0"]) == 0
+    assert sorted(p.name for p in out.glob("asl_prep_chunk_*.npz")) == ["asl_prep_chunk_000.npz", "asl_prep_chunk_001.npz"]
+    ap = _load_script("asl_pretrain")
+    xs, ys, pids, classes, rep = ap.load_prepared(out, "signer")
+    assert len(xs) == 6 and classes == ["sign0", "sign1", "sign2"] and ys == [0, 1, 2, 0, 1, 2]
+    assert rep["signers"]["7"]["mirrored"] and not rep["signers"]["8"]["mirrored"]
+    xs_none, *_ = ap.load_prepared(out, "none")
+    assert xs[3].shape == (2, 3, 27) and np.allclose(xs[3], xs_none[3])            # signer 8 unchanged
+    assert not np.allclose(xs[0], xs_none[0])                                       # signer 7 mirrored
+    assert np.allclose(xs[0][0, :, 0], -xs_none[0][0, :, 0], atol=1e-2)             # nose x flipped about the centre
