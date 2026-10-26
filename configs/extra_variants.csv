@@ -1,0 +1,7 @@
+word_id,english_label,npz_path,video_url,note
+3719,first,psl_dictionary/_variants/58-numbers/3719-first-v2.npz,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/f/720p/first_1623595144_26460.mp4,second psl.org.pk video of the word (extra_video_urls)
+4072,student,psl_dictionary/_variants/62-professions/4072-student-v2.npz,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/s/720p/student_1622558423_43020.mp4,second psl.org.pk video of the word
+4079,teacher,psl_dictionary/_variants/62-professions/4079-teacher-v2.npz,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/t/720p/teacher_1622558543_84523.mp4,second psl.org.pk video of the word
+4981,do,psl_dictionary/_variants/72-verbs/4981-do-v2.npz,https://d2a517kx38mlos.cloudfront.net/psl/public/dictionary/72-verbs/4981-do/8178-do/8178-do-signvideo-OeLMok.mp4,second psl.org.pk video of the word (entry 8178)
+5312,wait,psl_dictionary/_variants/72-verbs/5312-wait-v2.npz,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/w/720p/wait_1623340404_25296.mp4,second psl.org.pk video of the word
+5314,walk,psl_dictionary/_variants/72-verbs/5314-walk-v2.npz,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/w/720p/walk_1623340699_28016.mp4,second psl.org.pk video of the word

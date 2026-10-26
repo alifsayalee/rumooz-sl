@@ -40,6 +40,7 @@ from typing import Any
 
 import numpy as np
 
+from . import augment27 as aug27
 from . import openhands_compat as oh
 
 
@@ -67,6 +68,34 @@ class TrainConfig:
     bn_recalibrate: bool = False     # re-estimate BN running stats on unpadded training clips (hurt in the pilot)
     grad_clip: float = 5.0
     log_every: int = 1
+    # ---- M5 (all off by default; then training is exactly the M3 loop) ----
+    # augmentations on the normalised 27-point clip (rumooz_ml/augment27.py), applied before the M3 ones
+    aug_missing_xy: tuple[float, float] | None = None  # missing-point spot; train_grid copies loader.missing_xy
+    mirror_p: float = 0.0            # swap left/right + flip x
+    stretch_p: float = 0.0           # body proportions (head, upper arm, forearm, hand) ~ N(1, stretch_std)
+    stretch_std: float = 0.1
+    bottom_crop_p: float = 0.0       # hands below a random line y0 ~ U(bottom_crop_y) become missing
+    bottom_crop_y: tuple[float, float] = (0.8, 2.2)
+    bottom_crop_pose: bool = False
+    hand_drop_p: float = 0.0         # one or both hands missing for a random stretch of frames
+    hand_drop_both_p: float = 0.3
+    hand_drop_frac: tuple[float, float] = (0.1, 0.6)
+    jitter_std: float = 0.0          # Gaussian noise on present points (shoulder widths)
+    frame_drop_p: float = 0.0        # drop frames at random (rate ~ U(0, frame_drop_max))
+    frame_drop_max: float = 0.2
+    # two-stage fine-tuning (pretrained models only): stage 1 trains only the new head with the backbone frozen
+    # for freeze_epochs (or round(freeze_frac * epochs)) of the `epochs`; stage 2 trains everything as usual
+    # (head lr, backbone lr * backbone_lr_mult), with a fresh optimiser and cosine schedule per stage
+    freeze_epochs: int = 0
+    freeze_frac: float = 0.0
+    stage1_lr: float | None = None   # head lr in stage 1 (default: lr)
+    stage1_bn_eval: bool = True      # stage 1: frozen backbone in eval mode (its BN statistics stay fixed)
+
+
+def n_freeze_epochs(cfg: TrainConfig) -> int:
+    """Stage-1 (frozen backbone) epochs: freeze_epochs, else round(freeze_frac * epochs); never all epochs."""
+    n = int(cfg.freeze_epochs) if cfg.freeze_epochs else int(round(float(cfg.freeze_frac) * cfg.epochs))
+    return max(0, min(n, cfg.epochs - 1)) if n > 0 else 0
 
 
 def auto_device(pref: str | None = None):
@@ -183,12 +212,23 @@ def init_new_head(model, how: str | None) -> None:
             raise ValueError(f"head_init {how!r} (upstream | zero | normal:<std>)")
 
 
+HEAD_PREFIXES = ("decoder.", "final_fc.", "final_bn.")
+
+
 def head_parameters(model) -> tuple[list, list]:
     """(head params, backbone params). Head = OpenHands FC classifier or DPC final_bn/final_fc."""
     head, body = [], []
     for name, p in model.named_parameters():
-        (head if name.startswith(("decoder.", "final_fc.", "final_bn.")) else body).append(p)
+        (head if name.startswith(HEAD_PREFIXES) else body).append(p)
     return head, body
+
+
+def _backbone_eval_head_train(model) -> None:
+    """Stage 1 of two-stage fine-tuning: everything in eval mode except the head modules."""
+    model.eval()
+    for name, mod in model.named_children():
+        if f"{name}." in HEAD_PREFIXES:
+            mod.train()
 
 
 # ---------------------------------------------------------------------------------------------
@@ -215,6 +255,8 @@ def augment(x, cfg: TrainConfig):
     oh.install_stubs()
     from openhands.datasets.pose_transforms import RotatationTransform, ShearTransform
 
+    if aug27.enabled(cfg):  # M5 augmentations (off by default: no random numbers drawn, M3 path unchanged)
+        x = aug27.apply(x, cfg)
     if cfg.time_stretch > 0:
         x = time_stretch(x, float(np.random.uniform(1 - cfg.time_stretch, 1 + cfg.time_stretch)))
     d = {"frames": x.clone()}
@@ -261,25 +303,63 @@ def collate(xs: list, input_kind: str, pad_mode: str, fixed_len: int):
 
 def train_model(model, train_x: list, train_y: list[int], input_kind: str, cfg: TrainConfig,
                 device, pretrained: bool, log=print) -> dict[str, list[float]]:
-    """Plain supervised fine-tuning; returns {"epoch": mean loss per epoch, "step": loss per step}."""
+    """Plain supervised fine-tuning; returns {"epoch": mean loss per epoch, "step": loss per step}.
+
+    Two-stage option (M5, pretrained models only, `freeze_epochs` / `freeze_frac` > 0): the first stage trains
+    only the head (backbone parameters frozen, backbone in eval mode if `stage1_bn_eval`) with its own Adam at
+    `stage1_lr` and a cosine schedule over the stage; then stage 2 is the normal loop over the remaining epochs.
+    With no freezing this is exactly the M3 loop (one stage, same optimiser, schedule and random draws)."""
     import torch
 
     model.to(device)
     head, body = head_parameters(model)
-    groups = [{"params": head, "lr": cfg.lr}]
-    if body:
-        groups.append({"params": body, "lr": cfg.lr * (cfg.backbone_lr_mult if pretrained else 1.0)})
-    opt = torch.optim.Adam(groups, weight_decay=cfg.weight_decay)
     n = len(train_x)
     steps_per_epoch = max(1, math.ceil(n / cfg.batch_size))
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, cfg.epochs * steps_per_epoch))
+    n_freeze = n_freeze_epochs(cfg) if (pretrained and body) else 0
+    if (cfg.freeze_epochs or cfg.freeze_frac) and not n_freeze:
+        log("  two-stage fine-tuning requested but the model is not pretrained (or has no backbone): one stage")
+    stages = ([("head", n_freeze)] if n_freeze else []) + [("all", cfg.epochs - n_freeze)]
     loss_fn = torch.nn.CrossEntropyLoss(label_smoothing=cfg.label_smoothing)
     y_all = torch.tensor(train_y, dtype=torch.long)
     curve, steps = [], []
     bns = [m for m in model.modules() if isinstance(m, torch.nn.modules.batchnorm._BatchNorm)]
     n_skipped = 0
-    for ep in range(cfg.epochs):
+    ep = -1
+    for stage, n_ep in stages:
+        if stage == "head":
+            for p_ in body:
+                p_.requires_grad_(False)
+            opt = torch.optim.Adam([{"params": head, "lr": cfg.stage1_lr or cfg.lr}], weight_decay=cfg.weight_decay)
+            log(f"  stage 1: head only for {n_ep} epochs (lr {cfg.stage1_lr or cfg.lr}, backbone frozen"
+                f"{', eval mode' if cfg.stage1_bn_eval else ''})")
+        else:
+            if n_freeze:
+                for p_ in body:
+                    p_.requires_grad_(True)
+                log(f"  stage 2: all layers for {n_ep} epochs")
+            groups = [{"params": head, "lr": cfg.lr}]
+            if body:
+                groups.append({"params": body, "lr": cfg.lr * (cfg.backbone_lr_mult if pretrained else 1.0)})
+            opt = torch.optim.Adam(groups, weight_decay=cfg.weight_decay)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, n_ep * steps_per_epoch))
+        ep, n_skipped = _epochs(model, train_x, y_all, input_kind, cfg, device, opt, sched, loss_fn, bns, n_ep,
+                                ep, stage, steps_per_epoch, curve, steps, n_skipped, log)
+    if n_skipped:
+        log(f"  WARNING skipped {n_skipped} steps with a non-finite loss")
+    return {"epoch": curve, "step": steps, "skipped": n_skipped}
+
+
+def _epochs(model, train_x, y_all, input_kind, cfg, device, opt, sched, loss_fn, bns, n_ep, ep, stage,
+            steps_per_epoch, curve, steps, n_skipped, log):
+    """`n_ep` epochs of the training loop (the M3 loop body). Returns (last global epoch index, n_skipped)."""
+    import torch
+
+    n = len(train_x)
+    for _ in range(n_ep):
+        ep += 1
         model.train()  # batch norm in train mode while fine-tuning
+        if stage == "head" and cfg.stage1_bn_eval:
+            _backbone_eval_head_train(model)
         perm = np.random.permutation(n)
         tot, cnt = 0.0, 0
         for b in range(steps_per_epoch):
@@ -313,9 +393,7 @@ def train_model(model, train_x: list, train_y: list[int], input_kind: str, cfg: 
         curve.append(tot / max(cnt, 1))
         if cfg.log_every and (ep % cfg.log_every == 0 or ep == cfg.epochs - 1):
             log(f"  epoch {ep + 1}/{cfg.epochs} loss {curve[-1]:.4f}")
-    if n_skipped:
-        log(f"  WARNING skipped {n_skipped} steps with a non-finite loss")
-    return {"epoch": curve, "step": steps, "skipped": n_skipped}
+    return ep, n_skipped
 
 
 def predict(model, xs: list, input_kind: str, device, eval_pad: str = "none", fixed_len: int = 64,
@@ -419,21 +497,27 @@ def subset_metrics(logits, y: list[int], word_ids: list[str], subsets: dict[str,
 
 def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test: list, classes: list[str],
             cfg: TrainConfig, models_root: Path, out_dir: Path | None = None, device=None,
-            log=print, meta: dict | None = None, subsets: dict[str, set[str]] | None = None) -> dict:
+            log=print, meta: dict | None = None, subsets: dict[str, set[str]] | None = None,
+            select_kw: dict | None = None) -> dict:
     """Train one (condition, shots, seed) and evaluate top-1/top-5 on `test` (and its subsets).
-    `classes` are word ids; returns a flat result dict (also written as JSON if out_dir)."""
+    `classes` are word ids; returns a flat result dict (also written as JSON if out_dir, with the full
+    class scores of every test clip in <stem>__logits.npy: rows = clips in __pred.csv order, columns =
+    `classes`, stored in the JSON as "class_order").
+    `select_kw` (M5): dataset.select_shots options (dedupe_duplicate_takes, extra_variants)."""
     from .dataset import select_shots
 
     device = device or auto_device()
     seed_everything(seed)
     cid = {c: i for i, c in enumerate(classes)}
-    tr = select_shots(train_pool, shots, seed)
+    tr = select_shots(train_pool, shots, seed, **(select_kw or {}))
     if isinstance(test, str) and test == "heldout_take":
         # Pilot protocol (choosing epochs / lr without touching HFAD): evaluate on the dictionary
         # takes NOT selected for training (e.g. the other take in 1-shot mode). Same signer and
-        # video, so optimistic; use it only for relative decisions.
+        # video, so optimistic; use it only for relative decisions. Second-variant videos (M5) are
+        # never test clips, so the pilot test set is the same with or without them.
         chosen = {id(e) for e in tr}
-        test = [e for e in train_pool if id(e) not in chosen and not e.stats.get("duplicate_take")]
+        test = [e for e in train_pool if id(e) not in chosen and not e.stats.get("duplicate_take")
+                and not getattr(e, "variant", 0)]
     test = [e for e in test if e.word_id in cid]
     t0 = time.time()
     model, input_kind, info = build_condition(spec, len(classes), models_root)
@@ -467,7 +551,12 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
         out_dir.mkdir(parents=True, exist_ok=True)
         stem = f"{condition}__shots-{shots}__seed-{seed}"
         rec = {**res, "loss_curve": curve, "step_losses": losses["step"], "train_cfg": asdict(cfg), "spec": spec,
-               "load_info": info, "env": env_info(), **(meta or {})}
+               "load_info": info, "env": env_info(), "class_order": list(classes),
+               "train_clips": [f"{e.npz.name}#{e.take}" for e in tr], **(meta or {})}
+        if select_kw:
+            rec["select_kw"] = dict(select_kw)
+        np.save(out_dir / f"{stem}__logits.npy", logits.numpy().astype(np.float32) if len(test) else
+                np.zeros((0, len(classes)), np.float32))
         (out_dir / f"{stem}.json").write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
         pred = logits.topk(min(5, logits.shape[1]), dim=1).indices.tolist() if len(test) else []
         with open(out_dir / f"{stem}__pred.csv", "w", encoding="utf-8", newline="") as f:

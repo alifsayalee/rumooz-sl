@@ -185,6 +185,19 @@ def find_selection(path: str | None, out: Path, search_root: Path | None = None,
     return hits[0]
 
 
+def resolve_workers(value: str) -> int:
+    """'auto' -> 2 per visible GPU, capped by the CPU count (1 without a GPU); else the integer."""
+    if str(value) != "auto":
+        return max(1, int(value))
+    try:
+        import torch
+
+        n_gpu = torch.cuda.device_count() if torch.cuda.is_available() else 0
+    except Exception:
+        n_gpu = 0
+    return max(1, min(2 * n_gpu, os.cpu_count() or 1)) if n_gpu else 1
+
+
 def hms(sec: float) -> str:
     sec = int(round(sec))
     return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
@@ -215,6 +228,9 @@ def main() -> None:
     ap.add_argument("--tolerance-pp", type=float, default=TOLERANCE_PP)
     ap.add_argument("--tag", default="m3", help="prefix of every output name (m3_selection.json, m3_grid/, ...); "
                     "m4 for configs/experiments/m4_*.yaml")
+    ap.add_argument("--workers", default="1", help="train_grid worker processes per stage: an int, or 'auto' = "
+                    "2 per GPU, at most the CPU count (1 without a GPU). Every run is seeded on its own (CPU check: "
+                    "bit-identical to a 1-worker run with the same torch thread count).")
     a = ap.parse_args()
     T = a.tag
     SEL = f"{T}_selection.json"
@@ -271,7 +287,9 @@ def main() -> None:
         if sel_path.resolve() != (out / SEL).resolve():
             shutil.copy2(sel_path, out / SEL)
 
-    common = ["--root", str(ROOT), "--conditions", *conditions,
+    workers = resolve_workers(a.workers)
+    log(f"workers per stage: {workers}")
+    common = ["--root", str(ROOT), "--conditions", *conditions, "--workers", str(workers),
               "--set", f"paths.landmarks_root={q(Path(a.landmarks))}",
               "--set", f"paths.models_root={q(Path(a.checkpoints))}"]
     if max_words:

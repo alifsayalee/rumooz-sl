@@ -110,3 +110,22 @@ the attached-dataset fallback.
 | `RUMOOZ_KAGGLE_WORKING` | `/kaggle/working` | results go to `<it>/results` (also `--out`) |
 | `RUMOOZ_KAGGLE_TMP` | `/kaggle/tmp` on Kaggle, else a temp folder | models, merged landmarks, code copy (also `--scratch`) |
 | `RUMOOZ_CHECKPOINT_URL` | the AI4Bharat release URL | base URL of the checkpoint zips; `file://` works (also `--checkpoint-url`) |
+
+## M5 (accuracy without new data): kernels from the CLI
+
+All M5 changes are opt-in (`configs/experiments/m5_*.yaml`); m3 / m4 configs run exactly as before (tests/test_m5.py
+compares against the code of commit a54b093). Kernel folders: `.venv\Scripts\python scripts\m5_kaggle_kernels.py`.
+
+```
+.venv\Scripts\kaggle.exe kernels push -p D:\rumooz\kaggle_upload\kernel_m5_pilot          # pilot -> m5_selection.json
+.venv\Scripts\python scripts\kaggle_wait.py alifsayali/rumooz-m5-pilot
+.venv\Scripts\kaggle.exe kernels push -p D:\rumooz\kaggle_upload\kernel_m5_grid           # include_dpc_* + stgcn_scratch_*
+.venv\Scripts\kaggle.exe kernels push -p D:\rumooz\kaggle_upload\kernel_m5_grid_slgcn     # include_slgcn_* (after the first)
+```
+
+- `--workers auto` runs 4 train_grid worker processes on Kaggle's T4 x2 (2 per GPU; runs are claimed through
+  `<run>.claim` files, longest first); every run is seeded on its own (checked on CPU: bit-identical to a 1-worker run with the same torch thread count;
+  a different CPU thread count changes float summation order slightly).
+- The second dictionary videos of 6 words are in the landmark dataset under `psl_dictionary/_variants/`
+  (inside an existing top-level folder, so the M3 / M4 merge and manifest check are unchanged).
+- After the grid: `scripts/m5_ensemble.py`, `scripts/m5_lesson_eval.py`, `scripts/m5_stats.py` -> `results/analysis_m5/`.

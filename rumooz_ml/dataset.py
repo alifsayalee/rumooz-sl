@@ -271,6 +271,7 @@ class Example:
     split_method: str = ""
     x: Any = None            # prepared tensor (2, T, 27)
     stats: dict = field(default_factory=dict)
+    variant: int = 0         # 0 = the word's main dictionary video; 2 = its second psl.org.pk video (M5, opt-in)
 
 
 def raw_to_npz(raw_path: str, landmarks_root: Path) -> Path:
@@ -310,14 +311,58 @@ def read_pairs(pairs_csv: Path | None, landmarks_root: Path) -> list[dict]:
     return rows
 
 
-def dictionary_takes(npz: Path, n_expected: int = 2) -> tuple[list[tuple[int, int]], str, dict]:
-    """Split a dictionary video into its takes with the public splitter API."""
+def dictionary_takes(npz: Path, n_expected: int = 2,
+                     override: list[tuple[int, int]] | None = None) -> tuple[list[tuple[int, int]], str, dict]:
+    """Split a dictionary video into its takes with the public splitter API. `override` (from
+    configs/split_overrides.csv, M5 opt-in) replaces the splitter's segments; method = "override"."""
     from .splitter import split_repetitions
 
     d = load_npz(npz)
+    if override:
+        n = len(d["lm"])
+        for s, e in override:
+            if not (0 <= s <= e < n):
+                raise ValueError(f"{npz}: split override ({s}, {e}) outside the video's {n} frames")
+        return [(int(s), int(e)) for s, e in override], "override", d
     _, _, fps = geometry(d["meta"], "psl_dictionary")
     res = split_repetitions(d["lm"], fps, n_expected=n_expected)
     return list(res.segments), res.method, d
+
+
+def read_split_overrides(path: str | Path | None) -> dict[str, list[tuple[int, int]]]:
+    """configs/split_overrides.csv (word_id, video, take, start_frame, end_frame, note) ->
+    {video stem: [(start, end) of take 1, take 2, ...]} (inclusive frame indices of the npz).
+    Keyed by the npz file stem (e.g. "4092-all", "3719-first-v2"), so a word's main video and its
+    second variant are overridden separately. Missing / None path -> {}."""
+    if not path or not Path(path).exists():
+        return {}
+    by: dict[str, dict[int, tuple[int, int]]] = defaultdict(dict)
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            vid, take = r["video"].strip(), int(r["take"])
+            if take in by[vid]:
+                raise ValueError(f"{path}: take {take} of {vid} listed twice")
+            by[vid][take] = (int(r["start_frame"]), int(r["end_frame"]))
+    out = {}
+    for vid, takes in by.items():
+        if sorted(takes) != list(range(1, len(takes) + 1)):
+            raise ValueError(f"{path}: takes of {vid} must be numbered 1..n, got {sorted(takes)}")
+        segs = [takes[k] for k in sorted(takes)]
+        if any(segs[i][1] >= segs[i + 1][0] for i in range(len(segs) - 1)):
+            raise ValueError(f"{path}: takes of {vid} overlap or are out of order: {segs}")
+        out[vid] = segs
+    return out
+
+
+def read_extra_variants(path: str | Path | None, landmarks_root: Path) -> list[dict]:
+    """configs/extra_variants.csv (word_id, english_label, npz_path relative to the landmarks root, ...) ->
+    pair-like rows {"word_id", "label", "psl_npz", "variant": 2} for build_examples(extra_variants=...)."""
+    if not path or not Path(path).exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return [{"word_id": r["word_id"], "label": r.get("english_label") or r["word_id"],
+                 "psl_npz": Path(landmarks_root) / r["npz_path"], "variant": int(r.get("variant") or 2)}
+                for r in csv.DictReader(f)]
 
 
 DUPLICATE_TAKE_TOL = 0.0015  # median |hand landmark difference| (image-normalised units)
@@ -347,17 +392,31 @@ def take_difference(lm: np.ndarray, segs: list[tuple[int, int]], max_shift: int 
 
 
 def build_examples(pairs: list[dict], cfg: LoaderConfig | None = None, with_test: bool = True,
-                   signer_map: dict[str, str] | None = None, log=print) -> tuple[list[Example], list[Example], dict]:
+                   signer_map: dict[str, str] | None = None, log=print,
+                   split_overrides: dict[str, list[tuple[int, int]]] | None = None,
+                   extra_variants: list[dict] | None = None) -> tuple[list[Example], list[Example], dict]:
     """Prepare all PSL dictionary takes (train pool) and HFAD clips (test) for the given pairs.
-    Missing npz files are skipped and reported. Returns (train_pool, test, report)."""
+    Missing npz files are skipped and reported. Returns (train_pool, test, report).
+
+    M5 options (both default off = M3 behaviour): `split_overrides` ({npz stem: segments}, see
+    read_split_overrides) replaces the splitter's cut of those videos; `extra_variants` (rows of
+    read_extra_variants) adds the takes of a word's second dictionary video to the train pool with
+    Example.variant = 2 (never a test clip; only for words that are in `pairs`)."""
     cfg = cfg or LoaderConfig()
     train, test = [], []
     report: dict[str, Any] = {"missing_npz": [], "split_methods": defaultdict(int), "duplicate_takes": []}
-    for r in pairs:
+    overrides = split_overrides or {}
+    words = {str(r["word_id"]) for r in pairs}
+    extra = [dict(v, flag="extra_variant") for v in (extra_variants or []) if str(v["word_id"]) in words]
+    for r in [*pairs, *extra]:
         if not Path(r["psl_npz"]).exists():
             report["missing_npz"].append(str(r["psl_npz"]))
             continue
-        segs, method, d = dictionary_takes(Path(r["psl_npz"]))
+        variant = int(r.get("variant") or 0)
+        segs, method, d = dictionary_takes(Path(r["psl_npz"]), override=overrides.get(Path(r["psl_npz"]).stem))
+        if variant:
+            report.setdefault("extra_variants", []).append({"word_id": r["word_id"], "npz": Path(r["psl_npz"]).name,
+                                                            "method": method, "segments": segs})
         report["split_methods"][method] += 1
         w, h, fps = geometry(d["meta"], "psl_dictionary")
         diff = take_difference(d["lm"], segs)
@@ -369,7 +428,9 @@ def build_examples(pairs: list[dict], cfg: LoaderConfig | None = None, with_test
             x, st = prepare_clip(d["lm"], fps, w, h, s, e, d["t_ms"], d["vis"], cfg)
             st["duplicate_take"] = bool(dup)
             train.append(Example(r["word_id"], r["label"], "psl_dictionary", Path(r["psl_npz"]), s, e, k + 1,
-                                 (signer_map or {}).get(str(r["word_id"]), ""), method, x, st))
+                                 (signer_map or {}).get(str(r["word_id"]), ""), method, x, st, variant))
+        if variant:
+            continue
         if with_test and r.get("hfad_npz") is not None:
             if not Path(r["hfad_npz"]).exists():
                 report["missing_npz"].append(str(r["hfad_npz"]))
@@ -399,20 +460,49 @@ def hand_presence_report(examples: list[Example]) -> dict:
             for src, v in by.items()}
 
 
-def select_shots(pool: list[Example], shots: int | str, seed: int) -> list[Example]:
-    """k examples per word (random, seeded) from the training pool; 'all' = everything."""
+EXTRA_VARIANT_MODES = ("off", "all_only", "always")
+
+
+def select_shots(pool: list[Example], shots: int | str, seed: int, dedupe_duplicate_takes: bool = False,
+                 extra_variants: str = "off") -> list[Example]:
+    """k examples per word (random, seeded) from the training pool; 'all' = everything.
+
+    M5 options (defaults = M3 behaviour, identical picks):
+      dedupe_duplicate_takes: after picking, drop a take whose video shows the SAME take twice
+        (stats["duplicate_take"]) when another take of that video is already picked, so "2-shot" of
+        those words really is 1 example (not the same clip twice). The k-shot draw itself is unchanged.
+      extra_variants: what to do with Example.variant > 0 takes (second dictionary video) in the pool:
+        "off"      ignore them (as if absent; = M3 when the pool has none),
+        "all_only" only shots == "all" uses them; k-shot draws only from the main video (same picks as M3),
+        "always"   k-shot from the main video PLUS every variant take of the word."""
+    if extra_variants not in EXTRA_VARIANT_MODES:
+        raise ValueError(f"extra_variants {extra_variants!r}: one of {EXTRA_VARIANT_MODES}")
+    main = [e for e in pool if not getattr(e, "variant", 0)]
+    extra = [e for e in pool if getattr(e, "variant", 0)]
     if shots == "all":
-        return list(pool)
-    k = int(shots)
-    rng = np.random.default_rng(seed)
-    by = defaultdict(list)
-    for ex in pool:
-        by[ex.word_id].append(ex)
-    out = []
-    for wid in sorted(by):
-        items = by[wid]
-        pick = rng.choice(len(items), size=min(k, len(items)), replace=False)
-        out.extend(items[i] for i in sorted(pick))
+        out = list(main) + (extra if extra_variants != "off" else [])
+    else:
+        k = int(shots)
+        rng = np.random.default_rng(seed)
+        by = defaultdict(list)
+        for ex in main:
+            by[ex.word_id].append(ex)
+        out = []
+        for wid in sorted(by):
+            items = by[wid]
+            pick = rng.choice(len(items), size=min(k, len(items)), replace=False)
+            out.extend(items[i] for i in sorted(pick))
+        if extra_variants == "always":
+            out += extra
+    if dedupe_duplicate_takes:
+        seen, kept = set(), []
+        for ex in out:
+            key = str(ex.npz)
+            if ex.stats.get("duplicate_take") and key in seen:
+                continue
+            seen.add(key)
+            kept.append(ex)
+        out = kept
     return out
 
 

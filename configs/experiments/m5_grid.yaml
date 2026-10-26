@@ -1,0 +1,84 @@
+# M5 grid: the ablation ladder (A / B / C, see m5_pilot.yaml) for include_dpc and include_slgcn, plus stgcn_scratch
+# (A, B), fine-tuned on the PSL dictionary takes and scored on the new signer (HFAD, all / full / clean), at the
+# per-condition epoch budget the M5 pilot chose on the held-out dictionary take (never HFAD).
+# Shots: 1 and 2 for every condition; "all" (= 2 takes + the 6 second dictionary videos) for the C rungs only
+# (it differs from 2-shot for 6 words, so one rung per model is enough). Seeds 0, 1, 2 (= M3's seeds).
+# Every run also saves its full class scores (<run>__logits.npy) for scripts/m5_ensemble.py and m5_lesson_eval.py.
+#
+#   python scripts/kaggle_pipeline.py --tag m5 --stage grid --workers auto
+#       --pilot-config configs/experiments/m5_pilot.yaml --grid-config configs/experiments/m5_grid.yaml
+#       [--conditions ...]   (two Kaggle sessions: include_dpc_* + stgcn_scratch_* | include_slgcn_*)
+#
+# Data / loader / train / conditions must stay identical to m5_pilot.yaml (tests/test_m5.py checks it).
+name: m5_grid
+device: auto
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: configs/test_subsets.json
+  out_dir: results/m5_grid
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: 100
+  split_overrides: configs/split_overrides.csv   # M5 data fix (a): re-cut the 7 fallback-split takes (+ variant cuts)
+  dedupe_duplicate_takes: true                   # M5 data fix (b): a video showing one take twice counts once
+  extra_variants: all_only                       # M5 data fix (c): second dictionary videos, used by shots "all"
+  extra_variants_csv: configs/extra_variants.csv
+loader:                      # identical to m3_grid.yaml
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy: [-3.78, -2.94]
+train:                       # identical to m3_grid.yaml (rung A); rungs B / C add their keys below
+  epochs: 200
+  batch_size: 32
+  lr: 1.0e-3
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  bn_recalibrate: false
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 50
+
+m5_presets:                  # YAML anchors only (train_grid ignores this key)
+  aug: &aug                  # rung B: augmentations on the normalised 27-point clip, before the M3 ones
+    mirror_p: 0.1            # left <-> right swap + x flip (left-handed signers)
+    stretch_p: 0.5           # head / upper arm / forearm / hand length ~ N(1, 0.1) at fixed shoulder width
+    stretch_std: 0.1
+    bottom_crop_p: 0.5       # tighter framing: hands reaching below a random line 0.8-2.2 shoulder widths under the
+    bottom_crop_y: [0.8, 2.2] # shoulders vanish (label-free framing statistic: the image's bottom edge lies at a median
+                             # 1.9 shoulder widths below the shoulders in HFAD vs 2.6 in the PSL dictionary videos)
+    hand_drop_p: 0.5         # one hand (30%: both) missing for 10-60% of the frames
+    hand_drop_both_p: 0.3
+    hand_drop_frac: [0.1, 0.6]
+    jitter_std: 0.01         # landmark noise, shoulder widths
+    frame_drop_p: 0.3        # drop up to 20% of the frames
+    frame_drop_max: 0.2
+  two_stage: &two_stage      # rung C: B + two-stage fine-tuning
+    <<: *aug
+    freeze_frac: 0.1         # stage 1: 10% of the epochs, head only (backbone frozen, eval mode)
+    stage1_lr: 1.0e-2        # head-only stage: linear probe from a zero head
+    stage1_bn_eval: true     # stage 2: all layers, head lr 1e-3, backbone lr 1e-4 (as M3)
+
+conditions:
+  include_dpc_A:   {kind: dpc, ckpt: include_dpc/epoch=153-step=8315.ckpt, shots: [1, 2]}
+  include_dpc_B:   {kind: dpc, ckpt: include_dpc/epoch=153-step=8315.ckpt, train: *aug, shots: [1, 2]}
+  include_dpc_C:   {kind: dpc, ckpt: include_dpc/epoch=153-step=8315.ckpt, head_init: zero, train: *two_stage, shots: [1, 2, all]}
+  include_slgcn_A: {kind: openhands, config: include_slgcn/include/sl_gcn/config.yaml, ckpt: include_slgcn/include/sl_gcn/epoch=112-step=12203.ckpt, shots: [1, 2]}
+  include_slgcn_B: {kind: openhands, config: include_slgcn/include/sl_gcn/config.yaml, ckpt: include_slgcn/include/sl_gcn/epoch=112-step=12203.ckpt, train: *aug, shots: [1, 2]}
+  include_slgcn_C: {kind: openhands, config: include_slgcn/include/sl_gcn/config.yaml, ckpt: include_slgcn/include/sl_gcn/epoch=112-step=12203.ckpt, head_init: zero, train: *two_stage, shots: [1, 2, all]}
+  stgcn_scratch_A: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: null, shots: [1, 2]}
+  stgcn_scratch_B: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: null, train: *aug, shots: [1, 2]}
+shots: [1, 2, all]
+seeds: [0, 1, 2]
+skip_duplicate_shots: true
+eval:
+  test_on: hfad
+  loso: false
+  signer_csv: null

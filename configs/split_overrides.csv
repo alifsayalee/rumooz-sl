@@ -1,0 +1,27 @@
+word_id,video,take,start_frame,end_frame,note
+4092,4092-all,1,46,113,M5 recut: splitter midpoint fallback (sign stays below h=-1); rest method at threshold -2.0; QC data/qc/m5_recut/recut_thr-2.0.png
+4092,4092-all,2,134,192,M5 recut: as take 1
+4324,4324-how-question,1,37,102,M5 recut: splitter midpoint fallback; rest method at threshold -2.0
+4324,4324-how-question,2,120,199,M5 recut: as take 1
+248,248-now,1,42,92,M5 recut: splitter midpoint fallback; rest method at threshold -2.0
+248,248-now,2,113,159,M5 recut: as take 1
+8046,8046-start,1,166,360,M5 recut: splitter midpoint fallback (119.88 fps); rest method at threshold -2.0
+8046,8046-start,2,730,924,M5 recut: as take 1
+5751,5751-new,1,46,122,M5 recut: splitter midpoint fallback; rest method at threshold -2.0
+5751,5751-new,2,150,232,M5 recut: as take 1
+5558,5558-easy,1,48,125,M5 recut: splitter midpoint fallback; rest method at threshold -2.0
+5558,5558-easy,2,144,221,M5 recut: as take 1
+5478,5478-busy,1,36,109,M5 recut: splitter dip fallback put both takes inside repetition 1; rest method at threshold -2.0
+5478,5478-busy,2,131,207,M5 recut: as take 1
+3719,3719-first-v2,1,38,115,M5 second dictionary variant; threshold -2.0 (default -1.0 cut off the rise); QC data/qc/m5_recut/variants_thr-2.0.png
+3719,3719-first-v2,2,128,207,M5 second dictionary variant
+4072,4072-student-v2,1,46,131,M5 second dictionary variant; threshold -2.0
+4072,4072-student-v2,2,155,245,M5 second dictionary variant
+4079,4079-teacher-v2,1,38,104,M5 second dictionary variant; threshold -2.0
+4079,4079-teacher-v2,2,128,198,M5 second dictionary variant
+4981,4981-do-v2,1,37,88,M5 second dictionary variant; threshold -2.0
+4981,4981-do-v2,2,102,161,M5 second dictionary variant
+5312,5312-wait-v2,1,33,94,M5 second dictionary variant; threshold -2.0
+5312,5312-wait-v2,2,104,163,M5 second dictionary variant
+5314,5314-walk-v2,1,39,117,M5 second dictionary variant; threshold -2.0
+5314,5314-walk-v2,2,135,217,M5 second dictionary variant

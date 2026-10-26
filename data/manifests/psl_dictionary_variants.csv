@@ -1,0 +1,7 @@
+word_id,gloss,variant,video_url,local_path,sha256,bytes
+3719,first,2,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/f/720p/first_1623595144_26460.mp4,raw/psl_dictionary_variants/58-numbers/3719-first-v2.mp4,bf2076ecd117e6b24c15dfda6c0c42de0f926d218523d43022182671dd178de9,801623
+4072,student,2,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/s/720p/student_1622558423_43020.mp4,raw/psl_dictionary_variants/62-professions/4072-student-v2.mp4,7e465dc772153cebec31e5496549b52879ad5e7c13402d761d687203dc0e6986,1121774
+4079,teacher,2,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/t/720p/teacher_1622558543_84523.mp4,raw/psl_dictionary_variants/62-professions/4079-teacher-v2.mp4,cd9dfc56e68fa287b737510deccb5b6c2b26030b362446c0950aad13db0e7404,952419
+4981,do,2,https://d2a517kx38mlos.cloudfront.net/psl/public/dictionary/72-verbs/4981-do/8178-do/8178-do-signvideo-OeLMok.mp4,raw/psl_dictionary_variants/72-verbs/4981-do-v2.mp4,e4bba17f16ab455755ecb2f013e1c3ecbec7266d6bb3eff2442196a86436334b,716448
+5312,wait,2,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/w/720p/wait_1623340404_25296.mp4,raw/psl_dictionary_variants/72-verbs/5312-wait-v2.mp4,6dc5d39a2e04692d571c5be541b940c41837463b24c635c4d6e07bfdd12974a2,979295
+5314,walk,2,https://d2a517kx38mlos.cloudfront.net/psl/public/videos/w/720p/walk_1623340699_28016.mp4,raw/psl_dictionary_variants/72-verbs/5314-walk-v2.mp4,a11c0d4fa3f7df958c9613a1b5775426a95b77b777c49be39545cbcfce9ced09,1205958
