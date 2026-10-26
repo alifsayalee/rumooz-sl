@@ -57,7 +57,19 @@ else:
 !ls -la /kaggle/working /kaggle/working/results
 '''
 
-CONFIGS = "--tag m5 --pilot-config configs/experiments/m5_pilot.yaml --grid-config configs/experiments/m5_grid.yaml"
+# Extra ablation after the main dpc grid (review request): include_dpc rung B with a bottom-crop range taken from
+# the PSL training videos only (configs/experiments/m5_ablation_crop.yaml), 2-shot, seeds 0-2, at the pilot's budget
+# for include_dpc_B -> /kaggle/working/results/m5_ablation_crop/
+CROP_ABLATION = '''import glob, json
+sel = sorted(glob.glob("/kaggle/working/results/m5_selection.json")) or \\
+    sorted(glob.glob("/kaggle/input/**/m5_selection.json", recursive=True))
+EPOCHS = json.load(open(sel[0]))["chosen_epochs"]["include_dpc_B"]
+print("selection", sel[0], "-> include_dpc_Bgen epochs", EPOCHS)
+!python -u {SCRIPT} --grid-only --config configs/experiments/m5_ablation_crop.yaml --workers WORKERS --set conditions.include_dpc_Bgen.train.epochs={EPOCHS}
+!ls /kaggle/working/results/m5_ablation_crop | head -40
+'''
+
+CONFIGS = "--tag m5--pilot-config configs/experiments/m5_pilot.yaml --grid-config configs/experiments/m5_grid.yaml"
 GROUPS = {
     "dpc_scratch": ["include_dpc_A", "include_dpc_B", "include_dpc_C", "stgcn_scratch_A", "stgcn_scratch_B"],
     "slgcn": ["include_slgcn_A", "include_slgcn_B", "include_slgcn_C"],
@@ -98,6 +110,8 @@ def main() -> None:
     ap.add_argument("--workers", default="auto")
     ap.add_argument("--grid-split", default="dpc_scratch,slgcn",
                     help="'dpc_scratch,slgcn' = two grid kernels; 'all' = one kernel with every condition")
+    ap.add_argument("--no-crop-ablation", action="store_true",
+                    help="leave out the extra include_dpc_Bgen run (PSL-only crop range) after the dpc grid")
     a = ap.parse_args()
     u = a.user
     pilot = "rumooz-m5-pilot"
@@ -126,7 +140,8 @@ def main() -> None:
             cell(FIND_CODE + f'!python -u {{SCRIPT}} --stage grid --workers {a.workers} {CONFIGS} '
                  f'--conditions {" ".join(conds)}\n'),
             cell(SUMMARY),
-        ])
+        ] + ([cell(CROP_ABLATION.replace("WORKERS", "4" if a.workers == "auto" else str(a.workers)))]
+             if "include_dpc_B" in conds and not a.no_crop_ablation else []))
         write(folder, meta(u, slug, [f"{u}/{pilot}"]), nb)
 
 

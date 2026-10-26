@@ -440,3 +440,17 @@ def test_aligned_probs_reorders_rows_and_columns():
     p, w, c = SC.aligned_probs([r1, r2])
     assert np.allclose(p, SC.softmax(lg)) and w == ["a", "b"] and c == ["a", "b", "c"]
     assert list(SC.correct_at(p, w, c, 1)) == [1.0, 1.0]
+
+
+def test_crop_ablation_differs_from_rung_b_only_in_the_crop_range():
+    import yaml
+
+    g = yaml.safe_load(open(ROOT / "configs/experiments/m5_grid.yaml", encoding="utf-8"))
+    x = yaml.safe_load(open(ROOT / "configs/experiments/m5_ablation_crop.yaml", encoding="utf-8"))
+    for k in ("data", "loader", "train"):
+        assert x[k] == g[k], k
+    b, bg = dict(g["conditions"]["include_dpc_B"]), dict(x["conditions"]["include_dpc_Bgen"])
+    b.pop("shots")
+    tb, tg_ = dict(b.pop("train")), dict(bg.pop("train"))
+    assert b == bg and tb.pop("bottom_crop_y") == [0.8, 2.2] and tg_.pop("bottom_crop_y") == [1.4, 2.6]
+    assert tb == tg_

@@ -153,7 +153,7 @@ def main() -> None:
     vs_m3 = []
     for m in MODELS:
         for c in conds:
-            if not c.startswith(m + "_"):
+            if not c.startswith(m + "_") or c.endswith("_Bgen"):
                 continue
             for s in ("1", "2"):
                 if (c, s) in T1 and (m, s) in B1:
@@ -166,6 +166,18 @@ def main() -> None:
                 if (f"{m}_{x}", s) in T1 and (f"{m}_{y}", s) in T1:
                     ladder.append((f"{m}_{x} {s}-shot", g(T, f"{m}_{x}", s), f"{m}_{y} {s}-shot", g(T, f"{m}_{y}", s)))
     fam("ablation ladder steps (B-A: augmentation, C-B: two-stage)", ladder)
+    crop = []  # extra ablation: rung B with a PSL-only bottom-crop range (configs/experiments/m5_ablation_crop.yaml)
+    for c in conds:
+        if c.endswith("_Bgen"):
+            m = c[:-len("_Bgen")]
+            for s in ("1", "2"):
+                for other in (f"{m}_B", f"{m}_A"):
+                    if (c, s) in T1 and (other, s) in T1:
+                        crop.append((f"{c} {s}-shot", g(T, c, s), f"{other} {s}-shot", g(T, other, s)))
+                if (c, s) in T1 and (m, s) in B1:
+                    crop.append((f"M5 {c} {s}-shot", g(T, c, s), f"M3 {m} {s}-shot", g(Bm, m, s)))
+    if crop:
+        fam("bottom-crop range: PSL-only (Bgen) vs HFAD-framing-informed (B), A and M3", crop)
     extra = [(f"{c} all", g(T, c, "all"), f"{c} 2-shot", g(T, c, "2")) for c in conds if (c, "all") in T1 and (c, "2") in T1]
     if extra:
         fam("'all' (2 takes + second dictionary videos) vs 2-shot", extra)

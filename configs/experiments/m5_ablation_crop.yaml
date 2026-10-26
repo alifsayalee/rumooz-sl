@@ -1,0 +1,69 @@
+# M5 extra ablation (requested after review): rung B of include_dpc with a bottom-crop range that does NOT use
+# any HFAD information. The main B / C rungs crop at y0 ~ U(0.8, 2.2) shoulder widths below the shoulders, a range
+# informed by the unlabelled framing of the HFAD test camera. Here the range comes only from the PSL training
+# videos: their image bottom edge lies 1.9 (5th percentile) to 3.0 (95th; median 2.56) shoulder widths below the
+# shoulders, and a hand (wrist -> middle fingertip) is 0.48 long, so y0 ~ U(1.9 - 0.5, 2.56) = U(1.4, 2.6):
+# from "framed one hand length tighter than the tightest usual PSL video" to "the median PSL framing".
+# Everything else is identical to include_dpc_B in m5_grid.yaml. 2-shot, seeds 0-2, epochs = the budget the
+# M5 pilot chose for include_dpc_B (set on the command line).
+#
+#   python scripts/train_grid.py configs/experiments/m5_ablation_crop.yaml --workers 4 #       --set conditions.include_dpc_Bgen.train.epochs=<m5_selection.json chosen_epochs.include_dpc_B>
+name: m5_ablation_crop
+device: auto
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: configs/test_subsets.json
+  out_dir: results/m5_ablation_crop
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: 100
+  split_overrides: configs/split_overrides.csv   # M5 data fix (a): re-cut the 7 fallback-split takes (+ variant cuts)
+  dedupe_duplicate_takes: true                   # M5 data fix (b): a video showing one take twice counts once
+  extra_variants: all_only                       # M5 data fix (c): second dictionary videos, used by shots "all"
+  extra_variants_csv: configs/extra_variants.csv
+loader:                      # identical to m3_grid.yaml
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy: [-3.78, -2.94]
+train:                       # identical to m3_grid.yaml (rung A); rungs B / C add their keys below
+  epochs: 200
+  batch_size: 32
+  lr: 1.0e-3
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  bn_recalibrate: false
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 50
+
+conditions:
+  include_dpc_Bgen:
+    kind: dpc
+    ckpt: include_dpc/epoch=153-step=8315.ckpt
+    train:
+      mirror_p: 0.1
+      stretch_p: 0.5
+      stretch_std: 0.1
+      bottom_crop_p: 0.5
+      bottom_crop_y: [1.4, 2.6]   # PSL-only range (the only difference from include_dpc_B)
+      hand_drop_p: 0.5
+      hand_drop_both_p: 0.3
+      hand_drop_frac: [0.1, 0.6]
+      jitter_std: 0.01
+      frame_drop_p: 0.3
+      frame_drop_max: 0.2
+shots: [2]
+seeds: [0, 1, 2]
+skip_duplicate_shots: true
+eval:
+  test_on: hfad
+  loso: false
+  signer_csv: null
