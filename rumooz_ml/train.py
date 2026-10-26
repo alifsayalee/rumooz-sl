@@ -501,12 +501,15 @@ def subset_metrics(logits, y: list[int], word_ids: list[str], subsets: dict[str,
 def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test: list, classes: list[str],
             cfg: TrainConfig, models_root: Path, out_dir: Path | None = None, device=None,
             log=print, meta: dict | None = None, subsets: dict[str, set[str]] | None = None,
-            select_kw: dict | None = None) -> dict:
+            select_kw: dict | None = None, extra_tests: dict[str, dict] | None = None) -> dict:
     """Train one (condition, shots, seed) and evaluate top-1/top-5 on `test` (and its subsets).
     `classes` are word ids; returns a flat result dict (also written as JSON if out_dir, with the full
     class scores of every test clip in <stem>__logits.npy: rows = clips in __pred.csv order, columns =
     `classes`, stored in the JSON as "class_order").
-    `select_kw` (M5): dataset.select_shots options (dedupe_duplicate_takes, extra_variants)."""
+    `select_kw` (M5): dataset.select_shots options (dedupe_duplicate_takes, extra_variants).
+    `extra_tests` (opt-in, rumooz_ml.extra_tests.load_test_sets): more test-only sets (e.g. the Hassan new
+    signer) scored by the same trained model AFTER the main test set; adds top1_<name>/top5_<name>/n_test_<name>
+    (+ subsets) and writes <stem>__<name>__logits.npy / __pred.csv. None = unchanged behaviour."""
     from .dataset import select_shots
 
     device = device or auto_device()
@@ -545,6 +548,23 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
            "first_step_loss": losses["step"][0] if losses["step"] else float("nan"),
            "last_step_loss": losses["step"][-1] if losses["step"] else float("nan"),
            "seconds": round(time.time() - t0, 1), "eval_pad": cfg.eval_pad, "device": str(device)}
+    extra_out = {}
+    for xname, xset in (extra_tests or {}).items():
+        from .extra_tests import rename_metrics
+
+        xs = [e for e in xset["examples"] if e.word_id in cid]
+        xlog = predict(model, [e.x for e in xs], input_kind, device, cfg.eval_pad, cfg.fixed_len) if xs else None
+        xy = [cid[e.word_id] for e in xs]
+        if xs:
+            res.update(rename_metrics(subset_metrics(xlog, xy, [e.word_id for e in xs], xset.get("subsets") or {}),
+                                      xname))
+        else:
+            res.update({f"top1_{xname}": float("nan"), f"top5_{xname}": float("nan"), f"n_test_{xname}": 0})
+        extra_out[xname] = (xs, xlog)
+        log(f"[result-extra] {condition} shots={shots} seed={seed} {xname}: top1/top5 "
+            f"{res[f'top1_{xname}']:.3f}/{res[f'top5_{xname}']:.3f} (n={len(xs)})"
+            + "".join(f" {sn}: {res[f'top1_{xname}_{sn}']:.3f}/{res[f'top5_{xname}_{sn}']:.3f}"
+                      f" (n={res[f'n_test_{xname}_{sn}']})" for sn in (xset.get("subsets") or {}) if xs))
     subs = " ".join(f"{n}: {res[f'top1_{n}']:.3f}/{res[f'top5_{n}']:.3f} (n={res[f'n_test_{n}']})" for n in (subsets or {}))
     log(f"[result] {condition} shots={shots} seed={seed}: all top1/top5 {res['top1']:.3f}/{res['top5']:.3f} "
         f"(n={res['n_test']}) {subs} | train-set loss (eval mode, no aug) {loss_before:.3f}->{loss_after_raw:.3f} (after BN recal {loss_after:.3f}); epoch loss {res['first_loss']:.3f}->{res['final_loss']:.3f}, "
@@ -572,6 +592,17 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
             for e, p in zip(test, pred):
                 w.writerow([e.word_id, e.label, e.npz.name, int(classes[p[0]] == e.word_id),
                             "|".join(classes[i] for i in p)])
+        for xname, (xs, xlog) in extra_out.items():
+            np.save(out_dir / f"{stem}__{xname}__logits.npy", xlog.numpy().astype(np.float32) if xs else
+                    np.zeros((0, len(classes)), np.float32))
+            xpred = xlog.topk(min(5, xlog.shape[1]), dim=1).indices.tolist() if xs else []
+            with open(out_dir / f"{stem}__{xname}__pred.csv", "w", encoding="utf-8", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["word_id", "label", "npz", "start_frame", "end_frame", "correct_top1",
+                            "top5_pred_word_ids"])
+                for e, p in zip(xs, xpred):
+                    w.writerow([e.word_id, e.label, e.npz.name, e.start, e.end, int(classes[p[0]] == e.word_id),
+                                "|".join(classes[i] for i in p)])
     return res
 
 

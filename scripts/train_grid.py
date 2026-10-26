@@ -269,6 +269,20 @@ def main(argv: list[str] | None = None) -> None:
         log(f"[data] test subsets from {subsets_json.name}: " +
             ", ".join(f"{k}={len(v)} words ({len({e.word_id for e in test} & v)} with an HFAD clip)"
                       for k, v in subsets.items()))
+    # opt-in second / third new-signer test sets (e.g. Hassan): scored by every trained model, never trained on
+    extra_specs = eval_cfg.get("extra_test_sets") or []
+    extra_tests = {}
+    if extra_specs and test_on != "hfad":  # pilots (heldout_take) and smoke runs never touch the new-signer sets
+        log(f"[data] eval.extra_test_sets ignored: eval.test_on={test_on!r} (only used with hfad)")
+        extra_specs = []
+    if extra_specs:
+        from rumooz_ml import extra_tests as xt
+
+        extra_tests = xt.load_test_sets(extra_specs, base, landmarks_root, lcfg, log=log)
+        for n, ts in extra_tests.items():
+            if not ts["examples"]:
+                raise SystemExit(f"[data] extra test set {n}: no clips found ({len(ts['missing'])} npz missing, "
+                                 f"first {ts['missing'][:1]}); attach its landmarks or drop it from the config")
     expect = data_cfg.get("expect_classes")
     if expect and len(classes) != int(expect):
         raise SystemExit(f"[data] {len(classes)} classes with landmarks, config expects {expect} "
@@ -300,6 +314,8 @@ def main(argv: list[str] | None = None) -> None:
         log(f"[grid] 'all' == {max_per_word} examples per word for every word: skipping duplicate 'all' runs")
     meta = {"date": dt.datetime.now().isoformat(timespec="seconds"), "git_commit": tr.git_commit(),
             "data_hash": dh, "config_file": str(a.config), "loader_cfg": asdict(lcfg)}
+    if extra_tests:  # recorded, but NOT part of data_hash: adding a test set never blocks resuming a grid
+        meta["extra_test_sets"] = {n: {"n_clips": len(ts["examples"]), "hash": ts["hash"]} for n, ts in extra_tests.items()}
     if not a.claim:
         write_atomic(out_dir / "run_meta.json", json.dumps({**meta, "config": cfg}, indent=1, default=str))
     known = {f.name for f in fields(tr.TrainConfig)}
@@ -356,7 +372,8 @@ def main(argv: list[str] | None = None) -> None:
         if a.claim and not claim(out_dir, stem):
             continue
         tr.run_one(c, spec, s if s == "all" else int(s), sd, train_pool, test, classes, tcfg, models_root,
-                   out_dir, device, log=log, meta=meta, subsets=subsets, **({"select_kw": select_kw} if select_kw else {}))
+                   out_dir, device, log=log, meta=meta, subsets=subsets, **({"select_kw": select_kw} if select_kw else {}),
+                   **({"extra_tests": extra_tests} if extra_tests else {}))
     if a.no_collect:
         return
 
@@ -391,13 +408,19 @@ def main(argv: list[str] | None = None) -> None:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    agg = tr.aggregate(rows, list(subsets))
+    agg_names = list(subsets)
+    if extra_tests:
+        from rumooz_ml import extra_tests as xt
+
+        # only names every collected run has (runs finished before the set was added lack them)
+        agg_names += [n for n in xt.metric_names(extra_tests) if all(f"top1_{n}" in r for r in rows)]
+    agg = tr.aggregate(rows, agg_names)
     acols = list(dict.fromkeys(k for r in agg for k in r))
     with open(out_dir / "aggregate.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=acols)
         w.writeheader()
         w.writerows(agg)
-    sub_names = [n for n in ["", *[f"_{s}" for s in subsets]] if f"top1{n}" in agg[0]]
+    sub_names = [n for n in ["", *[f"_{s}" for s in agg_names]] if f"top1{n}" in agg[0]]
     hdr = ["condition", "shots", "seeds"] + [f"{k}{n or '_all'} (n={agg[0].get(f'n_test{n}')})"
                                              for n in sub_names for k in ("top1", "top5")]
     lines = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
