@@ -317,7 +317,8 @@ def test_shared_checkpoint_config_matches_the_experiment_configs():
         for name, c in (yaml.safe_load(f.read_text(encoding="utf-8")).get("conditions") or {}).items():
             for key in ("config", "ckpt"):
                 if c.get(key):
-                    assert c[key].split("/")[0] in cfg["sha256"], f"{f.name}:{name}:{key} = {c[key]}"
+                    # OpenHands release checkpoints, or our own (installed by install_own_checkpoint)
+                    assert c[key].split("/")[0] in set(cfg["sha256"]) | ks.OWN_CHECKPOINTS,                         f"{f.name}:{name}:{key} = {c[key]}"
     ps1 = (REPO / "scripts" / "setup_env.ps1").read_text(encoding="utf-8")
     assert "openhands_checkpoints.json" in ps1                       # setup_env.ps1 reads the same file
 
@@ -387,3 +388,18 @@ def test_find_selection_default_search_root_comes_from_the_env(tmp_path, monkeyp
     hit.write_text("{}")
     monkeypatch.setenv("RUMOOZ_KAGGLE_INPUT", str(tmp_path / "input"))
     assert find_selection(None, tmp_path / "out") == hit
+
+
+def test_install_own_checkpoint_finds_kernel_output(tmp_path):
+    inp = tmp_path / "input" / "notebooks" / "alifsayali" / "rumooz-m4-asl-pretrain" / "asl_pretrain" / "asl_stgcn"
+    inp.mkdir(parents=True)
+    (inp / "asl_stgcn.ckpt").write_bytes(b"weights")
+    (inp / "config.yaml").write_text("model: {}\n")
+    big = tmp_path / "input" / "datasets" / "x" / "train_landmark_files" / "asl_stgcn"
+    big.mkdir(parents=True)
+    (big / "asl_stgcn.ckpt").write_bytes(b"never looked at")
+    models = tmp_path / "models"
+    got = ks.install_own_checkpoint(tmp_path / "input", models, "asl_stgcn", log=lambda m: None)
+    assert got == models / "asl_stgcn" / "asl_stgcn.ckpt" and got.read_bytes() == b"weights"
+    assert (models / "asl_stgcn" / "config.yaml").exists()
+    assert ks.install_own_checkpoint(tmp_path / "nothing", models, "other", log=lambda m: None) is None

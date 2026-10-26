@@ -82,6 +82,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--landmarks-dir", help="where the landmark parts are merged (default <scratch>/landmarks)")
     ap.add_argument("--work", help="writable folder for the code copy (default <scratch>/rumooz_code)")
     ap.add_argument("--out", help="results folder (default <working root>/results, /kaggle/working/results)")
+    ap.add_argument("--own-checkpoint", action="append", default=[], metavar="NAME[=PATH]",
+                    help="install one of our own checkpoints as <models>/NAME/NAME.ckpt (e.g. asl_stgcn, from an "
+                         "attached kernel output found by file name, or =PATH); default: asl_stgcn if attached")
     ap.add_argument("--working-root", help="Kaggle working folder (default $RUMOOZ_KAGGLE_WORKING, else /kaggle/working)")
     a, rest = ap.parse_known_args(argv)
 
@@ -108,6 +111,11 @@ def main(argv: list[str] | None = None) -> None:
         if a.checkpoints:
             attached = [Path(a.checkpoints)] + attached
         ck_root = ks.prepare_checkpoints(models_dir, base_url=a.checkpoint_url, attached_roots=attached)
+        for spec in a.own_checkpoint or ["asl_stgcn"]:  # M4: ASL-pretrained ST-GCN (rumooz-m4-asl-pretrain output)
+            name, _, path = spec.partition("=")
+            got = ks.install_own_checkpoint(input_root, ck_root, name, Path(path) if path else None)
+            if got is None and a.own_checkpoint:
+                raise ks.SetupError(f"--own-checkpoint {name}: no {name}.ckpt under {input_root}")
     except ks.SetupError as e:
         sys.exit(f"\nERROR: {e}")
     print(f"setup done in {time.time() - t0:.0f} s", flush=True)

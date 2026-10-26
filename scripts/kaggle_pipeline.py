@@ -160,7 +160,8 @@ def collect_pilot_scores(pilot_root: Path, budgets: list[int], conditions: list[
     return scores
 
 
-def find_selection(path: str | None, out: Path, search_root: Path | None = None) -> Path:
+def find_selection(path: str | None, out: Path, search_root: Path | None = None,
+                   name: str = "m3_selection.json") -> Path:
     """m3_selection.json for --stage grid: the given path, else <out>/m3_selection.json, else the first
     match under the Kaggle input root (any depth; $RUMOOZ_KAGGLE_INPUT, default /kaggle/input)."""
     if search_root is None:
@@ -168,18 +169,18 @@ def find_selection(path: str | None, out: Path, search_root: Path | None = None)
     if path:
         p = Path(path)
         if p.is_dir():
-            p = p / "m3_selection.json"
+            p = p / name
         if not p.exists():
             raise SystemExit(f"--selection {p} not found")
         return p
-    if (out / "m3_selection.json").exists():
-        return out / "m3_selection.json"
-    hits = sorted(search_root.rglob("m3_selection.json")) if search_root.exists() else []
+    if (out / name).exists():
+        return out / name
+    hits = sorted(search_root.rglob(name)) if search_root.exists() else []
     if not hits:
         raise SystemExit(f"--stage grid needs a selection: pass --selection PATH or attach a dataset containing "
-                         f"m3_selection.json (searched {out} and {search_root}/**)")
+                         f"{name} (searched {out} and {search_root}/**)")
     if len(hits) > 1:
-        print(f"WARNING: {len(hits)} m3_selection.json files under {search_root}; using {hits[0]} "
+        print(f"WARNING: {len(hits)} {name} files under {search_root}; using {hits[0]} "
               f"(pass --selection PATH to choose): {[str(h) for h in hits]}", flush=True)
     return hits[0]
 
@@ -212,7 +213,11 @@ def main() -> None:
     ap.add_argument("--checkpoints", default=str(ROOT / "models" / "openhands"))
     ap.add_argument("--out", default=str(ROOT / "results"), help="/kaggle/working/results on Kaggle")
     ap.add_argument("--tolerance-pp", type=float, default=TOLERANCE_PP)
+    ap.add_argument("--tag", default="m3", help="prefix of every output name (m3_selection.json, m3_grid/, ...); "
+                    "m4 for configs/experiments/m4_*.yaml")
     a = ap.parse_args()
+    T = a.tag
+    SEL = f"{T}_selection.json"
 
     import yaml
 
@@ -239,7 +244,7 @@ def main() -> None:
     seeds = seeds if seeds is not None else list(pilot_cfg.get("seeds", [0, 1, 2]))
     grid_seeds = seeds if a.seeds is not None or a.dry_small else list(grid_cfg.get("seeds", seeds))
     out.mkdir(parents=True, exist_ok=True)
-    log_f = open(out / "m3_pipeline.log", "a", encoding="utf-8")
+    log_f = open(out / f"{T}_pipeline.log", "a", encoding="utf-8")
 
     def log(msg: str) -> None:
         line = f"[pipeline {dt.datetime.now().strftime('%H:%M:%S')}] {msg}"
@@ -253,7 +258,7 @@ def main() -> None:
     # ---- selection from an earlier pilot session (--stage grid) ----
     sel_in = None
     if a.stage == "grid":
-        sel_path = find_selection(a.selection, out)
+        sel_path = find_selection(a.selection, out, name=SEL)
         sel_in = json.loads(sel_path.read_text(encoding="utf-8"))
         log(f"selection read from {sel_path}")
         if not a.dry_small and a.conditions is None:
@@ -263,8 +268,8 @@ def main() -> None:
             raise SystemExit(f"selection {sel_path} has no chosen epochs for {lacking}")
         budgets = sorted(int(b) for b in sel_in["protocol"]["budgets"])
         seeds = [int(x) for x in sel_in["protocol"]["seeds"]] if a.seeds is None else seeds
-        if sel_path.resolve() != (out / "m3_selection.json").resolve():
-            shutil.copy2(sel_path, out / "m3_selection.json")
+        if sel_path.resolve() != (out / SEL).resolve():
+            shutil.copy2(sel_path, out / SEL)
 
     common = ["--root", str(ROOT), "--conditions", *conditions,
               "--set", f"paths.landmarks_root={q(Path(a.landmarks))}",
@@ -277,7 +282,7 @@ def main() -> None:
         log(f"--max-words {max_words}: word ids {words}")
         common += ["--set", f"data.word_ids={q(words)}", "--set", "data.expect_classes=null"]
 
-    pilot_root = out / "m3_pilot"
+    pilot_root = out / f"{T}_pilot"
     stage_tag = "" if a.stage == "all" else f"_{a.stage}"
     if a.stage in ("all", "pilot"):
         # ---- 1. pilot ----
@@ -290,7 +295,7 @@ def main() -> None:
         scores = collect_pilot_scores(pilot_root, budgets, conditions, seeds)
         sel = select_budgets(scores, a.tolerance_pp)
         chosen = {c: sel[c]["chosen"] for c in conditions}
-        (out / "m3_selection.json").write_text(json.dumps({
+        (out / SEL).write_text(json.dumps({
             "protocol": {"config": a.pilot_config, "shots": 1, "scored_on": "held-out dictionary take (not HFAD)",
                          "metric": "top-1, mean over seeds", "rule": f"smallest budget within {a.tolerance_pp} "
                          "percentage point(s) of the condition's best mean", "budgets": budgets, "seeds": seeds,
@@ -320,29 +325,29 @@ def main() -> None:
         return lines
 
     def zip_out() -> str:
-        return shutil.make_archive(str(out.parent / f"m3_{out.name}{stage_tag}"), "zip",
+        return shutil.make_archive(str(out.parent / f"{T}_{out.name}{stage_tag}"), "zip",
                                    root_dir=out.parent, base_dir=out.name)
 
     dry_note = " (DRY-SMALL smoke test: numbers mean nothing)" if a.dry_small else ""
     if a.stage == "pilot":
         pilot_rows = [r for b in budgets for r in read_runs(pilot_root / f"e{b}")]
         wall = time.time() - t_start
-        lines = ["# M3 pilot summary", "",
+        lines = [f"# {T.upper()} pilot summary", "",
                  f"Generated {dt.datetime.now().isoformat(timespec='seconds')}, commit {tr.git_commit(ROOT)}"
                  f"{dry_note}", "", *chosen_table(), "", "## Runs and time", "",
                  f"- pilot runs: {len(pilot_rows)} ({len(budgets)} budgets x {len(conditions)} conditions x {len(seeds)} seeds)",
                  f"- sum of per-run times: {hms(sum(float(r.get('seconds') or 0) for r in pilot_rows))}",
                  f"- wall time of this session: {hms(wall)}", "",
                  "Next: attach this output as a dataset to a new session and run STAGE = \"grid\" "
-                 "(kaggle_pipeline.py --stage grid finds m3_selection.json under /kaggle/input).", ""]
-        (out / "m3_pilot_summary.md").write_text("\n".join(lines), encoding="utf-8")
+                 f"(kaggle_pipeline.py --stage grid finds {SEL} under /kaggle/input).", ""]
+        (out / f"{T}_pilot_summary.md").write_text("\n".join(lines), encoding="utf-8")
         zip_path = zip_out()
-        log(f"PILOT STAGE DONE in {hms(wall)}: {len(pilot_rows)} runs; selection {out / 'm3_selection.json'}, "
-            f"summary {out / 'm3_pilot_summary.md'}, zip {zip_path}")
+        log(f"PILOT STAGE DONE in {hms(wall)}: {len(pilot_rows)} runs; selection {out / SEL}, "
+            f"summary {out / (T + '_pilot_summary.md')}, zip {zip_path}")
         return
 
     # ---- 3. grid (one call, per-condition epochs) ----
-    grid_out = out / "m3_grid"
+    grid_out = out / f"{T}_grid"
     log(f"GRID epochs per condition {chosen}")
     tg.main([str(grid_cfg_path), *common, "--seeds", *map(str, grid_seeds),
              *sum((["--set", f"conditions.{c}.train.epochs={n}"] for c, n in chosen.items()), []),
@@ -353,14 +358,14 @@ def main() -> None:
     subsets = [s for s in SUBSET_ORDER if s != "all"]
     table = merge_final(grid_rows, subsets, conditions, [str(s) for s in grid_cfg.get("shots", [])], chosen)
     if table:
-        with open(out / "m3_final_aggregate.csv", "w", newline="", encoding="utf-8") as fh:
+        with open(out / f"{T}_final_aggregate.csv", "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(table[0]))
             w.writeheader()
             w.writerows(table)
     md = final_markdown(table)
-    (out / "m3_final_aggregate.md").write_text(md, encoding="utf-8")
+    (out / f"{T}_final_aggregate.md").write_text(md, encoding="utf-8")
 
-    pilot_dirs = [pilot_root] + ([sel_path.parent / "m3_pilot"] if sel_in is not None else [])
+    pilot_dirs = [pilot_root] + ([sel_path.parent / f"{T}_pilot"] if sel_in is not None else [])
     pdir = next((d for d in pilot_dirs if d.exists()), None)
     pilot_rows = [r for b in budgets for r in read_runs(pdir / f"e{b}")] if pdir else []
     n_pilot = len(pilot_rows) or sum(v["n_seeds"] for c in conditions for v in sel[c]["budgets"].values())
@@ -368,7 +373,7 @@ def main() -> None:
     pilot_note = "" if pilot_rows else " (pilot ran in an earlier session: its time is not included)"
     wall = time.time() - t_start
     dev = next((r.get("device") for r in grid_rows), "?")
-    lines = ["# M3 summary", "",
+    lines = [f"# {T.upper()} summary", "",
              f"Generated {dt.datetime.now().isoformat(timespec='seconds')}, commit {tr.git_commit(ROOT)}, device {dev}"
              f"{dry_note}", "", *chosen_table()]
     lines += ["", "## Final result (HFAD test pairs, mean ± sd over seeds, top-1 / top-5 in %)", "", md,
@@ -380,12 +385,12 @@ def main() -> None:
               f"- total runs: {n_pilot + len(grid_rows)}",
               f"- sum of per-run times (train + eval, across sessions): {hms(run_secs)}{pilot_note}",
               f"- wall time of this session: {hms(wall)}", ""]
-    (out / "m3_summary.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / f"{T}_summary.md").write_text("\n".join(lines), encoding="utf-8")
 
     zip_path = zip_out()
     log(f"DONE in {hms(wall)}: {n_pilot} pilot + {len(grid_rows)} grid runs")
-    log(f"files: {out / 'm3_selection.json'}, {out / 'm3_final_aggregate.csv'}, {out / 'm3_final_aggregate.md'}, "
-        f"{out / 'm3_summary.md'}, zip {zip_path}")
+    log(f"files: {out / SEL}, {out / (T + '_final_aggregate.csv')}, {out / (T + '_final_aggregate.md')}, "
+        f"{out / (T + '_summary.md')}, zip {zip_path}")
 
 
 if __name__ == "__main__":

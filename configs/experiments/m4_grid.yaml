@@ -1,0 +1,62 @@
+# M4 grid: condition (d) ASL-pretrained ST-GCN vs stgcn_scratch; everything else identical to m3_grid.yaml.
+# Run:   python scripts/train_grid.py configs/experiments/m4_grid.yaml  (needs models/openhands/asl_stgcn/asl_stgcn.ckpt)
+# Kaggle: scripts/kaggle_train.py overrides paths.* (see notebooks/kaggle_train.ipynb).
+name: m4_grid
+device: auto                 # cuda if available, else cpu
+
+paths:                       # relative to the repo root unless absolute
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv        # word_id, english_label, psl_path, hfad_path (fallback: slug match)
+  subsets_json: configs/test_subsets.json      # clean (48) / full (93) word-id lists for evaluation
+  out_dir: results/m4_grid
+
+data:
+  dictionary_only: false
+  word_ids: null             # null = all 100 pairs; classes = all PSL words with landmarks
+  expect_classes: 100        # refuse to run on a partial extraction (set null for partial / pilot runs)
+
+loader:                      # rumooz_ml.dataset.LoaderConfig
+  target_fps: 25.0
+  max_gap_s: 0.0             # no hand-gap interpolation = OpenHands' pretraining input (INCLUDE check: 91.1% vs 73.0% with 0.3); 0.3 = ablation in a separate out_dir
+  canvas_aspect: 1.7777778   # 16:9-equivalent coordinates for every source
+  missing_xy: [-3.78, -2.94] # missing hand/pose points -> INCLUDE's median 'missing' spot after normalisation, for every
+                             # source (upstream null puts them at a framing-dependent spot: PSL (-1.67,-2.21) vs HFAD
+                             # (-2.13,-2.18)); unchanged include_stgcn on INCLUDE: 90.7% vs 91.05% upstream. null = ablation
+
+train:                       # rumooz_ml.train.TrainConfig defaults for every condition
+  epochs: 100
+  batch_size: 32
+  lr: 1.0e-3                 # head lr (= whole model from scratch)
+  backbone_lr_mult: 0.1      # pretrained backbone: lr * 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max        # OpenHands collate: zero frames appended to the longest clip in the batch
+  eval_pad: none             # evaluation one clip at a time, no padding
+  bn_recalibrate: false      # pilot: recalibration halved held-out-take accuracy (26.1% -> 13.0% top-1)
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 10
+
+conditions:
+  # (a) ST-GCN from scratch: in-run reference (same as m3_grid.yaml)
+  stgcn_scratch:
+    kind: openhands
+    config: include_stgcn/include/st_gcn/config.yaml
+    ckpt: null
+  # (d) ST-GCN pretrained from scratch on ASL (GISLR, 250 signs, 21 signers; scripts/asl_pretrain.py),
+  #     250-class head swapped for 100 PSL classes (strict check); backbone lr = lr * backbone_lr_mult like (b)
+  asl_stgcn:
+    kind: openhands
+    config: include_stgcn/include/st_gcn/config.yaml
+    ckpt: asl_stgcn/asl_stgcn.ckpt
+
+shots: [1, 2, all]           # examples per word; 'all' is skipped while it equals 2 for every word
+seeds: [0, 1, 2]
+skip_duplicate_shots: true
+
+eval:
+  test_on: hfad
+  loso: false                # leave-one-signer-out inside the dictionary; needs signer_csv (word_id,signer_id)
+  signer_csv: null

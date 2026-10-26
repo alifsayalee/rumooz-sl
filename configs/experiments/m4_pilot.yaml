@@ -1,0 +1,48 @@
+# M4 pilot: condition (d) ASL-pretrained ST-GCN (asl_stgcn) + stgcn_scratch as the in-run reference.
+# Identical to m3_pilot.yaml (1-shot, scored on the held-out dictionary take, never HFAD) except the conditions.
+# asl_stgcn = the include_stgcn architecture pretrained from scratch on GISLR (scripts/asl_pretrain.py,
+# Kaggle kernel rumooz-m4-asl-pretrain); its 250-class head is swapped for 100 PSL classes with the strict check
+# in openhands_compat.load_pretrained. On Kaggle, scripts/kaggle_train.py copies the attached checkpoint to
+# <models_root>/asl_stgcn/asl_stgcn.ckpt (locally: put it there by hand).
+#
+#   python scripts/kaggle_pipeline.py --tag m4 --pilot-config configs/experiments/m4_pilot.yaml
+#       --grid-config configs/experiments/m4_grid.yaml
+name: m4_pilot
+device: auto
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: null
+  out_dir: results/m4_pilot/default
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: null       # pilot may run on a partial extraction
+loader:                      # keep identical to m3_grid.yaml
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy: [-3.78, -2.94]
+train:                       # keep identical to m3_grid.yaml except the setting being piloted
+  epochs: 100
+  batch_size: 32
+  lr: 1.0e-3
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  bn_recalibrate: false      # pilot: recalibration halved held-out-take accuracy (26.1% -> 13.0% top-1)
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 10
+conditions:
+  stgcn_scratch: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: null}
+  asl_stgcn: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: asl_stgcn/asl_stgcn.ckpt}
+shots: [1]
+seeds: [0, 1, 2]
+skip_duplicate_shots: false
+eval:
+  test_on: heldout_take

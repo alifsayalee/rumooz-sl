@@ -423,3 +423,53 @@ def find_code_root(input_root: Path, scratch: Path, max_depth: int = 4) -> Path:
         except zipfile.BadZipFile:
             continue
     raise SetupError(f"no rumooz_ml/ found under {input_root}: attach the rumooz-code dataset")
+
+
+# ---------------------------------------------------------------------------------------------
+# our own pretrained checkpoints (M4: ASL-pretrained ST-GCN from the rumooz-m4-asl-pretrain kernel output)
+# ---------------------------------------------------------------------------------------------
+
+OWN_CHECKPOINTS = frozenset({"asl_stgcn"})  # models_dir/<name>/<name>.ckpt, see install_own_checkpoint
+
+
+def find_files(input_root: Path, filename: str, max_depth: int = 6,
+               skip_dirs: Iterable[str] = ("train_landmark_files", "psl_dictionary", "hfad")) -> list[Path]:
+    """Every `filename` under input_root (breadth-first, at most max_depth folders deep, never entering
+    the big data folders in skip_dirs)."""
+    skip = set(skip_dirs)
+    hits: list[Path] = []
+    frontier = [Path(input_root)]
+    for _ in range(max_depth + 1):
+        nxt = []
+        for d in frontier:
+            if not d.is_dir():
+                continue
+            if (d / filename).is_file():
+                hits.append(d / filename)
+            nxt += sorted(c for c in d.iterdir() if c.is_dir() and not c.name.startswith(".") and c.name not in skip)
+        frontier = nxt
+    return hits
+
+
+def install_own_checkpoint(input_root: Path, models_dir: Path, name: str = "asl_stgcn",
+                           explicit: Path | None = None, log: Callable[[str], None] = print) -> Path | None:
+    """Copy <name>.ckpt (an attached kernel output, or `explicit`) to models_dir/<name>/<name>.ckpt, the path the
+    m4 configs use (ckpt: asl_stgcn/asl_stgcn.ckpt). A config.yaml next to it is copied too. Returns the
+    installed path, or None if there is none (conditions that need it then fail at load time)."""
+    src = Path(explicit) if explicit else None
+    if src is None:
+        hits = find_files(Path(input_root), f"{name}.ckpt")
+        if not hits:
+            return None
+        if len(hits) > 1:
+            log(f"WARNING: {len(hits)} {name}.ckpt under {input_root}; using {hits[0]}: {[str(h) for h in hits]}")
+        src = hits[0]
+    if not src.is_file():
+        raise SetupError(f"checkpoint {src} not found")
+    dest = Path(models_dir) / name / f"{name}.ckpt"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dest)
+    if (src.parent / "config.yaml").is_file():
+        shutil.copy2(src.parent / "config.yaml", dest.parent / "config.yaml")
+    log(f"checkpoint {name}: {src} -> {dest} (sha256 {sha256_file(dest)[:16]}...)")
+    return dest
