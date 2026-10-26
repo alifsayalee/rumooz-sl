@@ -21,10 +21,22 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from math import comb
 from pathlib import Path
 
 import numpy as np
+
+
+RUN_JSON = re.compile(r"^[^_].*__shots-[^_]+__seed-\d+\.json$")
+RUN_PRED = re.compile(r"^[^_].*__shots-[^_]+__seed-\d+__pred\.csv$")
+
+
+def run_files(folder: str | Path, kind: str = "json") -> list[Path]:
+    """The main per-run files of a grid folder (<cond>__shots-<s>__seed-<n>.json or __pred.csv), sorted; NOT the
+    files of extra test sets scored later (<run>__hassan.json, <run>__hassan__pred.csv, ...)."""
+    rx = RUN_JSON if kind == "json" else RUN_PRED
+    return sorted(f for f in Path(folder).iterdir() if rx.match(f.name)) if Path(folder).is_dir() else []
 
 
 def softmax(z: np.ndarray) -> np.ndarray:

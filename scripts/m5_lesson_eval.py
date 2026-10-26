@@ -88,7 +88,7 @@ def main() -> None:
     predictors: list[tuple[str, str, str, list]] = []   # (name, kind, shots, score sets)
     by = defaultdict(list)
     for d in a.grid:
-        for f in sorted(Path(d).glob("*__shots-*__seed-*.json")):
+        for f in S.run_files(d):
             if f.with_name(f.name[:-5] + "__logits.npy").exists():
                 r = S.load_run(f)
                 by[(r["condition"], r["shots"])].append((r["logits"], r["word_ids"], r["classes"]))

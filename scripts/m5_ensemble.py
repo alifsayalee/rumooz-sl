@@ -33,7 +33,7 @@ PAIRS = [("include_dpc", "include_slgcn")]
 def load_runs(dirs: list[Path]) -> list[dict]:
     runs = []
     for d in dirs:
-        for f in sorted(Path(d).glob("*__shots-*__seed-*.json")):
+        for f in S.run_files(d):
             if f.with_name(f.name[:-5] + "__logits.npy").exists():
                 runs.append(S.load_run(f))
     return runs

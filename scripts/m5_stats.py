@@ -45,7 +45,7 @@ def load_grid(dirs: list[Path], words: list[str], seeds=SEEDS) -> tuple[dict, di
     found = defaultdict(dict)
     epochs = {}
     for d in dirs:
-        for f in sorted(Path(d).glob("*__shots-*__seed-*__pred.csv")):
+        for f in S.run_files(d, "pred"):
             stem = f.name[:-len("__pred.csv")]
             c, s, sd = stem.split("__")
             sd = int(sd.split("-")[1])

@@ -493,3 +493,13 @@ def test_m5_kernel_command_lines_parse():
     toks = K.CONFIGS.split()
     assert toks[:2] == ["--tag", "m5"] and "--pilot-config" in toks and "--grid-config" in toks
     assert "--grid-shots" in (ROOT / "scripts" / "kaggle_pipeline.py").read_text(encoding="utf-8")
+
+
+def test_run_files_skip_extra_test_set_files(tmp_path):
+    from rumooz_ml import scores as SC
+
+    for n in ("a_B__shots-2__seed-0.json", "a_B__shots-2__seed-0__pred.csv", "a_B__shots-2__seed-0__hassan.json",
+              "a_B__shots-2__seed-0__hassan__pred.csv", "a_B__shots-all__seed-1.json", "data_report.json"):
+        (tmp_path / n).write_text("{}")
+    assert [f.name for f in SC.run_files(tmp_path)] == ["a_B__shots-2__seed-0.json", "a_B__shots-all__seed-1.json"]
+    assert [f.name for f in SC.run_files(tmp_path, "pred")] == ["a_B__shots-2__seed-0__pred.csv"]
