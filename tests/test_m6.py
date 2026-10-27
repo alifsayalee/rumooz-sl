@@ -349,10 +349,12 @@ def test_kernel_folders_are_written_and_parse(tmp_path):
     assert m["kernel_sources"] == ["other/rumooz-m4-asl-prep", "someone/rumooz-m6-joint"]
     assert "someone/rumooz-include-prep" in m["dataset_sources"]
     src = (tmp_path / "kernel_m6_ctrl/rumooz_m6_ctrl.py").read_text()
-    assert "'--subset-signers', '7', '--subset-per-class', '14'" in src and "'auto-include'" in src
+    assert "'--subset-signers', '7', '--subset-per-class', '14'" in src
+    assert "'auto-include'" in (tmp_path / "kernel_m6_isl/rumooz_m6_isl.py").read_text()
     assert not json.loads((tmp_path / "kernel_m6_gislr_prep/kernel-metadata.json").read_text())["enable_gpu"]
     pre = _load("asl_pretrain")
-    for step in K.joint_steps("joint_stgcn", "joint_stgcn_C", K.JOINT_REG, 6.5)[:1] + K.ctrl_steps(2.5)[:2]:
+    assert json.loads((tmp_path / "kernel_m6_ctrl/kernel-metadata.json").read_text())["kernel_sources"] ==         ["other/rumooz-m4-asl-prep", "someone/rumooz-m6-isl"]
+    for step in K.joint_steps("joint_stgcn", "joint_stgcn_C", K.JOINT_REG, 6.5)[:1] + K.ctrl_steps(2.5)[:1] + K.isl_steps(2):
         args = [a.replace("{HS}", "9") for a in step["args"]]
         assert "--hard-stop-h" in args and "--require-gpu" in args and "--resume" in args
         ns = pre.argparse.ArgumentParser  # the flags exist in asl_pretrain.py

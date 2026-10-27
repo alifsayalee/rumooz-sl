@@ -6,9 +6,9 @@ M6 = fair ISL-vs-ASL pretraining controls, then joint ASL + ISL pretraining (doc
 
   kernel_m6_gislr_prep/   rumooz-m6-gislr-prep   CPU: all GISLR parquets -> asl_prep chunks (= M4 prep; only needed on an
                                                  account without a rumooz-m4-asl-prep output)
-  kernel_m6_ctrl/         rumooz-m6-ctrl         GPU: C-ISL pretrain (INCLUDE, our pipeline, M4 recipe) -> C-ASL-small
-                                                 pretrain (GISLR subset of INCLUDE's size, same recipe) -> M3-protocol
-                                                 fine-tuning grid (m6_ctrl_grid.yaml: isl_stgcn, asl_small_stgcn,
+  kernel_m6_isl/          rumooz-m6-isl          GPU: C-ISL pretrain (INCLUDE, our pipeline, exactly the M4 recipe)
+  kernel_m6_ctrl/         rumooz-m6-ctrl         GPU: C-ASL-small pretrain (GISLR subset of INCLUDE's size, same recipe)
+                                                 -> M3-protocol fine-tuning grid (C-ISL checkpoint from rumooz-m6-isl) (m6_ctrl_grid.yaml: isl_stgcn, asl_small_stgcn,
                                                  include_stgcn; shots 1 / 2, seeds 0-2, weights saved)
   kernel_m6_joint/        rumooz-m6-joint        GPU: J pretrain (GISLR + INCLUDE, one head per dataset, M5-style
                                                  augmentation, AdamW weight decay, label smoothing) -> M5 pilot (budgets
@@ -196,20 +196,25 @@ TRAIN = "scripts/kaggle_train.py"
 COMMON_PRE = ["--resume", "auto", "--require-gpu", "--hard-stop-h", "{HS}"]
 
 
+def isl_steps(budget_h: float) -> list[dict]:
+    """C-ISL: pretraining on INCLUDE with exactly the M4 recipe (asl_pretrain.py defaults). Needs no GISLR data, so it
+    runs as its own kernel while the GISLR preparation (CPU) is still running."""
+    return [{"name": "pretrain_isl", "script": PRETRAIN, "min_h": 0.5,
+             "args": ["--prepared", "auto-include", "--ckpt-name", "isl_stgcn", "--out", "/kaggle/working/m6_isl_pretrain",
+                      "--time-budget-h", str(budget_h), *COMMON_PRE]}]
+
+
 def ctrl_steps(budget_h: float) -> list[dict]:
-    """C-ISL and C-ASL-small pretraining with exactly the M4 recipe (asl_pretrain.py defaults), then the M3 grid."""
-    isl = "/kaggle/working/m6_isl_pretrain"
+    """C-ASL-small pretraining (same recipe, GISLR subset of INCLUDE's size), then the M3-protocol grid with the
+    C-ISL checkpoint from the attached rumooz-m6-isl output."""
     small = "/kaggle/working/m6_asl_small_pretrain"
     return [
-        {"name": "pretrain_isl", "script": PRETRAIN, "reserve_h": 2.5, "min_h": 0.5,
-         "args": ["--prepared", "auto-include", "--ckpt-name", "isl_stgcn", "--out", isl,
-                  "--time-budget-h", str(budget_h), *COMMON_PRE]},
         {"name": "pretrain_asl_small", "script": PRETRAIN, "reserve_h": 1.5, "min_h": 0.5,
          "args": ["--prepared", "auto", "--subset-signers", "7", "--subset-per-class", "14", "--subset-seed", "0",
                   "--ckpt-name", "asl_small_stgcn", "--out", small, "--time-budget-h", str(budget_h), *COMMON_PRE]},
-        {"name": "grid_m3_protocol", "script": TRAIN, "needs": ["pretrain_isl", "pretrain_asl_small"], "min_h": 0.5,
+        {"name": "grid_m3_protocol", "script": TRAIN, "needs": ["pretrain_asl_small"], "min_h": 0.5,
          "args": ["--grid-only", "--config", "configs/experiments/m6_ctrl_grid.yaml", "--workers", "4",
-                  "--own-checkpoint", f"isl_stgcn={isl}/isl_stgcn/isl_stgcn.ckpt",
+                  "--own-checkpoint", "isl_stgcn",
                   "--own-checkpoint", f"asl_small_stgcn={small}/asl_small_stgcn/asl_small_stgcn.ckpt"]},
     ]
 
@@ -267,7 +272,10 @@ def main(argv: list[str] | None = None) -> None:
                                                                                    "--budget-h", "10.5"]}],
                  ["/kaggle/working/asl_prep/summary.md"], a.code_dataset, gpu=False, hard_stop_h=a.hard_stop_h)
     data = [code, f"{u}/{a.include_dataset}", f"{do}/rumooz-psl-landmarks"]
-    write_kernel(out / "kernel_m6_ctrl", meta("rumooz-m6-ctrl", True, data, [prep_kernel]), ctrl_steps(2.5),
+    write_kernel(out / "kernel_m6_isl", meta("rumooz-m6-isl", True, data[:2], []), isl_steps(2.5),
+                 ["/kaggle/working/m6_*_pretrain/summary.md"], a.code_dataset, gpu=True, hard_stop_h=a.hard_stop_h)
+    write_kernel(out / "kernel_m6_ctrl", meta("rumooz-m6-ctrl", True, data, [prep_kernel, f"{u}/rumooz-m6-isl"]),
+                 ctrl_steps(2.5),
                  ["/kaggle/working/m6_*_pretrain/summary.md", "/kaggle/working/results/m6_ctrl_grid/aggregate.md"],
                  a.code_dataset, gpu=True, hard_stop_h=a.hard_stop_h)
     write_kernel(out / "kernel_m6_joint", meta("rumooz-m6-joint", True, data, [prep_kernel]),
