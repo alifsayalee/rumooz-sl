@@ -9,7 +9,9 @@ percentile bootstrap CI over words (B = 20000), a two-level CI (words and seeds)
 permutation test (200000 flips) and exact McNemar on the seed-majority vote; Holm within each family
 (subset x metric: 3 comparators x 2 shot levels = 6 tests). Also: stgcn_scratch M4 vs M3 (same condition, two
 runs: a reproducibility check, not part of a family).
-Outputs in results/analysis_m4/: accuracy_ci.csv, contrasts.csv, contrasts_d.md.
+Also: accuracy on PSL words whose concept is one of the 250 GISLR signs vs the rest (gislr_overlap*.csv).
+Outputs in results/analysis_m4/: accuracy_ci.csv, contrasts.csv, gislr_overlap.csv, gislr_overlap_words.csv,
+contrasts_d.md.
 """
 from __future__ import annotations
 
@@ -31,6 +33,11 @@ M3_GRID = ROOT / "results/kaggle_rumooz-m3-grid/results/m3_grid"
 OUT = ROOT / "results/analysis_m4"
 SHOTS, SEEDS, SUBSETS = ["1", "2"], [0, 1, 2], ["all", "full", "clean"]
 COMPARATORS = [("stgcn_scratch", "m4"), ("include_stgcn", "m3"), ("include_dpc", "m3")]
+GISLR_CSV = ROOT / "data/external/asl_signs/mirror_meta/asl-signs/train.csv"
+# PSL test words whose English concept is one of the 250 GISLR signs: exact name, or an obvious synonym (SYN).
+# LOOSE = related but not the same concept (reported apart, not counted as overlap).
+GISLR_SYN = {"mother": "mom", "mine": "minemy", "we": "weus", "house": "home", "beautiful": "pretty"}
+GISLR_LOOSE = {"crow": "bird", "peacock": "bird", "desk": "table", "people": "person", "classroom": "room"}
 
 
 def load(m4_grid: Path) -> dict:
@@ -55,6 +62,43 @@ def load(m4_grid: Path) -> dict:
                 key = (f"{c}@{tag}", s)
                 T1[key], T5[key] = np.array(t1, float), np.array(t5, float)
     return {"words": words, "mask": mask, "T1": T1, "T5": T5}
+
+
+def gislr_overlap(words: list[str]) -> tuple[np.ndarray, np.ndarray, list[str]]:
+    """(exact-or-synonym mask, loose mask, matched GISLR sign or '' per test word)."""
+    import re
+
+    pairs = {r["word_id"]: r["english_label"] for r in S.read_csv(ROOT / "configs/test_pairs_100.csv")}
+    signs = {r["sign"] for r in S.read_csv(GISLR_CSV)} if GISLR_CSV.exists() else set()
+    norm = lambda t: re.sub(r"[^a-z]", "", t.lower())  # noqa: E731
+    ex, lo, match = [], [], []
+    for w in words:
+        lab = norm(pairs[w])
+        m = lab if lab in signs else GISLR_SYN.get(lab, "")
+        ex.append(bool(m))
+        lo.append(not m and lab in GISLR_LOOSE)
+        match.append(m or (f"~{GISLR_LOOSE[lab]}" if lab in GISLR_LOOSE else ""))
+    return np.array(ex), np.array(lo), match
+
+
+def overlap_table(D: dict) -> list[dict]:
+    """Accuracy on PSL words whose concept is a GISLR sign vs the rest, and whether asl_stgcn's gain over each
+    comparator differs between the two groups (permutation test on the per-word gain)."""
+    ex, lo, _ = gislr_overlap(D["words"])
+    rows = []
+    for s in SHOTS:
+        for k, T in (("top1", D["T1"]), ("top5", D["T5"])):
+            a = T["asl_stgcn@m4", s].mean(0)
+            for c, t in [("asl_stgcn", "m4")] + COMPARATORS:
+                v = T[f"{c}@{t}", s].mean(0)
+                d = a - v
+                rows.append({"shots": s, "metric": k, "condition": f"{c}@{t}", "n_overlap": int(ex.sum()),
+                             "n_rest": int((~ex).sum()), "acc_overlap_pct": 100 * v[ex].mean(),
+                             "acc_rest_pct": 100 * v[~ex].mean(),
+                             "asl_gain_overlap_pp": 100 * d[ex].mean(), "asl_gain_rest_pp": 100 * d[~ex].mean(),
+                             "p_gain_differs": S.perm_group_diff(d, ex) if c != "asl_stgcn" else
+                             S.perm_group_diff(a, ex)})
+    return rows
 
 
 def main() -> None:
@@ -89,6 +133,11 @@ def main() -> None:
                 r["family"] = "check: stgcn_scratch M4 run vs M3 run"
                 r["p_holm"] = float("nan")
                 con.append(r)
+    ov = overlap_table(D)
+    ex, lo, match = gislr_overlap(D["words"])
+    S.write_csv(OUT / "gislr_overlap.csv", ov)
+    S.write_csv(OUT / "gislr_overlap_words.csv", [{"word_id": w, "gislr_sign": m, "overlap": int(e), "loose": int(l)}
+                                                  for w, m, e, l in zip(D["words"], match, ex, lo)])
     S.write_csv(OUT / "accuracy_ci.csv", acc)
     S.write_csv(OUT / "contrasts.csv", con)
 
@@ -102,6 +151,17 @@ def main() -> None:
         L.append(f"| {r['subset']} (n={r['n_words']}) | {r['metric']} | {r['A']} | {r['B']} | {r['A_pct']:.1f} | "
                  f"{r['B_pct']:.1f} | {r['diff_pp']:+.1f} | {r['ci_lo']:+.1f} to {r['ci_hi']:+.1f} | "
                  f"{S.fp(r['p_perm'])} | {ph} | {r['words_A_better']}/{r['words_B_better']} |")
+    L += ["", f"## PSL words whose concept is a GISLR sign ({int(ex.sum())} exact / synonym) vs the other "
+          f"{int((~ex).sum())}", "",
+          "Seed-averaged accuracy per group (all test words). For asl_stgcn itself, p = permutation test of overlap "
+          "vs rest accuracy; for a comparator, p tests whether asl_stgcn's per-word gain over it differs between "
+          "the groups. Matches: results/analysis_m4/gislr_overlap_words.csv.", "",
+          "| shots | metric | condition | acc overlap % | acc rest % | asl gain overlap (pp) | asl gain rest (pp) | p |",
+          "|---|---|---|---|---|---|---|---|"]
+    for r in ov:
+        L.append(f"| {r['shots']} | {r['metric']} | {r['condition']} | {r['acc_overlap_pct']:.1f} | "
+                 f"{r['acc_rest_pct']:.1f} | {r['asl_gain_overlap_pp']:+.1f} | {r['asl_gain_rest_pp']:+.1f} | "
+                 f"{S.fp(r['p_gain_differs'])} |")
     (OUT / "contrasts_d.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

@@ -1,0 +1,70 @@
+{
+ "protocol": {
+  "config": "configs/experiments/m4_pilot.yaml",
+  "shots": 1,
+  "scored_on": "held-out dictionary take (not HFAD)",
+  "metric": "top-1, mean over seeds",
+  "rule": "smallest budget within 1.0 percentage point(s) of the condition's best mean",
+  "budgets": [
+   30,
+   100,
+   200
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "date": "2026-10-27T04:21:22"
+ },
+ "conditions": {
+  "stgcn_scratch": {
+   "budgets": {
+    "30": {
+     "mean_top1_pct": 31.884058316548664,
+     "sd_top1_pct": 2.735447988569723,
+     "n_seeds": 3
+    },
+    "100": {
+     "mean_top1_pct": 51.44927501678467,
+     "sd_top1_pct": 2.73544660697462,
+     "n_seeds": 3
+    },
+    "200": {
+     "mean_top1_pct": 55.79710006713867,
+     "sd_top1_pct": 2.73544660697462,
+     "n_seeds": 3
+    }
+   },
+   "best_budget": 200,
+   "best_mean_top1_pct": 55.79710006713867,
+   "chosen": 200
+  },
+  "asl_stgcn": {
+   "budgets": {
+    "30": {
+     "mean_top1_pct": 26.44927551349004,
+     "sd_top1_pct": 6.641414743414107,
+     "n_seeds": 3
+    },
+    "100": {
+     "mean_top1_pct": 95.652174949646,
+     "sd_top1_pct": 1.086956262588501,
+     "n_seeds": 3
+    },
+    "200": {
+     "mean_top1_pct": 98.18840622901917,
+     "sd_top1_pct": 0.6275544908028206,
+     "n_seeds": 3
+    }
+   },
+   "best_budget": 200,
+   "best_mean_top1_pct": 98.18840622901917,
+   "chosen": 200
+  }
+ },
+ "chosen_epochs": {
+  "stgcn_scratch": 200,
+  "asl_stgcn": 200
+ }
+}
