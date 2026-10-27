@@ -1,0 +1,10 @@
+condition,n_wrong,spearman_class_psl_no_hand_vs_times_wrongly_predicted,p_perm,share_wrong_to_class_with_more_missing_pct,mean_no_hand_pred_minus_true_pp,top3_attractors,share_wrong_to_top3_pct
+asl_stgcn,377,-0.1165,0.2456,39.782,-3.0718,"year (21, no-hand 0.03); first (20, no-hand 0.00); doctor (16, no-hand 0.04)",15.1194
+include_dpc,498,0.3223,0.0016,55.0813,5.7353,"how? (35, no-hand 0.36); science (31, no-hand 0.00); all (28, no-hand 0.34)",18.8755
+include_stgcn,545,0.5413,0.0002,66.7283,8.0181,"people (58, no-hand 0.32); you (24, no-hand 0.28); easy (19, no-hand 0.37)",18.5321
+include_slgcn,527,0.4052,0.0002,61.7308,6.2797,"people (38, no-hand 0.32); minute (33, no-hand 0.02); month (32, no-hand 0.34)",19.5446
+raw_dpc,551,0.5089,0.0002,75.592,11.9457,"fail (52, no-hand 0.22); people (47, no-hand 0.32); month (34, no-hand 0.34)",24.1379
+stgcn_scratch,569,0.6774,0.0002,82.9525,14.328,"people (124, no-hand 0.32); girl (54, no-hand 0.21); pencil (47, no-hand 0.29)",39.5431
+include_dpc_C,461,0.0838,0.4149,46.861,0.9067,"husband (21, no-hand 0.03); doctor (18, no-hand 0.04); all (15, no-hand 0.34)",11.7137
+include_slgcn_C,462,0.2063,0.0408,56.3596,2.0555,"son (22, no-hand 0.03); Cartoon (21, no-hand 0.04); doctor (19, no-hand 0.04)",13.4199
+stgcn_scratch_B,532,0.3541,0.0008,59.4286,2.6206,"Cartoon (25, no-hand 0.04); how? (23, no-hand 0.36); people (23, no-hand 0.32)",13.3459

@@ -1,0 +1,37 @@
+property,quantity,spearman,p_perm,n
+hfad_no_hand,acc asl_stgcn,-0.0168,0.9272,100
+hfad_no_hand,acc include_dpc,0.0416,0.9542,100
+hfad_no_hand,acc include_dpc_C,0.1236,0.6931,100
+hfad_no_hand,acc stgcn_scratch,0.177,0.856,100
+hfad_no_hand,gain asl - include_dpc(M3),0.1004,0.5491,100
+hfad_no_hand,gain asl - include_dpc_C(M5),0.0483,0.8348,100
+hfad_wrist_below,acc asl_stgcn,0.0488,0.788,100
+hfad_wrist_below,acc include_dpc,0.1315,0.6459,100
+hfad_wrist_below,acc include_dpc_C,0.0999,0.7213,100
+hfad_wrist_below,acc stgcn_scratch,0.1611,0.838,100
+hfad_wrist_below,gain asl - include_dpc(M3),0.0534,0.7475,100
+hfad_wrist_below,gain asl - include_dpc_C(M5),0.0919,0.6121,100
+hfad_rh_present,acc asl_stgcn,0.0205,0.9074,100
+hfad_rh_present,acc include_dpc,0.0052,0.9874,100
+hfad_rh_present,acc include_dpc_C,-0.0666,0.7806,100
+hfad_rh_present,acc stgcn_scratch,-0.1137,0.9136,100
+hfad_rh_present,gain asl - include_dpc(M3),-0.1107,0.4217,100
+hfad_rh_present,gain asl - include_dpc_C(M5),-0.0898,0.5533,100
+psl_no_hand,acc asl_stgcn,0.0279,0.7704,100
+psl_no_hand,acc include_dpc,0.0446,0.5959,100
+psl_no_hand,acc include_dpc_C,0.0327,0.7085,100
+psl_no_hand,acc stgcn_scratch,0.1221,0.0608,100
+psl_no_hand,gain asl - include_dpc(M3),-0.0204,0.8228,100
+psl_no_hand,gain asl - include_dpc_C(M5),-0.0309,0.7473,100
+hfad_two_hand_motion,acc asl_stgcn,-0.1483,0.2392,100
+hfad_two_hand_motion,acc include_dpc,-0.0586,0.7818,100
+hfad_two_hand_motion,acc include_dpc_C,-0.0665,0.7137,100
+hfad_two_hand_motion,acc stgcn_scratch,-0.1695,0.4405,100
+hfad_two_hand_motion,gain asl - include_dpc(M3),-0.1676,0.1664,100
+hfad_two_hand_motion,gain asl - include_dpc_C(M5),-0.139,0.2803,100
+hfad_frames,acc asl_stgcn,-0.0737,0.6215,100
+hfad_frames,acc include_dpc,-0.0655,0.8064,100
+hfad_frames,acc include_dpc_C,-0.1274,0.5037,100
+hfad_frames,acc stgcn_scratch,-0.1474,0.7183,100
+hfad_frames,gain asl - include_dpc(M3),-0.1353,0.3099,100
+hfad_frames,gain asl - include_dpc_C(M5),-0.1407,0.3243,100
