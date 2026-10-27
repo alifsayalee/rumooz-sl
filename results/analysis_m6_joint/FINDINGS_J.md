@@ -1,0 +1,64 @@
+# M6 J: joint ASL + ISL pretraining
+
+Date: 27 Oct 2026. Kaggle `wania1/rumooz-m6-joint` (T4 x2). Results commit 0cb32d6. Tables are in this folder (`tables.md`, `hassan_joint_table.md`, `lesson_hfad/`, `lesson_hassan/`).
+
+## What was done
+
+- **Pretraining:**
+  - The same ST-GCN was pretrained on ASL (GISLR, 94k clips) and ISL (INCLUDE, 4k clips) together, with one output block per dataset.
+  - It also used augmentation and weight decay (AdamW, 0.05), for the full 120 epochs.
+  - Validation top-1: 51.6% on GISLR (the ASL-only model reached 47.4%) and 96.9% on INCLUDE.
+- **Fine-tuning:** on PSL with the M5 rung C recipe, using 1 or 2 dictionary examples per word and seeds 0–2.
+  - The pilot was at its ceiling at every budget, so it chose 200 epochs.
+
+## Orchestrator check
+
+Claude recomputed these from the raw per-run prediction files, and all of them match:
+
+| Shots | HFAD all | HFAD clean | Hassan all | Hassan clean | Hassan all top-5 |
+|---|---|---|---|---|---|
+| 1 | 46.3 | 69.4 | 36.6 | 68.5 | 56.1 |
+| 2 | 44.3 | 64.6 | 35.0 | 61.1 | 57.7 |
+
+## Results against the ASL-only model with the same fine-tuning (`asl_stgcn_C`)
+
+Top-1 %, mean of 3 seeds. Holm correction is within the "joint" family of 6 tests (2 shot levels × 3 comparators).
+
+| Test, words | Shots | J | asl_stgcn_C | Diff | Holm p |
+|---|---|---|---|---|---|
+| HFAD all | 1 | 46.3 | 36.3 | +10.0 | **0.004** |
+| HFAD all | 2 | 44.3 | 37.3 | +7.0 | 0.078 |
+| HFAD clean | 1 / 2 | 69.4 / 64.6 | 58.3 / 56.2 | +11.1 / +8.3 | 0.068 / 0.23 |
+| Hassan all | 1 | 36.6 | 21.1 | +15.4 | **0.044** |
+| Hassan all | 2 | 35.0 | 25.2 | +9.8 | 0.36 |
+| Hassan clean | 1 / 2 | 68.5 / 61.1 | 42.6 / 51.9 | +25.9 / +9.3 | 0.13 / 0.56 |
+
+- **Top-5:** J is level or ahead; on clean words the differences are within ±2 points at 2 shots.
+- **Against the best ISL model (`include_slgcn_C`):**
+  - HFAD: J is ahead by +20 to +35 points top-1 (Holm p ≤ 0.002).
+  - Hassan: J is ahead by +8 to +30 points, but no difference survives Holm correction (41 words).
+  - Earlier, the ASL-only model's lead disappeared on Hassan. Joint pretraining keeps the lead on both signers.
+
+## Lesson-of-10 (top-1, 2 shots)
+
+The app only has to choose among the words of a 10-word lesson.
+
+| Test | Words | J | asl_stgcn_C | include_slgcn_C |
+|---|---|---|---|---|
+| HFAD | all | 64.6% | 60.7% | – |
+| HFAD | clean | 83.0% | 82.2% | – |
+| Hassan | all | 60.8% | 50.9% | 48.0% |
+| Hassan | clean | 88.2% | 71.5% | – |
+
+## Cautions
+
+- J was pretrained only once.
+- J-noaug (the same run without pretraining augmentation) is still running. Until it finishes, we cannot say whether the augmentation or the extra ISL data causes the gain.
+- Hassan's clean subset has 18 words, so one word is about 6 points.
+- The same-sign judgements still need a PSL-fluent reviewer.
+
+## Bottom line
+
+Joint ASL + ISL pretraining gives the strongest and most consistent new-signer model so far. It is level with or ahead of `asl_stgcn_C` everywhere, and significantly ahead at 1 example per word on both signers.
+
+J replaces `asl_stgcn_C` as the product candidate, pending the J-noaug comparison and the independent review.
