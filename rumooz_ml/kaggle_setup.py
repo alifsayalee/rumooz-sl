@@ -429,7 +429,8 @@ def find_code_root(input_root: Path, scratch: Path, max_depth: int = 4) -> Path:
 # our own pretrained checkpoints (M4: ASL-pretrained ST-GCN from the rumooz-m4-asl-pretrain kernel output)
 # ---------------------------------------------------------------------------------------------
 
-OWN_CHECKPOINTS = frozenset({"asl_stgcn"})  # models_dir/<name>/<name>.ckpt, see install_own_checkpoint
+OWN_CHECKPOINTS = frozenset({"asl_stgcn",   # models_dir/<name>/<name>.ckpt, see install_own_checkpoint
+                             "isl_stgcn", "asl_small_stgcn", "joint_stgcn", "joint_noaug_stgcn"})  # M6 (asl_pretrain.py --ckpt-name)
 
 
 def find_files(input_root: Path, filename: str, max_depth: int = 6,

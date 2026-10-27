@@ -56,6 +56,7 @@ from rumooz_ml import asl_data as asl  # noqa: E402
 ON_KAGGLE = Path("/kaggle/working").exists()
 STGCN_CONFIG_REL = "include_stgcn/include/st_gcn/config.yaml"
 MANIFEST = "asl_prep_manifest.json"
+INCLUDE_MANIFEST = "include_prep_manifest.json"   # scripts/include_prep.py (M6)
 LAST_CKPT = "asl_stgcn_last.ckpt"
 
 
@@ -64,16 +65,19 @@ LAST_CKPT = "asl_stgcn_last.ckpt"
 # ---------------------------------------------------------------------------------------------
 
 def find_prepared(arg: str, input_root: Path) -> Path:
-    """Folder holding asl_prep_manifest.json: the given folder, or (auto) the first one under the input root."""
+    """Folder holding asl_prep_manifest.json: the given folder, or (auto) the first one under the input root.
+    M6: 'auto-include' = the first include_prep_manifest.json (scripts/include_prep.py) under the input root; a
+    manifest FILE path selects that manifest (its folder may hold both kinds)."""
     from rumooz_ml import kaggle_setup as ks
 
-    if arg != "auto":
+    if arg not in ("auto", "auto-include"):
         p = Path(arg)
-        return p.parent if p.is_file() else p
-    hits = ks.find_files(input_root, MANIFEST)
+        return p
+    name = MANIFEST if arg == "auto" else INCLUDE_MANIFEST
+    hits = ks.find_files(input_root, name)
     if not hits:
-        raise SystemExit(f"--prepared auto: no {MANIFEST} under {input_root} (attach the rumooz-m4-asl-prep output)")
-    return hits[0].parent
+        raise SystemExit(f"--prepared {arg}: no {name} under {input_root} (attach the prep output)")
+    return hits[0] if arg == "auto-include" else hits[0].parent
 
 
 def mirror_decisions(pids: list[str], nl: np.ndarray, nr: np.ndarray, mode: str) -> tuple[dict[str, bool], dict]:
@@ -95,8 +99,20 @@ def mirror_decisions(pids: list[str], nl: np.ndarray, nr: np.ndarray, mode: str)
 
 
 def load_prepared(folder: Path, mirror: str, allow_partial: bool = False):
-    """-> xs (list of (2, T, 27) float32), ys, pids, classes, report (incl. per-signer handedness + decisions)."""
-    man = json.loads((folder / MANIFEST).read_text(encoding="utf-8"))
+    """-> xs (list of (2, T, 27) float32), ys, pids, classes, report (incl. per-signer handedness + decisions).
+
+    `folder` is a folder with asl_prep_manifest.json (GISLR, as in M4) or include_prep_manifest.json, or a manifest
+    file. Opt-in manifest keys (M6, scripts/include_prep.py; GISLR manifests have neither, so M4 is unchanged):
+    "mirror": "none" = this dataset is never mirrored, whatever `mirror` says; "split": "official" = the chunks
+    carry `split` (0 train / 1 val), returned as report["_split"] (popped by main before the report is written)."""
+    folder = Path(folder)
+    if folder.is_file():
+        man_path, folder = folder, folder.parent
+    else:
+        man_path = folder / MANIFEST
+        if not man_path.exists() and (folder / INCLUDE_MANIFEST).exists():
+            man_path = folder / INCLUDE_MANIFEST
+    man = json.loads(man_path.read_text(encoding="utf-8"))
     if not man.get("complete") and not allow_partial:
         raise SystemExit(f"{folder / MANIFEST}: preparation incomplete (pass --allow-partial to train on what exists)")
     parts = []
@@ -107,11 +123,12 @@ def load_prepared(folder: Path, mirror: str, allow_partial: bool = False):
                 continue
             raise SystemExit(f"missing chunk {f}")
         with np.load(f, allow_pickle=False) as z:
-            parts.append({k: z[k] for k in ("idx", "y", "pid", "lens", "nl", "nr", "X0", "X1")})
+            parts.append({k: z[k] for k in ("idx", "y", "pid", "lens", "nl", "nr", "X0", "X1", "split") if k in z})
     pids = [str(p) for c in parts for p in c["pid"]]
     nl = np.concatenate([c["nl"] for c in parts])
     nr = np.concatenate([c["nr"] for c in parts])
-    dec, stats = mirror_decisions(pids, nl, nr, mirror)
+    mirror_used = "none" if man.get("mirror") == "none" else mirror
+    dec, stats = mirror_decisions(pids, nl, nr, mirror_used)
     xs, ys, k = [], [], 0
     for c in parts:
         offs = np.concatenate([[0], np.cumsum(c["lens"])])
@@ -122,7 +139,38 @@ def load_prepared(folder: Path, mirror: str, allow_partial: bool = False):
             k += 1
     report = {"prepared_from": str(folder), "manifest": {k2: v for k2, v in man.items() if k2 not in ("classes", "errors")},
               "n_sequences": len(xs), "mirror_mode": mirror, "signers": stats}
+    if mirror_used != mirror:
+        report["mirror_mode"] = f"none (dataset manifest: {man.get('mirror_reason', 'mirror none')})"
+    if man.get("split") == "official":
+        if not all("split" in c for c in parts):
+            raise SystemExit(f"{man_path}: split 'official' but a chunk has no `split` array")
+        report["_split"] = np.concatenate([c["split"] for c in parts]).astype(int)
     return xs, ys, pids, man["classes"], report
+
+
+def subset_train(idx: list[int], ys: list[int], pids: list[str], n_signers: int, per_class: int, seed: int):
+    """M6 control C-ASL-small: from the training indices keep `n_signers` signers (seeded choice) and at most
+    `per_class` sequences per class, drawn round-robin over those signers (balanced signers; seeded shuffles)."""
+    rng = np.random.default_rng(seed)
+    signers = sorted({pids[i] for i in idx}, key=lambda p: (len(p), p))
+    if n_signers and n_signers < len(signers):
+        signers = sorted(rng.choice(signers, size=n_signers, replace=False).tolist(), key=lambda p: (len(p), p))
+    keep_s = set(signers)
+    by = defaultdict(lambda: defaultdict(list))
+    for i in idx:
+        if pids[i] in keep_s:
+            by[ys[i]][pids[i]].append(i)
+    out = []
+    for c in sorted(by):
+        queues = [list(rng.permutation(by[c][s])) for s in signers if by[c][s]]
+        order = rng.permutation(len(queues))
+        picked = []
+        while len(picked) < per_class and any(queues):
+            for q in order:
+                if queues[q] and len(picked) < per_class:
+                    picked.append(int(queues[q].pop()))
+        out += picked
+    return sorted(out), signers
 
 
 # ---------------------------------------------------------------------------------------------
@@ -191,8 +239,9 @@ def _worker_init(wid):
     random.seed(s)
 
 
-def evaluate(model, xs, ys, device, amp: bool, max_batch: int = 256) -> dict:
-    """Eval mode, no padding: clips of the same length are batched together (identical to one at a time)."""
+def evaluate(model, xs, ys, device, amp: bool, max_batch: int = 256, cols: tuple[int, int] | None = None) -> dict:
+    """Eval mode, no padding: clips of the same length are batched together (identical to one at a time).
+    `cols` = (lo, hi): score only these output columns (one dataset's head of a joint model; labels are local)."""
     import torch
 
     model.eval()
@@ -210,9 +259,11 @@ def evaluate(model, xs, ys, device, amp: bool, max_batch: int = 256) -> dict:
                 for k, i in enumerate(ii):
                     logits[i] = out[k]
     L = torch.stack(logits)
+    if cols is not None:
+        L = L[:, cols[0]:cols[1]]
     y = torch.tensor(ys)
     loss = float(torch.nn.functional.cross_entropy(L, y))
-    top = L.topk(5, dim=1).indices
+    top = L.topk(min(5, L.shape[1]), dim=1).indices
     return {"loss": loss, "top1": float((top[:, 0] == y).float().mean()),
             "top5": float((top == y[:, None]).any(1).float().mean())}
 
@@ -254,7 +305,10 @@ def plot_curves(hist: list[dict], out: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--prepared", default="auto", help="asl_prep.py output folder, or 'auto' (search the input root)")
+    ap.add_argument("--prepared", nargs="+", default=["auto"],
+                    help="asl_prep.py output folder, or 'auto' (search the input root). M6: several sources (e.g. "
+                         "'auto auto-include' = GISLR + INCLUDE) train one backbone with one head per source "
+                         "(a single output layer whose column blocks are the heads; softmax / loss per block)")
     ap.add_argument("--allow-partial", action="store_true", help="train on an incomplete preparation")
     ap.add_argument("--input-root", help="Kaggle input root (default $RUMOOZ_KAGGLE_INPUT, else /kaggle/input)")
     ap.add_argument("--models-root", help="folder with include_stgcn/ (default: local models/openhands, else "
@@ -281,6 +335,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--no-amp", action="store_true")
     ap.add_argument("--no-final-check", action="store_true", help="skip the reload check (probe runs)")
+    # ---- M6 options (all off by default: then the run is exactly the M4 recipe) ----
+    ap.add_argument("--ckpt-name", default="asl_stgcn",
+                    help="checkpoint name: <out>/<name>/<name>.ckpt and <out>/<name>_last.ckpt (default asl_stgcn)")
+    ap.add_argument("--subset-signers", type=int, default=0,
+                    help="M6 C-ASL-small: train on only this many training signers (seeded; single source only)")
+    ap.add_argument("--subset-per-class", type=int, default=0,
+                    help="M6 C-ASL-small: at most this many training sequences per class (balanced over signers)")
+    ap.add_argument("--subset-seed", type=int, default=0)
+    ap.add_argument("--repeat", nargs="+", type=int,
+                    help="per source: how often its training set appears in one epoch (default 1 each)")
+    ap.add_argument("--aug-preset", choices=["none", "m5"], default="none",
+                    help="m5 = also the M5 rung-B augmentations of rumooz_ml/augment27.py (hand dropout, bottom crop, "
+                         "body stretch, jitter, frame drop; NO random mirror: handedness is canonicalised)")
+    ap.add_argument("--optimizer", choices=["adam", "adamw"], default="adam",
+                    help="adamw = decoupled weight decay on weights only (no decay on biases / norm parameters)")
+    ap.add_argument("--require-gpu", action="store_true", help="stop at once if no CUDA device")
     a = ap.parse_args(argv)
 
     import torch
@@ -313,10 +383,13 @@ def main(argv: list[str] | None = None) -> int:
     device = tr.auto_device()
     log(f"=== asl_pretrain commit={tr.git_commit()} device={device} args={vars(a)}")
     status(state="loading")
+    if a.require_gpu and device.type != "cuda":
+        return fail("--require-gpu: no CUDA device in this session")
+    name = a.ckpt_name
+    last_name = f"{name}_last.ckpt"   # = LAST_CKPT for the default name
 
     # ---- inputs ----
     input_root = ks.kaggle_input_root(a.input_root)
-    prepared = find_prepared(a.prepared, input_root)
     if a.models_root:
         models_root = Path(a.models_root)
     elif (ROOT / "models/openhands" / STGCN_CONFIG_REL).exists():
@@ -324,25 +397,77 @@ def main(argv: list[str] | None = None) -> int:
     else:
         models_root = ks.prepare_checkpoints(ks.scratch_root() / "models" / "openhands", names=["include_stgcn"], log=log)
     cfg_path = models_root / STGCN_CONFIG_REL
-    t0 = time.time()
-    xs, ys, pids, classes, report = load_prepared(prepared, a.mirror, a.allow_partial)
-    lens = np.array([x.shape[1] for x in xs])
-    report["frames"] = {"mean": float(lens.mean()), "median": float(np.median(lens)), "p95": float(np.percentile(lens, 95)),
-                        "max": int(lens.max())}
-    log(f"[data] {len(xs)} sequences from {prepared} in {time.time() - t0:.0f} s; frames mean {lens.mean():.1f} "
-        f"median {np.median(lens):.0f} p95 {np.percentile(lens, 95):.0f} max {lens.max()}")
-    log("[hands] per signer (left-dominant share -> mirrored): " +
-        ", ".join(f"{p}: {s['left_dominant_share']:.2f}{'->M' if s['mirrored'] else ''}" for p, s in report["signers"].items()))
-
-    # ---- split ----
-    _, _, val_signers = asl.signer_split([{"participant_id": p} for p in pids], a.val_signers, a.split_seed)
-    vs = set(val_signers)
-    tr_i = [i for i, p in enumerate(pids) if p not in vs]
-    va_i = [i for i, p in enumerate(pids) if p in vs]
-    report["split"] = {"kind": "signer-independent", "val_signers": val_signers, "n_train": len(tr_i),
-                       "n_val": len(va_i), "split_seed": a.split_seed,
-                       "train_signs": len({ys[i] for i in tr_i}), "val_signs": len({ys[i] for i in va_i})}
-    log(f"[split] val signers {val_signers}: train {len(tr_i)} / val {len(va_i)} sequences")
+    repeat = a.repeat or [1] * len(a.prepared)
+    if len(repeat) != len(a.prepared):
+        return fail(f"--repeat needs one value per --prepared source ({len(a.prepared)})")
+    if (a.subset_signers or a.subset_per_class) and len(a.prepared) != 1:
+        return fail("--subset-* is for single-source runs")
+    sources = []
+    for k, arg in enumerate(a.prepared):
+        t0 = time.time()
+        prepared = find_prepared(arg, input_root)
+        xs, ys, pids, classes, report = load_prepared(prepared, a.mirror, a.allow_partial)
+        split_flags = report.pop("_split", None)
+        lens = np.array([x.shape[1] for x in xs])
+        report["frames"] = {"mean": float(lens.mean()), "median": float(np.median(lens)),
+                            "p95": float(np.percentile(lens, 95)), "max": int(lens.max())}
+        src = report["manifest"].get("source", "GISLR asl-signs (CC BY 4.0)")
+        tag = "include" if "INCLUDE" in src else "gislr"
+        log(f"[data] {len(xs)} sequences from {prepared} in {time.time() - t0:.0f} s; frames mean {lens.mean():.1f} "
+            f"median {np.median(lens):.0f} p95 {np.percentile(lens, 95):.0f} max {lens.max()}")
+        log("[hands] per signer (left-dominant share -> mirrored): " +
+            ", ".join(f"{p}: {s['left_dominant_share']:.2f}{'->M' if s['mirrored'] else ''}" for p, s in report["signers"].items())
+            + f" | mirror mode: {report['mirror_mode']}")
+        # ---- split ----
+        if split_flags is not None:
+            tr_i = [i for i, f in enumerate(split_flags) if f == 0]
+            va_i = [i for i, f in enumerate(split_flags) if f == 1]
+            val_signers = []
+            report["split"] = {"kind": "official (the dataset's own train / test lists)", "val_signers": [],
+                               "n_train": len(tr_i), "n_val": len(va_i)}
+            log(f"[split] official train / test split: train {len(tr_i)} / val {len(va_i)} sequences")
+        else:
+            _, _, val_signers = asl.signer_split([{"participant_id": p} for p in pids], a.val_signers, a.split_seed)
+            vs = set(val_signers)
+            tr_i = [i for i, p in enumerate(pids) if p not in vs]
+            va_i = [i for i, p in enumerate(pids) if p in vs]
+            report["split"] = {"kind": "signer-independent", "val_signers": val_signers, "n_train": len(tr_i),
+                               "n_val": len(va_i), "split_seed": a.split_seed}
+            log(f"[split] val signers {val_signers}: train {len(tr_i)} / val {len(va_i)} sequences")
+        if a.subset_signers or a.subset_per_class:
+            n_before = len(tr_i)
+            tr_i, sub_signers = subset_train(tr_i, ys, pids, a.subset_signers, a.subset_per_class or 10**9,
+                                             a.subset_seed)
+            report["split"].update({"n_train": len(tr_i), "subset": {
+                "signers": sub_signers, "per_class": a.subset_per_class, "seed": a.subset_seed,
+                "n_train_before": n_before, "classes_covered": len({ys[i] for i in tr_i})}})
+            log(f"[subset] training subset: {len(tr_i)} of {n_before} sequences, signers {sub_signers}, "
+                f"<= {a.subset_per_class} per class, {len({ys[i] for i in tr_i})} classes")
+        report["split"].update({"train_signs": len({ys[i] for i in tr_i}), "val_signs": len({ys[i] for i in va_i})})
+        sources.append(dict(tag=tag, prepared=prepared, xs=xs, ys=ys, classes=classes, report=report, tr_i=tr_i,
+                            va_i=va_i, val_signers=val_signers, repeat=repeat[k]))
+    multi = len(sources) > 1
+    if multi and len({s_["tag"] for s_ in sources}) != len(sources):
+        for k, s_ in enumerate(sources):
+            s_["tag"] = f"{s_['tag']}{k}"
+    off = 0
+    for s_ in sources:
+        s_["lo"], s_["hi"] = off, off + len(s_["classes"])
+        off = s_["hi"]
+    if multi:
+        classes = [f"{s_['tag']}:{c}" for s_ in sources for c in s_["classes"]]
+        report = {"sources": {s_["tag"]: s_["report"] for s_ in sources},
+                  "heads": [{"source": s_["tag"], "offset": s_["lo"], "n_classes": len(s_["classes"])} for s_ in sources],
+                  "split": [{"source": s_["tag"], **s_["report"]["split"]} for s_ in sources],
+                  "manifest": {"loader": sources[0]["report"]["manifest"].get("loader")}}
+        val_signers = {s_["tag"]: s_["val_signers"] for s_ in sources}
+    else:
+        classes, report, val_signers = sources[0]["classes"], sources[0]["report"], sources[0]["val_signers"]
+    loaders = {json.dumps(s_["report"]["manifest"].get("loader"), sort_keys=True) for s_ in sources}
+    if len(loaders) != 1:
+        return fail(f"sources were prepared with different loader settings: {loaders}")
+    n_train_total = sum(len(s_["tr_i"]) * s_["repeat"] for s_ in sources)
+    n_val_total = sum(len(s_["va_i"]) for s_ in sources)
     (out / "data_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 
     # ---- model, optimiser ----
@@ -352,12 +477,29 @@ def main(argv: list[str] | None = None) -> int:
     model = oh.build_model(cfg_path, len(classes)).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     tcfg = tr.TrainConfig(shear_std=0.1, rotation_std=0.1, scale_std=0.1, time_stretch=0.2)
-    train_ds = AugDataset([xs[i] for i in tr_i], [ys[i] for i in tr_i], tcfg, augment=True)
-    val_x, val_y = [xs[i] for i in va_i], [ys[i] for i in va_i]
+    if a.aug_preset == "m5":   # = configs/experiments/m5_grid.yaml rung B, without the random mirror
+        spot = (sources[0]["report"]["manifest"].get("loader") or {}).get("missing_xy")
+        if spot is None:
+            return fail("--aug-preset m5 needs the missing-point spot (loader.missing_xy) in the prep manifest")
+        tcfg = tr.TrainConfig(shear_std=0.1, rotation_std=0.1, scale_std=0.1, time_stretch=0.2,
+                              aug_missing_xy=tuple(spot), mirror_p=0.0, stretch_p=0.5, stretch_std=0.1,
+                              bottom_crop_p=0.5, bottom_crop_y=(0.8, 2.2), hand_drop_p=0.5, hand_drop_both_p=0.3,
+                              hand_drop_frac=(0.1, 0.6), jitter_std=0.01, frame_drop_p=0.3, frame_drop_max=0.2)
+    tr_x, tr_y = [], []
+    for s_ in sources:
+        for _ in range(s_["repeat"]):
+            tr_x += [s_["xs"][i] for i in s_["tr_i"]]
+            tr_y += [s_["ys"][i] + s_["lo"] for i in s_["tr_i"]]
+    train_ds = AugDataset(tr_x, tr_y, tcfg, augment=True)
+    for s_ in sources:
+        s_["val_x"], s_["val_y"] = [s_["xs"][i] for i in s_["va_i"]], [s_["ys"][i] for i in s_["va_i"]]
+    if not multi:
+        xs, tr_i, va_i = sources[0]["xs"], sources[0]["tr_i"], sources[0]["va_i"]
+        val_x, val_y = sources[0]["val_x"], sources[0]["val_y"]
     common = dict(num_workers=a.workers, collate_fn=_collate, worker_init_fn=_worker_init,
                   pin_memory=device.type == "cuda", persistent_workers=a.workers > 0)
     if a.batching == "bucket":
-        sampler = BucketBatchSampler([xs[i].shape[1] for i in tr_i], a.batch_size, seed=a.seed)
+        sampler = BucketBatchSampler([x.shape[1] for x in tr_x], a.batch_size, seed=a.seed)
         loader = torch.utils.data.DataLoader(train_ds, batch_sampler=sampler, **common)
     else:
         loader = torch.utils.data.DataLoader(train_ds, batch_size=a.batch_size, shuffle=True, drop_last=True, **common)
@@ -371,31 +513,70 @@ def main(argv: list[str] | None = None) -> int:
             return (s + 1) / max(1, warm)
         return 0.5 * (1 + math.cos(math.pi * min(1.0, (s - warm) / max(1, total - warm))))
 
-    opt = torch.optim.Adam(model.parameters(), lr=a.lr, weight_decay=a.weight_decay)
+    if a.optimizer == "adamw":
+        decay = [p_ for p_ in model.parameters() if p_.ndim > 1]
+        no_decay = [p_ for p_ in model.parameters() if p_.ndim <= 1]
+        opt = torch.optim.AdamW([{"params": decay, "weight_decay": a.weight_decay},
+                                 {"params": no_decay, "weight_decay": 0.0}], lr=a.lr)
+    else:
+        opt = torch.optim.Adam(model.parameters(), lr=a.lr, weight_decay=a.weight_decay)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_factor)
     amp = device.type == "cuda" and not a.no_amp
     scaler = torch.amp.GradScaler("cuda", enabled=amp)
     loss_fn = torch.nn.CrossEntropyLoss(label_smoothing=a.label_smoothing)
+    head_of = torch.zeros(len(classes), dtype=torch.long)
+    head_mask = torch.zeros(len(sources), len(classes), dtype=torch.bool)
+    for k, s_ in enumerate(sources):
+        head_of[s_["lo"]:s_["hi"]] = k
+        head_mask[k, s_["lo"]:s_["hi"]] = True
+    head_of, head_mask = head_of.to(device), head_mask.to(device)
+
+    def joint_loss(logits, yb):
+        """One softmax / cross-entropy per head (= per source): each sample only competes with its own dataset's
+        classes. With one source this is never used (loss_fn on all columns, exactly M4)."""
+        tot = logits.new_zeros(())
+        for s_ in sources:
+            m = (yb >= s_["lo"]) & (yb < s_["hi"])
+            if m.any():
+                tot = tot + torch.nn.functional.cross_entropy(logits[m, s_["lo"]:s_["hi"]], yb[m] - s_["lo"],
+                                                              label_smoothing=a.label_smoothing, reduction="sum")
+        return tot / len(yb)
+
+    def head_argmax(logits, yb):
+        return logits.masked_fill(~head_mask[head_of[yb]], float("-inf")).argmax(1)
     log(f"[model] ST-GCN (include_stgcn config) {n_params / 1e6:.2f} M params, {len(classes)} classes; "
         f"{spe} steps/epoch ({a.batching} batches of {a.batch_size}), amp={amp}")
+    if multi or a.aug_preset != "none" or a.optimizer != "adam":
+        log(f"[m6] heads {[(s_['tag'], s_['lo'], s_['hi'], 'x' + str(s_['repeat'])) for s_ in sources]}; "
+            f"{len(tr_x)} training items/epoch; aug preset {a.aug_preset}; optimizer {a.optimizer} wd {a.weight_decay}; "
+            f"label smoothing {a.label_smoothing}")
 
-    ck_dir = out / "asl_stgcn"
+    ck_dir = out / name
     ck_dir.mkdir(exist_ok=True)
     shutil.copy2(cfg_path, ck_dir / "config.yaml")
-    meta_common = {"classes": classes, "num_class": len(classes), "source": "GISLR asl-signs (CC BY 4.0)",
+    meta_common = {"classes": classes, "num_class": len(classes),
+                   "source": " + ".join(s_["report"]["manifest"].get("source", "GISLR asl-signs (CC BY 4.0)")
+                                        for s_ in sources),
                    "architecture_config": STGCN_CONFIG_REL, "loader": report["manifest"].get("loader"),
-                   "mirror_mode": a.mirror, "mirrored_signers": [p for p, v in report["signers"].items() if v["mirrored"]],
+                   "mirror_mode": a.mirror, "mirrored_signers": [p for p, v in report.get("signers", {}).items() if v["mirrored"]],
                    "split": report["split"], "gislr_frame": list(asl.GISLR_FRAME), "gislr_fps": asl.GISLR_FPS,
                    "args": vars(a), "git_commit": tr.git_commit(), "train_cfg": asdict(tcfg)}
+    if multi:
+        meta_common.update({"heads": report["heads"],
+                            "mirror_mode": {s_["tag"]: s_["report"]["mirror_mode"] for s_ in sources},
+                            "mirrored_signers": {s_["tag"]: [p for p, v in s_["report"]["signers"].items() if v["mirrored"]]
+                                                 for s_ in sources}})
 
     # ---- resume ----
     hist, best, best_ep, bad, start_ep, train_s_before = [], -1.0, -1, 0, 1, 0.0
     if a.resume != "no":
-        cands = [Path(a.resume)] if a.resume != "auto" else [out / LAST_CKPT] + ks.find_files(input_root, LAST_CKPT)
+        cands = [Path(a.resume)] if a.resume != "auto" else [out / last_name] + ks.find_files(input_root, last_name)
         src = next((c for c in cands if c.is_file()), None)
         if src is not None:
             ck = torch.load(src, map_location="cpu", weights_only=False)
-            if ck.get("split", {}).get("val_signers") != val_signers or ck.get("num_class") != len(classes):
+            ck_split = ck.get("split", {})
+            same_split = (ck_split == report["split"]) if multi else (ck_split.get("val_signers") == val_signers)
+            if not same_split or ck.get("num_class") != len(classes):
                 return fail(f"resume checkpoint {src} has a different split / class count: refusing to mix runs")
             model.load_state_dict({k[len("model."):]: v for k, v in ck["state_dict"].items()})
             opt.load_state_dict(ck["optimizer"])
@@ -408,11 +589,11 @@ def main(argv: list[str] | None = None) -> int:
             plan["epochs"] = ck["plan_epochs"]
             start_ep = ck["epoch"] + 1
             train_s_before = ck.get("train_seconds", 0.0)
-            if not (ck_dir / "asl_stgcn.ckpt").exists():
-                best_src = next((p for p in ([src.parent / "asl_stgcn" / "asl_stgcn.ckpt"] +
-                                             ks.find_files(input_root, "asl_stgcn.ckpt")) if p.is_file()), None)
+            if not (ck_dir / f"{name}.ckpt").exists():
+                best_src = next((p for p in ([src.parent / name / f"{name}.ckpt"] +
+                                             ks.find_files(input_root, f"{name}.ckpt")) if p.is_file()), None)
                 if best_src:
-                    shutil.copy2(best_src, ck_dir / "asl_stgcn.ckpt")
+                    shutil.copy2(best_src, ck_dir / f"{name}.ckpt")
             log(f"[resume] from {src}: epoch {ck['epoch']} done, best val top-1 {100 * best:.2f} (epoch {best_ep}), "
                 f"plan {plan['epochs']} epochs")
 
@@ -435,7 +616,7 @@ def main(argv: list[str] | None = None) -> int:
             xb, yb = xb.to(device, non_blocking=True), yb.to(device, non_blocking=True)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
                 logits = model(xb)
-                loss = loss_fn(logits.float(), yb)
+                loss = joint_loss(logits.float(), yb) if multi else loss_fn(logits.float(), yb)
             opt.zero_grad(set_to_none=True)
             if not torch.isfinite(loss):
                 skipped += 1
@@ -448,24 +629,33 @@ def main(argv: list[str] | None = None) -> int:
             scaler.update()
             sched.step()
             tot += loss.item() * len(yb)
-            hit += int((logits.argmax(1) == yb).sum())
+            hit += int(((head_argmax(logits, yb) if multi else logits.argmax(1)) == yb).sum())
             n += len(yb)
             steps_done = n // max(1, a.batch_size)
             if steps_done % (100 if ep == start_ep else 500) == 0:  # heartbeat: a stall shows up in the log
                 el = time.time() - t_ep
                 log(f"  [epoch {ep}] step {steps_done}/{spe} ({el:.0f} s, ~{el / max(steps_done, 1) * spe / 60:.1f} min/epoch) "
                     f"loss {tot / max(n, 1):.3f}")
-        v = evaluate(model, val_x, val_y, device, amp)
+        if multi:   # model selection / early stopping on the mean over the sources' held-out sets
+            per = {s_["tag"]: evaluate(model, s_["val_x"], s_["val_y"], device, amp, cols=(s_["lo"], s_["hi"]))
+                   for s_ in sources}
+            v = {k2: float(np.mean([r[k2] for r in per.values()])) for k2 in ("loss", "top1", "top5")}
+        else:
+            v = evaluate(model, val_x, val_y, device, amp)
         last_ep_s = time.time() - t_ep
         h = {"epoch": ep, "train_loss": tot / max(n, 1), "train_top1": hit / max(n, 1), "val_loss": v["loss"],
              "val_top1": v["top1"], "val_top5": v["top5"], "lr": opt.param_groups[0]["lr"],
              "seconds": round(last_ep_s, 1), "skipped_steps": skipped}
+        if multi:
+            for tg, r in per.items():
+                h.update({f"val_top1_{tg}": r["top1"], f"val_top5_{tg}": r["top5"], f"val_loss_{tg}": r["loss"]})
         hist.append(h)
         improved = v["top1"] > best
         if improved:
             best, best_ep, bad = v["top1"], ep, 0
-            save_checkpoint(ck_dir / "asl_stgcn.ckpt", model, {**meta_common, "epoch": ep, "val_top1": v["top1"],
-                                                                "val_top5": v["top5"], "val_loss": v["loss"]})
+            save_checkpoint(ck_dir / f"{name}.ckpt", model, {**meta_common, "epoch": ep, "val_top1": v["top1"],
+                                                             "val_top5": v["top5"], "val_loss": v["loss"],
+                                                             **({"val_per_source": per} if multi else {})})
         else:
             bad += 1
         # ---- re-plan after the first epoch of this session: fit the budget ----
@@ -484,7 +674,7 @@ def main(argv: list[str] | None = None) -> int:
                 plan["epochs"] = fit
         train_el = train_s_before + time.time() - t_train
         eta_s = (plan["epochs"] - ep) * last_ep_s
-        save_checkpoint(out / LAST_CKPT, model, {
+        save_checkpoint(out / last_name, model, {
             **meta_common, "epoch": ep, "optimizer": opt.state_dict(), "scheduler": sched.state_dict(),
             "scaler": scaler.state_dict(), "hist": hist, "best": best, "best_ep": best_ep, "bad": bad,
             "plan_epochs": plan["epochs"], "train_seconds": train_el,
@@ -492,9 +682,11 @@ def main(argv: list[str] | None = None) -> int:
         status(state="training", epoch=ep, planned_epochs=plan["epochs"], val_top1=round(100 * v["top1"], 2),
                val_top5=round(100 * v["top5"], 2), best_val_top1=round(100 * best, 2), best_epoch=best_ep,
                epoch_s=round(last_ep_s), train_elapsed_h=round(train_el / 3600, 2), eta_h=round(eta_s / 3600, 2),
-               n_train=len(tr_i), n_val=len(va_i))
+               n_train=n_train_total, n_val=n_val_total,
+               **({"val_top1_per_source": {tg: round(100 * r["top1"], 2) for tg, r in per.items()}} if multi else {}))
         log(f"[epoch {ep}/{plan['epochs']}] train loss {h['train_loss']:.3f} top1 {100 * h['train_top1']:.1f} | val loss "
             f"{v['loss']:.3f} top1 {100 * v['top1']:.2f} top5 {100 * v['top5']:.2f}{' *' if improved else ''} | "
+            + ("".join(f"{tg} {100 * r['top1']:.2f} " for tg, r in per.items()) + "| " if multi else "") +
             f"lr {h['lr']:.2e} | {last_ep_s:.0f} s | ETA {eta_s / 3600:.2f} h")
         with open(out / "history.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(h))
@@ -513,30 +705,47 @@ def main(argv: list[str] | None = None) -> int:
 
     reload_txt = ""
     if not a.no_final_check:  # the checkpoint must load exactly like the INCLUDE ones (strict head swap)
-        _, info = oh.load_pretrained(cfg_path, ck_dir / "asl_stgcn.ckpt", num_class=100)
-        m250, info250 = oh.load_pretrained(cfg_path, ck_dir / "asl_stgcn.ckpt")
-        re = evaluate(m250.to(device), val_x, val_y, device, amp)
-        reload_txt = f"; reloaded checkpoint val top-1 {100 * re['top1']:.2f}% (head swap to 100: missing {info['missing']})"
+        _, info = oh.load_pretrained(cfg_path, ck_dir / f"{name}.ckpt", num_class=100)
+        mfull, info_full = oh.load_pretrained(cfg_path, ck_dir / f"{name}.ckpt")
+        mfull = mfull.to(device)
+        res = {s_["tag"]: evaluate(mfull, s_["val_x"], s_["val_y"], device, amp,
+                                   cols=(s_["lo"], s_["hi"]) if multi else None) for s_ in sources}
+        reload_txt = "; reloaded checkpoint val top-1 " + ", ".join(
+            (f"{tg} " if multi else "") + f"{100 * r['top1']:.2f}%" for tg, r in res.items())
+        reload_txt += f" (head swap to 100: missing {info['missing']})"
         log(f"[check] reload ok{reload_txt}")
     best_h = next(h for h in hist if h["epoch"] == best_ep)
-    lines = [f"# M4 ASL (GISLR) pretraining of ST-GCN{'' if finished else ' (NOT finished: resume to continue)'}", "",
+    title = ("M4 ASL (GISLR) pretraining of ST-GCN" if name == "asl_stgcn" and not multi else
+             f"M6 pretraining of ST-GCN `{name}` ({' + '.join(s_['tag'] for s_ in sources)})")
+    lines = [f"# {title}{'' if finished else ' (NOT finished: resume to continue)'}", "",
              f"Generated {dt.datetime.now().isoformat(timespec='seconds')}, commit {tr.git_commit()}, device "
-             f"{torch.cuda.get_device_name(0) if device.type == 'cuda' else device}", "",
-             f"- data: {len(xs)} prepared sequences ({prepared}), {len(classes)} signs; manifest: "
-             f"{report['manifest'].get('n_missing_files')} files missing, complete={report['manifest'].get('complete')}",
-             f"- split: signer-independent, val signers {val_signers}: {len(tr_i)} train / {len(va_i)} val sequences",
-             f"- mirror mode `{a.mirror}`: mirrored signers {meta_common['mirrored_signers']}",
-             f"- model: OpenHands ST-GCN, include_stgcn config, {n_params / 1e6:.2f} M params",
-             f"- training: {len(hist)} epochs done of {plan['epochs']} planned (asked {a.epochs}, patience {a.patience}), "
-             f"{a.batching} batches of {a.batch_size}, Adam lr {a.lr}, cosine, label smoothing {a.label_smoothing}, amp {amp}",
-             f"- **best val top-1 {100 * best:.2f}%** (top-5 {100 * best_h['val_top5']:.2f}%) at epoch {best_ep}{reload_txt}",
-             f"- time: {np.mean([h['seconds'] for h in hist]) / 60:.1f} min/epoch, training {train_s / 3600:.2f} h "
-             f"(all sessions), this session wall {(time.time() - t_start) / 3600:.2f} h", "",
-             "Checkpoint: `asl_stgcn/asl_stgcn.ckpt` (+ `asl_stgcn/config.yaml`), loadable with "
-             "`openhands_compat.load_pretrained(config, ckpt, num_class=100)` (strict head swap).", ""]
+             f"{torch.cuda.get_device_name(0) if device.type == 'cuda' else device}", ""]
+    for s_ in sources:
+        r_, sp = s_["report"], s_["report"]["split"]
+        lines += [f"- data{' (' + s_['tag'] + ')' if multi else ''}: {len(s_['xs'])} prepared sequences "
+                  f"({s_['prepared']}), {len(s_['classes'])} signs; manifest: "
+                  f"{r_['manifest'].get('n_missing_files')} files missing, complete={r_['manifest'].get('complete')}",
+                  f"- split: {sp['kind']}, val signers {s_['val_signers']}: {len(s_['tr_i'])} train / {len(s_['va_i'])} "
+                  f"val sequences" + (f" (training subset: {sp['subset']})" if "subset" in sp else "")
+                  + (f", repeated x{s_['repeat']} per epoch" if s_["repeat"] != 1 else ""),
+                  f"- mirror mode `{r_['mirror_mode']}`: mirrored signers "
+                  f"{[p_ for p_, v_ in r_['signers'].items() if v_['mirrored']]}"]
+    lines += [f"- model: OpenHands ST-GCN, include_stgcn config, {n_params / 1e6:.2f} M params"
+              + (f", one output block (head) per source: {report['heads']}" if multi else ""),
+              f"- training: {len(hist)} epochs done of {plan['epochs']} planned (asked {a.epochs}, patience {a.patience}), "
+              f"{a.batching} batches of {a.batch_size}, {'AdamW' if a.optimizer == 'adamw' else 'Adam'} lr {a.lr}"
+              f"{', weight decay ' + str(a.weight_decay) if a.weight_decay else ''}, cosine, label smoothing "
+              f"{a.label_smoothing}, amp {amp}" + (f", augmentation preset {a.aug_preset}" if a.aug_preset != "none" else ""),
+              f"- **best val top-1 {100 * best:.2f}%** (top-5 {100 * best_h['val_top5']:.2f}%) at epoch {best_ep}"
+              + (" (mean over sources: " + ", ".join(f"{s_['tag']} {100 * best_h['val_top1_' + s_['tag']]:.2f}%"
+                                                    for s_ in sources) + ")" if multi else "") + reload_txt,
+              f"- time: {np.mean([h['seconds'] for h in hist]) / 60:.1f} min/epoch, training {train_s / 3600:.2f} h "
+              f"(all sessions), this session wall {(time.time() - t_start) / 3600:.2f} h", "",
+              f"Checkpoint: `{name}/{name}.ckpt` (+ `{name}/config.yaml`), loadable with "
+              "`openhands_compat.load_pretrained(config, ckpt, num_class=100)` (strict head swap).", ""]
     (out / "summary.md").write_text("\n".join(lines), encoding="utf-8")
     status(state="done" if finished else "budget_reached", epoch=hist[-1]["epoch"], planned_epochs=plan["epochs"],
-           best_val_top1=round(100 * best, 2), best_epoch=best_ep, n_train=len(tr_i), n_val=len(va_i),
+           best_val_top1=round(100 * best, 2), best_epoch=best_ep, n_train=n_train_total, n_val=n_val_total,
            train_elapsed_h=round(train_s / 3600, 2))
     log("\n" + "\n".join(lines))
     return 0
