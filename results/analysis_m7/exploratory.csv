@@ -1,0 +1,31 @@
+test,condition,what,value_pct,n,ci_lo,ci_hi,p_perm
+hfad,ctrl (1a = 2a),share of top-1 predictions in the 45 borrowed classes,40.0,100,,,
+hfad,ctrl (1a = 2a),non-borrowed clips predicted as a borrowed class,23.6364,55,,,
+hfad,ctrl (1a = 2a),45-way closed-set top-1 on borrowed clips,46.6667,45,,,
+hfad,1c +Hassan,share of top-1 predictions in the 45 borrowed classes,45.6667,100,,,
+hfad,1c +Hassan,non-borrowed clips predicted as a borrowed class,24.2424,55,,,
+hfad,1c +Hassan,45-way closed-set top-1 on borrowed clips,50.3704,45,,,
+hfad,2b +INCLUDE all,share of top-1 predictions in the 45 borrowed classes,72.0,100,,,
+hfad,2b +INCLUDE all,non-borrowed clips predicted as a borrowed class,55.7576,55,,,
+hfad,2b +INCLUDE all,45-way closed-set top-1 on borrowed clips,52.5926,45,,,
+hfad,2c +INCLUDE 1/run,share of top-1 predictions in the 45 borrowed classes,69.0,100,,,
+hfad,2c +INCLUDE 1/run,non-borrowed clips predicted as a borrowed class,53.9394,55,,,
+hfad,2c +INCLUDE 1/run,45-way closed-set top-1 on borrowed clips,54.0741,45,,,
+hfad,1c +Hassan,45-way closed-set top-1: change vs ctrl (pp),3.7037,45,-8.8889,17.037,0.6543
+hfad,2b +INCLUDE all,45-way closed-set top-1: change vs ctrl (pp),5.9259,45,-10.3704,22.2222,0.5503
+hfad,2c +INCLUDE 1/run,45-way closed-set top-1: change vs ctrl (pp),7.4074,45,-8.1481,22.963,0.4092
+hassan,ctrl (1a = 2a),share of top-1 predictions in the 45 borrowed classes,55.2846,41,,,
+hassan,ctrl (1a = 2a),non-borrowed clips predicted as a borrowed class,25.4902,17,,,
+hassan,ctrl (1a = 2a),45-way closed-set top-1 on borrowed clips,30.5556,24,,,
+hassan,1b +HFAD,share of top-1 predictions in the 45 borrowed classes,52.0325,41,,,
+hassan,1b +HFAD,non-borrowed clips predicted as a borrowed class,9.8039,17,,,
+hassan,1b +HFAD,45-way closed-set top-1 on borrowed clips,26.3889,24,,,
+hassan,2b +INCLUDE all,share of top-1 predictions in the 45 borrowed classes,88.6179,41,,,
+hassan,2b +INCLUDE all,non-borrowed clips predicted as a borrowed class,74.5098,17,,,
+hassan,2b +INCLUDE all,45-way closed-set top-1 on borrowed clips,12.5,24,,,
+hassan,2c +INCLUDE 1/run,share of top-1 predictions in the 45 borrowed classes,82.9268,41,,,
+hassan,2c +INCLUDE 1/run,non-borrowed clips predicted as a borrowed class,68.6275,17,,,
+hassan,2c +INCLUDE 1/run,45-way closed-set top-1 on borrowed clips,19.4444,24,,,
+hassan,1b +HFAD,45-way closed-set top-1: change vs ctrl (pp),-4.1667,24,-15.2778,4.1667,0.6875
+hassan,2b +INCLUDE all,45-way closed-set top-1: change vs ctrl (pp),-18.0556,24,-31.9444,-6.9444,0.0156
+hassan,2c +INCLUDE 1/run,45-way closed-set top-1: change vs ctrl (pp),-11.1111,24,-25.0,2.7778,0.1953

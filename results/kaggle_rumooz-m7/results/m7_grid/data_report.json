@@ -1,0 +1,177 @@
+{
+ "missing_npz": [],
+ "split_methods": {
+  "rest": 93,
+  "override": 13
+ },
+ "duplicate_takes": [
+  {
+   "word_id": "8032",
+   "npz": "8032-four_number.npz",
+   "hand_diff": 0.00012,
+   "fps": 119.88
+  },
+  {
+   "word_id": "8033",
+   "npz": "8033-six_number.npz",
+   "hand_diff": 0.00024,
+   "fps": 119.88
+  },
+  {
+   "word_id": "8041",
+   "npz": "8041-week.npz",
+   "hand_diff": 0.00073,
+   "fps": 119.88
+  },
+  {
+   "word_id": "8043",
+   "npz": "8043-tomorrow.npz",
+   "hand_diff": 0.00049,
+   "fps": 119.88
+  },
+  {
+   "word_id": "8102",
+   "npz": "8102-see.npz",
+   "hand_diff": 0.00024,
+   "fps": 119.88
+  },
+  {
+   "word_id": "4981",
+   "npz": "4981-do.npz",
+   "hand_diff": 0.00024,
+   "fps": 119.88
+  },
+  {
+   "word_id": "8046",
+   "npz": "8046-start.npz",
+   "hand_diff": 0.00098,
+   "fps": 119.881
+  },
+  {
+   "word_id": "8037",
+   "npz": "8037-good.npz",
+   "hand_diff": 0.00024,
+   "fps": 119.88
+  },
+  {
+   "word_id": "8060",
+   "npz": "8060-house.npz",
+   "hand_diff": 0.00049,
+   "fps": 119.881
+  }
+ ],
+ "extra_variants": [
+  {
+   "word_id": "3719",
+   "npz": "3719-first-v2.npz",
+   "method": "override",
+   "segments": [
+    [
+     38,
+     115
+    ],
+    [
+     128,
+     207
+    ]
+   ]
+  },
+  {
+   "word_id": "4072",
+   "npz": "4072-student-v2.npz",
+   "method": "override",
+   "segments": [
+    [
+     46,
+     131
+    ],
+    [
+     155,
+     245
+    ]
+   ]
+  },
+  {
+   "word_id": "4079",
+   "npz": "4079-teacher-v2.npz",
+   "method": "override",
+   "segments": [
+    [
+     38,
+     104
+    ],
+    [
+     128,
+     198
+    ]
+   ]
+  },
+  {
+   "word_id": "4981",
+   "npz": "4981-do-v2.npz",
+   "method": "override",
+   "segments": [
+    [
+     37,
+     88
+    ],
+    [
+     102,
+     161
+    ]
+   ]
+  },
+  {
+   "word_id": "5312",
+   "npz": "5312-wait-v2.npz",
+   "method": "override",
+   "segments": [
+    [
+     33,
+     94
+    ],
+    [
+     104,
+     163
+    ]
+   ]
+  },
+  {
+   "word_id": "5314",
+   "npz": "5314-walk-v2.npz",
+   "method": "override",
+   "segments": [
+    [
+     39,
+     117
+    ],
+    [
+     135,
+     217
+    ]
+   ]
+  }
+ ],
+ "hand_presence": {
+  "psl_dictionary": {
+   "n": 212,
+   "lh_raw": 0.2721696807307257,
+   "rh_raw": 0.8957970564581522,
+   "lh": 0.2726653258082028,
+   "rh": 0.8978442757279238,
+   "frames": 54.764150943396224
+  },
+  "hfad": {
+   "n": 100,
+   "lh_raw": 0.17696179354499236,
+   "rh_raw": 0.6096898764755536,
+   "lh": 0.17696179354499236,
+   "rh": 0.6096898764755536,
+   "frames": 48.12
+  }
+ },
+ "n_classes": 100,
+ "n_train_pool": 212,
+ "n_test": 100,
+ "data_hash": "57a32170c679"
+}

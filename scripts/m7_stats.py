@@ -19,7 +19,10 @@ Families (Holm inside each, per metric top-1 / top-5):
 Outside the families: m7_ctrl vs the M6a asl_stgcn_C runs (reproduction), borrowed-only / other-only contrasts.
 
 Outputs (--out): accuracy.csv, contrasts.csv, did.csv, per_word_borrowed.csv (45 words: change in top-1, top-5 and
-mean true-class probability on HFAD and Hassan; flag = got worse), per_word_role_flip.csv, tables.md.
+mean true-class probability on HFAD and Hassan; flag = got worse), per_word_role_flip.csv, tables.md,
+exploratory.csv (POST-HOC, not pre-registered, added after seeing the INCLUDE results: share of top-1 predictions that
+fall in the 45 borrowed classes, and accuracy on borrowed-word clips when only the 45 borrowed classes may be
+predicted = discrimination among borrowed words with the shift in class priors removed).
 """
 from __future__ import annotations
 
@@ -302,6 +305,51 @@ def main() -> None:
                  f"{r.get('hfad_2b_d_p_true', '')} | {r.get('hassan_subset', '-')} | "
                  f"{r.get('hassan_ctrl_top1', '-')} -> {r.get('hassan_2b_top1', '-')} | {r.get('hassan_2b_d_p_true', '-')} | "
                  f"{r['flag_2b_worse']} |")
+    # ---- exploratory (post-hoc): prior shift towards the borrowed classes ----
+    ex = []
+    bw = [r["word_id"] for r in words]
+    for test, D in data.items():
+        _, _, suffix = TESTS[test]
+        bset = set(bw)
+        closed = {}
+        for c in ("m7_ctrl", "m7_add_hfad", "m7_add_hassan", "m7_inc_all", "m7_inc_run1"):
+            if c not in D["T1"]:
+                continue
+            share, other_share, acc45 = [], [], []
+            for sd in SEEDS:
+                stem = g / f"{c}__shots-{SHOTS}__seed-{sd}"
+                co = json.loads(Path(f"{stem}.json").read_text(encoding="utf-8"))["class_order"]
+                lg = np.load(Path(f"{stem}{suffix}__logits.npy"))
+                prow = S.read_csv(Path(f"{stem}{suffix}__pred.csv"))
+                top = [co[i] for i in lg.argmax(1)]
+                share.append(np.mean([t in bset for t in top]))
+                other_share.append(np.mean([t in bset for t, r in zip(top, prow) if r["word_id"] not in bset]))
+                bi = [co.index(w) for w in bw]
+                by = {r["word_id"]: k for k, r in enumerate(prow)}
+                tw = [w for w in D["words"] if w in bset]
+                acc45.append([float(bw[int(np.argmax(lg[by[w], bi]))] == w) for w in tw])
+            closed[c] = np.array(acc45)
+            ex.append({"test": test, "condition": CONDS[c], "what": "share of top-1 predictions in the 45 borrowed classes",
+                       "value_pct": 100 * np.mean(share), "n": len(D["words"])})
+            ex.append({"test": test, "condition": CONDS[c], "what": "non-borrowed clips predicted as a borrowed class",
+                       "value_pct": 100 * np.mean(other_share), "n": int(D["mask"]["other"].sum())})
+            ex.append({"test": test, "condition": CONDS[c], "what": "45-way closed-set top-1 on borrowed clips",
+                       "value_pct": 100 * closed[c].mean(), "n": closed[c].shape[1]})
+        for c in closed:
+            if c == "m7_ctrl":
+                continue
+            d = closed[c].mean(0) - closed["m7_ctrl"].mean(0)
+            lo, hi = S.ci(d[S.boot_idx(len(d))].mean(1))
+            ex.append({"test": test, "condition": CONDS[c], "what": "45-way closed-set top-1: change vs ctrl (pp)",
+                       "value_pct": 100 * d.mean(), "n": len(d), "ci_lo": 100 * lo, "ci_hi": 100 * hi,
+                       "p_perm": S.signflip_p(d)})
+    S.write_csv(out / "exploratory.csv", ex)
+    L += ["", "## EXPLORATORY (post-hoc, not pre-registered): prior shift towards the borrowed classes", "",
+          "| test | condition | quantity | value % | n | 95% CI | p perm |", "|---|---|---|---|---|---|---|"]
+    for r in ex:
+        ci_ = f"{r['ci_lo']:+.1f} to {r['ci_hi']:+.1f}" if "ci_lo" in r else ""
+        L.append(f"| {r['test']} | {r['condition']} | {r['what']} | {r['value_pct']:.1f} | {r['n']} | {ci_} | "
+                 f"{S.fp(r['p_perm']) if 'p_perm' in r else ''} |")
     soft = [r["label"] for r in pw if not r["flag_2b_worse"] and r["p_true_down_everywhere"]]
     L += ["", f"Weaker hint (top-1 not down, but the true-class probability fell on every test signer with the word): "
           f"{', '.join(soft) if soft else 'none'}."]

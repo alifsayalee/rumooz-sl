@@ -1,0 +1,12 @@
+{
+ "slug": "rumooz-m7",
+ "elapsed_h": 1.921,
+ "hard_stop_h": 5.0,
+ "left_h": 3.079,
+ "step": "done",
+ "step_k": 1,
+ "n_steps": 1,
+ "exit_codes": {
+  "m7_grid": 0
+ }
+}

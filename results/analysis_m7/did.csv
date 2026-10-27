@@ -1,0 +1,17 @@
+test,within,metric,A,B,n_borrowed,n_other,change_borrowed_pp,change_other_pp,did_pp,ci_lo,ci_hi,p_perm,family,p_holm
+hfad,all,top1,2b +INCLUDE all,ctrl (1a = 2a),45,55,11.8519,0.6061,11.2458,-6.3973,29.5623,0.2232,E2 DiD hfad top1 (2 tests),0.2232
+hfad,all,top1,2c +INCLUDE 1/run,ctrl (1a = 2a),45,55,14.0741,-1.2121,15.2862,-1.6162,32.1212,0.0669,E2 DiD hfad top1 (2 tests),0.1338
+hfad,clean,top1,2b +INCLUDE all,ctrl (1a = 2a),21,27,15.873,4.9383,10.9347,-19.9295,41.2698,0.5059,extra (no Holm),nan
+hfad,clean,top1,2c +INCLUDE 1/run,ctrl (1a = 2a),21,27,22.2222,1.2346,20.9877,-6.7019,47.4427,0.1284,extra (no Holm),nan
+hfad,all,top5,2b +INCLUDE all,ctrl (1a = 2a),45,55,8.1481,-6.0606,14.2088,-0.9444,29.899,0.0572,E2 DiD hfad top5 (2 tests),0.073
+hfad,all,top5,2c +INCLUDE 1/run,ctrl (1a = 2a),45,55,9.6296,-4.8485,14.4781,0.7407,28.6195,0.0365,E2 DiD hfad top5 (2 tests),0.073
+hfad,clean,top5,2b +INCLUDE all,ctrl (1a = 2a),21,27,4.7619,-7.4074,12.1693,-9.5238,34.9206,0.3388,extra (no Holm),nan
+hfad,clean,top5,2c +INCLUDE 1/run,ctrl (1a = 2a),21,27,7.9365,-7.4074,15.3439,-4.7619,36.6843,0.1826,extra (no Holm),nan
+hassan,all,top1,2b +INCLUDE all,ctrl (1a = 2a),24,17,-6.9444,-27.451,20.5065,-2.1242,44.3627,0.0991,E2 DiD hassan top1 (2 tests),0.0991
+hassan,all,top1,2c +INCLUDE 1/run,ctrl (1a = 2a),24,17,-0.0,-27.451,27.451,5.3922,51.4706,0.0286,E2 DiD hassan top1 (2 tests),0.0572
+hassan,clean,top1,2b +INCLUDE all,ctrl (1a = 2a),12,6,-22.2222,-61.1111,38.8889,-2.7778,77.7778,0.0773,extra (no Holm),nan
+hassan,clean,top1,2c +INCLUDE 1/run,ctrl (1a = 2a),12,6,-16.6667,-61.1111,44.4444,2.7778,80.5556,0.037,extra (no Holm),nan
+hassan,all,top5,2b +INCLUDE all,ctrl (1a = 2a),24,17,1.3889,-27.451,28.8399,1.7974,56.8627,0.0652,E2 DiD hassan top5 (2 tests),0.1303
+hassan,all,top5,2c +INCLUDE 1/run,ctrl (1a = 2a),24,17,-2.7778,-25.4902,22.7124,-2.6961,49.8366,0.1308,E2 DiD hassan top5 (2 tests),0.1308
+hassan,clean,top5,2b +INCLUDE all,ctrl (1a = 2a),12,6,-27.7778,-50.0,22.2222,-25.0,66.6667,0.4919,extra (no Holm),nan
+hassan,clean,top5,2c +INCLUDE 1/run,ctrl (1a = 2a),12,6,-27.7778,-50.0,22.2222,-25.0,66.6667,0.4026,extra (no Holm),nan
