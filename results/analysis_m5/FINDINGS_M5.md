@@ -54,11 +54,13 @@ Best ensemble: include_dpc C plus include_slgcn C, "all" examples: 45.8% on clea
 - **Ensembles add a little:** 0–4 points over single runs.
 - **Lesson-of-k** (the app only chooses among the k words of the current lesson), best ensemble, 2-shot:
 
-  | k (lesson size) | clean words top-1 | A rung, clean | all 100 words top-1 |
+  | k (lesson size) | clean words top-1 | A rung ensemble, clean* | all 100 words top-1 |
   |---|---|---|---|
-  | 5 | 81.9% (CI 73–90) | 71.7% | – |
-  | 10 | 74.3% (CI 64–84) | 61.5% | 54.6% (CI 47–63) |
-  | 20 | 65.5% | 52.4% | – |
+  | 5 | 81.9% (CI 73–90) | 72.7% | – |
+  | 10 | 74.3% (CI 64–84) | 60.7% | 54.6% (CI 47–63) |
+  | 20 | 65.5% | 49.0% | – |
+
+  *Corrected after the independent review (commit 39aad43). The first version of this table showed include_dpc_A single runs (71.7 / 61.5 / 52.4) under this heading.
 
   In a 10-word lesson of clean words the right word is in the top 3 89% of the time. M3's own value is known only as a range (55–82%), because M3 saved only top-5 lists.
 
@@ -83,6 +85,11 @@ Best ensemble: include_dpc C plus include_slgcn C, "all" examples: 45.8% on clea
   - The bottom-crop range (0.8–2.2 shoulder widths) came from where the image edge lies in the HFAD videos. No labels or scores were used.
   - With a range taken only from the PSL training videos (1.4–2.6), include_dpc B scores 22.7 / 36.8 (all / clean) vs 24.3 / 38.2. The differences, −1.7 / −1.4, are not significant.
   - On Hassan it is as good as B.
+  - Review note (39aad43):
+    - Against A, the PSL-only-range model's top-1 gain is not significant (+5.0, CI −1.0 to +11.3); only its top-5 gain is.
+    - The CI still allows about 4 points of B's gain to come from the HFAD-informed range.
+    - The C headline (42.4%) was not re-run with the PSL-only range.
+- **Holm correction scope:** each subset × metric group is corrected on its own, not across groups.
 - **Augmentation strengths and the two-stage settings were fixed in advance, not tuned.**
 - **The pilot used 2 seeds per setting.**
 - **9 dictionary videos show one take twice** (all 119.88 fps recordings, including "start").
