@@ -1,0 +1,46 @@
+{
+ "protocol": {
+  "config": "configs/experiments/m6a_pilot.yaml",
+  "shots": 1,
+  "scored_on": "held-out dictionary take (not HFAD)",
+  "metric": "top-1, mean over seeds",
+  "rule": "smallest budget within 1.0 percentage point(s) of the condition's best mean",
+  "budgets": [
+   200,
+   400,
+   600
+  ],
+  "seeds": [
+   0,
+   1
+  ],
+  "date": "2026-10-27T08:22:15"
+ },
+ "conditions": {
+  "asl_stgcn_B": {
+   "budgets": {
+    "200": {
+     "mean_top1_pct": 99.45054948329926,
+     "sd_top1_pct": 0.7770403725710978,
+     "n_seeds": 2
+    },
+    "400": {
+     "mean_top1_pct": 100.0,
+     "sd_top1_pct": 0.0,
+     "n_seeds": 2
+    },
+    "600": {
+     "mean_top1_pct": 100.0,
+     "sd_top1_pct": 0.0,
+     "n_seeds": 2
+    }
+   },
+   "best_budget": 400,
+   "best_mean_top1_pct": 100.0,
+   "chosen": 200
+  }
+ },
+ "chosen_epochs": {
+  "asl_stgcn_B": 200
+ }
+}

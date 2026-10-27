@@ -1,0 +1,3 @@
+condition,epochs,shots,n_seeds,n_test_all,top1_all,top1_all_mean_pct,top1_all_sd_pct,top5_all,top5_all_mean_pct,top5_all_sd_pct,n_test_full,top1_full,top1_full_mean_pct,top1_full_sd_pct,top5_full,top5_full_mean_pct,top5_full_sd_pct,n_test_clean,top1_clean,top1_clean_mean_pct,top1_clean_sd_pct,top5_clean,top5_clean_mean_pct,top5_clean_sd_pct
+asl_stgcn_B,200,1,3,100,34.7 ± 1.5,34.667,1.528,55.7 ± 2.5,55.667,2.517,93,35.8 ± 1.6,35.842,1.643,58.1 ± 2.2,58.065,2.151,48,56.2 ± 5.5,56.25,5.512,79.2 ± 0.0,79.167,0.0
+asl_stgcn_B,200,2,3,100,37.0 ± 1.0,37.0,1.0,56.0 ± 1.0,56.0,1.0,93,38.7 ± 1.1,38.71,1.075,58.1 ± 1.1,58.065,1.075,48,59.0 ± 4.3,59.028,4.337,77.8 ± 2.4,77.778,2.406
