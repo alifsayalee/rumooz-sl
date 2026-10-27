@@ -1,0 +1,159 @@
+{
+ "prepared_from": "/kaggle/input/datasets/alifsayali/rumooz-include-prep",
+ "manifest": {
+  "complete": true,
+  "source": "INCLUDE (ISL), OpenHands pose pickles (Zenodo 6674324)",
+  "chunks": [
+   "include_prep_chunk_000.npz"
+  ],
+  "n_sequences": 4284,
+  "n_train": 3468,
+  "n_val": 816,
+  "split": "official",
+  "split_note": "train_include.csv / test_include.csv (not signer-independent: INCLUDE has no signer ids)",
+  "skipped_second_number": {
+   "train_include.csv": 7,
+   "test_include.csv": 1
+  },
+  "n_missing_files": 0,
+  "missing_examples": [],
+  "n_errors": 0,
+  "mirror": "none",
+  "mirror_reason": "whole upper body in frame: the frame-count handedness rule fails; by wrist travel most clips are right-dominant and no session block has a left majority",
+  "handedness": {
+   "n": 4284,
+   "frame_rule_left_dominant_share": 0.6594,
+   "frame_rule_right_dominant_share": 0.3018,
+   "travel_rule_left_dominant_share": 0.1685,
+   "max_block_left_travel_share": 0.386,
+   "per_video_number_block": {
+    "0": {
+     "n": 176,
+     "left_travel_share": 0.068
+    },
+    "2750": {
+     "n": 22,
+     "left_travel_share": 0.318
+    },
+    "3000": {
+     "n": 236,
+     "left_travel_share": 0.386
+    },
+    "3250": {
+     "n": 234,
+     "left_travel_share": 0.303
+    },
+    "3500": {
+     "n": 233,
+     "left_travel_share": 0.21
+    },
+    "3750": {
+     "n": 236,
+     "left_travel_share": 0.038
+    },
+    "4000": {
+     "n": 227,
+     "left_travel_share": 0.163
+    },
+    "4250": {
+     "n": 242,
+     "left_travel_share": 0.256
+    },
+    "4500": {
+     "n": 175,
+     "left_travel_share": 0.091
+    },
+    "4750": {
+     "n": 357,
+     "left_travel_share": 0.188
+    },
+    "5000": {
+     "n": 448,
+     "left_travel_share": 0.116
+    },
+    "5250": {
+     "n": 319,
+     "left_travel_share": 0.223
+    },
+    "5500": {
+     "n": 27,
+     "left_travel_share": 0.148
+    },
+    "8500": {
+     "n": 173,
+     "left_travel_share": 0.197
+    },
+    "8750": {
+     "n": 227,
+     "left_travel_share": 0.132
+    },
+    "9000": {
+     "n": 235,
+     "left_travel_share": 0.187
+    },
+    "9250": {
+     "n": 234,
+     "left_travel_share": 0.128
+    },
+    "9500": {
+     "n": 201,
+     "left_travel_share": 0.119
+    },
+    "9750": {
+     "n": 282,
+     "left_travel_share": 0.043
+    }
+   }
+  },
+  "loader": {
+   "target_fps": 25.0,
+   "max_gap_s": 0.0,
+   "canvas_aspect": 1.7777777777777777,
+   "missing_xy": [
+    -3.78,
+    -2.94
+   ]
+  },
+  "include_fps": 25.0,
+  "frame": [
+   1920,
+   1080
+  ],
+  "coordinates": "pickle x / vid_shape[0], y / vid_shape[1] (as scripts/train_include_sanity.py)",
+  "max_frames": 256,
+  "frames": {
+   "median": 62.0,
+   "p95": 93.0,
+   "max": 154
+  },
+  "prep_seconds": 32.5,
+  "limit": null
+ },
+ "n_sequences": 4284,
+ "mirror_mode": "none (dataset manifest: whole upper body in frame: the frame-count handedness rule fails; by wrist travel most clips are right-dominant and no session block has a left majority)",
+ "signers": {
+  "include": {
+   "n": 4284,
+   "left_dom": 2825,
+   "right_dom": 1293,
+   "lh_frames": 231438,
+   "rh_frames": 215614,
+   "left_dominant_share": 0.686,
+   "mirrored": false
+  }
+ },
+ "frames": {
+  "mean": 64.27054154995332,
+  "median": 62.0,
+  "p95": 93.0,
+  "max": 154
+ },
+ "split": {
+  "kind": "official (the dataset's own train / test lists)",
+  "val_signers": [],
+  "n_train": 3468,
+  "n_val": 816,
+  "train_signs": 262,
+  "val_signs": 262
+ }
+}
