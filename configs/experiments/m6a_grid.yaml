@@ -1,0 +1,72 @@
+# M6a grid: the M5 ladder rungs B (augmentations) and C (B + two-stage fine-tuning) applied to asl_stgcn (ST-GCN
+# pretrained on ASL / GISLR, scripts/asl_pretrain.py). Everything except `conditions` (and the header) is copied
+# unchanged from m5_grid.yaml (tests/test_asl_m6a.py checks it), incl. the M5 data fixes.
+#   python scripts/kaggle_pipeline.py --tag m6a --budgets 200 400 600 --workers auto \
+#       --pilot-config configs/experiments/m6a_pilot.yaml --grid-config configs/experiments/m6a_grid.yaml
+name: m6a_grid
+device: auto
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: configs/test_subsets.json
+  out_dir: results/m6a_grid
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: 100
+  split_overrides: configs/split_overrides.csv   # M5 data fix (a): re-cut the 7 fallback-split takes (+ variant cuts)
+  dedupe_duplicate_takes: true                   # M5 data fix (b): a video showing one take twice counts once
+  extra_variants: all_only                       # M5 data fix (c): second dictionary videos, used by shots "all"
+  extra_variants_csv: configs/extra_variants.csv
+loader:                      # identical to m3_grid.yaml
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy: [-3.78, -2.94]
+train:                       # identical to m3_grid.yaml (rung A); rungs B / C add their keys below
+  epochs: 200
+  batch_size: 32
+  lr: 1.0e-3
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  bn_recalibrate: false
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 50
+  save_checkpoint: true      # <run>__model.pt (fp16 weights + class order + configs) for scoring new test sets later
+
+m5_presets:                  # YAML anchors only (train_grid ignores this key)
+  aug: &aug                  # rung B: augmentations on the normalised 27-point clip, before the M3 ones
+    mirror_p: 0.1            # left <-> right swap + x flip (left-handed signers)
+    stretch_p: 0.5           # head / upper arm / forearm / hand length ~ N(1, 0.1) at fixed shoulder width
+    stretch_std: 0.1
+    bottom_crop_p: 0.5       # tighter framing: hands reaching below a random line 0.8-2.2 shoulder widths under the
+    bottom_crop_y: [0.8, 2.2] # shoulders vanish (label-free framing statistic: the image's bottom edge lies at a median
+                             # 1.9 shoulder widths below the shoulders in HFAD vs 2.6 in the PSL dictionary videos)
+    hand_drop_p: 0.5         # one hand (30%: both) missing for 10-60% of the frames
+    hand_drop_both_p: 0.3
+    hand_drop_frac: [0.1, 0.6]
+    jitter_std: 0.01         # landmark noise, shoulder widths
+    frame_drop_p: 0.3        # drop up to 20% of the frames
+    frame_drop_max: 0.2
+  two_stage: &two_stage      # rung C: B + two-stage fine-tuning
+    <<: *aug
+    freeze_frac: 0.1         # stage 1: 10% of the epochs, head only (backbone frozen, eval mode)
+    stage1_lr: 1.0e-2        # head-only stage: linear probe from a zero head
+    stage1_bn_eval: true     # stage 2: all layers, head lr 1e-3, backbone lr 1e-4 (as M3)
+
+conditions:
+  asl_stgcn_B: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: asl_stgcn/asl_stgcn.ckpt, train: *aug, shots: [1, 2]}
+  asl_stgcn_C: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: asl_stgcn/asl_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [1, 2]}
+shots: [1, 2]
+seeds: [0, 1, 2]
+skip_duplicate_shots: true
+eval:
+  test_on: hfad
+  loso: false
+  signer_csv: null
