@@ -1,0 +1,468 @@
+{
+ "sources": {
+  "gislr": {
+   "prepared_from": "/kaggle/input/notebooks/wania1/rumooz-m4-asl-prep/asl_prep",
+   "manifest": {
+    "complete": true,
+    "chunks": [
+     "asl_prep_chunk_000.npz",
+     "asl_prep_chunk_001.npz",
+     "asl_prep_chunk_002.npz",
+     "asl_prep_chunk_003.npz",
+     "asl_prep_chunk_004.npz",
+     "asl_prep_chunk_005.npz",
+     "asl_prep_chunk_006.npz",
+     "asl_prep_chunk_007.npz",
+     "asl_prep_chunk_008.npz",
+     "asl_prep_chunk_009.npz"
+    ],
+    "chunk_size": 10000,
+    "train_csv": "/kaggle/input/datasets/carolineyyy/merged-islr-data/asl-signs/train.csv",
+    "n_rows_csv": 94477,
+    "n_missing_files": 0,
+    "missing_examples": [],
+    "n_sequences": 94477,
+    "n_errors_this_session": 0,
+    "read_path": "columns",
+    "workers": 4,
+    "loader": {
+     "target_fps": 25.0,
+     "max_gap_s": 0.0,
+     "canvas_aspect": 1.7777777777777777,
+     "missing_xy": [
+      -3.78,
+      -2.94
+     ]
+    },
+    "gislr_frame": [
+     480,
+     640
+    ],
+    "gislr_fps": 30.0,
+    "max_frames": 256,
+    "prep_seconds_this_session": 2419.3,
+    "limit": null,
+    "probe": null
+   },
+   "n_sequences": 94477,
+   "mirror_mode": "signer",
+   "signers": {
+    "2044": {
+     "n": 4810,
+     "left_dom": 0,
+     "right_dom": 4809,
+     "lh_frames": 27,
+     "rh_frames": 54205,
+     "left_dominant_share": 0.0,
+     "mirrored": false
+    },
+    "4718": {
+     "n": 3499,
+     "left_dom": 66,
+     "right_dom": 3429,
+     "lh_frames": 629,
+     "rh_frames": 68301,
+     "left_dominant_share": 0.0189,
+     "mirrored": false
+    },
+    "16069": {
+     "n": 4848,
+     "left_dom": 4841,
+     "right_dom": 4,
+     "lh_frames": 123523,
+     "rh_frames": 427,
+     "left_dominant_share": 0.9992,
+     "mirrored": true
+    },
+    "18796": {
+     "n": 3502,
+     "left_dom": 0,
+     "right_dom": 3502,
+     "lh_frames": 44,
+     "rh_frames": 81143,
+     "left_dominant_share": 0.0,
+     "mirrored": false
+    },
+    "22343": {
+     "n": 4677,
+     "left_dom": 4575,
+     "right_dom": 102,
+     "lh_frames": 109294,
+     "rh_frames": 2604,
+     "left_dominant_share": 0.9782,
+     "mirrored": true
+    },
+    "25571": {
+     "n": 3865,
+     "left_dom": 23,
+     "right_dom": 3842,
+     "lh_frames": 492,
+     "rh_frames": 47868,
+     "left_dominant_share": 0.006,
+     "mirrored": false
+    },
+    "26734": {
+     "n": 4841,
+     "left_dom": 5,
+     "right_dom": 4834,
+     "lh_frames": 115,
+     "rh_frames": 139084,
+     "left_dominant_share": 0.001,
+     "mirrored": false
+    },
+    "27610": {
+     "n": 4275,
+     "left_dom": 3494,
+     "right_dom": 779,
+     "lh_frames": 107070,
+     "rh_frames": 21349,
+     "left_dominant_share": 0.8177,
+     "mirrored": true
+    },
+    "28656": {
+     "n": 4563,
+     "left_dom": 207,
+     "right_dom": 4352,
+     "lh_frames": 16372,
+     "rh_frames": 140189,
+     "left_dominant_share": 0.0454,
+     "mirrored": false
+    },
+    "29302": {
+     "n": 4722,
+     "left_dom": 689,
+     "right_dom": 3945,
+     "lh_frames": 24196,
+     "rh_frames": 71195,
+     "left_dominant_share": 0.1487,
+     "mirrored": false
+    },
+    "30680": {
+     "n": 3338,
+     "left_dom": 6,
+     "right_dom": 3332,
+     "lh_frames": 27,
+     "rh_frames": 33352,
+     "left_dominant_share": 0.0018,
+     "mirrored": false
+    },
+    "32319": {
+     "n": 4753,
+     "left_dom": 4738,
+     "right_dom": 13,
+     "lh_frames": 103909,
+     "rh_frames": 503,
+     "left_dominant_share": 0.9973,
+     "mirrored": true
+    },
+    "34503": {
+     "n": 4545,
+     "left_dom": 4494,
+     "right_dom": 42,
+     "lh_frames": 171891,
+     "rh_frames": 1312,
+     "left_dominant_share": 0.9907,
+     "mirrored": true
+    },
+    "36257": {
+     "n": 4896,
+     "left_dom": 4896,
+     "right_dom": 0,
+     "lh_frames": 106140,
+     "rh_frames": 21,
+     "left_dominant_share": 1.0,
+     "mirrored": true
+    },
+    "37055": {
+     "n": 4648,
+     "left_dom": 2587,
+     "right_dom": 2055,
+     "lh_frames": 45164,
+     "rh_frames": 33712,
+     "left_dominant_share": 0.5573,
+     "mirrored": true
+    },
+    "37779": {
+     "n": 4782,
+     "left_dom": 0,
+     "right_dom": 4782,
+     "lh_frames": 1,
+     "rh_frames": 38684,
+     "left_dominant_share": 0.0,
+     "mirrored": false
+    },
+    "49445": {
+     "n": 4968,
+     "left_dom": 24,
+     "right_dom": 4941,
+     "lh_frames": 1253,
+     "rh_frames": 169308,
+     "left_dominant_share": 0.0048,
+     "mirrored": false
+    },
+    "53618": {
+     "n": 4656,
+     "left_dom": 568,
+     "right_dom": 4087,
+     "lh_frames": 9551,
+     "rh_frames": 78866,
+     "left_dominant_share": 0.122,
+     "mirrored": false
+    },
+    "55372": {
+     "n": 4826,
+     "left_dom": 4823,
+     "right_dom": 3,
+     "lh_frames": 117756,
+     "rh_frames": 213,
+     "left_dominant_share": 0.9994,
+     "mirrored": true
+    },
+    "61333": {
+     "n": 4900,
+     "left_dom": 3994,
+     "right_dom": 904,
+     "lh_frames": 150504,
+     "rh_frames": 29032,
+     "left_dominant_share": 0.8154,
+     "mirrored": true
+    },
+    "62590": {
+     "n": 4563,
+     "left_dom": 10,
+     "right_dom": 4553,
+     "lh_frames": 190,
+     "rh_frames": 95256,
+     "left_dominant_share": 0.0022,
+     "mirrored": false
+    }
+   },
+   "frames": {
+    "mean": 31.365221164939616,
+    "median": 18.0,
+    "p95": 112.0,
+    "max": 256
+   },
+   "split": {
+    "kind": "signer-independent",
+    "val_signers": [
+     "30680",
+     "34503",
+     "49445"
+    ],
+    "n_train": 81626,
+    "n_val": 12851,
+    "split_seed": 0,
+    "train_signs": 250,
+    "val_signs": 250
+   }
+  },
+  "include": {
+   "prepared_from": "/kaggle/input/datasets/wania1/rumooz-include-prep",
+   "manifest": {
+    "complete": true,
+    "source": "INCLUDE (ISL), OpenHands pose pickles (Zenodo 6674324)",
+    "chunks": [
+     "include_prep_chunk_000.npz"
+    ],
+    "n_sequences": 4284,
+    "n_train": 3468,
+    "n_val": 816,
+    "split": "official",
+    "split_note": "train_include.csv / test_include.csv (not signer-independent: INCLUDE has no signer ids)",
+    "skipped_second_number": {
+     "train_include.csv": 7,
+     "test_include.csv": 1
+    },
+    "n_missing_files": 0,
+    "missing_examples": [],
+    "n_errors": 0,
+    "mirror": "none",
+    "mirror_reason": "whole upper body in frame: the frame-count handedness rule fails; by wrist travel most clips are right-dominant and no session block has a left majority",
+    "handedness": {
+     "n": 4284,
+     "frame_rule_left_dominant_share": 0.6594,
+     "frame_rule_right_dominant_share": 0.3018,
+     "travel_rule_left_dominant_share": 0.1685,
+     "max_block_left_travel_share": 0.386,
+     "per_video_number_block": {
+      "0": {
+       "n": 176,
+       "left_travel_share": 0.068
+      },
+      "2750": {
+       "n": 22,
+       "left_travel_share": 0.318
+      },
+      "3000": {
+       "n": 236,
+       "left_travel_share": 0.386
+      },
+      "3250": {
+       "n": 234,
+       "left_travel_share": 0.303
+      },
+      "3500": {
+       "n": 233,
+       "left_travel_share": 0.21
+      },
+      "3750": {
+       "n": 236,
+       "left_travel_share": 0.038
+      },
+      "4000": {
+       "n": 227,
+       "left_travel_share": 0.163
+      },
+      "4250": {
+       "n": 242,
+       "left_travel_share": 0.256
+      },
+      "4500": {
+       "n": 175,
+       "left_travel_share": 0.091
+      },
+      "4750": {
+       "n": 357,
+       "left_travel_share": 0.188
+      },
+      "5000": {
+       "n": 448,
+       "left_travel_share": 0.116
+      },
+      "5250": {
+       "n": 319,
+       "left_travel_share": 0.223
+      },
+      "5500": {
+       "n": 27,
+       "left_travel_share": 0.148
+      },
+      "8500": {
+       "n": 173,
+       "left_travel_share": 0.197
+      },
+      "8750": {
+       "n": 227,
+       "left_travel_share": 0.132
+      },
+      "9000": {
+       "n": 235,
+       "left_travel_share": 0.187
+      },
+      "9250": {
+       "n": 234,
+       "left_travel_share": 0.128
+      },
+      "9500": {
+       "n": 201,
+       "left_travel_share": 0.119
+      },
+      "9750": {
+       "n": 282,
+       "left_travel_share": 0.043
+      }
+     }
+    },
+    "loader": {
+     "target_fps": 25.0,
+     "max_gap_s": 0.0,
+     "canvas_aspect": 1.7777777777777777,
+     "missing_xy": [
+      -3.78,
+      -2.94
+     ]
+    },
+    "include_fps": 25.0,
+    "frame": [
+     1920,
+     1080
+    ],
+    "coordinates": "pickle x / vid_shape[0], y / vid_shape[1] (as scripts/train_include_sanity.py)",
+    "max_frames": 256,
+    "frames": {
+     "median": 62.0,
+     "p95": 93.0,
+     "max": 154
+    },
+    "prep_seconds": 32.5,
+    "limit": null
+   },
+   "n_sequences": 4284,
+   "mirror_mode": "none (dataset manifest: whole upper body in frame: the frame-count handedness rule fails; by wrist travel most clips are right-dominant and no session block has a left majority)",
+   "signers": {
+    "include": {
+     "n": 4284,
+     "left_dom": 2825,
+     "right_dom": 1293,
+     "lh_frames": 231438,
+     "rh_frames": 215614,
+     "left_dominant_share": 0.686,
+     "mirrored": false
+    }
+   },
+   "frames": {
+    "mean": 64.27054154995332,
+    "median": 62.0,
+    "p95": 93.0,
+    "max": 154
+   },
+   "split": {
+    "kind": "official (the dataset's own train / test lists)",
+    "val_signers": [],
+    "n_train": 3468,
+    "n_val": 816,
+    "train_signs": 262,
+    "val_signs": 262
+   }
+  }
+ },
+ "heads": [
+  {
+   "source": "gislr",
+   "offset": 0,
+   "n_classes": 250
+  },
+  {
+   "source": "include",
+   "offset": 250,
+   "n_classes": 263
+  }
+ ],
+ "split": [
+  {
+   "source": "gislr",
+   "kind": "signer-independent",
+   "val_signers": [
+    "30680",
+    "34503",
+    "49445"
+   ],
+   "n_train": 81626,
+   "n_val": 12851,
+   "split_seed": 0,
+   "train_signs": 250,
+   "val_signs": 250
+  },
+  {
+   "source": "include",
+   "kind": "official (the dataset's own train / test lists)",
+   "val_signers": [],
+   "n_train": 3468,
+   "n_val": 816,
+   "train_signs": 262,
+   "val_signs": 262
+  }
+ ],
+ "manifest": {
+  "loader": {
+   "target_fps": 25.0,
+   "max_gap_s": 0.0,
+   "canvas_aspect": 1.7777777777777777,
+   "missing_xy": [
+    -3.78,
+    -2.94
+   ]
+  }
+ }
+}
