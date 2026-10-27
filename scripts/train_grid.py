@@ -17,6 +17,8 @@ M5 options (all opt-in; absent = M3 behaviour):
   data.extra_variants: all_only | always              add the second dictionary videos (data.extra_variants_csv)
   conditions.<c>.shots: [...]                         per-condition shot list (default: the global `shots`)
   train.<M5 keys>                                     augmentations / two-stage fine-tuning (rumooz_ml.train.TrainConfig)
+  conditions.<c>.extra_train: {name, kind, ...}       M7: clips added to every k-shot draw of that condition
+                                                      (rumooz_ml.extra_train; e.g. HFAD / Hassan / INCLUDE clips)
   --workers N                                         N worker processes share the runs (claim files; GPUs
                                                       assigned round-robin); each run is seeded on its own: bit-identical
                                                       to a 1-worker run with the same torch CPU thread count
@@ -104,9 +106,10 @@ def same_settings(old: dict, now: dict) -> list[str]:
     return diff
 
 
-def run_cost(spec: dict, shots: str, epochs: int, per_word: float = 2.0) -> float:
-    """Rough relative cost of one run (epochs x training clips x model factor), to start long runs first."""
-    n = 1.0 if str(shots) == "1" else per_word
+def run_cost(spec: dict, shots: str, epochs: int, per_word: float = 2.0, n_extra: int = 0) -> float:
+    """Rough relative cost of one run (epochs x training clips x model factor), to start long runs first.
+    `n_extra` (M7 extra_train clips) counts as n_extra / 100 clips per word."""
+    n = (1.0 if str(shots) == "1" else per_word) + n_extra / 100.0
     slow = 1.7 if "sl_gcn" in str(spec.get("config", "")) else 1.0
     return float(epochs) * n * slow
 
@@ -283,6 +286,18 @@ def main(argv: list[str] | None = None) -> None:
             if not ts["examples"]:
                 raise SystemExit(f"[data] extra test set {n}: no clips found ({len(ts['missing'])} npz missing, "
                                  f"first {ts['missing'][:1]}); attach its landmarks or drop it from the config")
+    # opt-in extra TRAINING clips per condition (M7): loaded once per name, appended to every k-shot draw
+    extra_train = {}
+    for c, cspec in (cfg.get("conditions") or {}).items():
+        xs = (cspec or {}).get("extra_train")
+        if not xs or (a.conditions and c not in a.conditions):
+            continue
+        if xs["name"] in extra_train:
+            continue
+        from rumooz_ml import extra_train as xtr
+
+        extra_train[xs["name"]] = xtr.load_extra_train(xs, base, landmarks_root, lcfg,
+                                                       hfad_test=test if isinstance(test, list) else None, log=log)
     expect = data_cfg.get("expect_classes")
     if expect and len(classes) != int(expect):
         raise SystemExit(f"[data] {len(classes)} classes with landmarks, config expects {expect} "
@@ -353,7 +368,9 @@ def main(argv: list[str] | None = None) -> None:
     if a.workers > 1 and not a.claim:
         spawn_workers([x for x in raw_argv if x not in ("--claim", "--no-collect")], a.workers, out_dir, log)
     if a.claim:  # longest runs first, so the workers finish at about the same time
-        runs.sort(key=lambda r: -run_cost(conds[r[0]], r[1], tcfg_for(r[0])[1].epochs, max_per_word))
+        runs.sort(key=lambda r: -run_cost(conds[r[0]], r[1], tcfg_for(r[0])[1].epochs, max_per_word,
+                                          extra_train[conds[r[0]]["extra_train"]["name"]]["n"]
+                                          if (conds[r[0]] or {}).get("extra_train") else 0))
     import time as _time
 
     stems = [f"{c}__shots-{s}__seed-{sd}" for c, s, sd in runs]
@@ -394,7 +411,8 @@ def main(argv: list[str] | None = None) -> None:
             continue
         tr.run_one(c, spec, s if s == "all" else int(s), sd, train_pool, test, classes, tcfg, models_root,
                    out_dir, device, log=log, meta=meta, subsets=subsets, **({"select_kw": select_kw} if select_kw else {}),
-                   **({"extra_tests": extra_tests} if extra_tests else {}))
+                   **({"extra_tests": extra_tests} if extra_tests else {}),
+                   **({"extra_train": extra_train[spec["extra_train"]["name"]]} if spec.get("extra_train") else {}))
         progress()
     if a.no_collect:
         return

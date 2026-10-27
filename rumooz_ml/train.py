@@ -501,7 +501,8 @@ def subset_metrics(logits, y: list[int], word_ids: list[str], subsets: dict[str,
 def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test: list, classes: list[str],
             cfg: TrainConfig, models_root: Path, out_dir: Path | None = None, device=None,
             log=print, meta: dict | None = None, subsets: dict[str, set[str]] | None = None,
-            select_kw: dict | None = None, extra_tests: dict[str, dict] | None = None) -> dict:
+            select_kw: dict | None = None, extra_tests: dict[str, dict] | None = None,
+            extra_train: dict | None = None) -> dict:
     """Train one (condition, shots, seed) and evaluate top-1/top-5 on `test` (and its subsets).
     `classes` are word ids; returns a flat result dict (also written as JSON if out_dir, with the full
     class scores of every test clip in <stem>__logits.npy: rows = clips in __pred.csv order, columns =
@@ -509,13 +510,21 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
     `select_kw` (M5): dataset.select_shots options (dedupe_duplicate_takes, extra_variants).
     `extra_tests` (opt-in, rumooz_ml.extra_tests.load_test_sets): more test-only sets (e.g. the Hassan new
     signer) scored by the same trained model AFTER the main test set; adds top1_<name>/top5_<name>/n_test_<name>
-    (+ subsets) and writes <stem>__<name>__logits.npy / __pred.csv. None = unchanged behaviour."""
+    (+ subsets) and writes <stem>__<name>__logits.npy / __pred.csv. None = unchanged behaviour.
+    `extra_train` (opt-in, M7, rumooz_ml.extra_train.load_extra_train): clips appended to the k-shot selection (same
+    clips for every seed, same training loop and augmentation). None = unchanged behaviour."""
     from .dataset import select_shots
 
     device = device or auto_device()
     seed_everything(seed)
     cid = {c: i for i, c in enumerate(classes)}
     tr = select_shots(train_pool, shots, seed, **(select_kw or {}))
+    n_main = len(tr)
+    if extra_train:
+        bad = sorted({e.word_id for e in extra_train["examples"]} - set(cid))
+        if bad:
+            raise ValueError(f"extra_train {extra_train['name']}: word ids not among the classes: {bad[:10]}")
+        tr = tr + list(extra_train["examples"])
     if isinstance(test, str) and test == "heldout_take":
         # Pilot protocol (choosing epochs / lr without touching HFAD): evaluate on the dictionary
         # takes NOT selected for training (e.g. the other take in 1-shot mode). Same signer and
@@ -542,6 +551,8 @@ def run_one(condition: str, spec: dict, shots, seed: int, train_pool: list, test
     res = {"condition": condition, "shots": str(shots), "seed": seed,
            **subset_metrics(logits, y, [e.word_id for e in test], subsets or {}),
            "n_train": len(tr), "n_classes": len(classes),
+           **({"n_train_main": n_main, "n_extra_train": len(tr) - n_main, "extra_train_name": extra_train["name"],
+               "extra_train_hash": extra_train["hash"]} if extra_train else {}),
            "first_loss": curve[0] if curve else float("nan"), "final_loss": curve[-1] if curve else float("nan"),
            "skipped_steps": losses["skipped"], "train_loss_before": loss_before, "train_loss_after": loss_after,
            "train_loss_after_no_recal": loss_after_raw, "bn_recalibrated_layers": n_bn,
