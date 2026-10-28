@@ -36,3 +36,4 @@ data/external/
 data/logs/
 results/*.log
 /results/dry_small/
+data/m7/
