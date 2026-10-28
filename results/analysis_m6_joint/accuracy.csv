@@ -11,6 +11,10 @@ hfad,all,100,J joint_stgcn_C,1,top1,46.3333,2.0817,37.3333,55.6667
 hfad,all,100,J joint_stgcn_C,1,top5,62.3333,2.5166,53.3333,71.3333
 hfad,all,100,J joint_stgcn_C,2,top1,44.3333,0.5774,35.0,54.0
 hfad,all,100,J joint_stgcn_C,2,top5,61.3333,0.5774,52.0,70.6667
+hfad,all,100,J-noaug joint_noaug_stgcn_C,1,top1,43.3333,1.5275,34.3333,52.6667
+hfad,all,100,J-noaug joint_noaug_stgcn_C,1,top5,61.0,1.0,51.6667,70.0
+hfad,all,100,J-noaug joint_noaug_stgcn_C,2,top1,42.6667,1.5275,33.3333,52.3333
+hfad,all,100,J-noaug joint_noaug_stgcn_C,2,top5,58.3333,0.5774,48.6667,67.6667
 hfad,all,100,asl_stgcn (M4 run),1,top1,35.3333,1.5275,27.3333,43.6667
 hfad,all,100,asl_stgcn (M4 run),1,top5,53.3333,2.5166,44.6667,62.0
 hfad,all,100,asl_stgcn (M4 run),2,top1,39.0,1.7321,30.3333,48.0
@@ -46,51 +50,55 @@ hfad,all,100,stgcn_scratch,2,top5,17.6667,2.5166,11.3333,24.6667
 hfad,full,93,C-ASL-small asl_small_stgcn,1,top1,22.2222,6.4814,15.7706,29.0323
 hfad,full,93,C-ASL-small asl_small_stgcn,1,top5,42.2939,2.2384,34.767,49.8208
 hfad,full,93,C-ASL-small asl_small_stgcn,2,top1,27.2401,2.706,19.7133,35.1254
-hfad,full,93,C-ASL-small asl_small_stgcn,2,top5,46.595,3.285,38.3513,55.1971
+hfad,full,93,C-ASL-small asl_small_stgcn,2,top5,46.595,3.285,37.9928,55.1971
 hfad,full,93,C-ISL isl_stgcn,1,top1,12.9032,1.8624,7.5269,18.638
 hfad,full,93,C-ISL isl_stgcn,1,top5,27.5986,3.4565,20.4301,35.1254
-hfad,full,93,C-ISL isl_stgcn,2,top1,15.4122,0.6208,9.6774,21.5054
+hfad,full,93,C-ISL isl_stgcn,2,top1,15.4122,0.6208,9.6774,21.8638
 hfad,full,93,C-ISL isl_stgcn,2,top5,27.957,4.3011,20.0717,36.2007
-hfad,full,93,J joint_stgcn_C,1,top1,47.3118,2.1505,37.6344,56.9892
+hfad,full,93,J joint_stgcn_C,1,top1,47.3118,2.1505,37.6344,56.6308
 hfad,full,93,J joint_stgcn_C,1,top5,63.7993,2.706,54.4803,72.7599
 hfad,full,93,J joint_stgcn_C,2,top1,45.5197,0.6208,35.8423,55.1971
 hfad,full,93,J joint_stgcn_C,2,top5,63.0824,0.6208,53.405,72.4014
-hfad,full,93,asl_stgcn (M4 run),1,top1,36.5591,1.0753,28.3154,45.1613
+hfad,full,93,J-noaug joint_noaug_stgcn_C,1,top1,45.1613,1.0753,35.4839,54.8387
+hfad,full,93,J-noaug joint_noaug_stgcn_C,1,top5,63.0824,1.2416,53.405,72.4014
+hfad,full,93,J-noaug joint_noaug_stgcn_C,2,top1,44.086,1.0753,34.0502,54.1219
+hfad,full,93,J-noaug joint_noaug_stgcn_C,2,top5,59.8566,0.6208,49.8208,69.5341
+hfad,full,93,asl_stgcn (M4 run),1,top1,36.5591,1.0753,27.957,45.1613
 hfad,full,93,asl_stgcn (M4 run),1,top5,55.1971,3.285,46.2366,64.1577
 hfad,full,93,asl_stgcn (M4 run),2,top1,40.1434,2.4832,30.8244,49.4624
-hfad,full,93,asl_stgcn (M4 run),2,top5,55.5556,1.2416,46.2366,64.8746
-hfad,full,93,asl_stgcn (full GISLR),1,top1,36.5591,1.0753,28.3154,45.1613
+hfad,full,93,asl_stgcn (M4 run),2,top5,55.5556,1.2416,46.2366,64.5161
+hfad,full,93,asl_stgcn (full GISLR),1,top1,36.5591,1.0753,27.957,45.1613
 hfad,full,93,asl_stgcn (full GISLR),1,top5,55.1971,3.285,46.2366,64.1577
 hfad,full,93,asl_stgcn (full GISLR),2,top1,40.1434,2.4832,30.8244,49.4624
-hfad,full,93,asl_stgcn (full GISLR),2,top5,55.5556,1.2416,46.2366,64.8746
+hfad,full,93,asl_stgcn (full GISLR),2,top5,55.5556,1.2416,46.2366,64.5161
 hfad,full,93,asl_stgcn_C (M6a),1,top1,37.6344,1.8624,28.3154,46.9534
 hfad,full,93,asl_stgcn_C (M6a),1,top5,57.7061,1.6425,48.3871,67.0251
 hfad,full,93,asl_stgcn_C (M6a),2,top1,38.3513,1.6425,29.0323,48.0287
-hfad,full,93,asl_stgcn_C (M6a),2,top5,59.8566,0.6208,50.1703,69.5341
+hfad,full,93,asl_stgcn_C (M6a),2,top5,59.8566,0.6208,49.8208,69.5341
 hfad,full,93,include_dpc_C (M5),1,top1,22.5806,2.8449,15.4122,30.4659
-hfad,full,93,include_dpc_C (M5),1,top5,49.1039,1.6425,39.4265,58.4319
+hfad,full,93,include_dpc_C (M5),1,top5,49.1039,1.6425,39.7849,58.4229
 hfad,full,93,include_dpc_C (M5),2,top1,27.2401,0.6208,18.638,36.2007
-hfad,full,93,include_dpc_C (M5),2,top5,50.1792,4.3456,40.5018,59.8566
-hfad,full,93,include_slgcn_C (M5),1,top1,22.9391,0.6208,15.7706,30.8244
+hfad,full,93,include_dpc_C (M5),2,top5,50.1792,4.3456,40.8602,59.4982
+hfad,full,93,include_slgcn_C (M5),1,top1,22.9391,0.6208,15.7706,30.4659
 hfad,full,93,include_slgcn_C (M5),1,top5,46.2366,3.7248,36.9176,55.5556
 hfad,full,93,include_slgcn_C (M5),2,top1,26.5233,1.2416,17.9211,35.4839
 hfad,full,93,include_slgcn_C (M5),2,top5,48.3871,2.1505,38.7097,58.0645
 hfad,full,93,include_stgcn (M3 run),1,top1,9.6774,2.8449,5.0179,14.6953
 hfad,full,93,include_stgcn (M3 run),1,top5,22.9391,4.3456,16.8459,29.3907
-hfad,full,93,include_stgcn (M3 run),2,top1,10.0358,0.6208,5.0179,15.4122
-hfad,full,93,include_stgcn (M3 run),2,top5,25.0896,4.3456,17.9211,32.6165
+hfad,full,93,include_stgcn (M3 run),2,top1,10.0358,0.6208,5.3763,15.7706
+hfad,full,93,include_stgcn (M3 run),2,top5,25.0896,4.3456,17.9211,32.9749
 hfad,full,93,"include_stgcn (OpenHands, M6 re-run)",1,top1,9.6774,2.8449,5.0179,14.6953
 hfad,full,93,"include_stgcn (OpenHands, M6 re-run)",1,top5,22.9391,4.3456,16.8459,29.3907
-hfad,full,93,"include_stgcn (OpenHands, M6 re-run)",2,top1,10.0358,0.6208,5.0179,15.4122
-hfad,full,93,"include_stgcn (OpenHands, M6 re-run)",2,top5,25.0896,4.3456,17.9211,32.6165
+hfad,full,93,"include_stgcn (OpenHands, M6 re-run)",2,top1,10.0358,0.6208,5.3763,15.7706
+hfad,full,93,"include_stgcn (OpenHands, M6 re-run)",2,top5,25.0896,4.3456,17.9211,32.9749
 hfad,full,93,stgcn_scratch,1,top1,4.6595,0.6208,1.7921,8.2437
 hfad,full,93,stgcn_scratch,1,top5,17.2043,2.8449,11.1111,23.6559
 hfad,full,93,stgcn_scratch,2,top1,6.4516,0.0,2.509,11.1111
 hfad,full,93,stgcn_scratch,2,top5,18.638,2.2384,11.828,25.8065
 hfad,clean,48,C-ASL-small asl_small_stgcn,1,top1,34.0278,9.3943,24.3056,44.4444
 hfad,clean,48,C-ASL-small asl_small_stgcn,1,top5,58.3333,5.512,47.9167,68.75
-hfad,clean,48,C-ASL-small asl_small_stgcn,2,top1,40.9722,3.1823,29.1667,53.4722
-hfad,clean,48,C-ASL-small asl_small_stgcn,2,top5,65.2778,4.8113,54.1667,76.3889
+hfad,clean,48,C-ASL-small asl_small_stgcn,2,top1,40.9722,3.1823,29.1667,52.7778
+hfad,clean,48,C-ASL-small asl_small_stgcn,2,top5,65.2778,4.8113,54.1667,75.6944
 hfad,clean,48,C-ISL isl_stgcn,1,top1,15.2778,3.1823,7.6389,24.3056
 hfad,clean,48,C-ISL isl_stgcn,1,top5,29.1667,3.6084,18.75,40.2778
 hfad,clean,48,C-ISL isl_stgcn,2,top1,19.4444,3.1823,10.4167,29.1667
@@ -99,26 +107,30 @@ hfad,clean,48,J joint_stgcn_C,1,top1,69.4444,3.1823,56.9444,81.25
 hfad,clean,48,J joint_stgcn_C,1,top5,81.9444,2.4056,70.8333,91.6667
 hfad,clean,48,J joint_stgcn_C,2,top1,64.5833,2.0833,51.3889,77.0833
 hfad,clean,48,J joint_stgcn_C,2,top5,81.9444,1.2028,70.8333,91.6667
+hfad,clean,48,J-noaug joint_noaug_stgcn_C,1,top1,64.5833,2.0833,52.0833,77.0833
+hfad,clean,48,J-noaug joint_noaug_stgcn_C,1,top5,83.3333,2.0833,72.9167,92.3611
+hfad,clean,48,J-noaug joint_noaug_stgcn_C,2,top1,63.1944,1.2028,49.3056,76.3889
+hfad,clean,48,J-noaug joint_noaug_stgcn_C,2,top5,79.1667,2.0833,67.3611,89.5833
 hfad,clean,48,asl_stgcn (M4 run),1,top1,55.5556,2.4056,43.75,67.3611
-hfad,clean,48,asl_stgcn (M4 run),1,top5,74.3056,4.8113,63.1944,84.0278
-hfad,clean,48,asl_stgcn (M4 run),2,top1,56.25,4.1667,43.0556,68.75
-hfad,clean,48,asl_stgcn (M4 run),2,top5,74.3056,3.1823,63.1944,84.7222
+hfad,clean,48,asl_stgcn (M4 run),1,top5,74.3056,4.8113,63.1944,84.7222
+hfad,clean,48,asl_stgcn (M4 run),2,top1,56.25,4.1667,43.75,68.75
+hfad,clean,48,asl_stgcn (M4 run),2,top5,74.3056,3.1823,62.5,84.7222
 hfad,clean,48,asl_stgcn (full GISLR),1,top1,55.5556,2.4056,43.75,67.3611
-hfad,clean,48,asl_stgcn (full GISLR),1,top5,74.3056,4.8113,63.1944,84.0278
-hfad,clean,48,asl_stgcn (full GISLR),2,top1,56.25,4.1667,43.0556,68.75
-hfad,clean,48,asl_stgcn (full GISLR),2,top5,74.3056,3.1823,63.1944,84.7222
-hfad,clean,48,asl_stgcn_C (M6a),1,top1,58.3333,2.0833,45.1389,71.5278
+hfad,clean,48,asl_stgcn (full GISLR),1,top5,74.3056,4.8113,63.1944,84.7222
+hfad,clean,48,asl_stgcn (full GISLR),2,top1,56.25,4.1667,43.75,68.75
+hfad,clean,48,asl_stgcn (full GISLR),2,top5,74.3056,3.1823,62.5,84.7222
+hfad,clean,48,asl_stgcn_C (M6a),1,top1,58.3333,2.0833,45.1215,71.5278
 hfad,clean,48,asl_stgcn_C (M6a),1,top5,78.4722,1.2028,67.3611,88.1944
-hfad,clean,48,asl_stgcn_C (M6a),2,top1,56.25,2.0833,42.3611,69.4444
+hfad,clean,48,asl_stgcn_C (M6a),2,top1,56.25,2.0833,43.0556,69.4444
 hfad,clean,48,asl_stgcn_C (M6a),2,top5,82.6389,1.2028,71.5278,92.3611
-hfad,clean,48,include_dpc_C (M5),1,top1,34.7222,3.1823,23.6111,47.2222
+hfad,clean,48,include_dpc_C (M5),1,top1,34.7222,3.1823,23.6111,46.5278
 hfad,clean,48,include_dpc_C (M5),1,top5,64.5833,3.6084,52.0833,77.0833
-hfad,clean,48,include_dpc_C (M5),2,top1,42.3611,1.2028,29.8611,55.5556
+hfad,clean,48,include_dpc_C (M5),2,top1,42.3611,1.2028,29.1667,55.5556
 hfad,clean,48,include_dpc_C (M5),2,top5,69.4444,3.1823,56.9444,81.25
 hfad,clean,48,include_slgcn_C (M5),1,top1,34.0278,1.2028,22.2222,46.5278
-hfad,clean,48,include_slgcn_C (M5),1,top5,63.8889,5.2429,51.3889,76.3889
-hfad,clean,48,include_slgcn_C (M5),2,top1,36.8056,1.2028,23.6111,50.6944
-hfad,clean,48,include_slgcn_C (M5),2,top5,65.2778,3.1823,52.7778,77.7778
+hfad,clean,48,include_slgcn_C (M5),1,top5,63.8889,5.2429,51.3889,75.6944
+hfad,clean,48,include_slgcn_C (M5),2,top1,36.8056,1.2028,22.9167,50.0
+hfad,clean,48,include_slgcn_C (M5),2,top5,65.2778,3.1823,52.7778,77.0833
 hfad,clean,48,include_stgcn (M3 run),1,top1,11.8056,5.2429,4.8611,20.1389
 hfad,clean,48,include_stgcn (M3 run),1,top5,28.4722,2.4056,19.4444,38.1944
 hfad,clean,48,include_stgcn (M3 run),2,top1,13.1944,3.1823,5.5556,22.2222
@@ -132,31 +144,35 @@ hfad,clean,48,stgcn_scratch,1,top5,16.6667,2.0833,8.3333,26.3889
 hfad,clean,48,stgcn_scratch,2,top1,9.0278,3.1823,2.7778,16.6667
 hfad,clean,48,stgcn_scratch,2,top5,21.5278,2.4056,11.8056,32.6389
 hassan,all,41,C-ASL-small asl_small_stgcn,1,top1,17.0732,4.2245,9.7561,26.0163
-hassan,all,41,C-ASL-small asl_small_stgcn,1,top5,36.5854,0.0,24.3902,49.5935
+hassan,all,41,C-ASL-small asl_small_stgcn,1,top5,36.5854,0.0,24.3902,48.8008
 hassan,all,41,C-ASL-small asl_small_stgcn,2,top1,18.6992,6.1381,10.5691,27.6423
-hassan,all,41,C-ASL-small asl_small_stgcn,2,top5,39.0244,2.439,26.0163,52.0325
-hassan,all,41,C-ISL isl_stgcn,1,top1,16.2602,5.0772,7.3171,26.0163
+hassan,all,41,C-ASL-small asl_small_stgcn,2,top5,39.0244,2.439,26.8293,52.0325
+hassan,all,41,C-ISL isl_stgcn,1,top1,16.2602,5.0772,7.3171,26.8293
 hassan,all,41,C-ISL isl_stgcn,1,top5,32.5203,8.5656,20.3252,45.5285
-hassan,all,41,C-ISL isl_stgcn,2,top1,17.8862,1.4082,8.1301,28.4553
+hassan,all,41,C-ISL isl_stgcn,2,top1,17.8862,1.4082,8.1301,29.2683
 hassan,all,41,C-ISL isl_stgcn,2,top5,35.7724,5.6327,23.5772,48.7805
 hassan,all,41,J joint_stgcn_C,1,top1,36.5854,4.878,23.5772,50.4065
 hassan,all,41,J joint_stgcn_C,1,top5,56.0976,4.2245,42.2764,69.9187
 hassan,all,41,J joint_stgcn_C,2,top1,34.9593,1.4082,21.9512,48.7805
-hassan,all,41,J joint_stgcn_C,2,top5,57.7236,5.0772,43.0894,71.5447
-hassan,all,41,asl_stgcn (full GISLR),1,top1,21.9512,6.4531,12.1951,33.3333
-hassan,all,41,asl_stgcn (full GISLR),1,top5,42.2764,6.1381,30.0813,54.4715
+hassan,all,41,J joint_stgcn_C,2,top5,57.7236,5.0772,43.9024,71.5447
+hassan,all,41,J-noaug joint_noaug_stgcn_C,1,top1,21.9512,4.2245,10.5691,34.1463
+hassan,all,41,J-noaug joint_noaug_stgcn_C,1,top5,47.9675,7.8404,34.1463,61.7886
+hassan,all,41,J-noaug joint_noaug_stgcn_C,2,top1,22.7642,1.4082,11.3821,34.9593
+hassan,all,41,J-noaug joint_noaug_stgcn_C,2,top5,43.9024,4.2245,30.0813,58.5366
+hassan,all,41,asl_stgcn (full GISLR),1,top1,21.9512,6.4531,11.3821,33.3333
+hassan,all,41,asl_stgcn (full GISLR),1,top5,42.2764,6.1381,30.8943,54.4715
 hassan,all,41,asl_stgcn (full GISLR),2,top1,24.3902,0.0,13.0081,36.5854
 hassan,all,41,asl_stgcn (full GISLR),2,top5,50.4065,7.8404,38.2114,62.6016
 hassan,all,41,asl_stgcn_C (M6a),1,top1,21.1382,2.8163,11.3821,32.5203
-hassan,all,41,asl_stgcn_C (M6a),1,top5,46.3415,4.2245,32.5203,60.1626
+hassan,all,41,asl_stgcn_C (M6a),1,top5,46.3415,4.2245,32.5203,60.9756
 hassan,all,41,asl_stgcn_C (M6a),2,top1,25.2033,3.7257,13.8211,37.3984
 hassan,all,41,asl_stgcn_C (M6a),2,top5,49.5935,1.4082,34.9593,64.2276
 hassan,all,41,include_dpc_C (M5),1,top1,12.1951,2.439,4.065,21.9512
 hassan,all,41,include_dpc_C (M5),1,top5,25.2033,6.1381,14.6341,37.3984
-hassan,all,41,include_dpc_C (M5),2,top1,12.1951,0.0,2.439,21.9512
-hassan,all,41,include_dpc_C (M5),2,top5,24.3902,2.439,12.1951,37.3984
+hassan,all,41,include_dpc_C (M5),2,top1,12.1951,0.0,2.439,24.3902
+hassan,all,41,include_dpc_C (M5),2,top5,24.3902,2.439,13.0081,37.3984
 hassan,all,41,include_slgcn_C (M5),1,top1,25.2033,1.4082,13.8211,37.3984
-hassan,all,41,include_slgcn_C (M5),1,top5,41.4634,6.4531,27.6423,56.0976
+hassan,all,41,include_slgcn_C (M5),1,top5,41.4634,6.4531,27.6423,55.2846
 hassan,all,41,include_slgcn_C (M5),2,top1,26.8293,2.439,14.6341,40.6504
 hassan,all,41,include_slgcn_C (M5),2,top5,47.1545,1.4082,32.5203,61.7886
 hassan,all,41,"include_stgcn (OpenHands, M6 re-run)",1,top1,6.5041,5.0772,1.626,13.0081
@@ -176,11 +192,15 @@ hassan,full,39,C-ISL isl_stgcn,1,top5,34.188,9.0048,21.3675,47.8632
 hassan,full,39,C-ISL isl_stgcn,2,top1,18.8034,1.4804,8.547,29.9145
 hassan,full,39,C-ISL isl_stgcn,2,top5,36.7521,5.3376,23.9316,50.4274
 hassan,full,39,J joint_stgcn_C,1,top1,37.6068,5.3376,23.9316,52.1368
-hassan,full,39,J joint_stgcn_C,1,top5,56.4103,4.4412,41.8803,70.0855
+hassan,full,39,J joint_stgcn_C,1,top5,56.4103,4.4412,41.8803,70.9402
 hassan,full,39,J joint_stgcn_C,2,top1,34.188,1.4804,20.5128,47.8632
 hassan,full,39,J joint_stgcn_C,2,top5,58.1197,5.3376,43.5897,72.6496
-hassan,full,39,asl_stgcn (full GISLR),1,top1,22.2222,6.4528,11.9658,33.3333
-hassan,full,39,asl_stgcn (full GISLR),1,top5,41.8803,6.4528,29.9145,53.8462
+hassan,full,39,J-noaug joint_noaug_stgcn_C,1,top1,20.5128,4.4412,9.4017,32.4786
+hassan,full,39,J-noaug joint_noaug_stgcn_C,1,top5,47.8632,8.2424,34.188,62.3932
+hassan,full,39,J-noaug joint_noaug_stgcn_C,2,top1,21.3675,1.4804,10.2564,33.3333
+hassan,full,39,J-noaug joint_noaug_stgcn_C,2,top5,43.5897,4.4412,29.0598,58.9744
+hassan,full,39,asl_stgcn (full GISLR),1,top1,22.2222,6.4528,11.9658,34.188
+hassan,full,39,asl_stgcn (full GISLR),1,top5,41.8803,6.4528,29.9145,54.7009
 hassan,full,39,asl_stgcn (full GISLR),2,top1,24.7863,1.4804,12.8205,37.6068
 hassan,full,39,asl_stgcn (full GISLR),2,top5,50.4274,8.2424,38.4615,62.3932
 hassan,full,39,asl_stgcn_C (M6a),1,top1,22.2222,2.9608,11.9658,33.3333
@@ -197,12 +217,12 @@ hassan,full,39,include_slgcn_C (M5),2,top1,25.641,2.5641,12.8205,39.3162
 hassan,full,39,include_slgcn_C (M5),2,top5,47.0085,1.4804,31.6239,62.3932
 hassan,full,39,"include_stgcn (OpenHands, M6 re-run)",1,top1,6.8376,5.3376,1.7094,13.6752
 hassan,full,39,"include_stgcn (OpenHands, M6 re-run)",1,top5,23.0769,6.784,12.8205,35.0427
-hassan,full,39,"include_stgcn (OpenHands, M6 re-run)",2,top1,8.547,5.3376,2.5641,15.3846
+hassan,full,39,"include_stgcn (OpenHands, M6 re-run)",2,top1,8.547,5.3376,2.5641,16.2393
 hassan,full,39,"include_stgcn (OpenHands, M6 re-run)",2,top5,23.9316,3.9167,11.9658,36.7521
 hassan,full,39,stgcn_scratch,1,top1,1.7094,1.4804,0.0,4.2735
 hassan,full,39,stgcn_scratch,1,top5,15.3846,2.5641,6.8376,24.7863
 hassan,full,39,stgcn_scratch,2,top1,3.4188,1.4804,0.8547,6.8376
-hassan,full,39,stgcn_scratch,2,top5,18.8034,3.9167,10.2564,28.2051
+hassan,full,39,stgcn_scratch,2,top5,18.8034,3.9167,10.2564,29.0598
 hassan,clean,18,C-ASL-small asl_small_stgcn,1,top1,31.4815,13.9812,16.6667,46.2963
 hassan,clean,18,C-ASL-small asl_small_stgcn,1,top5,62.963,3.2075,44.4444,79.6296
 hassan,clean,18,C-ASL-small asl_small_stgcn,2,top1,33.3333,14.6986,18.5185,48.1481
@@ -214,7 +234,11 @@ hassan,clean,18,C-ISL isl_stgcn,2,top5,51.8519,8.4863,33.3333,70.3704
 hassan,clean,18,J joint_stgcn_C,1,top1,68.5185,8.4863,48.1481,87.037
 hassan,clean,18,J joint_stgcn_C,1,top5,87.037,3.2075,72.2222,98.1481
 hassan,clean,18,J joint_stgcn_C,2,top1,61.1111,5.5556,40.7407,79.6296
-hassan,clean,18,J joint_stgcn_C,2,top5,85.1852,8.4863,70.3704,98.1481
+hassan,clean,18,J joint_stgcn_C,2,top5,85.1852,8.4863,70.3704,96.2963
+hassan,clean,18,J-noaug joint_noaug_stgcn_C,1,top1,44.4444,9.6225,24.0741,64.8148
+hassan,clean,18,J-noaug joint_noaug_stgcn_C,1,top5,79.6296,11.5648,64.8148,92.5926
+hassan,clean,18,J-noaug joint_noaug_stgcn_C,2,top1,42.5926,6.415,22.2222,64.8148
+hassan,clean,18,J-noaug joint_noaug_stgcn_C,2,top5,68.5185,3.2075,46.2963,88.8889
 hassan,clean,18,asl_stgcn (full GISLR),1,top1,38.8889,11.1111,20.3704,57.4074
 hassan,clean,18,asl_stgcn (full GISLR),1,top5,61.1111,9.6225,42.5926,79.6296
 hassan,clean,18,asl_stgcn (full GISLR),2,top1,42.5926,3.2075,22.2222,62.963
@@ -226,7 +250,7 @@ hassan,clean,18,asl_stgcn_C (M6a),2,top5,87.037,3.2075,70.3704,100.0
 hassan,clean,18,include_dpc_C (M5),1,top1,25.9259,6.415,9.2593,44.4444
 hassan,clean,18,include_dpc_C (M5),1,top5,42.5926,8.4863,24.0741,61.1111
 hassan,clean,18,include_dpc_C (M5),2,top1,27.7778,0.0,11.1111,50.0
-hassan,clean,18,include_dpc_C (M5),2,top5,37.037,6.415,16.6667,59.2593
+hassan,clean,18,include_dpc_C (M5),2,top5,37.037,6.415,16.6667,57.4074
 hassan,clean,18,include_slgcn_C (M5),1,top1,38.8889,5.5556,20.3704,59.2593
 hassan,clean,18,include_slgcn_C (M5),1,top5,62.963,11.5648,42.5926,81.4815
 hassan,clean,18,include_slgcn_C (M5),2,top1,35.1852,3.2075,14.8148,57.4074

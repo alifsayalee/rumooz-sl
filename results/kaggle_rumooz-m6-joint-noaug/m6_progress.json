@@ -1,0 +1,14 @@
+{
+ "slug": "rumooz-m6-joint-noaug",
+ "elapsed_h": 5.151,
+ "hard_stop_h": 10.75,
+ "left_h": 5.599,
+ "step": "done",
+ "step_k": 3,
+ "n_steps": 3,
+ "exit_codes": {
+  "pretrain_joint": 0,
+  "pilot_m5": 0,
+  "grid_m5_C": 0
+ }
+}

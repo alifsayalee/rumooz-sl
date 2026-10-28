@@ -24,6 +24,12 @@ Accuracy (%) when the model only chooses among the k words of a random lesson dr
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 5 | 57.9 [45.5-70.1] | 88.0 [81.4-93.8] | 58.2 | 20-93 |
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 10 | 48.0 [34.8-61.4] | 67.7 [55.0-79.7] | 48.2 | 27-70 |
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 20 | 40.7 [27.6-54.4] | 55.2 [41.0-69.5] | 41.0 | 28-53 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 5 | 60.4 [48.8-71.8] | 85.8 [77.9-92.8] | 60.1 | 27-93 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 10 | 48.9 [37.3-60.7] | 71.3 [58.8-83.4] | 48.6 | 23-73 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 20 | 36.8 [25.2-49.2] | 63.8 [50.3-76.8] | 37.2 | 23-53 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 5 | 61.6 [50.1-72.8] | 86.3 [77.2-94.1] | 61.1 | 33-93 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 10 | 49.5 [37.7-61.6] | 73.7 [61.3-85.2] | 49.3 | 27-73 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 20 | 37.4 [25.6-50.0] | 63.3 [49.8-76.4] | 37.7 | 25-50 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 5 | 68.2 [56.6-79.0] | 88.1 [80.2-94.9] | 67.4 | 40-93 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 10 | 59.2 [46.8-71.4] | 77.1 [65.8-87.4] | 59.3 | 37-80 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 20 | 51.0 [37.8-64.3] | 68.7 [55.9-80.7] | 51.3 | 38-63 |
@@ -53,6 +59,12 @@ Accuracy (%) when the model only chooses among the k words of a random lesson dr
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 5 | 57.9 [45.3-70.5] | 88.3 [81.8-94.0] | 57.8 | 20-87 |
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 10 | 47.8 [34.3-61.5] | 67.9 [54.9-80.1] | 47.7 | 23-70 |
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 20 | 40.0 [26.6-53.9] | 55.7 [41.1-70.4] | 39.9 | 28-52 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 5 | 60.1 [48.2-71.5] | 85.5 [77.0-92.8] | 60.2 | 27-93 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 10 | 48.2 [36.4-60.0] | 71.5 [58.4-83.8] | 47.3 | 23-70 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 20 | 35.6 [23.7-48.1] | 63.9 [50.2-76.9] | 35.9 | 22-53 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 5 | 61.6 [49.7-73.0] | 85.9 [76.6-93.9] | 61.9 | 33-93 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 10 | 49.4 [37.3-61.5] | 73.8 [60.8-85.9] | 49.3 | 27-70 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 20 | 36.9 [25.0-49.5] | 63.8 [50.1-77.0] | 37.1 | 25-52 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 5 | 68.5 [56.9-79.4] | 88.7 [80.7-95.5] | 68.8 | 40-100 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 10 | 59.4 [46.8-71.8] | 77.6 [66.3-88.0] | 59.1 | 37-80 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 20 | 51.3 [37.7-65.0] | 68.9 [56.1-80.9] | 51.6 | 40-63 |
@@ -76,6 +88,10 @@ Accuracy (%) when the model only chooses among the k words of a random lesson dr
 | include_slgcn_C | single runs (mean of 3 seeds) | 1 | 10 | 59.8 [40.9-78.1] | 87.3 [75.2-97.3] | 59.6 | 40-77 |
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 5 | 74.7 [60.3-87.7] | 98.1 [95.0-100.0] | 74.4 | 40-100 |
 | include_slgcn_C | single runs (mean of 3 seeds) | 2 | 10 | 60.0 [41.0-78.4] | 90.2 [77.9-99.1] | 60.1 | 40-80 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 5 | 82.7 [73.3-91.2] | 99.8 [99.6-100.0] | 82.3 | 53-100 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 1 | 10 | 68.9 [53.7-83.3] | 97.5 [94.3-99.8] | 68.8 | 50-90 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 5 | 84.7 [75.6-92.6] | 99.9 [99.8-100.0] | 84.2 | 53-100 |
+| joint_noaug_stgcn_C | single runs (mean of 3 seeds) | 2 | 10 | 70.8 [56.0-84.8] | 98.5 [95.8-100.0] | 70.7 | 50-90 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 5 | 92.1 [84.3-98.4] | 99.5 [98.6-100.0] | 91.9 | 73-100 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 1 | 10 | 86.7 [74.3-97.1] | 97.5 [93.5-100.0] | 86.7 | 77-97 |
 | joint_stgcn_C | single runs (mean of 3 seeds) | 2 | 5 | 93.5 [85.9-99.1] | 99.9 [99.9-100.0] | 93.3 | 80-100 |

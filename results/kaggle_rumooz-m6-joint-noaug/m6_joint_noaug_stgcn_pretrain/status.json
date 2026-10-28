@@ -1,0 +1,12 @@
+{
+ "time": "2026-10-27T17:41:21",
+ "wall_s": 15871,
+ "state": "done",
+ "epoch": 120,
+ "planned_epochs": 120,
+ "best_val_top1": 71.28,
+ "best_epoch": 113,
+ "n_train": 92030,
+ "n_val": 13667,
+ "train_elapsed_h": 4.4
+}
