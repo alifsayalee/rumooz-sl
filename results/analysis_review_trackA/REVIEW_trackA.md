@@ -16,7 +16,7 @@ Outputs in this folder:
 | file | content |
 |---|---|
 | `integrity.md` / `.json` | per-run integrity, provenance, leakage, claims vs recomputed, Holm sensitivity, lesson-of-k, M7 prior shift |
-| `claims_check.csv` | 77 numbers from the findings files vs recomputed |
+| `claims_check.csv` | 71 numbers from the findings files vs recomputed |
 | `accuracy.csv` | every group × shots × test × subset × metric, with per-seed values |
 | `contrasts.csv`, `contrasts_vs_repo.csv` | own paired tests, and a comparison with the repo's 182 contrasts |
 | `holm_families.csv` | Holm under the repo's families and under wider single families |
@@ -28,9 +28,9 @@ Outputs in this folder:
 ## Bottom line
 
 - **The numbers are right.**
-  - All 77 headline numbers I checked match the raw prediction files exactly.
+  - All 71 headline numbers I checked match the raw prediction files exactly.
   - All 182 repo contrasts match mine: same differences, permutation p within Monte Carlo error.
-  - Lesson-of-k values match to 0.1 points.
+  - Lesson-of-k values match to 0.1 points (all 80 rows that have a repo counterpart).
   - The saved J weights reproduce 100% of the saved predictions when re-scored on CPU.
 - **No direct leakage.**
   - No HFAD or Hassan clip is in any training set, except the two M7 arms that add them by design.
