@@ -62,3 +62,29 @@ The app only has to choose among the words of a 10-word lesson.
 Joint ASL + ISL pretraining gives the strongest and most consistent new-signer model so far. It is level with or ahead of `asl_stgcn_C` everywhere, and significantly ahead at 1 example per word on both signers.
 
 J replaces `asl_stgcn_C` as the product candidate, pending the J-noaug comparison and the independent review.
+
+## Update: J-noaug (same joint pretraining, without the "brakes")
+
+Kaggle `alifsayali/rumooz-m6-joint-noaug`, results commit 488223f. It is the same as J, but without augmentation and weight decay during pretraining. Pretraining validation top-1: GISLR 47.5% (J 51.6%), INCLUDE 95.1% (J 96.9%).
+
+Claude recomputed these from the raw prediction files, and they match:
+
+| Shots | HFAD all | HFAD clean | Hassan all | Hassan clean |
+|---|---|---|---|---|
+| 1 | 43.3 | 64.6 | 22.0 | 44.4 |
+| 2 | 42.7 | 63.2 | 22.8 | 42.6 |
+
+The comparison uses Holm correction over the 6 pairwise contrasts per test × subset × metric (`scripts/asl_m6j_compare.py`, tables in `j_noaug_table.md`).
+
+- **HFAD:** J-noaug keeps most of J's gain over `asl_stgcn_C`. J and J-noaug differ by only 1–5 points (not significant).
+- **Hassan:** without the brakes, the joint model falls back to the ASL-only level (22–23% all words). J reaches 35–37%.
+  - J's lead over J-noaug is 12–15 points (all words) and 19–24 points (clean words).
+  - At 1 example, J is better on 12 words and worse on 3 (p = 0.028 before correction). It is not significant after Holm (p 0.14–0.88), so treat it as a consistent trend, not a proof.
+- **Lesson-of-10, 2 shots, all words:**
+
+  | Test | J | J-noaug | asl_stgcn_C |
+  |---|---|---|---|
+  | HFAD | 64.6% | 63.6% | 60.7% |
+  | Hassan | 60.8% | 49.5% | 50.9% |
+
+**Bottom line:** the extra ISL data drives the HFAD gain, and the brakes appear to be what carries the gain over to the second, differently filmed signer. **J (with brakes) stays the product candidate.**
