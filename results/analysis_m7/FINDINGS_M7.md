@@ -69,3 +69,16 @@ The 45-word list was frozen before the run. 800 INCLUDE clips were converted wit
 - **INCLUDE has no signer IDs.** The "one clip per session" arm treats each run of consecutive file numbers as one signer session.
 - **Same-sign judgements** (clean subsets and the borrowed list) still need a PSL-fluent reviewer.
 - **Shared code change:** `rumooz_ml/train.py` and `scripts/train_grid.py` gained an opt-in `extra_train` option. When it is absent nothing changes: tests pass and the control reproduces M6a.
+
+## Corrections after the independent review (28 Oct 2026; `results/analysis_review_trackA/REVIEW_trackA.md`, commit cf05aac)
+
+- **The role-flip gain is inflated.**
+  - Adding Hassan gives his 41 words 3 training clips instead of 2. That alone raises the share of HFAD guesses landing on those words from 41% to 59%.
+  - With that pull removed, the gain on Hassan's 41 words is about +5.7 points (CI −6.5 to +17.9), not +15.4.
+  - The other direction (adding HFAD, tested on Hassan) gives +4.9.
+  - So adding a second signer points the right way, but the size of the gain is unproven. Future arms must balance clips per class.
+- **The Hassan "borrowed-only" figure was wrong.**
+  - Only 24 of the 45 borrowed words are in Hassan's test.
+  - Scored among those 24, the change is about −1.4 points (CI −13.9 to +11.1). Claude rechecked this: 30.6 → 29.2.
+  - So the Hassan collapse comes from over-guessing the borrowed words, not from worse recognition of them.
+- **Not affected:** the conclusion "do not ship plain INCLUDE borrowing" still holds.

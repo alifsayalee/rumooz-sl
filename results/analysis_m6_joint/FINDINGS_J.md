@@ -93,3 +93,20 @@ The comparison uses Holm correction over the 6 pairwise contrasts per test × su
 - With the larger 6-test Holm family used here (which includes J-noaug), J vs `asl_stgcn_C` stays significant on HFAD all words at 1 example (p = 0.011).
 - On Hassan all words at 1 example it becomes **p = 0.068 (not significant)**. Earlier in this file it was p = 0.044, from the smaller 3-comparator family.
 - So the "significant on both signers" statement above holds only in that smaller family.
+
+## Corrections after the independent review (28 Oct 2026; `results/analysis_review_trackA/REVIEW_trackA.md`)
+
+- **Significance.**
+  - "Significantly ahead at 1 example on both signers" does not hold.
+  - Only HFAD all words at 1 example is significant in every Holm family.
+  - Hassan gives p = 0.045, 0.068 or 0.080, depending on the family.
+- **"The extra ISL data drives the HFAD gain" does not hold.**
+  - J-noaug vs `asl_stgcn_C` is +5–7 points, which is not significant.
+  - It is also confounded with the pretraining schedule:
+    - The ASL checkpoint is from epoch 68 of an early-stopped run.
+    - J and J-noaug ran all 120 epochs.
+  - Each pretraining arm ran once, and not deterministically.
+- **Test reuse.** About 25 configurations were scored on the same HFAD and Hassan clips, and J was picked as the winner. J's 44% / 35% are therefore optimistic. The first unbiased number will come from new signers.
+- **Lesson-of-10 is optimistic.** Lessons built from real dictionary categories (similar words grouped together) score 6–8 points lower: J 61.4% on HFAD, 57.4% on Hassan.
+- **Bottom-crop range.** The 0.8–2.2 range was informed by HFAD framing and is still used in J pretraining and fine-tuning. It has not been re-tested for J.
+- **Still true:** J is the product candidate. It is ahead of `asl_stgcn_C` in all 8 top-1 cells (point estimates). It has 2.9 M parameters, is 5.6 MB at fp16, and takes about 37 ms per sign on a laptop CPU.
