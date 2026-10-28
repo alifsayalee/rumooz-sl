@@ -1,0 +1,15 @@
+test,condition,classes,share_top1_in_classes_pct,share_among_clips_of_other_words_pct,closed_set_top1_on_those_words_pct,n_words_in_classes_on_test
+hfad,m7_ctrl,Hassan's 41 classes (3 clips each in the arm),41.3,19.2,65.0,41
+hfad,m7_add_hassan,Hassan's 41 classes (3 clips each in the arm),59.0,32.2,70.7,41
+hassan,m7_ctrl,all 100 classes (1 HFAD clip each),100.0,nan,32.5,41
+hassan,m7_add_hfad,all 100 classes (1 HFAD clip each),100.0,nan,43.9,41
+hfad,m7_ctrl,45 borrowed classes,40.0,23.6,46.7,45
+hfad,m7_inc_all,45 borrowed classes,72.0,55.8,52.6,45
+hassan,m7_ctrl,45 borrowed classes,55.3,25.5,30.6,24
+hassan,m7_inc_all,45 borrowed classes,88.6,74.5,29.2,24
+hfad,m7_add_hassan - m7_ctrl,41-way closed set on Hassan's 41 words,,,"+5.7 (CI -6.5..+17.9, p 0.445, 7/5 words)",
+hassan,m7_add_hfad - m7_ctrl,41-way closed set on Hassan's 41 words (41 words),,,"32.5 -> 43.9: +11.4 (CI +0.8..+22.8, p 0.075, 9/2 words)",
+hfad,m7_inc_all - m7_ctrl,closed set over the borrowed words on this test (45 words),,,"46.7 -> 52.6: +5.9 (CI -10.4..+23.0, p 0.550, 11/9 words)",
+hfad,m7_inc_run1 - m7_ctrl,closed set over the borrowed words on this test (45 words),,,"46.7 -> 54.1: +7.4 (CI -8.1..+23.0, p 0.409, 10/7 words)",
+hassan,m7_inc_all - m7_ctrl,closed set over the borrowed words on this test (24 words),,,"30.6 -> 29.2: -1.4 (CI -13.9..+11.1, p 1.000, 3/4 words)",
+hassan,m7_inc_run1 - m7_ctrl,closed set over the borrowed words on this test (24 words),,,"30.6 -> 29.2: -1.4 (CI -13.9..+11.1, p 1.000, 3/4 words)",

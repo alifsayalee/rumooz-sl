@@ -1,0 +1,257 @@
+group,shots,test,subset,n_words,metric,mean_pct,seeds_pct
+J,1,hfad,all,100,top1,46.33,44.0 / 48.0 / 47.0
+J,1,hfad,all,100,top5,62.33,65.0 / 62.0 / 60.0
+J,1,hfad,full,93,top1,47.31,45.2 / 49.5 / 47.3
+J,1,hfad,full,93,top5,63.8,66.7 / 63.4 / 61.3
+J,1,hfad,clean,48,top1,69.44,66.7 / 72.9 / 68.8
+J,1,hfad,clean,48,top5,81.94,83.3 / 79.2 / 83.3
+J,1,hfad,hassan41,41,top1,65.04,61.0 / 65.9 / 68.3
+J,1,hfad,hassan41,41,top5,80.49,82.9 / 80.5 / 78.0
+J,1,hfad,other59,59,top1,33.33,32.2 / 35.6 / 32.2
+J,1,hfad,other59,59,top5,49.72,52.5 / 49.2 / 47.5
+J,1,hassan,all,41,top1,36.59,41.5 / 31.7 / 36.6
+J,1,hassan,all,41,top5,56.1,58.5 / 51.2 / 58.5
+J,1,hassan,full,39,top1,37.61,43.6 / 33.3 / 35.9
+J,1,hassan,full,39,top5,56.41,59.0 / 51.3 / 59.0
+J,1,hassan,clean,18,top1,68.52,77.8 / 61.1 / 66.7
+J,1,hassan,clean,18,top5,87.04,88.9 / 83.3 / 88.9
+J,2,hfad,all,100,top1,44.33,44.0 / 45.0 / 44.0
+J,2,hfad,all,100,top5,61.33,61.0 / 61.0 / 62.0
+J,2,hfad,full,93,top1,45.52,45.2 / 46.2 / 45.2
+J,2,hfad,full,93,top5,63.08,62.4 / 63.4 / 63.4
+J,2,hfad,clean,48,top1,64.58,62.5 / 66.7 / 64.6
+J,2,hfad,clean,48,top5,81.94,81.2 / 83.3 / 81.2
+J,2,hfad,hassan41,41,top1,64.23,65.9 / 63.4 / 63.4
+J,2,hfad,hassan41,41,top5,79.67,80.5 / 78.0 / 80.5
+J,2,hfad,other59,59,top1,30.51,28.8 / 32.2 / 30.5
+J,2,hfad,other59,59,top5,48.59,47.5 / 49.2 / 49.2
+J,2,hassan,all,41,top1,34.96,34.1 / 36.6 / 34.1
+J,2,hassan,all,41,top5,57.72,56.1 / 63.4 / 53.7
+J,2,hassan,full,39,top1,34.19,33.3 / 35.9 / 33.3
+J,2,hassan,full,39,top5,58.12,56.4 / 64.1 / 53.8
+J,2,hassan,clean,18,top1,61.11,55.6 / 66.7 / 61.1
+J,2,hassan,clean,18,top5,85.19,77.8 / 94.4 / 83.3
+J-noaug,1,hfad,all,100,top1,43.33,42.0 / 43.0 / 45.0
+J-noaug,1,hfad,all,100,top5,61.0,62.0 / 60.0 / 61.0
+J-noaug,1,hfad,full,93,top1,45.16,44.1 / 45.2 / 46.2
+J-noaug,1,hfad,full,93,top5,63.08,64.5 / 62.4 / 62.4
+J-noaug,1,hfad,clean,48,top1,64.58,64.6 / 62.5 / 66.7
+J-noaug,1,hfad,clean,48,top5,83.33,85.4 / 81.2 / 83.3
+J-noaug,1,hfad,hassan41,41,top1,56.91,56.1 / 58.5 / 56.1
+J-noaug,1,hfad,hassan41,41,top5,74.8,75.6 / 70.7 / 78.0
+J-noaug,1,hfad,other59,59,top1,33.9,32.2 / 32.2 / 37.3
+J-noaug,1,hfad,other59,59,top5,51.41,52.5 / 52.5 / 49.2
+J-noaug,1,hassan,all,41,top1,21.95,19.5 / 19.5 / 26.8
+J-noaug,1,hassan,all,41,top5,47.97,51.2 / 39.0 / 53.7
+J-noaug,1,hassan,full,39,top1,20.51,17.9 / 17.9 / 25.6
+J-noaug,1,hassan,full,39,top5,47.86,51.3 / 38.5 / 53.8
+J-noaug,1,hassan,clean,18,top1,44.44,38.9 / 38.9 / 55.6
+J-noaug,1,hassan,clean,18,top5,79.63,88.9 / 66.7 / 83.3
+J-noaug,2,hfad,all,100,top1,42.67,43.0 / 44.0 / 41.0
+J-noaug,2,hfad,all,100,top5,58.33,58.0 / 58.0 / 59.0
+J-noaug,2,hfad,full,93,top1,44.09,44.1 / 45.2 / 43.0
+J-noaug,2,hfad,full,93,top5,59.86,59.1 / 60.2 / 60.2
+J-noaug,2,hfad,clean,48,top1,63.19,62.5 / 64.6 / 62.5
+J-noaug,2,hfad,clean,48,top5,79.17,79.2 / 81.2 / 77.1
+J-noaug,2,hfad,hassan41,41,top1,58.54,58.5 / 61.0 / 56.1
+J-noaug,2,hfad,hassan41,41,top5,73.98,73.2 / 73.2 / 75.6
+J-noaug,2,hfad,other59,59,top1,31.64,32.2 / 32.2 / 30.5
+J-noaug,2,hfad,other59,59,top5,47.46,47.5 / 47.5 / 47.5
+J-noaug,2,hassan,all,41,top1,22.76,22.0 / 24.4 / 22.0
+J-noaug,2,hassan,all,41,top5,43.9,46.3 / 46.3 / 39.0
+J-noaug,2,hassan,full,39,top1,21.37,20.5 / 23.1 / 20.5
+J-noaug,2,hassan,full,39,top5,43.59,46.2 / 46.2 / 38.5
+J-noaug,2,hassan,clean,18,top1,42.59,38.9 / 50.0 / 38.9
+J-noaug,2,hassan,clean,18,top5,68.52,66.7 / 72.2 / 66.7
+asl_stgcn_C,1,hfad,all,100,top1,36.33,36.0 / 38.0 / 35.0
+asl_stgcn_C,1,hfad,all,100,top5,55.67,57.0 / 54.0 / 56.0
+asl_stgcn_C,1,hfad,full,93,top1,37.63,36.6 / 39.8 / 36.6
+asl_stgcn_C,1,hfad,full,93,top5,57.71,59.1 / 55.9 / 58.1
+asl_stgcn_C,1,hfad,clean,48,top1,58.33,60.4 / 58.3 / 56.2
+asl_stgcn_C,1,hfad,clean,48,top5,78.47,79.2 / 77.1 / 79.2
+asl_stgcn_C,1,hfad,hassan41,41,top1,50.41,48.8 / 51.2 / 51.2
+asl_stgcn_C,1,hfad,hassan41,41,top5,71.54,70.7 / 70.7 / 73.2
+asl_stgcn_C,1,hfad,other59,59,top1,26.55,27.1 / 28.8 / 23.7
+asl_stgcn_C,1,hfad,other59,59,top5,44.63,47.5 / 42.4 / 44.1
+asl_stgcn_C,1,hassan,all,41,top1,21.14,24.4 / 19.5 / 19.5
+asl_stgcn_C,1,hassan,all,41,top5,46.34,48.8 / 41.5 / 48.8
+asl_stgcn_C,1,hassan,full,39,top1,22.22,25.6 / 20.5 / 20.5
+asl_stgcn_C,1,hassan,full,39,top5,46.15,48.7 / 41.0 / 48.7
+asl_stgcn_C,1,hassan,clean,18,top1,42.59,50.0 / 38.9 / 38.9
+asl_stgcn_C,1,hassan,clean,18,top5,77.78,77.8 / 72.2 / 83.3
+asl_stgcn_C,2,hfad,all,100,top1,37.33,38.0 / 38.0 / 36.0
+asl_stgcn_C,2,hfad,all,100,top5,57.67,58.0 / 57.0 / 58.0
+asl_stgcn_C,2,hfad,full,93,top1,38.35,38.7 / 39.8 / 36.6
+asl_stgcn_C,2,hfad,full,93,top5,59.86,60.2 / 59.1 / 60.2
+asl_stgcn_C,2,hfad,clean,48,top1,56.25,56.2 / 58.3 / 54.2
+asl_stgcn_C,2,hfad,clean,48,top5,82.64,83.3 / 83.3 / 81.2
+asl_stgcn_C,2,hfad,hassan41,41,top1,54.47,53.7 / 53.7 / 56.1
+asl_stgcn_C,2,hfad,hassan41,41,top5,73.98,73.2 / 73.2 / 75.6
+asl_stgcn_C,2,hfad,other59,59,top1,25.42,27.1 / 27.1 / 22.0
+asl_stgcn_C,2,hfad,other59,59,top5,46.33,47.5 / 45.8 / 45.8
+asl_stgcn_C,2,hassan,all,41,top1,25.2,29.3 / 24.4 / 22.0
+asl_stgcn_C,2,hassan,all,41,top5,49.59,48.8 / 51.2 / 48.8
+asl_stgcn_C,2,hassan,full,39,top1,26.5,30.8 / 25.6 / 23.1
+asl_stgcn_C,2,hassan,full,39,top5,49.57,48.7 / 51.3 / 48.7
+asl_stgcn_C,2,hassan,clean,18,top1,51.85,55.6 / 55.6 / 44.4
+asl_stgcn_C,2,hassan,clean,18,top5,87.04,88.9 / 83.3 / 88.9
+asl_stgcn (M3 proto),1,hfad,all,100,top1,35.33,35.0 / 37.0 / 34.0
+asl_stgcn (M3 proto),1,hfad,all,100,top5,53.33,53.0 / 56.0 / 51.0
+asl_stgcn (M3 proto),1,hfad,full,93,top1,36.56,36.6 / 37.6 / 35.5
+asl_stgcn (M3 proto),1,hfad,full,93,top5,55.2,55.9 / 58.1 / 51.6
+asl_stgcn (M3 proto),1,hfad,clean,48,top1,55.56,54.2 / 58.3 / 54.2
+asl_stgcn (M3 proto),1,hfad,clean,48,top5,74.31,77.1 / 77.1 / 68.8
+asl_stgcn (M3 proto),1,hfad,hassan41,41,top1,46.34,46.3 / 48.8 / 43.9
+asl_stgcn (M3 proto),1,hfad,hassan41,41,top5,67.48,70.7 / 70.7 / 61.0
+asl_stgcn (M3 proto),1,hfad,other59,59,top1,27.68,27.1 / 28.8 / 27.1
+asl_stgcn (M3 proto),1,hfad,other59,59,top5,43.5,40.7 / 45.8 / 44.1
+asl_stgcn (M3 proto),1,hassan,all,41,top1,21.95,26.8 / 14.6 / 24.4
+asl_stgcn (M3 proto),1,hassan,all,41,top5,42.28,48.8 / 41.5 / 36.6
+asl_stgcn (M3 proto),1,hassan,full,39,top1,22.22,28.2 / 15.4 / 23.1
+asl_stgcn (M3 proto),1,hassan,full,39,top5,41.88,48.7 / 41.0 / 35.9
+asl_stgcn (M3 proto),1,hassan,clean,18,top1,38.89,50.0 / 27.8 / 38.9
+asl_stgcn (M3 proto),1,hassan,clean,18,top5,61.11,66.7 / 66.7 / 50.0
+asl_stgcn (M3 proto),2,hfad,all,100,top1,39.0,41.0 / 38.0 / 38.0
+asl_stgcn (M3 proto),2,hfad,all,100,top5,54.0,53.0 / 54.0 / 55.0
+asl_stgcn (M3 proto),2,hfad,full,93,top1,40.14,43.0 / 38.7 / 38.7
+asl_stgcn (M3 proto),2,hfad,full,93,top5,55.56,54.8 / 54.8 / 57.0
+asl_stgcn (M3 proto),2,hfad,clean,48,top1,56.25,60.4 / 52.1 / 56.2
+asl_stgcn (M3 proto),2,hfad,clean,48,top5,74.31,75.0 / 70.8 / 77.1
+asl_stgcn (M3 proto),2,hfad,hassan41,41,top1,51.22,53.7 / 51.2 / 48.8
+asl_stgcn (M3 proto),2,hfad,hassan41,41,top5,69.92,68.3 / 70.7 / 70.7
+asl_stgcn (M3 proto),2,hfad,other59,59,top1,30.51,32.2 / 28.8 / 30.5
+asl_stgcn (M3 proto),2,hfad,other59,59,top5,42.94,42.4 / 42.4 / 44.1
+asl_stgcn (M3 proto),2,hassan,all,41,top1,24.39,24.4 / 24.4 / 24.4
+asl_stgcn (M3 proto),2,hassan,all,41,top5,50.41,53.7 / 56.1 / 41.5
+asl_stgcn (M3 proto),2,hassan,full,39,top1,24.79,25.6 / 25.6 / 23.1
+asl_stgcn (M3 proto),2,hassan,full,39,top5,50.43,53.8 / 56.4 / 41.0
+asl_stgcn (M3 proto),2,hassan,clean,18,top1,42.59,44.4 / 44.4 / 38.9
+asl_stgcn (M3 proto),2,hassan,clean,18,top5,77.78,88.9 / 83.3 / 61.1
+include_dpc_C,1,hfad,all,100,top1,21.0,18.0 / 23.0 / 22.0
+include_dpc_C,1,hfad,all,100,top5,46.33,45.0 / 46.0 / 48.0
+include_dpc_C,1,hfad,full,93,top1,22.58,19.4 / 24.7 / 23.7
+include_dpc_C,1,hfad,full,93,top5,49.1,47.3 / 49.5 / 50.5
+include_dpc_C,1,hfad,clean,48,top1,34.72,31.2 / 37.5 / 35.4
+include_dpc_C,1,hfad,clean,48,top5,64.58,60.4 / 66.7 / 66.7
+include_dpc_C,1,hfad,hassan41,41,top1,29.27,22.0 / 34.1 / 31.7
+include_dpc_C,1,hfad,hassan41,41,top5,57.72,61.0 / 53.7 / 58.5
+include_dpc_C,1,hfad,other59,59,top1,15.25,15.3 / 15.3 / 15.3
+include_dpc_C,1,hfad,other59,59,top5,38.42,33.9 / 40.7 / 40.7
+include_dpc_C,1,hassan,all,41,top1,12.2,12.2 / 14.6 / 9.8
+include_dpc_C,1,hassan,all,41,top5,25.2,24.4 / 31.7 / 19.5
+include_dpc_C,1,hassan,full,39,top1,12.82,12.8 / 15.4 / 10.3
+include_dpc_C,1,hassan,full,39,top5,24.79,25.6 / 30.8 / 17.9
+include_dpc_C,1,hassan,clean,18,top1,25.93,22.2 / 33.3 / 22.2
+include_dpc_C,1,hassan,clean,18,top5,42.59,44.4 / 50.0 / 33.3
+include_dpc_C,2,hfad,all,100,top1,25.33,26.0 / 25.0 / 25.0
+include_dpc_C,2,hfad,all,100,top5,47.0,47.0 / 43.0 / 51.0
+include_dpc_C,2,hfad,full,93,top1,27.24,28.0 / 26.9 / 26.9
+include_dpc_C,2,hfad,full,93,top5,50.18,49.5 / 46.2 / 54.8
+include_dpc_C,2,hfad,clean,48,top1,42.36,43.8 / 41.7 / 41.7
+include_dpc_C,2,hfad,clean,48,top5,69.44,68.8 / 66.7 / 72.9
+include_dpc_C,2,hfad,hassan41,41,top1,34.15,34.1 / 34.1 / 34.1
+include_dpc_C,2,hfad,hassan41,41,top5,56.91,58.5 / 53.7 / 58.5
+include_dpc_C,2,hfad,other59,59,top1,19.21,20.3 / 18.6 / 18.6
+include_dpc_C,2,hfad,other59,59,top5,40.11,39.0 / 35.6 / 45.8
+include_dpc_C,2,hassan,all,41,top1,12.2,12.2 / 12.2 / 12.2
+include_dpc_C,2,hassan,all,41,top5,24.39,22.0 / 24.4 / 26.8
+include_dpc_C,2,hassan,full,39,top1,12.82,12.8 / 12.8 / 12.8
+include_dpc_C,2,hassan,full,39,top5,23.08,20.5 / 23.1 / 25.6
+include_dpc_C,2,hassan,clean,18,top1,27.78,27.8 / 27.8 / 27.8
+include_dpc_C,2,hassan,clean,18,top5,37.04,33.3 / 33.3 / 44.4
+include_slgcn_C,1,hfad,all,100,top1,21.33,21.0 / 21.0 / 22.0
+include_slgcn_C,1,hfad,all,100,top5,43.0,45.0 / 45.0 / 39.0
+include_slgcn_C,1,hfad,full,93,top1,22.94,22.6 / 22.6 / 23.7
+include_slgcn_C,1,hfad,full,93,top5,46.24,48.4 / 48.4 / 41.9
+include_slgcn_C,1,hfad,clean,48,top1,34.03,33.3 / 35.4 / 33.3
+include_slgcn_C,1,hfad,clean,48,top5,63.89,64.6 / 68.8 / 58.3
+include_slgcn_C,1,hfad,hassan41,41,top1,33.33,34.1 / 31.7 / 34.1
+include_slgcn_C,1,hfad,hassan41,41,top5,56.1,58.5 / 56.1 / 53.7
+include_slgcn_C,1,hfad,other59,59,top1,12.99,11.9 / 13.6 / 13.6
+include_slgcn_C,1,hfad,other59,59,top5,33.9,35.6 / 37.3 / 28.8
+include_slgcn_C,1,hassan,all,41,top1,25.2,26.8 / 24.4 / 24.4
+include_slgcn_C,1,hassan,all,41,top5,41.46,46.3 / 43.9 / 34.1
+include_slgcn_C,1,hassan,full,39,top1,26.5,28.2 / 25.6 / 25.6
+include_slgcn_C,1,hassan,full,39,top5,43.59,48.7 / 46.2 / 35.9
+include_slgcn_C,1,hassan,clean,18,top1,38.89,33.3 / 44.4 / 38.9
+include_slgcn_C,1,hassan,clean,18,top5,62.96,66.7 / 72.2 / 50.0
+include_slgcn_C,2,hfad,all,100,top1,24.67,26.0 / 24.0 / 24.0
+include_slgcn_C,2,hfad,all,100,top5,45.0,43.0 / 45.0 / 47.0
+include_slgcn_C,2,hfad,full,93,top1,26.52,28.0 / 25.8 / 25.8
+include_slgcn_C,2,hfad,full,93,top5,48.39,46.2 / 48.4 / 50.5
+include_slgcn_C,2,hfad,clean,48,top1,36.81,37.5 / 37.5 / 35.4
+include_slgcn_C,2,hfad,clean,48,top5,65.28,62.5 / 64.6 / 68.8
+include_slgcn_C,2,hfad,hassan41,41,top1,36.59,39.0 / 36.6 / 34.1
+include_slgcn_C,2,hfad,hassan41,41,top5,60.98,58.5 / 61.0 / 63.4
+include_slgcn_C,2,hfad,other59,59,top1,16.38,16.9 / 15.3 / 16.9
+include_slgcn_C,2,hfad,other59,59,top5,33.9,32.2 / 33.9 / 35.6
+include_slgcn_C,2,hassan,all,41,top1,26.83,26.8 / 29.3 / 24.4
+include_slgcn_C,2,hassan,all,41,top5,47.15,46.3 / 48.8 / 46.3
+include_slgcn_C,2,hassan,full,39,top1,25.64,25.6 / 28.2 / 23.1
+include_slgcn_C,2,hassan,full,39,top5,47.01,46.2 / 48.7 / 46.2
+include_slgcn_C,2,hassan,clean,18,top1,35.19,33.3 / 38.9 / 33.3
+include_slgcn_C,2,hassan,clean,18,top5,62.96,61.1 / 66.7 / 61.1
+m7_ctrl,2,hfad,all,100,top1,37.33,38.0 / 38.0 / 36.0
+m7_ctrl,2,hfad,all,100,top5,57.67,58.0 / 57.0 / 58.0
+m7_ctrl,2,hfad,full,93,top1,38.35,38.7 / 39.8 / 36.6
+m7_ctrl,2,hfad,full,93,top5,59.86,60.2 / 59.1 / 60.2
+m7_ctrl,2,hfad,clean,48,top1,56.25,56.2 / 58.3 / 54.2
+m7_ctrl,2,hfad,clean,48,top5,82.64,83.3 / 83.3 / 81.2
+m7_ctrl,2,hfad,hassan41,41,top1,54.47,53.7 / 53.7 / 56.1
+m7_ctrl,2,hfad,hassan41,41,top5,73.98,73.2 / 73.2 / 75.6
+m7_ctrl,2,hfad,other59,59,top1,25.42,27.1 / 27.1 / 22.0
+m7_ctrl,2,hfad,other59,59,top5,46.33,47.5 / 45.8 / 45.8
+m7_ctrl,2,hassan,all,41,top1,25.2,29.3 / 24.4 / 22.0
+m7_ctrl,2,hassan,all,41,top5,49.59,48.8 / 51.2 / 48.8
+m7_ctrl,2,hassan,full,39,top1,26.5,30.8 / 25.6 / 23.1
+m7_ctrl,2,hassan,full,39,top5,49.57,48.7 / 51.3 / 48.7
+m7_ctrl,2,hassan,clean,18,top1,51.85,55.6 / 55.6 / 44.4
+m7_ctrl,2,hassan,clean,18,top5,87.04,88.9 / 83.3 / 88.9
+m7_add_hfad,2,hassan,all,41,top1,30.08,29.3 / 31.7 / 29.3
+m7_add_hfad,2,hassan,all,41,top5,58.54,61.0 / 56.1 / 58.5
+m7_add_hfad,2,hassan,full,39,top1,31.62,30.8 / 33.3 / 30.8
+m7_add_hfad,2,hassan,full,39,top5,58.97,61.5 / 56.4 / 59.0
+m7_add_hfad,2,hassan,clean,18,top1,55.56,55.6 / 55.6 / 55.6
+m7_add_hfad,2,hassan,clean,18,top5,83.33,83.3 / 83.3 / 83.3
+m7_add_hassan,2,hfad,all,100,top1,43.33,41.0 / 44.0 / 45.0
+m7_add_hassan,2,hfad,all,100,top5,62.33,62.0 / 63.0 / 62.0
+m7_add_hassan,2,hfad,full,93,top1,45.16,43.0 / 46.2 / 46.2
+m7_add_hassan,2,hfad,full,93,top5,64.87,64.5 / 65.6 / 64.5
+m7_add_hassan,2,hfad,clean,48,top1,64.58,60.4 / 66.7 / 66.7
+m7_add_hassan,2,hfad,clean,48,top5,81.25,83.3 / 79.2 / 81.2
+m7_add_hassan,2,hfad,hassan41,41,top1,69.92,68.3 / 68.3 / 73.2
+m7_add_hassan,2,hfad,hassan41,41,top5,90.24,90.2 / 90.2 / 90.2
+m7_add_hassan,2,hfad,other59,59,top1,24.86,22.0 / 27.1 / 25.4
+m7_add_hassan,2,hfad,other59,59,top5,42.94,42.4 / 44.1 / 42.4
+m7_inc_all,2,hfad,all,100,top1,43.0,43.0 / 46.0 / 40.0
+m7_inc_all,2,hfad,all,100,top5,58.0,57.0 / 60.0 / 57.0
+m7_inc_all,2,hfad,full,93,top1,44.44,44.1 / 47.3 / 41.9
+m7_inc_all,2,hfad,full,93,top5,60.22,59.1 / 62.4 / 59.1
+m7_inc_all,2,hfad,clean,48,top1,65.97,64.6 / 70.8 / 62.5
+m7_inc_all,2,hfad,clean,48,top5,80.56,81.2 / 81.2 / 79.2
+m7_inc_all,2,hfad,hassan41,41,top1,52.85,53.7 / 56.1 / 48.8
+m7_inc_all,2,hfad,hassan41,41,top5,78.86,78.0 / 80.5 / 78.0
+m7_inc_all,2,hfad,other59,59,top1,36.16,35.6 / 39.0 / 33.9
+m7_inc_all,2,hfad,other59,59,top5,43.5,42.4 / 45.8 / 42.4
+m7_inc_all,2,hassan,all,41,top1,9.76,9.8 / 12.2 / 7.3
+m7_inc_all,2,hassan,all,41,top5,39.02,39.0 / 39.0 / 39.0
+m7_inc_all,2,hassan,full,39,top1,7.69,7.7 / 10.3 / 5.1
+m7_inc_all,2,hassan,full,39,top5,38.46,38.5 / 38.5 / 38.5
+m7_inc_all,2,hassan,clean,18,top1,16.67,16.7 / 22.2 / 11.1
+m7_inc_all,2,hassan,clean,18,top5,51.85,44.4 / 55.6 / 55.6
+m7_inc_run1,2,hfad,all,100,top1,43.0,42.0 / 44.0 / 43.0
+m7_inc_run1,2,hfad,all,100,top5,59.33,58.0 / 59.0 / 61.0
+m7_inc_run1,2,hfad,full,93,top1,45.16,44.1 / 46.2 / 45.2
+m7_inc_run1,2,hfad,full,93,top5,61.65,60.2 / 61.3 / 63.4
+m7_inc_run1,2,hfad,clean,48,top1,66.67,64.6 / 68.8 / 66.7
+m7_inc_run1,2,hfad,clean,48,top5,81.94,81.2 / 81.2 / 83.3
+m7_inc_run1,2,hfad,hassan41,41,top1,55.28,53.7 / 58.5 / 53.7
+m7_inc_run1,2,hfad,hassan41,41,top5,79.67,78.0 / 80.5 / 80.5
+m7_inc_run1,2,hfad,other59,59,top1,34.46,33.9 / 33.9 / 35.6
+m7_inc_run1,2,hfad,other59,59,top5,45.2,44.1 / 44.1 / 47.5
+m7_inc_run1,2,hassan,all,41,top1,13.82,12.2 / 9.8 / 19.5
+m7_inc_run1,2,hassan,all,41,top5,37.4,41.5 / 31.7 / 39.0
+m7_inc_run1,2,hassan,full,39,top1,11.97,10.3 / 7.7 / 17.9
+m7_inc_run1,2,hassan,full,39,top5,36.75,41.0 / 30.8 / 38.5
+m7_inc_run1,2,hassan,clean,18,top1,20.37,16.7 / 16.7 / 27.8
+m7_inc_run1,2,hassan,clean,18,top5,51.85,55.6 / 50.0 / 50.0

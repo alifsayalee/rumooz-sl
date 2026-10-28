@@ -1,0 +1,286 @@
+{
+ "issues": [],
+ "notes": [
+  "m7_ctrl vs M6a asl_stgcn_C 2-shot: same training clips True; max |logit diff| over seeds/tests 9.44e-02; data_hash 57a32170c679 vs 8f9ea3ffc3cc",
+  "J pilot: 6 runs, runs scoring an HFAD/Hassan clip: 0; held-out-take top-1 by budget: e200 100.0%, e400 100.0%, e600 100.0%",
+  "J-noaug pilot: 6 runs, runs scoring an HFAD/Hassan clip: 0; held-out-take top-1 by budget: e200 100.0%, e400 100.0%, e600 100.0%"
+ ],
+ "provenance": [
+  {
+   "group": "J",
+   "n_runs": 6,
+   "git_commit": [
+    "\"21cb5b5\""
+   ],
+   "data_hash": [
+    "\"8f9ea3ffc3cc\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"joint_stgcn/joint_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m6_joint_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "J-noaug",
+   "n_runs": 6,
+   "git_commit": [
+    "\"21cb5b5\""
+   ],
+   "data_hash": [
+    "\"8f9ea3ffc3cc\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"joint_noaug_stgcn/joint_noaug_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m6_joint_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "asl_stgcn_C",
+   "n_runs": 6,
+   "git_commit": [
+    "\"eec3570\""
+   ],
+   "data_hash": [
+    "\"8f9ea3ffc3cc\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"asl_stgcn/asl_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m6a_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "asl_stgcn (M3 proto)",
+   "n_runs": 6,
+   "git_commit": [
+    "\"eec3570\""
+   ],
+   "data_hash": [
+    "\"afbaa05a4e01\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"asl_stgcn/asl_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "null"
+   ],
+   "config_file": [
+    "\"m6a_m3proto.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "include_dpc_C",
+   "n_runs": 6,
+   "git_commit": [
+    "\"8527f92\"",
+    "\"eb01e99\""
+   ],
+   "data_hash": [
+    "\"8f9ea3ffc3cc\""
+   ],
+   "epochs": [
+    "400"
+   ],
+   "ckpt": [
+    "\"include_dpc/epoch=153-step=8315.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m5_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "include_slgcn_C",
+   "n_runs": 6,
+   "git_commit": [
+    "\"eb01e99\""
+   ],
+   "data_hash": [
+    "\"8f9ea3ffc3cc\""
+   ],
+   "epochs": [
+    "600"
+   ],
+   "ckpt": [
+    "\"include_slgcn/include/sl_gcn/epoch=112-step=12203.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m5_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "m7_ctrl",
+   "n_runs": 3,
+   "git_commit": [
+    "\"9cbe61d\""
+   ],
+   "data_hash": [
+    "\"57a32170c679\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"asl_stgcn/asl_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m7_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "m7_add_hfad",
+   "n_runs": 3,
+   "git_commit": [
+    "\"9cbe61d\""
+   ],
+   "data_hash": [
+    "\"57a32170c679\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"asl_stgcn/asl_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m7_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "m7_add_hassan",
+   "n_runs": 3,
+   "git_commit": [
+    "\"9cbe61d\""
+   ],
+   "data_hash": [
+    "\"57a32170c679\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"asl_stgcn/asl_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m7_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "m7_inc_all",
+   "n_runs": 3,
+   "git_commit": [
+    "\"9cbe61d\""
+   ],
+   "data_hash": [
+    "\"57a32170c679\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"asl_stgcn/asl_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m7_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  },
+  {
+   "group": "m7_inc_run1",
+   "n_runs": 3,
+   "git_commit": [
+    "\"9cbe61d\""
+   ],
+   "data_hash": [
+    "\"57a32170c679\""
+   ],
+   "epochs": [
+    "200"
+   ],
+   "ckpt": [
+    "\"asl_stgcn/asl_stgcn.ckpt\""
+   ],
+   "n_train_cfg_variants": 1,
+   "loader_cfg_variants": 1,
+   "bottom_crop_y": [
+    "[0.8, 2.2]"
+   ],
+   "config_file": [
+    "\"m7_grid.yaml\""
+   ],
+   "test_clips_in_training": "none beyond design"
+  }
+ ]
+}

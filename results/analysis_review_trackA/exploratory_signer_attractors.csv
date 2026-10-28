@@ -1,0 +1,9 @@
+group,shots,test,n_wrong,top_attractor_signers (% of wrong guesses / % of the 100 classes),wrong guess from same dictionary signer as true word %,expected if uniform %,same dictionary category %
+J,2,hfad,167,woman_A 19% / 25%; woman_glasses 16% / 9%; man_young 14% / 12%,13.2,11.1,12.6
+J,2,hassan,80,woman_A 48% / 25%; woman_cream 14% / 4%; man_young 9% / 12%,28.7,8.3,25.0
+J-noaug,2,hfad,172,woman_A 22% / 25%; woman_yellow 17% / 9%; man_young 15% / 12%,16.3,12.0,19.8
+J-noaug,2,hassan,95,woman_A 46% / 25%; man_young 33% / 12%; woman_cream 8% / 4%,14.7,9.0,22.1
+asl_stgcn_C,2,hfad,188,woman_A 23% / 25%; man_young 19% / 12%; woman_yellow 14% / 9%,14.4,11.6,14.9
+asl_stgcn_C,2,hassan,92,woman_A 58% / 25%; man_young 11% / 12%; man_bald 10% / 8%,18.5,9.3,26.1
+include_slgcn_C,2,hfad,226,woman_A 33% / 25%; man_young 19% / 12%; woman_glasses 12% / 9%,8.4,10.9,8.4
+include_slgcn_C,2,hassan,90,woman_A 24% / 25%; woman_glasses 18% / 9%; man_young 14% / 12%,22.2,8.6,23.3

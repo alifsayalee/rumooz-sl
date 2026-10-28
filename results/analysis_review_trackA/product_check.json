@@ -1,0 +1,283 @@
+{
+ "trim_as_used_reproduces_config": "41/41",
+ "median_frames": {
+  "hfad 25fps (as tested)": 46.5,
+  "hassan 25fps (as tested)": 79.0,
+  "hfad 15fps": 46.0,
+  "hassan 15fps": 79.0,
+  "hfad 10fps": 46.0,
+  "hassan 10fps": 78.0,
+  "hassan trim pad0": 72.0,
+  "hassan trim as_used": 79.0,
+  "hassan trim pad0.5": 97.0,
+  "hassan trim span": 216.0
+ },
+ "params": 2886084,
+ "buffers": 7989,
+ "fp32_MB": 11.04,
+ "fp16_file_MB": 5.58,
+ "pretrain_ckpt_MB": 11.51,
+ "GFLOPs_per_clip": {
+  "T=25 frames (1 s at 25 fps)": 1.501,
+  "T=50 frames (2 s at 25 fps)": 2.857,
+  "T=100 frames (4 s at 25 fps)": 5.6
+ },
+ "cpu_latency_ms_median (this laptop, fp32 eager PyTorch)": {
+  "1 thread(s), T=50": 36.7,
+  "1 thread(s), T=100": 77.4,
+  "4 thread(s), T=50": 18.7,
+  "4 thread(s), T=100": 31.0
+ },
+ "torchscript_trace": "ok (traced at T=50 runs at T=80)",
+ "ops": [
+  "BatchNorm1d",
+  "BatchNorm2d",
+  "Conv2d",
+  "Dropout",
+  "Linear",
+  "ParameterList",
+  "ReLU"
+ ],
+ "stress": [
+  {
+   "model": "J",
+   "test": "hfad",
+   "variant": "25fps (as tested)",
+   "top1_all": 44.3,
+   "top1_clean": 64.6,
+   "agree_with_saved": 100.0
+  },
+  {
+   "model": "J",
+   "test": "hassan",
+   "variant": "25fps (as tested)",
+   "top1_all": 35.0,
+   "top1_clean": 61.1,
+   "agree_with_saved": 100.0
+  },
+  {
+   "model": "J",
+   "test": "hfad",
+   "variant": "15fps",
+   "top1_all": 44.0,
+   "top1_clean": 63.9,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J",
+   "test": "hassan",
+   "variant": "15fps",
+   "top1_all": 36.6,
+   "top1_clean": 64.8,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J",
+   "test": "hfad",
+   "variant": "10fps",
+   "top1_all": 43.7,
+   "top1_clean": 66.0,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J",
+   "test": "hassan",
+   "variant": "10fps",
+   "top1_all": 37.4,
+   "top1_clean": 64.8,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J",
+   "test": "hassan",
+   "variant": "trim pad0",
+   "top1_all": 38.2,
+   "top1_clean": 64.8,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J",
+   "test": "hassan",
+   "variant": "trim as_used",
+   "top1_all": 35.0,
+   "top1_clean": 61.1,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J",
+   "test": "hassan",
+   "variant": "trim pad0.5",
+   "top1_all": 39.0,
+   "top1_clean": 66.7,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J",
+   "test": "hassan",
+   "variant": "trim span",
+   "top1_all": 39.8,
+   "top1_clean": 74.1,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hfad",
+   "variant": "25fps (as tested)",
+   "top1_all": 42.3,
+   "top1_clean": 62.5,
+   "agree_with_saved": 99.7
+  },
+  {
+   "model": "J-noaug",
+   "test": "hassan",
+   "variant": "25fps (as tested)",
+   "top1_all": 22.8,
+   "top1_clean": 42.6,
+   "agree_with_saved": 100.0
+  },
+  {
+   "model": "J-noaug",
+   "test": "hfad",
+   "variant": "15fps",
+   "top1_all": 41.3,
+   "top1_clean": 61.1,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hassan",
+   "variant": "15fps",
+   "top1_all": 21.1,
+   "top1_clean": 40.7,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hfad",
+   "variant": "10fps",
+   "top1_all": 42.0,
+   "top1_clean": 60.4,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hassan",
+   "variant": "10fps",
+   "top1_all": 22.0,
+   "top1_clean": 42.6,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hassan",
+   "variant": "trim pad0",
+   "top1_all": 25.2,
+   "top1_clean": 48.1,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hassan",
+   "variant": "trim as_used",
+   "top1_all": 22.8,
+   "top1_clean": 42.6,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hassan",
+   "variant": "trim pad0.5",
+   "top1_all": 22.0,
+   "top1_clean": 38.9,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "J-noaug",
+   "test": "hassan",
+   "variant": "trim span",
+   "top1_all": 24.4,
+   "top1_clean": 44.4,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hfad",
+   "variant": "25fps (as tested)",
+   "top1_all": 37.3,
+   "top1_clean": 56.2,
+   "agree_with_saved": 99.7
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hassan",
+   "variant": "25fps (as tested)",
+   "top1_all": 25.2,
+   "top1_clean": 51.9,
+   "agree_with_saved": 100.0
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hfad",
+   "variant": "15fps",
+   "top1_all": 37.7,
+   "top1_clean": 56.9,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hassan",
+   "variant": "15fps",
+   "top1_all": 26.8,
+   "top1_clean": 53.7,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hfad",
+   "variant": "10fps",
+   "top1_all": 40.0,
+   "top1_clean": 61.8,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hassan",
+   "variant": "10fps",
+   "top1_all": 28.5,
+   "top1_clean": 57.4,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hassan",
+   "variant": "trim pad0",
+   "top1_all": 27.6,
+   "top1_clean": 57.4,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hassan",
+   "variant": "trim as_used",
+   "top1_all": 25.2,
+   "top1_clean": 51.9,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hassan",
+   "variant": "trim pad0.5",
+   "top1_all": 19.5,
+   "top1_clean": 38.9,
+   "agree_with_saved": ""
+  },
+  {
+   "model": "asl_stgcn_C",
+   "test": "hassan",
+   "variant": "trim span",
+   "top1_all": 20.3,
+   "top1_clean": 38.9,
+   "agree_with_saved": ""
+  }
+ ]
+}
