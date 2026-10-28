@@ -88,3 +88,8 @@ The comparison uses Holm correction over the 6 pairwise contrasts per test × su
   | Hassan | 60.8% | 49.5% | 50.9% |
 
 **Bottom line:** the extra ISL data drives the HFAD gain, and the brakes appear to be what carries the gain over to the second, differently filmed signer. **J (with brakes) stays the product candidate.**
+
+**Note on significance (family size):**
+- With the larger 6-test Holm family used here (which includes J-noaug), J vs `asl_stgcn_C` stays significant on HFAD all words at 1 example (p = 0.011).
+- On Hassan all words at 1 example it becomes **p = 0.068 (not significant)**. Earlier in this file it was p = 0.044, from the smaller 3-comparator family.
+- So the "significant on both signers" statement above holds only in that smaller family.
