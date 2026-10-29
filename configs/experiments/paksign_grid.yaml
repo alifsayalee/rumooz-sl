@@ -1,0 +1,92 @@
+# PakSign Version B (docs/ml/PAKSIGN_TEST_PLAN.md): does adding real PSL signers help a new one? Leave one PakSign
+# signer out. J checkpoint + M5 rung C, 2-shot dictionary data, seeds 0-2, 200 epochs. Everything except `name`,
+# `paths.out_dir`, `conditions`, `shots`, `eval.extra_test_sets` and this header is copied unchanged from
+# m6_joint_grid.yaml (tests/test_paksign.py checks it).
+#   pak_ctrl      no extra clips
+#   pak_dup       + the 11 words' own 2-shot dictionary takes repeated to 20 clips per word (same extra steps and class
+#                 weight as the LOSO arms; configs/paksign_dup_takes.csv)
+#   pak_loso_Pk   + every clip of the 11 words from the 4 PakSign signers other than Pk (configs/paksign_train_minus_Pk.csv)
+#   Every run scores all 273 PakSign clips and Hassan's 41; scripts/paksign_stats.py uses a pak_loso_Pk run only on Pk
+#   and refuses any clip that is in the run's train_clips.
+#   Kaggle: scripts/paksign_kaggle_kernels.py -> scripts/paksign_kaggle_run.py
+name: paksign_grid
+device: auto
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: configs/test_subsets.json
+  out_dir: results/paksign_grid
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: 100
+  split_overrides: configs/split_overrides.csv   # M5 data fix (a): re-cut the 7 fallback-split takes (+ variant cuts)
+  dedupe_duplicate_takes: true                   # M5 data fix (b): a video showing one take twice counts once
+  extra_variants: all_only                       # M5 data fix (c): second dictionary videos, used by shots "all"
+  extra_variants_csv: configs/extra_variants.csv
+loader:                      # identical to m3_grid.yaml
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy: [-3.78, -2.94]
+train:                       # identical to m3_grid.yaml (rung A); rungs B / C add their keys below
+  epochs: 200
+  batch_size: 32
+  lr: 1.0e-3
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  bn_recalibrate: false
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 50
+  save_checkpoint: true      # <run>__model.pt (fp16 weights + class order + configs) for scoring new test sets later
+
+m5_presets:                  # YAML anchors only (train_grid ignores this key)
+  aug: &aug                  # rung B: augmentations on the normalised 27-point clip, before the M3 ones
+    mirror_p: 0.1            # left <-> right swap + x flip (left-handed signers)
+    stretch_p: 0.5           # head / upper arm / forearm / hand length ~ N(1, 0.1) at fixed shoulder width
+    stretch_std: 0.1
+    bottom_crop_p: 0.5       # tighter framing: hands reaching below a random line 0.8-2.2 shoulder widths under the
+    bottom_crop_y: [0.8, 2.2] # shoulders vanish (label-free framing statistic: the image's bottom edge lies at a median
+                             # 1.9 shoulder widths below the shoulders in HFAD vs 2.6 in the PSL dictionary videos)
+    hand_drop_p: 0.5         # one hand (30%: both) missing for 10-60% of the frames
+    hand_drop_both_p: 0.3
+    hand_drop_frac: [0.1, 0.6]
+    jitter_std: 0.01         # landmark noise, shoulder widths
+    frame_drop_p: 0.3        # drop up to 20% of the frames
+    frame_drop_max: 0.2
+  two_stage: &two_stage      # rung C: B + two-stage fine-tuning
+    <<: *aug
+    freeze_frac: 0.1         # stage 1: 10% of the epochs, head only (backbone frozen, eval mode)
+    stage1_lr: 1.0e-2        # head-only stage: linear probe from a zero head
+    stage1_bn_eval: true     # stage 2: all layers, head lr 1e-3, backbone lr 1e-4 (as M3)
+
+conditions:
+  pak_ctrl:    {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2]}
+  pak_dup:     {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+                extra_train: {name: pak_dup, kind: pairs_csv, pairs_csv: configs/paksign_dup_takes.csv, source: psl_dictionary, signer_id: dictionary}}
+  pak_loso_P1: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+                extra_train: {name: pak_minus_p1, kind: pairs_csv, pairs_csv: configs/paksign_train_minus_P1.csv, source: paksign, signer_id: paksign_minus_P1}}
+  pak_loso_P2: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+                extra_train: {name: pak_minus_p2, kind: pairs_csv, pairs_csv: configs/paksign_train_minus_P2.csv, source: paksign, signer_id: paksign_minus_P2}}
+  pak_loso_P3: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+                extra_train: {name: pak_minus_p3, kind: pairs_csv, pairs_csv: configs/paksign_train_minus_P3.csv, source: paksign, signer_id: paksign_minus_P3}}
+  pak_loso_P4: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+                extra_train: {name: pak_minus_p4, kind: pairs_csv, pairs_csv: configs/paksign_train_minus_P4.csv, source: paksign, signer_id: paksign_minus_P4}}
+  pak_loso_P5: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+                extra_train: {name: pak_minus_p5, kind: pairs_csv, pairs_csv: configs/paksign_train_minus_P5.csv, source: paksign, signer_id: paksign_minus_P5}}
+shots: [2]
+seeds: [0, 1, 2]
+skip_duplicate_shots: true
+eval:
+  test_on: hfad
+  loso: false
+  signer_csv: null
+  extra_test_sets:
+    - {name: paksign, pairs_csv: configs/paksign_test.csv, source: paksign, signer_id: paksign}
+    - {name: hassan, pairs_csv: configs/hassan_test_pairs.csv, subsets_json: configs/hassan_test_subsets.json, source: hassan, signer_id: hassan}

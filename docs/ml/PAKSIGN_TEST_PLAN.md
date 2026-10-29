@@ -99,3 +99,15 @@ The SHA-256 of every file above is written into an addendum and committed **befo
 - **PakSign points come from the authors' MediaPipe set-up** (version and complexity unknown) and have no face points. A low score may partly reflect that, not only new signers.
 - **The same-sign check was visual, on skeletons.** A PSL-fluent check is still owed.
 - **The square-frame geometry is inferred,** not stated by the authors.
+
+## Addendum 1 (29 Oct 2026, written BEFORE any model was scored on PakSign)
+
+- **"nice" is added as our "good" (8037).** Ali (team) says nice and good share one PSL sign; the skeleton check agrees (hand at the chest in both).
+  - `configs/paksign_words.csv` now has 11 words with decision "use".
+- **Everything that said "10 words" now means these 11 words:**
+  - test clips: 273 (248 + 25 "nice");
+  - the "10-way" metric is now **11-way** (logits restricted to the 11 classes);
+  - LOSO training lists: 218–220 clips;
+  - `pak_dup`: about 20 dictionary-take copies per word.
+- **clear6 is unchanged.**
+- The decision rule, the guards and the use limit are unchanged.
