@@ -1,0 +1,12 @@
+english_label,our_word_id,paksign_sign,decision,visual_check_29oct2026
+book,1273,9,use,"same: right hand up by the face, hands meet at the chest, then open outward (PakSign opens wider)"
+brother,1608,11,use,"same: right hand to the forehead, then down to the chest; left hand stays down"
+come,4909,19,use,"same: right hand raised beside the head, small repeated movement"
+difficult,5539,23,use,"probably same: right hand near the right shoulder/chin, small vertical movement (PakSign a little higher)"
+doctor,3957,24,use,"same: right hand to the chest centre, then up beside the head"
+fail,1289,29,use,"same: right hand up beside the face, then down to the chest"
+night,1178,38,use,"probably same: both hands cross in front of the chest; PakSign hands are often not detected while crossed"
+see,8102,46,use,"same: right hand at the eyes moving forward/down"
+tomorrow,8043,49,use,"probably same: right hand at the side of the face; PakSign hand nearer the chin"
+you,4124,52,use,"probably same: right hand raised to face height on the right side"
+good,8037,37,exclude,"PakSign 'nice' (achha) may be our 'good': hand at the chest in both, but the label differs; not used until a PSL-fluent check"
