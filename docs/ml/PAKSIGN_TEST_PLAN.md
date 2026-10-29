@@ -111,3 +111,26 @@ The SHA-256 of every file above is written into an addendum and committed **befo
   - `pak_dup`: about 20 dictionary-take copies per word.
 - **clear6 is unchanged.**
 - The decision rule, the guards and the use limit are unchanged.
+
+## Addendum 2: freeze (29 Oct 2026, BEFORE any model was scored on PakSign)
+
+Code commit 58ba9f1. SHA-256 of each frozen file (line endings normalised to LF). `scripts/paksign_eval.py score`
+refuses to run if any of these change. The dry check (plan section 2, step 7) passed: 273 clips, 11 words, all in
+the model's classes, no model run. The grid dry run loads every list (21 runs).
+
+- `configs/paksign_words.csv` sha256 `996a31bcb63be228c18064c45c0c1ae44224cbbeb391b37b88f44634f0bd50fc`
+- `configs/paksign_test.csv` sha256 `bbf42cee4ccf83aa4165808cb03eb8a6637cb511bbe54758cd2c045b8edc7a57`
+- `configs/paksign_train_minus_P1.csv` sha256 `1f3881b2f8dc93f267749568a880cde43fd07d2e97a62c738e23e654051639e4`
+- `configs/paksign_train_minus_P2.csv` sha256 `9f18d4bc134cc02ccdda571e2c5bb62e0d600f59cbf16998cdaa86290fc716f5`
+- `configs/paksign_train_minus_P3.csv` sha256 `b224b362b930f7cec61375c62f6d7c3c01fe55e154355109f793b84cad3a3fbf`
+- `configs/paksign_train_minus_P4.csv` sha256 `79f4609a8067bd9cf4ff216a6887e74040e7e731a9e1bb1af9144dc2765285f0`
+- `configs/paksign_train_minus_P5.csv` sha256 `154934c790a2cfe69e491e67b252226d05b6ff3d4a5c97135621569865bb4cd0`
+- `configs/paksign_dup_takes.csv` sha256 `469cbe529b2a4ffd1c4db7e69b9409606c9277e404830af8664d9318f7d1bf0b`
+- `configs/experiments/paksign_grid.yaml` sha256 `c1cf91720ff4e6196fa87c3cb373c244783ea42f4cc3222473d1d5fbff24e037`
+- `scripts/paksign_to_npz.py` sha256 `e01461c42f8da7acce59b488384589079562fca293ab6dd0d5a9e63acccaa6a3`
+- `scripts/paksign_make_sets.py` sha256 `034c32cf11ee6092fedfabe79fd42d67eabce7419fbcb8425c260349d9c8b715`
+- `scripts/paksign_eval.py` sha256 `005cf5daa595edceddde85cf4e1fa569f33aa0de5637281858cfd65b6dcc0e72`
+- `scripts/paksign_stats.py` sha256 `417336bf91fb25cf618ec2dc5918bebe04d9700d480ab541bcb28799d29121e8`
+- `scripts/paksign_kaggle_run.py` sha256 `f38680053ebcff81a64cd7d7a55dd7bdd038faf9f2a5772a267743449c3d5f7d`
+- `scripts/paksign_kaggle_kernels.py` sha256 `8a35c37635fee92c0b0723cb96e960a6ac37f87d411db222c7a97de75465c9d1`
+- `tests/test_paksign.py` sha256 `30bd3869138e70c1ece5a75f4f6c4b4d2c12596a1d722dd24d619af7780ab194`
