@@ -1,0 +1,6 @@
+# Backend: scraper + avatar pipeline
+# Tested with Python 3.12/3.13 and mediapipe 0.10.32 (Oct 2026).
+requests>=2.31
+numpy>=1.26
+opencv-python>=4.9
+mediapipe>=0.10.20,<0.11

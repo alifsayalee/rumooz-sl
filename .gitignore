@@ -1,0 +1,11 @@
+# large / generated data (re-create with the scraper + pipeline)
+data/
+backend/pipeline/models/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# node
+frontend/node_modules/
+frontend/dist/

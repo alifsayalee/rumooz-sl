@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PSL avatar clip",
+  "description": "See shared/clip_format.md",
+  "type": "object",
+  "required": ["format", "version", "id", "gloss", "fps", "frames", "active", "tracks", "expressions"],
+  "properties": {
+    "format": { "const": "psl-avatar-clip" },
+    "version": { "const": 1 },
+    "id": { "type": "string" },
+    "gloss": { "type": "string" },
+    "english": { "type": ["string", "null"] },
+    "urdu": { "type": ["string", "null"] },
+    "roman_urdu": { "type": ["string", "null"] },
+    "category": { "type": ["string", "null"] },
+    "variant": { "type": ["integer", "null"] },
+    "handshape": { "type": ["string", "null"] },
+    "source_video": { "type": ["string", "null"] },
+    "source_range_s": { "type": ["array", "null"], "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "fps": { "type": "number", "exclusiveMinimum": 0 },
+    "frames": { "type": "integer", "minimum": 1 },
+    "active": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "number" } }
+    },
+    "expressions": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 } }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "reps_found": { "type": "integer" },
+        "hand_coverage": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+ "source": "jensen1.vrm",
+ "note": "World positions (metres) of humanoid bones in rest pose (T-pose), VRM 1.0 axes: +X = character's left, +Y = up, +Z = character's front.",
+ "positions": {
+  "hips": [
+   0.0,
+   1.01272,
+   0.00358
+  ],
+  "spine": [
+   -0.0,
+   1.07032,
+   0.01742
+  ],
+  "chest": [
+   0.0,
+   1.19535,
+   0.0208
+  ],
+  "upperChest": [
+   -0.0,
+   1.31444,
+   0.00459
+  ],
+  "neck": [
+   -0.0,
+   1.46079,
+   -0.03784
+  ],
+  "head": [
+   -0.0,
+   1.55263,
+   -0.02721
+  ],
+  "leftEye": [
+   0.01767,
+   1.61483,
+   -0.00644
+  ],
+  "rightEye": [
+   -0.01767,
+   1.61483,
+   -0.00644
+  ],
+  "leftUpperLeg": [
+   0.08536,
+   0.96872,
+   -0.00047
+  ],
+  "leftLowerLeg": [
+   0.08536,
+   0.58027,
+   -0.0086
+  ],
+  "leftFoot": [
+   0.08536,
+   0.12466,
+   -0.03597
+  ],
+  "leftToes": [
+   0.08536,
+   0.04656,
+   0.10112
+  ],
+  "rightUpperLeg": [
+   -0.08536,
+   0.96872,
+   -0.00047
+  ],
+  "rightLowerLeg": [
+   -0.08536,
+   0.58027,
+   -0.0086
+  ],
+  "rightFoot": [
+   -0.08536,
+   0.12466,
+   -0.03597
+  ],
+  "rightToes": [
+   -0.08536,
+   0.04656,
+   0.10112
+  ],
+  "leftShoulder": [
+   0.02478,
+   1.43136,
+   -0.02856
+  ],
+  "leftUpperArm": [
+   0.14893,
+   1.4137,
+   -0.02856
+  ],
+  "leftLowerArm": [
+   0.36872,
+   1.4137,
+   -0.02856
+  ],
+  "leftHand": [
+   0.61854,
+   1.4137,
+   -0.02855
+  ],
+  "rightShoulder": [
+   -0.02478,
+   1.43136,
+   -0.02856
+  ],
+  "rightUpperArm": [
+   -0.14893,
+   1.4137,
+   -0.02856
+  ],
+  "rightLowerArm": [
+   -0.36872,
+   1.4137,
+   -0.02856
+  ],
+  "rightHand": [
+   -0.61854,
+   1.4137,
+   -0.02855
+  ],
+  "leftThumbMetacarpal": [
+   0.62244,
+   1.40262,
+   -0.01088
+  ],
+  "leftThumbProximal": [
+   0.66158,
+   1.40034,
+   0.0226
+  ],
+  "leftThumbDistal": [
+   0.68655,
+   1.39927,
+   0.04213
+  ],
+  "leftIndexProximal": [
+   0.69099,
+   1.42186,
+   -0.0068
+  ],
+  "leftIndexIntermediate": [
+   0.7278,
+   1.42186,
+   -0.00751
+  ],
+  "leftIndexDistal": [
+   0.75044,
+   1.42121,
+   -0.00838
+  ],
+  "leftMiddleProximal": [
+   0.69198,
+   1.42186,
+   -0.02628
+  ],
+  "leftMiddleIntermediate": [
+   0.73298,
+   1.42186,
+   -0.02628
+  ],
+  "leftMiddleDistal": [
+   0.75828,
+   1.42186,
+   -0.02628
+  ],
+  "leftRingProximal": [
+   0.69114,
+   1.42186,
+   -0.04358
+  ],
+  "leftRingIntermediate": [
+   0.72918,
+   1.42186,
+   -0.04358
+  ],
+  "leftRingDistal": [
+   0.75113,
+   1.42186,
+   -0.04358
+  ],
+  "leftLittleProximal": [
+   0.68615,
+   1.42186,
+   -0.06083
+  ],
+  "leftLittleIntermediate": [
+   0.72094,
+   1.42186,
+   -0.06083
+  ],
+  "leftLittleDistal": [
+   0.74099,
+   1.42187,
+   -0.06083
+  ],
+  "rightThumbMetacarpal": [
+   -0.62244,
+   1.40262,
+   -0.01088
+  ],
+  "rightThumbProximal": [
+   -0.66158,
+   1.40034,
+   0.0226
+  ],
+  "rightThumbDistal": [
+   -0.68655,
+   1.39927,
+   0.04213
+  ],
+  "rightIndexProximal": [
+   -0.69099,
+   1.42186,
+   -0.0068
+  ],
+  "rightIndexIntermediate": [
+   -0.7278,
+   1.42186,
+   -0.00751
+  ],
+  "rightIndexDistal": [
+   -0.75044,
+   1.42121,
+   -0.00838
+  ],
+  "rightMiddleProximal": [
+   -0.69198,
+   1.42186,
+   -0.02628
+  ],
+  "rightMiddleIntermediate": [
+   -0.73298,
+   1.42186,
+   -0.02628
+  ],
+  "rightMiddleDistal": [
+   -0.75828,
+   1.42186,
+   -0.02628
+  ],
+  "rightRingProximal": [
+   -0.69114,
+   1.42186,
+   -0.04358
+  ],
+  "rightRingIntermediate": [
+   -0.72918,
+   1.42186,
+   -0.04358
+  ],
+  "rightRingDistal": [
+   -0.75113,
+   1.42186,
+   -0.04358
+  ],
+  "rightLittleProximal": [
+   -0.68615,
+   1.42186,
+   -0.06083
+  ],
+  "rightLittleIntermediate": [
+   -0.72094,
+   1.42186,
+   -0.06083
+  ],
+  "rightLittleDistal": [
+   -0.74099,
+   1.42187,
+   -0.06083
+  ]
+ }
+}

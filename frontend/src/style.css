@@ -1,0 +1,25 @@
+:root { font-family: system-ui, sans-serif; color: #1b1f24; background: #f7f8fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { display: flex; flex-direction: column; height: 100vh; }
+header { display: flex; gap: 16px; align-items: center; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e3e6ea; }
+nav { display: flex; gap: 6px; }
+button { font: inherit; padding: 6px 12px; border: 1px solid #cfd4da; border-radius: 6px; background: #fff; cursor: pointer; }
+button:hover { background: #f0f3f6; }
+button.active, button.primary { background: #1f6f5c; border-color: #1f6f5c; color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+.layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+.viewport { position: relative; min-height: 300px; }
+.canvas-host { position: absolute; inset: 0; }
+.canvas-host > canvas { display: block; }
+.overlay { position: absolute; left: 12px; top: 10px; font-size: 13px; background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 6px; }
+.panel { overflow: auto; padding: 14px; background: #fff; border-left: 1px solid #e3e6ea; display: flex; flex-direction: column; gap: 14px; }
+.panel h3 { margin: 0 0 6px; font-size: 14px; }
+.grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.grid button { min-width: 40px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid #cfd4da; border-radius: 6px; flex: 1; min-width: 0; }
+.muted { color: #6b7480; font-size: 13px; }
+.ok { color: #1f6f5c; } .bad { color: #b42318; }
+.warn { color: #9a6700; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; grid-template-rows: 55vh auto; } .panel { border-left: 0; border-top: 1px solid #e3e6ea; } }
