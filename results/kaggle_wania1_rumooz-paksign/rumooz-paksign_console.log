@@ -1,0 +1,537 @@
+[13:08:47] rumooz-paksign starting; hard stop at 5.0 h; 1 steps: ['paksign_grid']
+[13:08:56] GPU: 2 x Tesla T4, torch 2.11.0+cu128
+[13:08:57] code /kaggle/input/datasets/wania1/rumooz-code-pak2 (commit f7f5e99)
+[13:08:57] [step 1/1] paksign_grid (5.00 h available): /usr/bin/python3 -u /kaggle/input/datasets/wania1/rumooz-code-pak2/scripts/paksign_kaggle_run.py --config configs/experiments/paksign_grid.yaml --workers 4 --hard-stop-h 5.00
+input /kaggle/input | scratch /kaggle/tmp | out /kaggle/working/results | code /kaggle/input/datasets/wania1/rumooz-code-pak2 | step budget 5.0 h
+landmarks: 6 source(s) under /kaggle/input
+  /kaggle/input/datasets/wania1/rumooz-psl-landmarks/rumooz-psl-landmarks.part01: 11 file(s)
+  /kaggle/input/datasets/wania1/rumooz-psl-landmarks/rumooz-psl-landmarks.part02: 25 file(s)
+  /kaggle/input/datasets/wania1/rumooz-psl-landmarks/rumooz-psl-landmarks.part03: 29 file(s)
+  /kaggle/input/datasets/wania1/rumooz-psl-landmarks/rumooz-psl-landmarks.part04: 34 file(s)
+  /kaggle/input/datasets/wania1/rumooz-psl-landmarks/rumooz-psl-landmarks.part05: 94 file(s)
+  /kaggle/input/datasets/wania1/rumooz-psl-landmarks/rumooz-psl-landmarks.part06: 21 file(s)
+landmarks: merged 213 files from 6 part(s) into /kaggle/tmp/landmarks, manifest check OK (count + sha256)
+checkpoint include_stgcn: downloading https://github.com/AI4Bharat/OpenHands/releases/download/checkpoints_v1/include_stgcn.zip
+  downloaded include_stgcn.zip (32.3 MB, 1 s), sha256 ok
+checkpoint include_stgcn: unzipped to /kaggle/tmp/models/openhands/include_stgcn
+checkpoint joint_stgcn: /kaggle/input/notebooks/wania1/rumooz-m6-joint/m6_joint_stgcn_pretrain/joint_stgcn/joint_stgcn.ckpt -> /kaggle/tmp/models/openhands/joint_stgcn/joint_stgcn.ckpt (sha256 29404c4248babb48...)
+PakSign: 273 clips -> /kaggle/tmp/landmarks/paksign
+Hassan: 41 clips -> /kaggle/tmp/landmarks/hassan
+setup 47 s
+/usr/bin/python3 -u /kaggle/tmp/rumooz_code/rumooz/scripts/train_grid.py /kaggle/tmp/rumooz_code/rumooz/configs/experiments/paksign_grid.yaml --root /kaggle/tmp/rumooz_code/rumooz --set paths.landmarks_root=/kaggle/tmp/landmarks --set paths.models_root=/kaggle/tmp/models/openhands --set paths.out_dir=/kaggle/working/results/paksign_grid --workers 4
+=== 2026-10-29T13:09:47 paksign_grid device=cuda commit=f7f5e99 landmarks=/kaggle/tmp/landmarks models=/kaggle/tmp/models/openhands
+[data] 100 word pairs
+[data] M5 options: split overrides for 13 videos, extra variants all_only (6 videos), select {'dedupe_duplicate_takes': True, 'extra_variants': 'all_only'}
+[data] WARNING 9 dictionary videos show the same take twice (2-shot = 1 take duplicated; excluded from held-out-take evaluation): ['8032-four_number.npz', '8033-six_number.npz', '8041-week.npz', '8043-tomorrow.npz', '8102-see.npz', '4981-do.npz', '8046-start.npz', '8037-good.npz', '8060-house.npz']
+[hands] psl_dictionary: n=212 left 0.27->0.27  right 0.90->0.90 (raw -> after <= 0.0s gap fill); mean frames 54.8
+[hands] hfad: n=100 left 0.18->0.18  right 0.61->0.61 (raw -> after <= 0.0s gap fill); mean frames 48.1
+[data] train pool 212 takes, splitter methods {'rest': 93, 'override': 13}; HFAD test 100
+[data] test subsets from test_subsets.json: clean=48 words (48 with an HFAD clip), full=93 words (93 with an HFAD clip)
+[extra-test] paksign: 273 clips from paksign_test.csv
+[extra-test] hassan: 41 clips from hassan_test_pairs.csv, subsets clean=18, full=39
+[extra-test] pak_dup: 220 clips from paksign_dup_takes.csv
+[extra-train] pak_dup (pairs_csv): 220 clips, 11 words
+[extra-test] pak_minus_p1: 218 clips from paksign_train_minus_P1.csv
+[extra-train] pak_minus_p1 (pairs_csv): 218 clips, 11 words
+[extra-test] pak_minus_p2: 218 clips from paksign_train_minus_P2.csv
+[extra-train] pak_minus_p2 (pairs_csv): 218 clips, 11 words
+[extra-test] pak_minus_p3: 218 clips from paksign_train_minus_P3.csv
+[extra-train] pak_minus_p3 (pairs_csv): 218 clips, 11 words
+[extra-test] pak_minus_p4: 220 clips from paksign_train_minus_P4.csv
+[extra-train] pak_minus_p4 (pairs_csv): 220 clips, 11 words
+[extra-test] pak_minus_p5: 218 clips from paksign_train_minus_P5.csv
+[extra-train] pak_minus_p5 (pairs_csv): 218 clips, 11 words
+[grid] 21 runs: conditions=['pak_ctrl', 'pak_dup', 'pak_loso_P1', 'pak_loso_P2', 'pak_loso_P3', 'pak_loso_P4', 'pak_loso_P5'] shots=['2'] seeds=[0, 1, 2] (per-condition shots: pak_ctrl=['2'], pak_dup=['2'], pak_loso_P1=['2'], pak_loso_P2=['2'], pak_loso_P3=['2'], pak_loso_P4=['2'], pak_loso_P5=['2'])
+[workers] start worker 0 (gpu 0, 1 cpu thread(s))
+[workers] start worker 1 (gpu 1, 1 cpu thread(s))
+[workers] start worker 2 (gpu 0, 1 cpu thread(s))
+[workers] start worker 3 (gpu 1, 1 cpu thread(s))
+[w3] === 2026-10-29T13:09:58 paksign_grid device=cuda commit=f7f5e99 landmarks=/kaggle/tmp/landmarks models=/kaggle/tmp/models/openhands
+[w3] [data] 100 word pairs
+[w3] [data] M5 options: split overrides for 13 videos, extra variants all_only (6 videos), select {'dedupe_duplicate_takes': True, 'extra_variants': 'all_only'}
+[w0] === 2026-10-29T13:09:58 paksign_grid device=cuda commit=f7f5e99 landmarks=/kaggle/tmp/landmarks models=/kaggle/tmp/models/openhands
+[w0] [data] 100 word pairs
+[w0] [data] M5 options: split overrides for 13 videos, extra variants all_only (6 videos), select {'dedupe_duplicate_takes': True, 'extra_variants': 'all_only'}
+[w1] === 2026-10-29T13:09:58 paksign_grid device=cuda commit=f7f5e99 landmarks=/kaggle/tmp/landmarks models=/kaggle/tmp/models/openhands
+[w2] === 2026-10-29T13:09:58 paksign_grid device=cuda commit=f7f5e99 landmarks=/kaggle/tmp/landmarks models=/kaggle/tmp/models/openhands
+[w1] [data] 100 word pairs
+[w1] [data] M5 options: split overrides for 13 videos, extra variants all_only (6 videos), select {'dedupe_duplicate_takes': True, 'extra_variants': 'all_only'}
+[w2] [data] 100 word pairs
+[w2] [data] M5 options: split overrides for 13 videos, extra variants all_only (6 videos), select {'dedupe_duplicate_takes': True, 'extra_variants': 'all_only'}
+[w3] [data] WARNING 9 dictionary videos show the same take twice (2-shot = 1 take duplicated; excluded from held-out-take evaluation): ['8032-four_number.npz', '8033-six_number.npz', '8041-week.npz', '8043-tomorrow.npz', '8102-see.npz', '4981-do.npz', '8046-start.npz', '8037-good.npz', '8060-house.npz']
+[w3] [hands] psl_dictionary: n=212 left 0.27->0.27  right 0.90->0.90 (raw -> after <= 0.0s gap fill); mean frames 54.8
+[w3] [hands] hfad: n=100 left 0.18->0.18  right 0.61->0.61 (raw -> after <= 0.0s gap fill); mean frames 48.1
+[w3] [data] train pool 212 takes, splitter methods {'rest': 93, 'override': 13}; HFAD test 100
+[w3] [data] test subsets from test_subsets.json: clean=48 words (48 with an HFAD clip), full=93 words (93 with an HFAD clip)
+[w0] [data] WARNING 9 dictionary videos show the same take twice (2-shot = 1 take duplicated; excluded from held-out-take evaluation): ['8032-four_number.npz', '8033-six_number.npz', '8041-week.npz', '8043-tomorrow.npz', '8102-see.npz', '4981-do.npz', '8046-start.npz', '8037-good.npz', '8060-house.npz']
+[w0] [hands] psl_dictionary: n=212 left 0.27->0.27  right 0.90->0.90 (raw -> after <= 0.0s gap fill); mean frames 54.8
+[w0] [hands] hfad: n=100 left 0.18->0.18  right 0.61->0.61 (raw -> after <= 0.0s gap fill); mean frames 48.1
+[w0] [data] train pool 212 takes, splitter methods {'rest': 93, 'override': 13}; HFAD test 100
+[w0] [data] test subsets from test_subsets.json: clean=48 words (48 with an HFAD clip), full=93 words (93 with an HFAD clip)
+[w1] [data] WARNING 9 dictionary videos show the same take twice (2-shot = 1 take duplicated; excluded from held-out-take evaluation): ['8032-four_number.npz', '8033-six_number.npz', '8041-week.npz', '8043-tomorrow.npz', '8102-see.npz', '4981-do.npz', '8046-start.npz', '8037-good.npz', '8060-house.npz']
+[w1] [hands] psl_dictionary: n=212 left 0.27->0.27  right 0.90->0.90 (raw -> after <= 0.0s gap fill); mean frames 54.8
+[w1] [hands] hfad: n=100 left 0.18->0.18  right 0.61->0.61 (raw -> after <= 0.0s gap fill); mean frames 48.1
+[w1] [data] train pool 212 takes, splitter methods {'rest': 93, 'override': 13}; HFAD test 100
+[w2] [data] WARNING 9 dictionary videos show the same take twice (2-shot = 1 take duplicated; excluded from held-out-take evaluation): ['8032-four_number.npz', '8033-six_number.npz', '8041-week.npz', '8043-tomorrow.npz', '8102-see.npz', '4981-do.npz', '8046-start.npz', '8037-good.npz', '8060-house.npz']
+[w1] [data] test subsets from test_subsets.json: clean=48 words (48 with an HFAD clip), full=93 words (93 with an HFAD clip)
+[w2] [hands] psl_dictionary: n=212 left 0.27->0.27  right 0.90->0.90 (raw -> after <= 0.0s gap fill); mean frames 54.8
+[w2] [hands] hfad: n=100 left 0.18->0.18  right 0.61->0.61 (raw -> after <= 0.0s gap fill); mean frames 48.1
+[w2] [data] train pool 212 takes, splitter methods {'rest': 93, 'override': 13}; HFAD test 100
+[w2] [data] test subsets from test_subsets.json: clean=48 words (48 with an HFAD clip), full=93 words (93 with an HFAD clip)
+[w3] [extra-test] paksign: 273 clips from paksign_test.csv
+[w0] [extra-test] paksign: 273 clips from paksign_test.csv
+[w1] [extra-test] paksign: 273 clips from paksign_test.csv
+[w2] [extra-test] paksign: 273 clips from paksign_test.csv
+[w3] [extra-test] hassan: 41 clips from hassan_test_pairs.csv, subsets clean=18, full=39
+[w0] [extra-test] hassan: 41 clips from hassan_test_pairs.csv, subsets clean=18, full=39
+[w2] [extra-test] hassan: 41 clips from hassan_test_pairs.csv, subsets clean=18, full=39
+[w1] [extra-test] hassan: 41 clips from hassan_test_pairs.csv, subsets clean=18, full=39
+[w3] [extra-test] pak_dup: 220 clips from paksign_dup_takes.csv
+[w3] [extra-train] pak_dup (pairs_csv): 220 clips, 11 words
+[w0] [extra-test] pak_dup: 220 clips from paksign_dup_takes.csv
+[w0] [extra-train] pak_dup (pairs_csv): 220 clips, 11 words
+[w2] [extra-test] pak_dup: 220 clips from paksign_dup_takes.csv
+[w2] [extra-train] pak_dup (pairs_csv): 220 clips, 11 words
+[w1] [extra-test] pak_dup: 220 clips from paksign_dup_takes.csv
+[w1] [extra-train] pak_dup (pairs_csv): 220 clips, 11 words
+[w3] [extra-test] pak_minus_p1: 218 clips from paksign_train_minus_P1.csv
+[w3] [extra-train] pak_minus_p1 (pairs_csv): 218 clips, 11 words
+[w0] [extra-test] pak_minus_p1: 218 clips from paksign_train_minus_P1.csv
+[w0] [extra-train] pak_minus_p1 (pairs_csv): 218 clips, 11 words
+[w2] [extra-test] pak_minus_p1: 218 clips from paksign_train_minus_P1.csv
+[w2] [extra-train] pak_minus_p1 (pairs_csv): 218 clips, 11 words
+[w1] [extra-test] pak_minus_p1: 218 clips from paksign_train_minus_P1.csv
+[w1] [extra-train] pak_minus_p1 (pairs_csv): 218 clips, 11 words
+[w3] [extra-test] pak_minus_p2: 218 clips from paksign_train_minus_P2.csv
+[w3] [extra-train] pak_minus_p2 (pairs_csv): 218 clips, 11 words
+[w0] [extra-test] pak_minus_p2: 218 clips from paksign_train_minus_P2.csv
+[w0] [extra-train] pak_minus_p2 (pairs_csv): 218 clips, 11 words
+[w2] [extra-test] pak_minus_p2: 218 clips from paksign_train_minus_P2.csv
+[w2] [extra-train] pak_minus_p2 (pairs_csv): 218 clips, 11 words
+[w1] [extra-test] pak_minus_p2: 218 clips from paksign_train_minus_P2.csv
+[w1] [extra-train] pak_minus_p2 (pairs_csv): 218 clips, 11 words
+[w3] [extra-test] pak_minus_p3: 218 clips from paksign_train_minus_P3.csv
+[w3] [extra-train] pak_minus_p3 (pairs_csv): 218 clips, 11 words
+[w0] [extra-test] pak_minus_p3: 218 clips from paksign_train_minus_P3.csv
+[w0] [extra-train] pak_minus_p3 (pairs_csv): 218 clips, 11 words
+[w1] [extra-test] pak_minus_p3: 218 clips from paksign_train_minus_P3.csv
+[w1] [extra-train] pak_minus_p3 (pairs_csv): 218 clips, 11 words
+[w2] [extra-test] pak_minus_p3: 218 clips from paksign_train_minus_P3.csv
+[w2] [extra-train] pak_minus_p3 (pairs_csv): 218 clips, 11 words
+[w3] [extra-test] pak_minus_p4: 220 clips from paksign_train_minus_P4.csv
+[w3] [extra-train] pak_minus_p4 (pairs_csv): 220 clips, 11 words
+[w0] [extra-test] pak_minus_p4: 220 clips from paksign_train_minus_P4.csv
+[w0] [extra-train] pak_minus_p4 (pairs_csv): 220 clips, 11 words
+[w1] [extra-test] pak_minus_p4: 220 clips from paksign_train_minus_P4.csv
+[w1] [extra-train] pak_minus_p4 (pairs_csv): 220 clips, 11 words
+[w2] [extra-test] pak_minus_p4: 220 clips from paksign_train_minus_P4.csv
+[w2] [extra-train] pak_minus_p4 (pairs_csv): 220 clips, 11 words
+[w3] [extra-test] pak_minus_p5: 218 clips from paksign_train_minus_P5.csv
+[w3] [extra-train] pak_minus_p5 (pairs_csv): 218 clips, 11 words
+[w3] [grid] 21 runs: conditions=['pak_ctrl', 'pak_dup', 'pak_loso_P1', 'pak_loso_P2', 'pak_loso_P3', 'pak_loso_P4', 'pak_loso_P5'] shots=['2'] seeds=[0, 1, 2] (per-condition shots: pak_ctrl=['2'], pak_dup=['2'], pak_loso_P1=['2'], pak_loso_P2=['2'], pak_loso_P3=['2'], pak_loso_P4=['2'], pak_loso_P5=['2'])
+[w0] [extra-test] pak_minus_p5: 218 clips from paksign_train_minus_P5.csv
+[w0] [extra-train] pak_minus_p5 (pairs_csv): 218 clips, 11 words
+[w0] [grid] 21 runs: conditions=['pak_ctrl', 'pak_dup', 'pak_loso_P1', 'pak_loso_P2', 'pak_loso_P3', 'pak_loso_P4', 'pak_loso_P5'] shots=['2'] seeds=[0, 1, 2] (per-condition shots: pak_ctrl=['2'], pak_dup=['2'], pak_loso_P1=['2'], pak_loso_P2=['2'], pak_loso_P3=['2'], pak_loso_P4=['2'], pak_loso_P5=['2'])
+[w1] [extra-test] pak_minus_p5: 218 clips from paksign_train_minus_P5.csv
+[w1] [extra-train] pak_minus_p5 (pairs_csv): 218 clips, 11 words
+[w2] [extra-test] pak_minus_p5: 218 clips from paksign_train_minus_P5.csv
+[w2] [extra-train] pak_minus_p5 (pairs_csv): 218 clips, 11 words
+[w1] [grid] 21 runs: conditions=['pak_ctrl', 'pak_dup', 'pak_loso_P1', 'pak_loso_P2', 'pak_loso_P3', 'pak_loso_P4', 'pak_loso_P5'] shots=['2'] seeds=[0, 1, 2] (per-condition shots: pak_ctrl=['2'], pak_dup=['2'], pak_loso_P1=['2'], pak_loso_P2=['2'], pak_loso_P3=['2'], pak_loso_P4=['2'], pak_loso_P5=['2'])
+[w2] [grid] 21 runs: conditions=['pak_ctrl', 'pak_dup', 'pak_loso_P1', 'pak_loso_P2', 'pak_loso_P3', 'pak_loso_P4', 'pak_loso_P5'] shots=['2'] seeds=[0, 1, 2] (per-condition shots: pak_ctrl=['2'], pak_dup=['2'], pak_loso_P1=['2'], pak_loso_P2=['2'], pak_loso_P3=['2'], pak_loso_P4=['2'], pak_loso_P5=['2'])
+/kaggle/tmp/rumooz_code/rumooz/third_party/OpenHands/openhands/models/encoder/graph/st_gcn.py:199: SyntaxWarning: invalid escape sequence '\_'
+  x (torch.Tensor): Input tensor of shape :math:`(N, in\_channels, T_{in}, V_{in})`
+/kaggle/tmp/rumooz_code/rumooz/third_party/OpenHands/openhands/models/encoder/graph/st_gcn.py:199: SyntaxWarning: invalid escape sequence '\_'
+  x (torch.Tensor): Input tensor of shape :math:`(N, in\_channels, T_{in}, V_{in})`
+[w2] [run] pak_loso_P4 shots=2 seed=0 n_train=411 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}[w3] [run] pak_dup shots=2 seed=0 n_train=411 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w1] [run] pak_dup shots=2 seed=2 n_train=411 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+
+[w0] [run] pak_dup shots=2 seed=1 n_train=411 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w1]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)[w0]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+
+[w3]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w2]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+/kaggle/tmp/rumooz_code/rumooz/rumooz_ml/train.py:393: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  steps.append(float(loss))
+/kaggle/tmp/rumooz_code/rumooz/rumooz_ml/train.py:393: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  steps.append(float(loss))
+/kaggle/tmp/rumooz_code/rumooz/rumooz_ml/train.py:393: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  steps.append(float(loss))
+/kaggle/tmp/rumooz_code/rumooz/rumooz_ml/train.py:393: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  steps.append(float(loss))
+[w0]   epoch 1/200 loss 4.8924
+[w1]   epoch 1/200 loss 5.0568
+[w3]   epoch 1/200 loss 4.8786
+[w2]   epoch 1/200 loss 5.2998
+[13:10:57] [heartbeat] 0.04 h elapsed, step 1/1 paksign_grid, 4.96 h to the hard stop
+[w1]   stage 2: all layers for 180 epochs
+[w3]   stage 2: all layers for 180 epochs
+[w0]   stage 2: all layers for 180 epochs
+[w2]   stage 2: all layers for 180 epochs
+[13:12:57] [heartbeat] 0.07 h elapsed, step 1/1 paksign_grid, 4.93 h to the hard stop
+[13:14:57] [heartbeat] 0.10 h elapsed, step 1/1 paksign_grid, 4.90 h to the hard stop
+[w0]   epoch 51/200 loss 0.0082
+[w1]   epoch 51/200 loss 0.0248
+[w3]   epoch 51/200 loss 0.0163
+[13:16:57] [heartbeat] 0.14 h elapsed, step 1/1 paksign_grid, 4.86 h to the hard stop
+[w2]   epoch 51/200 loss 0.0363
+[13:18:57] [heartbeat] 0.17 h elapsed, step 1/1 paksign_grid, 4.83 h to the hard stop
+[13:20:57] [heartbeat] 0.20 h elapsed, step 1/1 paksign_grid, 4.80 h to the hard stop
+[13:22:57] [heartbeat] 0.24 h elapsed, step 1/1 paksign_grid, 4.76 h to the hard stop
+[w0]   epoch 101/200 loss 0.0032
+[w1]   epoch 101/200 loss 0.0038
+[w3]   epoch 101/200 loss 0.0070
+[13:24:57] [heartbeat] 0.27 h elapsed, step 1/1 paksign_grid, 4.73 h to the hard stop
+[w2]   epoch 101/200 loss 0.0367
+[13:26:57] [heartbeat] 0.30 h elapsed, step 1/1 paksign_grid, 4.70 h to the hard stop
+[13:28:57] [heartbeat] 0.34 h elapsed, step 1/1 paksign_grid, 4.66 h to the hard stop
+[w0]   epoch 151/200 loss 0.0004
+[w1]   epoch 151/200 loss 0.0010
+[w3]   epoch 151/200 loss 0.0075
+[13:30:57] [heartbeat] 0.37 h elapsed, step 1/1 paksign_grid, 4.63 h to the hard stop
+[13:32:57] [heartbeat] 0.40 h elapsed, step 1/1 paksign_grid, 4.60 h to the hard stop
+[13:34:57] [heartbeat] 0.44 h elapsed, step 1/1 paksign_grid, 4.56 h to the hard stop
+[w2]   epoch 151/200 loss 0.0050
+[13:36:57] [heartbeat] 0.47 h elapsed, step 1/1 paksign_grid, 4.53 h to the hard stop
+[w0]   epoch 200/200 loss 0.0005
+[w0] [result-extra] pak_dup shots=2 seed=1 paksign: top1/top5 0.187/0.330 (n=273)
+[w0] [result-extra] pak_dup shots=2 seed=1 hassan: top1/top5 0.268/0.512 (n=41) clean: 0.500/0.833 (n=18) full: 0.256/0.513 (n=39)
+[w0] [result] pak_dup shots=2 seed=1: all top1/top5 0.430/0.590 (n=100) clean: 0.625/0.812 (n=48) full: 0.452/0.602 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 4.892->0.000, step loss 4.605->0.000 (1648.2s)
+[w0] [progress] [1/21 runs done, elapsed 0:27, ETA 9:13]
+[w0] [run] pak_loso_P4 shots=2 seed=1 n_train=411 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w0]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w0]   epoch 1/200 loss 5.5008
+[w1]   epoch 200/200 loss 0.0003
+[w3]   epoch 200/200 loss 0.0020
+[w1] [result-extra] pak_dup shots=2 seed=2 paksign: top1/top5 0.183/0.352 (n=273)
+[w1] [result-extra] pak_dup shots=2 seed=2 hassan: top1/top5 0.268/0.463 (n=41) clean: 0.500/0.722 (n=18) full: 0.256/0.462 (n=39)
+[w1] [result] pak_dup shots=2 seed=2: all top1/top5 0.450/0.620 (n=100) clean: 0.667/0.812 (n=48) full: 0.473/0.634 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.057->0.000, step loss 4.605->0.000 (1677.3s)
+[w1] [progress] [2/21 runs done, elapsed 0:28, ETA 4:27]
+[w1] [run] pak_loso_P4 shots=2 seed=2 n_train=411 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w3] [result-extra] pak_dup shots=2 seed=0 paksign: top1/top5 0.216/0.388 (n=273)
+[w3] [result-extra] pak_dup shots=2 seed=0 hassan: top1/top5 0.268/0.463 (n=41) clean: 0.444/0.778 (n=18) full: 0.256/0.462 (n=39)
+[w3] [result] pak_dup shots=2 seed=0: all top1/top5 0.430/0.590 (n=100) clean: 0.646/0.771 (n=48) full: 0.452/0.602 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 4.879->0.002, step loss 4.605->0.003 (1678.5s)
+[w3] [progress] [3/21 runs done, elapsed 0:28, ETA 2:49]
+[w3] [grid] skip pak_dup__shots-2__seed-1 (done)
+[w3] [grid] skip pak_dup__shots-2__seed-2 (done)
+[w3] [run] pak_loso_P1 shots=2 seed=0 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w1]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w3]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w1]   epoch 1/200 loss 5.7057
+[w3]   epoch 1/200 loss 5.4016
+[13:38:57] [heartbeat] 0.50 h elapsed, step 1/1 paksign_grid, 4.50 h to the hard stop
+[w0]   stage 2: all layers for 180 epochs
+[w1]   stage 2: all layers for 180 epochs
+[w3]   stage 2: all layers for 180 epochs
+[13:40:57] [heartbeat] 0.54 h elapsed, step 1/1 paksign_grid, 4.46 h to the hard stop
+[13:42:57] [heartbeat] 0.57 h elapsed, step 1/1 paksign_grid, 4.43 h to the hard stop
+[13:44:57] [heartbeat] 0.60 h elapsed, step 1/1 paksign_grid, 4.40 h to the hard stop
+[w0]   epoch 51/200 loss 0.0245
+[w1]   epoch 51/200 loss 0.0506
+[w2]   epoch 200/200 loss 0.0030
+[w2] [result-extra] pak_loso_P4 shots=2 seed=0 paksign: top1/top5 0.974/0.985 (n=273)
+[w2] [result-extra] pak_loso_P4 shots=2 seed=0 hassan: top1/top5 0.293/0.415 (n=41) clean: 0.611/0.722 (n=18) full: 0.308/0.410 (n=39)
+[w2] [result] pak_loso_P4 shots=2 seed=0: all top1/top5 0.370/0.610 (n=100) clean: 0.542/0.812 (n=48) full: 0.376/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.300->0.003, step loss 4.605->0.012 (2125.9s)
+[w2] [progress] [4/21 runs done, elapsed 0:35, ETA 2:31]
+[w2] [run] pak_loso_P1 shots=2 seed=1 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w3]   epoch 51/200 loss 0.0303
+[w2]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w2]   epoch 1/200 loss 5.6948
+[13:46:57] [heartbeat] 0.64 h elapsed, step 1/1 paksign_grid, 4.36 h to the hard stop
+[w2]   stage 2: all layers for 180 epochs
+[13:48:57] [heartbeat] 0.67 h elapsed, step 1/1 paksign_grid, 4.33 h to the hard stop
+[13:50:57] [heartbeat] 0.70 h elapsed, step 1/1 paksign_grid, 4.30 h to the hard stop
+[13:52:57] [heartbeat] 0.74 h elapsed, step 1/1 paksign_grid, 4.26 h to the hard stop
+[w2]   epoch 51/200 loss 0.0833
+[w0]   epoch 101/200 loss 0.0042
+[13:54:57] [heartbeat] 0.77 h elapsed, step 1/1 paksign_grid, 4.23 h to the hard stop
+[w1]   epoch 101/200 loss 0.0180
+[w3]   epoch 101/200 loss 0.0209
+[13:56:57] [heartbeat] 0.80 h elapsed, step 1/1 paksign_grid, 4.20 h to the hard stop
+[13:58:57] [heartbeat] 0.84 h elapsed, step 1/1 paksign_grid, 4.16 h to the hard stop
+[14:00:57] [heartbeat] 0.87 h elapsed, step 1/1 paksign_grid, 4.13 h to the hard stop
+[14:02:57] [heartbeat] 0.90 h elapsed, step 1/1 paksign_grid, 4.10 h to the hard stop
+[w2]   epoch 101/200 loss 0.0382
+[w0]   epoch 151/200 loss 0.0300
+[14:04:57] [heartbeat] 0.94 h elapsed, step 1/1 paksign_grid, 4.06 h to the hard stop
+[w1]   epoch 151/200 loss 0.0060
+[w3]   epoch 151/200 loss 0.0151
+[14:06:57] [heartbeat] 0.97 h elapsed, step 1/1 paksign_grid, 4.03 h to the hard stop
+[14:08:57] [heartbeat] 1.00 h elapsed, step 1/1 paksign_grid, 4.00 h to the hard stop
+[14:10:57] [heartbeat] 1.04 h elapsed, step 1/1 paksign_grid, 3.96 h to the hard stop
+[14:12:57] [heartbeat] 1.07 h elapsed, step 1/1 paksign_grid, 3.93 h to the hard stop
+[w2]   epoch 151/200 loss 0.0269
+[w0]   epoch 200/200 loss 0.0034
+[w0] [result-extra] pak_loso_P4 shots=2 seed=1 paksign: top1/top5 0.974/1.000 (n=273)
+[w0] [result-extra] pak_loso_P4 shots=2 seed=1 hassan: top1/top5 0.293/0.415 (n=41) clean: 0.556/0.722 (n=18) full: 0.308/0.410 (n=39)
+[w0] [result] pak_loso_P4 shots=2 seed=1: all top1/top5 0.430/0.610 (n=100) clean: 0.625/0.833 (n=48) full: 0.441/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.501->0.003, step loss 4.605->0.000 (2161.0s)
+[w0] [progress] [5/21 runs done, elapsed 1:03, ETA 3:24]
+[w0] [run] pak_loso_P1 shots=2 seed=2 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w0]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w0]   epoch 1/200 loss 5.6862
+[14:14:57] [heartbeat] 1.10 h elapsed, step 1/1 paksign_grid, 3.90 h to the hard stop
+[w0]   stage 2: all layers for 180 epochs
+[w1]   epoch 200/200 loss 0.0097
+[w1] [result-extra] pak_loso_P4 shots=2 seed=2 paksign: top1/top5 0.971/0.985 (n=273)
+[w1] [result-extra] pak_loso_P4 shots=2 seed=2 hassan: top1/top5 0.195/0.439 (n=41) clean: 0.389/0.778 (n=18) full: 0.205/0.436 (n=39)
+[w1] [result] pak_loso_P4 shots=2 seed=2: all top1/top5 0.410/0.600 (n=100) clean: 0.625/0.812 (n=48) full: 0.430/0.613 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.706->0.010, step loss 4.605->0.001 (2260.7s)
+[w1] [progress] [6/21 runs done, elapsed 1:05, ETA 2:44]
+[w1] [run] pak_loso_P2 shots=2 seed=0 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w1]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w1]   epoch 1/200 loss 5.3122
+[w3]   epoch 200/200 loss 0.0069
+[w3] [result-extra] pak_loso_P1 shots=2 seed=0 paksign: top1/top5 1.000/1.000 (n=273)
+[w3] [result-extra] pak_loso_P1 shots=2 seed=0 hassan: top1/top5 0.293/0.463 (n=41) clean: 0.500/0.778 (n=18) full: 0.308/0.462 (n=39)
+[w3] [result] pak_loso_P1 shots=2 seed=0: all top1/top5 0.390/0.610 (n=100) clean: 0.604/0.792 (n=48) full: 0.409/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.402->0.007, step loss 4.605->0.001 (2290.4s)
+[w3] [progress] [7/21 runs done, elapsed 1:06, ETA 2:12]
+[w3] [run] pak_loso_P2 shots=2 seed=1 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w3]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w3]   epoch 1/200 loss 5.6217
+[14:16:57] [heartbeat] 1.14 h elapsed, step 1/1 paksign_grid, 3.86 h to the hard stop
+[w1]   stage 2: all layers for 180 epochs
+[w3]   stage 2: all layers for 180 epochs
+[14:18:57] [heartbeat] 1.17 h elapsed, step 1/1 paksign_grid, 3.83 h to the hard stop
+[14:20:58] [heartbeat] 1.20 h elapsed, step 1/1 paksign_grid, 3.80 h to the hard stop
+[w0]   epoch 51/200 loss 0.0649
+[w2]   epoch 200/200 loss 0.0019
+[w2] [result-extra] pak_loso_P1 shots=2 seed=1 paksign: top1/top5 1.000/1.000 (n=273)
+[w2] [result-extra] pak_loso_P1 shots=2 seed=1 hassan: top1/top5 0.268/0.512 (n=41) clean: 0.500/0.889 (n=18) full: 0.282/0.513 (n=39)
+[w2] [result] pak_loso_P1 shots=2 seed=1: all top1/top5 0.390/0.620 (n=100) clean: 0.562/0.833 (n=48) full: 0.409/0.634 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.695->0.002, step loss 4.605->0.001 (2204.3s)
+[w2] [progress] [8/21 runs done, elapsed 1:12, ETA 1:57]
+[w2] [run] pak_loso_P2 shots=2 seed=2 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w2]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w2]   epoch 1/200 loss 5.5975
+[14:22:58] [heartbeat] 1.24 h elapsed, step 1/1 paksign_grid, 3.76 h to the hard stop
+[w1]   epoch 51/200 loss 0.0440
+[w2]   stage 2: all layers for 180 epochs
+[w3]   epoch 51/200 loss 0.0352
+[14:24:58] [heartbeat] 1.27 h elapsed, step 1/1 paksign_grid, 3.73 h to the hard stop
+[14:26:58] [heartbeat] 1.30 h elapsed, step 1/1 paksign_grid, 3.70 h to the hard stop
+[14:28:58] [heartbeat] 1.34 h elapsed, step 1/1 paksign_grid, 3.66 h to the hard stop
+[w2]   epoch 51/200 loss 0.0385
+[w0]   epoch 101/200 loss 0.0173
+[14:30:58] [heartbeat] 1.37 h elapsed, step 1/1 paksign_grid, 3.63 h to the hard stop
+[14:32:58] [heartbeat] 1.40 h elapsed, step 1/1 paksign_grid, 3.60 h to the hard stop
+[w1]   epoch 101/200 loss 0.0409
+[w3]   epoch 101/200 loss 0.0023
+[14:34:58] [heartbeat] 1.44 h elapsed, step 1/1 paksign_grid, 3.56 h to the hard stop
+[14:36:58] [heartbeat] 1.47 h elapsed, step 1/1 paksign_grid, 3.53 h to the hard stop
+[14:38:58] [heartbeat] 1.50 h elapsed, step 1/1 paksign_grid, 3.50 h to the hard stop
+[w2]   epoch 101/200 loss 0.0275
+[w0]   epoch 151/200 loss 0.0215
+[14:40:58] [heartbeat] 1.54 h elapsed, step 1/1 paksign_grid, 3.46 h to the hard stop
+[14:42:58] [heartbeat] 1.57 h elapsed, step 1/1 paksign_grid, 3.43 h to the hard stop
+[w1]   epoch 151/200 loss 0.0165
+[14:44:58] [heartbeat] 1.60 h elapsed, step 1/1 paksign_grid, 3.40 h to the hard stop
+[w3]   epoch 151/200 loss 0.0298
+[14:46:58] [heartbeat] 1.64 h elapsed, step 1/1 paksign_grid, 3.36 h to the hard stop
+[14:48:58] [heartbeat] 1.67 h elapsed, step 1/1 paksign_grid, 3.33 h to the hard stop
+[w2]   epoch 151/200 loss 0.0047
+[w0]   epoch 200/200 loss 0.0099
+[w0] [result-extra] pak_loso_P1 shots=2 seed=2 paksign: top1/top5 0.996/1.000 (n=273)
+[w0] [result-extra] pak_loso_P1 shots=2 seed=2 hassan: top1/top5 0.244/0.463 (n=41) clean: 0.444/0.778 (n=18) full: 0.256/0.462 (n=39)
+[w0] [result] pak_loso_P1 shots=2 seed=2: all top1/top5 0.410/0.610 (n=100) clean: 0.604/0.833 (n=48) full: 0.419/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.686->0.010, step loss 4.605->0.001 (2164.3s)
+[w0] [progress] [9/21 runs done, elapsed 1:39, ETA 2:13]
+[w0] [run] pak_loso_P3 shots=2 seed=0 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w0]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w0]   epoch 1/200 loss 5.3909
+[14:50:58] [heartbeat] 1.70 h elapsed, step 1/1 paksign_grid, 3.30 h to the hard stop
+[w0]   stage 2: all layers for 180 epochs
+[14:52:58] [heartbeat] 1.74 h elapsed, step 1/1 paksign_grid, 3.26 h to the hard stop
+[w1]   epoch 200/200 loss 0.0187
+[w1] [result-extra] pak_loso_P2 shots=2 seed=0 paksign: top1/top5 0.967/0.996 (n=273)
+[w1] [result-extra] pak_loso_P2 shots=2 seed=0 hassan: top1/top5 0.268/0.415 (n=41) clean: 0.444/0.778 (n=18) full: 0.256/0.410 (n=39)
+[w1] [result] pak_loso_P2 shots=2 seed=0: all top1/top5 0.400/0.610 (n=100) clean: 0.583/0.812 (n=48) full: 0.419/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.312->0.019, step loss 4.605->0.004 (2327.9s)
+[w1] [progress] [10/21 runs done, elapsed 1:44, ETA 1:55]
+[w1] [run] pak_loso_P3 shots=2 seed=1 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[14:54:58] [heartbeat] 1.77 h elapsed, step 1/1 paksign_grid, 3.23 h to the hard stop
+[w1]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w1]   epoch 1/200 loss 5.6704
+[w3]   epoch 200/200 loss 0.0184
+[w3] [result-extra] pak_loso_P2 shots=2 seed=1 paksign: top1/top5 0.971/0.993 (n=273)
+[w3] [result-extra] pak_loso_P2 shots=2 seed=1 hassan: top1/top5 0.268/0.415 (n=41) clean: 0.500/0.722 (n=18) full: 0.256/0.410 (n=39)
+[w3] [result] pak_loso_P2 shots=2 seed=1: all top1/top5 0.380/0.600 (n=100) clean: 0.562/0.812 (n=48) full: 0.398/0.613 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.622->0.018, step loss 4.605->0.037 (2327.2s)
+[w3] [progress] [11/21 runs done, elapsed 1:45, ETA 1:35]
+[w3] [run] pak_loso_P3 shots=2 seed=2 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w3]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w3]   epoch 1/200 loss 5.7221
+[w1]   stage 2: all layers for 180 epochs
+[w3]   stage 2: all layers for 180 epochs
+[14:56:58] [heartbeat] 1.80 h elapsed, step 1/1 paksign_grid, 3.20 h to the hard stop
+[w0]   epoch 51/200 loss 0.0382
+[14:58:58] [heartbeat] 1.84 h elapsed, step 1/1 paksign_grid, 3.16 h to the hard stop
+[w2]   epoch 200/200 loss 0.0095
+[w2] [result-extra] pak_loso_P2 shots=2 seed=2 paksign: top1/top5 0.974/0.996 (n=273)
+[w2] [result-extra] pak_loso_P2 shots=2 seed=2 hassan: top1/top5 0.244/0.512 (n=41) clean: 0.444/0.889 (n=18) full: 0.231/0.513 (n=39)
+[w2] [result] pak_loso_P2 shots=2 seed=2: all top1/top5 0.400/0.600 (n=100) clean: 0.562/0.792 (n=48) full: 0.419/0.613 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.598->0.009, step loss 4.605->0.001 (2207.6s)
+[w2] [progress] [12/21 runs done, elapsed 1:49, ETA 1:21]
+[w2] [run] pak_loso_P5 shots=2 seed=0 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w2]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w2]   epoch 1/200 loss 5.4387
+[w2]   stage 2: all layers for 180 epochs
+[15:00:58] [heartbeat] 1.87 h elapsed, step 1/1 paksign_grid, 3.13 h to the hard stop
+[w1]   epoch 51/200 loss 0.0386
+[15:02:58] [heartbeat] 1.90 h elapsed, step 1/1 paksign_grid, 3.10 h to the hard stop
+[w3]   epoch 51/200 loss 0.0768
+[15:04:58] [heartbeat] 1.94 h elapsed, step 1/1 paksign_grid, 3.06 h to the hard stop
+[w2]   epoch 51/200 loss 0.0493
+[15:06:58] [heartbeat] 1.97 h elapsed, step 1/1 paksign_grid, 3.03 h to the hard stop
+[w0]   epoch 101/200 loss 0.0101
+[15:08:58] [heartbeat] 2.00 h elapsed, step 1/1 paksign_grid, 3.00 h to the hard stop
+[15:10:58] [heartbeat] 2.04 h elapsed, step 1/1 paksign_grid, 2.96 h to the hard stop
+[15:12:58] [heartbeat] 2.07 h elapsed, step 1/1 paksign_grid, 2.93 h to the hard stop
+[w1]   epoch 101/200 loss 0.0133
+[w3]   epoch 101/200 loss 0.0432
+[15:14:58] [heartbeat] 2.10 h elapsed, step 1/1 paksign_grid, 2.90 h to the hard stop
+[w2]   epoch 101/200 loss 0.0180
+[w0]   epoch 151/200 loss 0.0016
+[15:16:58] [heartbeat] 2.14 h elapsed, step 1/1 paksign_grid, 2.86 h to the hard stop
+[15:18:58] [heartbeat] 2.17 h elapsed, step 1/1 paksign_grid, 2.83 h to the hard stop
+[15:20:58] [heartbeat] 2.20 h elapsed, step 1/1 paksign_grid, 2.80 h to the hard stop
+[15:22:58] [heartbeat] 2.24 h elapsed, step 1/1 paksign_grid, 2.76 h to the hard stop
+[w1]   epoch 151/200 loss 0.0147
+[w3]   epoch 151/200 loss 0.0175
+[15:24:58] [heartbeat] 2.27 h elapsed, step 1/1 paksign_grid, 2.73 h to the hard stop
+[w2]   epoch 151/200 loss 0.0031
+[w0]   epoch 200/200 loss 0.0098
+[w0] [result-extra] pak_loso_P3 shots=2 seed=0 paksign: top1/top5 0.996/0.996 (n=273)
+[w0] [result-extra] pak_loso_P3 shots=2 seed=0 hassan: top1/top5 0.268/0.415 (n=41) clean: 0.556/0.778 (n=18) full: 0.282/0.410 (n=39)
+[w0] [result] pak_loso_P3 shots=2 seed=0: all top1/top5 0.370/0.630 (n=100) clean: 0.562/0.854 (n=48) full: 0.387/0.645 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.391->0.010, step loss 4.605->0.002 (2203.8s)
+[w0] [progress] [13/21 runs done, elapsed 2:16, ETA 1:24]
+[w0] [run] pak_loso_P5 shots=2 seed=1 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w0]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[15:26:58] [heartbeat] 2.30 h elapsed, step 1/1 paksign_grid, 2.70 h to the hard stop
+[w0]   epoch 1/200 loss 5.6903
+[w0]   stage 2: all layers for 180 epochs
+[15:28:58] [heartbeat] 2.34 h elapsed, step 1/1 paksign_grid, 2.66 h to the hard stop
+[15:30:58] [heartbeat] 2.37 h elapsed, step 1/1 paksign_grid, 2.63 h to the hard stop
+[15:32:58] [heartbeat] 2.40 h elapsed, step 1/1 paksign_grid, 2.60 h to the hard stop
+[w1]   epoch 200/200 loss 0.0089
+[w0]   epoch 51/200 loss 0.0705
+[w1] [result-extra] pak_loso_P3 shots=2 seed=1 paksign: top1/top5 0.996/0.996 (n=273)
+[w1] [result-extra] pak_loso_P3 shots=2 seed=1 hassan: top1/top5 0.220/0.463 (n=41) clean: 0.444/0.889 (n=18) full: 0.231/0.462 (n=39)
+[w1] [result] pak_loso_P3 shots=2 seed=1: all top1/top5 0.430/0.600 (n=100) clean: 0.625/0.792 (n=48) full: 0.452/0.613 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.670->0.009, step loss 4.605->0.047 (2336.5s)
+[w1] [progress] [14/21 runs done, elapsed 2:23, ETA 1:11]
+[w1] [run] pak_loso_P5 shots=2 seed=2 n_train=409 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w1]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w1]   epoch 1/200 loss 5.6326
+[w3]   epoch 200/200 loss 0.0081
+[w2]   epoch 200/200 loss 0.0275
+[w3] [result-extra] pak_loso_P3 shots=2 seed=2 paksign: top1/top5 0.996/0.996 (n=273)
+[w3] [result-extra] pak_loso_P3 shots=2 seed=2 hassan: top1/top5 0.220/0.415 (n=41) clean: 0.444/0.667 (n=18) full: 0.231/0.410 (n=39)
+[w3] [result] pak_loso_P3 shots=2 seed=2: all top1/top5 0.420/0.570 (n=100) clean: 0.625/0.750 (n=48) full: 0.452/0.581 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.722->0.008, step loss 4.605->0.001 (2328.2s)
+[w3] [progress] [15/21 runs done, elapsed 2:24, ETA 0:57]
+[w3] [run] pak_ctrl shots=2 seed=0 n_train=191 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w3]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w3]   epoch 1/200 loss 6.5782
+[w2] [result-extra] pak_loso_P5 shots=2 seed=0 paksign: top1/top5 0.978/1.000 (n=273)
+[w2] [result-extra] pak_loso_P5 shots=2 seed=0 hassan: top1/top5 0.220/0.415 (n=41) clean: 0.444/0.778 (n=18) full: 0.231/0.410 (n=39)
+[w2] [result] pak_loso_P5 shots=2 seed=0: all top1/top5 0.400/0.610 (n=100) clean: 0.625/0.833 (n=48) full: 0.419/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.439->0.028, step loss 4.605->0.001 (2091.6s)
+[w2] [progress] [16/21 runs done, elapsed 2:24, ETA 0:45]
+[w2] [run] pak_ctrl shots=2 seed=1 n_train=191 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w2]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w2]   epoch 1/200 loss 6.4979
+[w3]   stage 2: all layers for 180 epochs
+[w2]   stage 2: all layers for 180 epochs
+[15:34:58] [heartbeat] 2.44 h elapsed, step 1/1 paksign_grid, 2.56 h to the hard stop
+[w1]   stage 2: all layers for 180 epochs
+[w3]   epoch 51/200 loss 0.0525
+[15:36:58] [heartbeat] 2.47 h elapsed, step 1/1 paksign_grid, 2.53 h to the hard stop
+[w2]   epoch 51/200 loss 0.0319
+[15:38:58] [heartbeat] 2.50 h elapsed, step 1/1 paksign_grid, 2.50 h to the hard stop
+[w2]   epoch 101/200 loss 0.0053
+[w3]   epoch 101/200 loss 0.0161
+[w1]   epoch 51/200 loss 0.0678
+[15:40:58] [heartbeat] 2.54 h elapsed, step 1/1 paksign_grid, 2.46 h to the hard stop
+[w0]   epoch 101/200 loss 0.0120
+[15:42:58] [heartbeat] 2.57 h elapsed, step 1/1 paksign_grid, 2.43 h to the hard stop
+[w2]   epoch 151/200 loss 0.0032
+[w3]   epoch 151/200 loss 0.0067
+[15:44:58] [heartbeat] 2.60 h elapsed, step 1/1 paksign_grid, 2.40 h to the hard stop
+[15:46:58] [heartbeat] 2.64 h elapsed, step 1/1 paksign_grid, 2.36 h to the hard stop
+[w2]   epoch 200/200 loss 0.0071
+[w2] [result-extra] pak_ctrl shots=2 seed=1 paksign: top1/top5 0.209/0.399 (n=273)
+[w2] [result-extra] pak_ctrl shots=2 seed=1 hassan: top1/top5 0.366/0.634 (n=41) clean: 0.667/0.944 (n=18) full: 0.359/0.641 (n=39)
+[w2] [result] pak_ctrl shots=2 seed=1: all top1/top5 0.450/0.610 (n=100) clean: 0.667/0.833 (n=48) full: 0.462/0.634 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 6.498->0.007, step loss 4.605->0.001 (770.6s)
+[w2] [progress] [17/21 runs done, elapsed 2:37, ETA 0:36]
+[w2] [run] pak_ctrl shots=2 seed=2 n_train=191 n_test=100 classes=100 device=cuda load={'missing': ['decoder.classifier.bias', 'decoder.classifier.weight'], 'unexpected': [], 'ckpt_classes': 513, 'pretrained': True}
+[w2]   stage 1: head only for 20 epochs (lr 0.01, backbone frozen, eval mode)
+[w2]   epoch 1/200 loss 6.7260
+[w3]   epoch 200/200 loss 0.0015
+[w3] [result-extra] pak_ctrl shots=2 seed=0 paksign: top1/top5 0.176/0.363 (n=273)
+[w3] [result-extra] pak_ctrl shots=2 seed=0 hassan: top1/top5 0.341/0.537 (n=41) clean: 0.556/0.778 (n=18) full: 0.333/0.538 (n=39)
+[w3] [result] pak_ctrl shots=2 seed=0: all top1/top5 0.440/0.610 (n=100) clean: 0.625/0.812 (n=48) full: 0.452/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 6.578->0.001, step loss 4.605->0.002 (799.7s)
+[w3] [progress] [18/21 runs done, elapsed 2:37, ETA 0:26]
+[w3] [grid] skip pak_ctrl__shots-2__seed-1 (done)
+[w2]   stage 2: all layers for 180 epochs
+[15:48:58] [heartbeat] 2.67 h elapsed, step 1/1 paksign_grid, 2.33 h to the hard stop
+[w1]   epoch 101/200 loss 0.0107
+[w2]   epoch 51/200 loss 0.0248
+[15:50:58] [heartbeat] 2.70 h elapsed, step 1/1 paksign_grid, 2.30 h to the hard stop
+[w0]   epoch 151/200 loss 0.0067
+[15:52:58] [heartbeat] 2.74 h elapsed, step 1/1 paksign_grid, 2.26 h to the hard stop
+[w2]   epoch 101/200 loss 0.0152
+[w1]   epoch 151/200 loss 0.0074
+[15:54:58] [heartbeat] 2.77 h elapsed, step 1/1 paksign_grid, 2.23 h to the hard stop
+[w2]   epoch 151/200 loss 0.0028
+[15:56:58] [heartbeat] 2.80 h elapsed, step 1/1 paksign_grid, 2.20 h to the hard stop
+[15:58:58] [heartbeat] 2.84 h elapsed, step 1/1 paksign_grid, 2.16 h to the hard stop
+[w1]   epoch 200/200 loss 0.0088
+[w1] [result-extra] pak_loso_P5 shots=2 seed=2 paksign: top1/top5 0.978/1.000 (n=273)
+[w1] [result-extra] pak_loso_P5 shots=2 seed=2 hassan: top1/top5 0.220/0.488 (n=41) clean: 0.389/0.833 (n=18) full: 0.231/0.487 (n=39)
+[w1] [result] pak_loso_P5 shots=2 seed=2: all top1/top5 0.420/0.610 (n=100) clean: 0.583/0.833 (n=48) full: 0.430/0.624 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.633->0.009, step loss 4.605->0.000 (1561.2s)
+[w1] [progress] [19/21 runs done, elapsed 2:49, ETA 0:17]
+[w1] [grid] skip pak_ctrl__shots-2__seed-0 (done)
+[w1] [grid] skip pak_ctrl__shots-2__seed-1 (done)
+[w2]   epoch 200/200 loss 0.0013
+[w2] [result-extra] pak_ctrl shots=2 seed=2 paksign: top1/top5 0.223/0.370 (n=273)
+[w2] [result-extra] pak_ctrl shots=2 seed=2 hassan: top1/top5 0.341/0.537 (n=41) clean: 0.611/0.833 (n=18) full: 0.333/0.538 (n=39)
+[w2] [result] pak_ctrl shots=2 seed=2: all top1/top5 0.440/0.620 (n=100) clean: 0.646/0.812 (n=48) full: 0.452/0.634 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 6.726->0.001, step loss 4.605->0.002 (770.0s)
+[w2] [progress] [20/21 runs done, elapsed 2:50, ETA 0:08]
+[w0]   epoch 200/200 loss 0.0031
+[w0] [result-extra] pak_loso_P5 shots=2 seed=1 paksign: top1/top5 0.978/1.000 (n=273)
+[w0] [result-extra] pak_loso_P5 shots=2 seed=1 hassan: top1/top5 0.268/0.463 (n=41) clean: 0.500/0.778 (n=18) full: 0.282/0.462 (n=39)
+[w0] [result] pak_loso_P5 shots=2 seed=1: all top1/top5 0.410/0.600 (n=100) clean: 0.583/0.812 (n=48) full: 0.419/0.613 (n=93) | train-set loss (eval mode, no aug) 4.605->0.000 (after BN recal 0.000); epoch loss 5.690->0.003, step loss 4.605->0.013 (2004.6s)
+[w0] [progress] [21/21 runs done, elapsed 2:50, ETA 0:00]
+[w0] [grid] skip pak_loso_P5__shots-2__seed-2 (done)
+[w0] [grid] skip pak_ctrl__shots-2__seed-0 (done)
+[w0] [grid] skip pak_ctrl__shots-2__seed-1 (done)
+[w0] [grid] skip pak_ctrl__shots-2__seed-2 (done)
+[workers] exit codes [0, 0, 0, 0]
+[grid] skip pak_ctrl__shots-2__seed-0 (done)
+[grid] skip pak_ctrl__shots-2__seed-1 (done)
+[grid] skip pak_ctrl__shots-2__seed-2 (done)
+[grid] skip pak_dup__shots-2__seed-0 (done)
+[grid] skip pak_dup__shots-2__seed-1 (done)
+[grid] skip pak_dup__shots-2__seed-2 (done)
+[grid] skip pak_loso_P1__shots-2__seed-0 (done)
+[grid] skip pak_loso_P1__shots-2__seed-1 (done)
+[grid] skip pak_loso_P1__shots-2__seed-2 (done)
+[grid] skip pak_loso_P2__shots-2__seed-0 (done)
+[grid] skip pak_loso_P2__shots-2__seed-1 (done)
+[grid] skip pak_loso_P2__shots-2__seed-2 (done)
+[grid] skip pak_loso_P3__shots-2__seed-0 (done)
+[grid] skip pak_loso_P3__shots-2__seed-1 (done)
+[grid] skip pak_loso_P3__shots-2__seed-2 (done)
+[grid] skip pak_loso_P4__shots-2__seed-0 (done)
+[grid] skip pak_loso_P4__shots-2__seed-1 (done)
+[grid] skip pak_loso_P4__shots-2__seed-2 (done)
+[grid] skip pak_loso_P5__shots-2__seed-0 (done)
+[grid] skip pak_loso_P5__shots-2__seed-1 (done)
+[grid] skip pak_loso_P5__shots-2__seed-2 (done)
+
+| condition | shots | seeds | top1_all (n=100) | top5_all (n=100) | top1_clean (n=48) | top5_clean (n=48) | top1_full (n=93) | top5_full (n=93) | top1_paksign (n=273) | top5_paksign (n=273) | top1_hassan (n=41) | top5_hassan (n=41) | top1_hassan_clean (n=18) | top5_hassan_clean (n=18) | top1_hassan_full (n=39) | top5_hassan_full (n=39) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pak_ctrl | 2 | 3 | 44.3 ± 0.6 | 61.3 ± 0.6 | 64.6 ± 2.1 | 81.9 ± 1.2 | 45.5 ± 0.6 | 63.1 ± 0.6 | 20.3 ± 2.4 | 37.7 ± 1.9 | 35.0 ± 1.4 | 56.9 ± 5.6 | 61.1 ± 5.6 | 85.2 ± 8.5 | 34.2 ± 1.5 | 57.3 ± 5.9 |
+| pak_dup | 2 | 3 | 43.7 ± 1.2 | 60.0 ± 1.7 | 64.6 ± 2.1 | 79.9 ± 2.4 | 45.9 ± 1.2 | 61.3 ± 1.9 | 19.5 ± 1.8 | 35.7 ± 3.0 | 26.8 ± 0.0 | 48.0 ± 2.8 | 48.1 ± 3.2 | 77.8 ± 5.6 | 25.6 ± 0.0 | 47.9 ± 3.0 |
+| pak_loso_P1 | 2 | 3 | 39.7 ± 1.2 | 61.3 ± 0.6 | 59.0 ± 2.4 | 81.9 ± 2.4 | 41.2 ± 0.6 | 62.7 ± 0.6 | 99.9 ± 0.2 | 100.0 ± 0.0 | 26.8 ± 2.4 | 48.0 ± 2.8 | 48.1 ± 3.2 | 81.5 ± 6.4 | 28.2 ± 2.6 | 47.9 ± 3.0 |
+| pak_loso_P2 | 2 | 3 | 39.3 ± 1.2 | 60.3 ± 0.6 | 56.9 ± 1.2 | 80.6 ± 1.2 | 41.2 ± 1.2 | 61.6 ± 0.6 | 97.1 ± 0.4 | 99.5 ± 0.2 | 26.0 ± 1.4 | 44.7 ± 5.6 | 46.3 ± 3.2 | 79.6 ± 8.5 | 24.8 ± 1.5 | 44.4 ± 5.9 |
+| pak_loso_P3 | 2 | 3 | 40.7 ± 3.2 | 60.0 ± 3.0 | 60.4 ± 3.6 | 79.9 ± 5.2 | 43.0 ± 3.7 | 61.3 ± 3.2 | 99.6 ± 0.0 | 99.6 ± 0.0 | 23.6 ± 2.8 | 43.1 ± 2.8 | 48.1 ± 6.4 | 77.8 ± 11.1 | 24.8 ± 3.0 | 42.7 ± 3.0 |
+| pak_loso_P4 | 2 | 3 | 40.3 ± 3.1 | 60.7 ± 0.6 | 59.7 ± 4.8 | 81.9 ± 1.2 | 41.6 ± 3.5 | 62.0 ± 0.6 | 97.3 ± 0.2 | 99.0 ± 0.8 | 26.0 ± 5.6 | 42.3 ± 1.4 | 51.9 ± 11.6 | 74.1 ± 3.2 | 27.4 ± 5.9 | 41.9 ± 1.5 |
+| pak_loso_P5 | 2 | 3 | 41.0 ± 1.0 | 60.7 ± 0.6 | 59.7 ± 2.4 | 82.6 ± 1.2 | 42.3 ± 0.6 | 62.0 ± 0.6 | 97.8 ± 0.0 | 100.0 ± 0.0 | 23.6 ± 2.8 | 45.5 ± 3.7 | 44.4 ± 5.6 | 79.6 ± 3.2 | 24.8 ± 3.0 | 45.3 ± 3.9 |
+[16:00:23] [step 1] paksign_grid finished with exit code 0 after 2.86 h total
+[16:00:23] == /kaggle/working/results/paksign_grid/aggregate.md
+[16:00:23] exit codes {'paksign_grid': 0}; 2.86 h
