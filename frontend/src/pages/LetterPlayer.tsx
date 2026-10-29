@@ -1,13 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ClipLoader, sampleClip, type Clip, type ClipIndex, type ClipIndexEntry } from '../player'
+import { ClipLoader, buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
 import { useAvatarStage } from './useAvatarStage'
 
 const loader = new ClipLoader('/clips')
-
-/** Prefer one-handed (variant 1) or two-handed (variant 2) when a sign has both. */
-function pick(entries: ClipIndexEntry[], variant: number) {
-  return entries.find((e) => e.variant === variant) ?? entries[0]
-}
 
 export default function LetterPlayer() {
   const { ref, seq, status, setStatus } = useAvatarStage()
@@ -17,6 +12,7 @@ export default function LetterPlayer() {
   const [speed, setSpeed] = useState(1)
   const [now, setNow] = useState<Clip | null>(null)
   const [error, setError] = useState('')
+  const [plan, setPlan] = useState<SignStep[]>([])
 
   useEffect(() => { loader.index().then(setIndex).catch((e) => setError(e.message)) }, [])
   useEffect(() => { if (seq) seq.speed = speed }, [seq, speed])
@@ -38,20 +34,33 @@ export default function LetterPlayer() {
   }, [seq])
 
   const words = useMemo(() => Object.keys(index ?? {}).sort(), [index])
+  const lookup = useMemo(() => (index ? buildLookup(index) : null), [index])
 
-  async function play(glosses: string[]) {
-    if (!seq || !index) return
-    const missing = glosses.filter((g) => !index[g])
-    const found = glosses.filter((g) => index[g])
-    setError(missing.length ? `No clip yet for: ${missing.join(', ')}` : '')
-    if (!found.length) return
+  async function playFiles(files: string[]) {
+    if (!seq || !files.length) return
     setStatus('loading clips…')
-    const clips = await Promise.all(found.map((g) => loader.clip(pick(index[g], variant).file)))
+    const clips = await Promise.all(files.map((f) => loader.clip(f)))
     setStatus('')
     seq.play(clips)
   }
 
-  const fingerspell = () => play([...text.toLowerCase()].filter((c) => /[a-z]/.test(c)))
+  /** button click: one sign */
+  function play(gloss: string) {
+    if (!index?.[gloss]) return
+    setPlan([])
+    setError('')
+    playFiles([pickEntry(index[gloss], variant).file])
+  }
+
+  /** text box: whole-word signs where available, fingerspelling for the rest */
+  function signText() {
+    if (!index || !lookup) return
+    const steps = planSigns(text, index, lookup, variant)
+    setPlan(steps)
+    const missing = [...new Set(steps.flatMap((s) => (s.kind === 'spell' ? s.missing : [])))]
+    setError(missing.length ? `No sign or letter clip for: ${missing.join(' ')} (skipped)` : '')
+    playFiles(planFiles(steps))
+  }
 
   return (
     <div className="layout">
@@ -66,12 +75,23 @@ export default function LetterPlayer() {
       </div>
       <div className="panel">
         <section>
-          <h3>Fingerspell</h3>
+          <h3>Text to sign</h3>
           <div className="row">
             <input type="text" value={text} onChange={(e) => setText(e.target.value)}
-                   onKeyDown={(e) => e.key === 'Enter' && fingerspell()} placeholder="type a word" />
-            <button className="primary" disabled={!seq || !index} onClick={fingerspell}>Sign</button>
+                   onKeyDown={(e) => e.key === 'Enter' && signText()} placeholder="type words, e.g. ali able" />
+            <button className="primary" disabled={!seq || !index} onClick={signText}>Sign</button>
           </div>
+          <p className="muted">Words with a dictionary sign are signed; other words are fingerspelled.</p>
+          {plan.length > 0 && (
+            <div className="plan">
+              {plan.map((s, i) => s.kind === 'word'
+                ? <span key={i} className="chip word" title="dictionary sign">{s.text}</span>
+                : <span key={i} className="chip spell" title="fingerspelled">
+                    {s.letters.map((l) => l.letter.toUpperCase()).join('-') || s.text}
+                    {s.missing.length > 0 && <s className="bad"> {s.missing.join('')}</s>}
+                  </span>)}
+            </div>
+          )}
         </section>
         <section>
           <h3>Options</h3>
@@ -89,7 +109,7 @@ export default function LetterPlayer() {
           <h3>Available signs ({words.length})</h3>
           <div className="grid">
             {words.map((w) => (
-              <button key={w} disabled={!seq} onClick={() => play([w])}
+              <button key={w} disabled={!seq} onClick={() => play(w)}
                       title={(index![w].map((c) => `v${c.variant}: hands ${Math.round((c.quality?.hand_coverage ?? 0) * 100)}%`)).join('\n')}>
                 {index![w][0].english ?? w}
               </button>
