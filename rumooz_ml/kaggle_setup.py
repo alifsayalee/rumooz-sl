@@ -430,7 +430,8 @@ def find_code_root(input_root: Path, scratch: Path, max_depth: int = 4) -> Path:
 # ---------------------------------------------------------------------------------------------
 
 OWN_CHECKPOINTS = frozenset({"asl_stgcn",   # models_dir/<name>/<name>.ckpt, see install_own_checkpoint
-                             "isl_stgcn", "asl_small_stgcn", "joint_stgcn", "joint_noaug_stgcn"})  # M6 (asl_pretrain.py --ckpt-name)
+                             "isl_stgcn", "asl_small_stgcn", "joint_stgcn", "joint_noaug_stgcn",  # M6 (asl_pretrain.py --ckpt-name)
+                             "j_s1_stgcn", "j2_stgcn", "j2_s1_stgcn", "a120_stgcn"})  # FDMSE plan (docs/ml/FDMSE_PRETRAIN_PLAN.md)
 
 
 def find_files(input_root: Path, filename: str, max_depth: int = 6,
@@ -463,7 +464,9 @@ def install_own_checkpoint(input_root: Path, models_dir: Path, name: str = "asl_
         if not hits:
             return None
         if len(hits) > 1:
-            log(f"WARNING: {len(hits)} {name}.ckpt under {input_root}; using {hits[0]}: {[str(h) for h in hits]}")
+            if len({sha256_file(h) for h in hits}) > 1:   # FDMSE plan review H2: two different runs, never guess
+                raise SetupError(f"{len(hits)} different {name}.ckpt under {input_root}: {[str(h) for h in hits]}")
+            log(f"WARNING: {len(hits)} identical {name}.ckpt under {input_root}; using {hits[0]}")
         src = hits[0]
     if not src.is_file():
         raise SetupError(f"checkpoint {src} not found")

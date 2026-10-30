@@ -134,3 +134,12 @@ the model's classes, no model run. The grid dry run loads every list (21 runs).
 - `scripts/paksign_kaggle_run.py` sha256 `f38680053ebcff81a64cd7d7a55dd7bdd038faf9f2a5772a267743449c3d5f7d`
 - `scripts/paksign_kaggle_kernels.py` sha256 `8a35c37635fee92c0b0723cb96e960a6ac37f87d411db222c7a97de75465c9d1`
 - `tests/test_paksign.py` sha256 `30bd3869138e70c1ece5a75f4f6c4b4d2c12596a1d722dd24d619af7780ab194`
+
+## Addendum 3: third use as a test set (30 Oct 2026, before the score)
+
+- PakSign (273 clips, `configs/paksign_test.csv`, unchanged) is used once more, as a **test set only**, by the FDMSE
+  pretraining experiment: `docs/ml/FDMSE_PRETRAIN_PLAN.md` (frozen there in its own Addenda 1-2, its own scorer
+  `scripts/fdmse_stats.py`). No PakSign clip is trained on (grid `configs/experiments/fdmse/fdmse_grid.yaml`, guard
+  `tests/test_fdmse.py::test_no_config_anywhere_trains_on_paksign`).
+- Nothing in Addendum 2's frozen files changes; Version A and B results stand as reported.
+- After this use PakSign may still go into final training, after which it is no longer a test set.

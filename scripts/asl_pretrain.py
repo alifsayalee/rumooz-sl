@@ -58,6 +58,10 @@ STGCN_CONFIG_REL = "include_stgcn/include/st_gcn/config.yaml"
 MANIFEST = "asl_prep_manifest.json"
 INCLUDE_MANIFEST = "include_prep_manifest.json"   # scripts/include_prep.py (M6)
 LAST_CKPT = "asl_stgcn_last.ckpt"
+# arguments a resumed run must share with the checkpoint it continues (FDMSE plan review H2)
+RESUME_IDENTITY = ("seed", "split_seed", "val_signers", "mirror", "epochs", "batch_size", "lr", "weight_decay",
+                   "label_smoothing", "warmup_epochs", "batching", "ckpt_name", "subset_signers", "subset_per_class",
+                   "subset_seed", "repeat", "aug_preset", "optimizer")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -67,17 +71,21 @@ LAST_CKPT = "asl_stgcn_last.ckpt"
 def find_prepared(arg: str, input_root: Path) -> Path:
     """Folder holding asl_prep_manifest.json: the given folder, or (auto) the first one under the input root.
     M6: 'auto-include' = the first include_prep_manifest.json (scripts/include_prep.py) under the input root; a
-    manifest FILE path selects that manifest (its folder may hold both kinds)."""
+    manifest FILE path selects that manifest (its folder may hold both kinds).
+    FDMSE plan: 'auto-<name>' in general = the ONE <name>_prep_manifest.json under the input root (auto-fdmse:
+    scripts/fdmse_prep.py); more than one is an error, so two attached preparations are never mixed up silently."""
     from rumooz_ml import kaggle_setup as ks
 
-    if arg not in ("auto", "auto-include"):
+    if arg != "auto" and not arg.startswith("auto-"):
         p = Path(arg)
         return p
-    name = MANIFEST if arg == "auto" else INCLUDE_MANIFEST
+    name = MANIFEST if arg == "auto" else f"{arg[len('auto-'):]}_prep_manifest.json"
     hits = ks.find_files(input_root, name)
     if not hits:
         raise SystemExit(f"--prepared {arg}: no {name} under {input_root} (attach the prep output)")
-    return hits[0] if arg == "auto-include" else hits[0].parent
+    if arg not in ("auto", "auto-include") and len(hits) > 1:
+        raise SystemExit(f"--prepared {arg}: {len(hits)} {name} under {input_root}: {[str(h) for h in hits]}")
+    return hits[0] if arg != "auto" else hits[0].parent
 
 
 def mirror_decisions(pids: list[str], nl: np.ndarray, nr: np.ndarray, mode: str) -> tuple[dict[str, bool], dict]:
@@ -351,6 +359,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--optimizer", choices=["adam", "adamw"], default="adam",
                     help="adamw = decoupled weight decay on weights only (no decay on biases / norm parameters)")
     ap.add_argument("--require-gpu", action="store_true", help="stop at once if no CUDA device")
+    ap.add_argument("--fixed-epochs", action="store_true",
+                    help="FDMSE plan: train exactly --epochs epochs: never re-plan (shorten) the schedule, ignore "
+                         "--time-budget-h; only the per-session --hard-stop-h ends a session, which a later session "
+                         "resumes (a resume checkpoint planned for another epoch count is refused)")
     a = ap.parse_args(argv)
 
     import torch
@@ -412,7 +424,7 @@ def main(argv: list[str] | None = None) -> int:
         report["frames"] = {"mean": float(lens.mean()), "median": float(np.median(lens)),
                             "p95": float(np.percentile(lens, 95)), "max": int(lens.max())}
         src = report["manifest"].get("source", "GISLR asl-signs (CC BY 4.0)")
-        tag = "include" if "INCLUDE" in src else "gislr"
+        tag = report["manifest"].get("tag") or ("include" if "INCLUDE" in src else "gislr")
         log(f"[data] {len(xs)} sequences from {prepared} in {time.time() - t0:.0f} s; frames mean {lens.mean():.1f} "
             f"median {np.median(lens):.0f} p95 {np.percentile(lens, 95):.0f} max {lens.max()}")
         log("[hands] per signer (left-dominant share -> mirrored): " +
@@ -423,9 +435,21 @@ def main(argv: list[str] | None = None) -> int:
             tr_i = [i for i, f in enumerate(split_flags) if f == 0]
             va_i = [i for i, f in enumerate(split_flags) if f == 1]
             val_signers = []
-            report["split"] = {"kind": "official (the dataset's own train / test lists)", "val_signers": [],
+            if report["manifest"].get("val_signers") is not None:   # signer-level official split (fdmse_prep.py)
+                by_pid = defaultdict(set)
+                for p_, f_ in zip(pids, split_flags):
+                    by_pid[p_].add(int(f_))
+                mixed = sorted(p_ for p_, fs in by_pid.items() if len(fs) > 1)
+                if mixed:
+                    return fail(f"{prepared}: signers in both train and validation: {mixed}")
+                val_signers = sorted(p_ for p_, fs in by_pid.items() if fs == {1})
+                if val_signers != sorted(report["manifest"]["val_signers"]):
+                    return fail(f"{prepared}: validation signers {val_signers} != manifest "
+                                f"{report['manifest']['val_signers']}")
+            report["split"] = {"kind": "official (the dataset's own train / test lists)", "val_signers": val_signers,
                                "n_train": len(tr_i), "n_val": len(va_i)}
-            log(f"[split] official train / test split: train {len(tr_i)} / val {len(va_i)} sequences")
+            log(f"[split] official train / test split: train {len(tr_i)} / val {len(va_i)} sequences"
+                + (f"; val signers {val_signers}" if val_signers else ""))
         else:
             _, _, val_signers = asl.signer_split([{"participant_id": p} for p in pids], a.val_signers, a.split_seed)
             vs = set(val_signers)
@@ -570,14 +594,30 @@ def main(argv: list[str] | None = None) -> int:
     # ---- resume ----
     hist, best, best_ep, bad, start_ep, train_s_before = [], -1.0, -1, 0, 1, 0.0
     if a.resume != "no":
-        cands = [Path(a.resume)] if a.resume != "auto" else [out / last_name] + ks.find_files(input_root, last_name)
-        src = next((c for c in cands if c.is_file()), None)
+        if a.resume != "auto":
+            src = Path(a.resume) if Path(a.resume).is_file() else None
+        elif (out / last_name).is_file():
+            src = out / last_name
+        else:
+            hits = ks.find_files(input_root, last_name)
+            if len(hits) > 1:   # FDMSE plan review H2: never pick one of several runs silently
+                return fail(f"--resume auto: {len(hits)} {last_name} under {input_root}: {[str(h) for h in hits]}")
+            src = hits[0] if hits else None
         if src is not None:
             ck = torch.load(src, map_location="cpu", weights_only=False)
             ck_split = ck.get("split", {})
             same_split = (ck_split == report["split"]) if multi else (ck_split.get("val_signers") == val_signers)
             if not same_split or ck.get("num_class") != len(classes):
                 return fail(f"resume checkpoint {src} has a different split / class count: refusing to mix runs")
+            ck_args = ck.get("args", {})
+            differ = {k: (ck_args.get(k), getattr(a, k)) for k in RESUME_IDENTITY if ck_args.get(k) != getattr(a, k)}
+            if ck.get("source") != meta_common["source"]:
+                differ["source"] = (ck.get("source"), meta_common["source"])
+            if differ:
+                return fail(f"resume checkpoint {src} is from another run (differs in {differ}): refusing to mix runs")
+            if a.fixed_epochs and ck["plan_epochs"] != a.epochs:
+                return fail(f"--fixed-epochs: resume checkpoint {src} was planned for {ck['plan_epochs']} epochs, "
+                            f"not {a.epochs}")
             model.load_state_dict({k[len("model."):]: v for k, v in ck["state_dict"].items()})
             opt.load_state_dict(ck["optimizer"])
             sched.load_state_dict(ck["scheduler"])
@@ -606,7 +646,7 @@ def main(argv: list[str] | None = None) -> int:
         if last_ep_s and (time.time() - t_start + last_ep_s) / 3600 > a.hard_stop_h:
             log(f"[train] hard stop: another epoch (~{last_ep_s / 60:.1f} min) would end after {a.hard_stop_h} h wall")
             break
-        if train_el / 3600 > a.time_budget_h:
+        if train_el / 3600 > a.time_budget_h and not a.fixed_epochs:
             log(f"[train] training budget {a.time_budget_h} h used: stopping before epoch {ep}")
             break
         t_ep = time.time()
@@ -666,7 +706,10 @@ def main(argv: list[str] | None = None) -> int:
             fit = min(fit_budget, fit_wall)
             log(f"[check] epoch {ep}: {last_ep_s / 60:.1f} min/epoch -> {plan['epochs']} epochs need "
                 f"{(plan['epochs'] - ep) * last_ep_s / 3600 + train_el / 3600:.2f} h of training; budget fits {fit}")
-            if fit < plan["epochs"]:
+            if a.fixed_epochs:
+                log(f"[check] --fixed-epochs: schedule stays {plan['epochs']} epochs; this session reaches about "
+                    f"epoch {min(fit_wall, plan['epochs'])}" + (", then a new session resumes" if fit_wall < plan["epochs"] else ""))
+            elif fit < plan["epochs"]:
                 if fit < a.min_epochs:
                     return fail(f"at {last_ep_s / 60:.1f} min/epoch only {fit} epochs fit the budget "
                                 f"({a.time_budget_h} h training, {a.hard_stop_h} h wall) < --min-epochs {a.min_epochs}")
