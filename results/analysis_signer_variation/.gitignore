@@ -1,0 +1,5 @@
+# per-clip and per-person derived numbers from FDMSE / PakSign (research-only data): keep local
+clips_features.csv
+pairs_dtw.csv
+per_signer.csv
+fdmse_per_signer_apparent_group.csv

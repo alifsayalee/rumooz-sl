@@ -1,0 +1,502 @@
+{
+ "n_clips": {
+  "FDMSE": 6000,
+  "HFAD": 100,
+  "Hassan": 41,
+  "PakSign": 1031,
+  "WLPSL": 248,
+  "augmented dictionary": 1200,
+  "dictionary": 200
+ },
+ "median_distance": {
+  "FDMSE | same person, other sign": {
+   "path": 0.366,
+   "path_c": 0.366,
+   "path_cs": 0.248,
+   "shape": 1.469
+  },
+  "FDMSE | two people, other sign": {
+   "path": 0.397,
+   "path_c": 0.376,
+   "path_cs": 0.254,
+   "shape": 1.523
+  },
+  "FDMSE | two people, same sign": {
+   "path": 0.257,
+   "path_c": 0.242,
+   "path_cs": 0.176,
+   "shape": 0.909
+  },
+  "HFAD | same person, other sign": {
+   "path": 0.66,
+   "path_c": 0.276,
+   "path_cs": 0.657,
+   "shape": 2.815
+  },
+  "Hassan | same person, other sign": {
+   "path": 0.42,
+   "path_c": 0.179,
+   "path_cs": 0.398,
+   "shape": 2.447
+  },
+  "PakSign | same person twice": {
+   "path": 0.173,
+   "path_c": 0.189,
+   "path_cs": 0.228,
+   "shape": 0.703
+  },
+  "PakSign | same person, other sign": {
+   "path": 0.562,
+   "path_c": 0.462,
+   "path_cs": 0.476,
+   "shape": 1.499
+  },
+  "PakSign | two people, other sign": {
+   "path": 0.602,
+   "path_c": 0.468,
+   "path_cs": 0.482,
+   "shape": 1.54
+  },
+  "PakSign | two people, same sign": {
+   "path": 0.331,
+   "path_c": 0.286,
+   "path_cs": 0.328,
+   "shape": 1.119
+  },
+  "WLPSL | two people, other sign": {
+   "path": 0.636,
+   "path_c": 0.474,
+   "path_cs": 0.434,
+   "shape": 1.849
+  },
+  "WLPSL | two people, same sign": {
+   "path": 0.372,
+   "path_c": 0.337,
+   "path_cs": 0.332,
+   "shape": 1.158
+  },
+  "augmented dictionary | original vs augmented copy": {
+   "path": 0.142,
+   "path_c": 0.084,
+   "path_cs": 0.19,
+   "shape": 0.411
+  },
+  "dictionary | same person twice": {
+   "path": 0.097,
+   "path_c": 0.083,
+   "path_cs": 0.186,
+   "shape": 0.504
+  },
+  "dictionary | same person, other sign": {
+   "path": 0.424,
+   "path_c": 0.218,
+   "path_cs": 0.448,
+   "shape": 2.245
+  },
+  "dictionary | two people, other sign": {
+   "path": 0.48,
+   "path_c": 0.227,
+   "path_cs": 0.444,
+   "shape": 2.7
+  },
+  "ours: dictionary / HFAD / Hassan | two people, other sign": {
+   "path": 0.539,
+   "path_c": 0.257,
+   "path_cs": 0.537,
+   "shape": 2.765
+  },
+  "ours: dictionary / HFAD / Hassan | two people, same sign": {
+   "path": 0.366,
+   "path_c": 0.209,
+   "path_cs": 0.438,
+   "shape": 1.791
+  }
+ },
+ "auc_same_vs_other": {
+  "PakSign": {
+   "path": 0.678,
+   "path_c": 0.753,
+   "path_cs": 0.718,
+   "shape": 0.766
+  },
+  "WLPSL": {
+   "path": 0.742,
+   "path_c": 0.672,
+   "path_cs": 0.629,
+   "shape": 0.747
+  },
+  "FDMSE": {
+   "path": 0.794,
+   "path_c": 0.803,
+   "path_cs": 0.758,
+   "shape": 0.831
+  },
+  "ours: dictionary / HFAD / Hassan": {
+   "path": 0.666,
+   "path_c": 0.607,
+   "path_cs": 0.621,
+   "shape": 0.728
+  },
+  "PakSign_same_person": {
+   "path": 0.865,
+   "path_c": 0.882,
+   "path_cs": 0.857,
+   "shape": 0.942
+  },
+  "dictionary_same_person": {
+   "path": 0.954,
+   "path_c": 0.901,
+   "path_cs": 0.888,
+   "shape": 0.951
+  }
+ },
+ "paksign_gap": {
+  "path": 0.158,
+  "path_c": 0.097,
+  "path_cs": 0.1
+ },
+ "coverage": {
+  "tempo": {
+   "real_by_source": {
+    "PakSign": 31.9,
+    "WLPSL": 21.3,
+    "FDMSE": 16.3,
+    "ours: dictionary / HFAD / Hassan": 73.1
+   },
+   "real_p90": 86.7,
+   "real_median": 21.3,
+   "same_person_median": 13.0,
+   "aug_median": 18.8,
+   "aug_p90": 121.3
+  },
+  "size": {
+   "real_by_source": {
+    "PakSign": 14.6,
+    "WLPSL": 17.8,
+    "FDMSE": 8.5,
+    "ours: dictionary / HFAD / Hassan": 53.4
+   },
+   "real_p90": 54.1,
+   "real_median": 12.0,
+   "same_person_median": 6.1,
+   "aug_median": 19.9,
+   "aug_p90": 156.1
+  },
+  "speed": {
+   "real_by_source": {
+    "PakSign": 42.5,
+    "WLPSL": 31.1,
+    "FDMSE": 16.9,
+    "ours: dictionary / HFAD / Hassan": 49.2
+   },
+   "real_p90": 117.9,
+   "real_median": 25.8,
+   "same_person_median": 18.3,
+   "aug_median": 25.6,
+   "aug_p90": 119.2
+  },
+  "upper_arm": {
+   "real_by_source": {
+    "PakSign": 10.9,
+    "WLPSL": 6.7,
+    "FDMSE": 4.7,
+    "ours: dictionary / HFAD / Hassan": 7.9
+   },
+   "real_p90": 25.4,
+   "real_median": 6.6,
+   "same_person_median": 3.0,
+   "aug_median": 8.2,
+   "aug_p90": 23.4
+  },
+  "forearm": {
+   "real_by_source": {
+    "PakSign": 18.5,
+    "WLPSL": 9.8,
+    "FDMSE": 5.7,
+    "ours: dictionary / HFAD / Hassan": 19.2
+   },
+   "real_p90": 41.2,
+   "real_median": 9.7,
+   "same_person_median": 4.8,
+   "aug_median": 9.1,
+   "aug_p90": 26.6
+  },
+  "hand_len": {
+   "real_by_source": {
+    "PakSign": 18.3,
+    "WLPSL": 12.7,
+    "FDMSE": 12.9,
+    "ours: dictionary / HFAD / Hassan": 20.2
+   },
+   "real_p90": 56.4,
+   "real_median": 15.2,
+   "same_person_median": 6.5,
+   "aug_median": 9.8,
+   "aug_p90": 32.1
+  },
+  "height": {
+   "real_by_source": {
+    "PakSign": 0.556,
+    "WLPSL": 0.482,
+    "FDMSE": 0.434,
+    "ours: dictionary / HFAD / Hassan": 0.304
+   },
+   "real_p90": 1.499,
+   "real_median": 0.476,
+   "same_person_median": 0.172,
+   "aug_median": 0.097,
+   "aug_p90": 0.337
+  },
+  "side": {
+   "real_by_source": {
+    "PakSign": 0.141,
+    "WLPSL": 0.101,
+    "FDMSE": 0.098,
+    "ours: dictionary / HFAD / Hassan": 0.156
+   },
+   "real_p90": 0.415,
+   "real_median": 0.116,
+   "same_person_median": 0.057,
+   "aug_median": 0.059,
+   "aug_p90": 0.187
+  }
+ },
+ "handshape_median": {
+  "original vs augmented copy": 0.411,
+  "same person twice": 0.699,
+  "same person, other sign": 1.989,
+  "two people, other sign": 1.978,
+  "two people, same sign": 1.047
+ },
+ "body_cv_across_signers": {
+  "dictionary": {
+   "n_signers": 16,
+   "upper_arm": 6.1,
+   "forearm": 15.5,
+   "hand_len": 32.4
+  },
+  "PakSign": {
+   "n_signers": 5,
+   "upper_arm": 4.0,
+   "forearm": 7.0,
+   "hand_len": 5.4
+  },
+  "FDMSE": {
+   "n_signers": 20,
+   "upper_arm": 4.3,
+   "forearm": 5.0,
+   "hand_len": 8.7
+  }
+ },
+ "dictionary_groups": {
+  "boy": {
+   "n_signers": 2,
+   "upper_arm": 1.434,
+   "forearm": 1.151,
+   "hand_len": 0.875,
+   "head_up": 1.038,
+   "wrist_y_up": -0.457,
+   "extent_y": 1.371,
+   "path_per_s": 1.897,
+   "hand_s": 1.43,
+   "two_hand": 0.382
+  },
+  "man": {
+   "n_signers": 8,
+   "upper_arm": 1.357,
+   "forearm": 1.117,
+   "hand_len": 0.58,
+   "head_up": 0.934,
+   "wrist_y_up": -0.369,
+   "extent_y": 1.331,
+   "path_per_s": 1.844,
+   "hand_s": 1.795,
+   "two_hand": 0.017
+  },
+  "woman": {
+   "n_signers": 6,
+   "upper_arm": 1.469,
+   "forearm": 1.166,
+   "hand_len": 0.549,
+   "head_up": 0.901,
+   "wrist_y_up": -0.451,
+   "extent_y": 1.119,
+   "path_per_s": 1.726,
+   "hand_s": 2.047,
+   "two_hand": 0.098
+  }
+ },
+ "fdmse_apparent_groups": {
+  "note": "same words for all 20 people; apparent gender from one frame (may be wrong)",
+  "upper_arm": {
+   "men_median": 1.471,
+   "women_median": 1.472,
+   "men_range": [
+    1.37,
+    1.516
+   ],
+   "women_range": [
+    1.33,
+    1.588
+   ],
+   "p_mannwhitney": 0.4727
+  },
+  "forearm": {
+   "men_median": 1.378,
+   "women_median": 1.381,
+   "men_range": [
+    1.268,
+    1.423
+   ],
+   "women_range": [
+    1.243,
+    1.517
+   ],
+   "p_mannwhitney": 0.6232
+  },
+  "hand_len": {
+   "men_median": 0.796,
+   "women_median": 0.737,
+   "men_range": [
+    0.637,
+    0.845
+   ],
+   "women_range": [
+    0.635,
+    0.857
+   ],
+   "p_mannwhitney": 0.4274
+  },
+  "head_up": {
+   "men_median": 1.055,
+   "women_median": 0.969,
+   "men_range": [
+    0.923,
+    1.154
+   ],
+   "women_range": [
+    0.908,
+    1.115
+   ],
+   "p_mannwhitney": 0.1041
+  },
+  "wrist_y_up": {
+   "men_median": -1.029,
+   "women_median": -1.108,
+   "men_range": [
+    -1.233,
+    -0.821
+   ],
+   "women_range": [
+    -1.377,
+    -0.783
+   ],
+   "p_mannwhitney": 0.6776
+  },
+  "extent_y": {
+   "men_median": 3.16,
+   "women_median": 3.161,
+   "men_range": [
+    2.853,
+    3.331
+   ],
+   "women_range": [
+    2.902,
+    3.386
+   ],
+   "p_mannwhitney": 0.6776
+  },
+  "path_per_s": {
+   "men_median": 2.239,
+   "women_median": 2.539,
+   "men_range": [
+    1.883,
+    2.61
+   ],
+   "women_range": [
+    2.213,
+    2.682
+   ],
+   "p_mannwhitney": 0.014
+  },
+  "hand_s": {
+   "men_median": 3.34,
+   "women_median": 2.98,
+   "men_range": [
+    2.92,
+    3.86
+   ],
+   "women_range": [
+    2.44,
+    3.4
+   ],
+   "p_mannwhitney": 0.0327
+  },
+  "two_hand": {
+   "men_median": 0.723,
+   "women_median": 0.706,
+   "men_range": [
+    0.693,
+    0.783
+   ],
+   "women_range": [
+    0.658,
+    0.73
+   ],
+   "p_mannwhitney": 0.0452
+  }
+ },
+ "missing_hand_rate": {
+  "FDMSE": 0.988,
+  "HFAD": 0.611,
+  "Hassan": 1.0,
+  "PakSign": 0.743,
+  "WLPSL": 0.968,
+  "augmented dictionary": 0.838,
+  "dictionary": 0.929
+ },
+ "missing_shoulder_frames": {
+  "PakSign (all clips)": {
+   "n": 1279,
+   "any_pct": 24.9,
+   "over5pct_frames_pct": 14.2,
+   "over15pct_frames_pct": 9.1
+  },
+  "HFAD": {
+   "n": 100,
+   "any_pct": 0.0,
+   "over5pct_frames_pct": 0.0,
+   "over15pct_frames_pct": 0.0
+  },
+  "FDMSE (s0001)": {
+   "n": 400,
+   "any_pct": 0.0,
+   "over5pct_frames_pct": 0.0,
+   "over15pct_frames_pct": 0.0
+  },
+  "WLPSL": {
+   "n": 248,
+   "any_pct": 0.0,
+   "over5pct_frames_pct": 0.0,
+   "over15pct_frames_pct": 0.0
+  },
+  "dictionary takes": {
+   "n": 200,
+   "any_pct": 0.0,
+   "over5pct_frames_pct": 0.0,
+   "over15pct_frames_pct": 0.0
+  },
+  "Hassan clips": {
+   "n": 41,
+   "any_pct": 0.0,
+   "over5pct_frames_pct": 0.0,
+   "over15pct_frames_pct": 0.0
+  },
+  "PakSign test clips": {
+   "n": 273,
+   "any_pct": 21.2,
+   "over5pct_frames_pct": 7.0,
+   "over15pct_frames_pct": 4.0
+  }
+ }
+}
