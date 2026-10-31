@@ -190,3 +190,46 @@ This plan's text is frozen as of the commit that adds this addendum. SHA-256 (CR
 - Changes made at freeze time, before any run: the fine-tuning grid lives in `configs/experiments/fdmse/`
   (the frozen PakSign guard test only scans `configs/experiments/*.yaml`; `tests/test_fdmse.py` adds a stricter
   recursive guard: PakSign may appear only as a test set); the scorer is frozen in Addendum 2, not here.
+
+## Addendum 2: freeze before fine-tuning (31 Oct 2026)
+
+Written after all four new pretraining runs finished and passed the §9 guards, and before any fine-tuning run. No
+new checkpoint has been scored on any test clip. SHA-256 of the text files as in Addendum 1 (CRLF -> LF normalised);
+checkpoints are hashed as raw bytes, and the fine-tuning console prints the first 16 hex digits of each installed copy.
+
+- plan text frozen at commit `e440411`
+- `scripts/fdmse_stats.py` sha256 `abcf574e683f58ddb21f1f18ac76f3f8f3b6412f5f8f562069c098c11f961125`
+- `scripts/fdmse_kaggle_run.py` sha256 `77173356824a8cf49981fbd7178b47413484760f7abcdf0be773b644a93b7323`
+- `tests/test_fdmse_stats.py` sha256 `78e1257522541ec16ef6f0fac898175648f67426a90f0fe037e2a2ce232e458e`
+
+- ckpt `joint_stgcn` sha256 `29404c4248babb48b713e9e9f61929839c038cebc37116b6eb47ac3829e2c382`
+- ckpt `j_s1_stgcn` sha256 `0c621613e6e267005b846ac85cc4e77749828d9fee2cd31e133a6df47d49142a`
+- ckpt `j2_stgcn` sha256 `a95510a697ebcc9ae49660ed8ba6064d0fbfcdc70aef574a336b6d4f4b672772`
+- ckpt `j2_s1_stgcn` sha256 `b4f3105426a17b7babcae1abf7e0fec5e837b40d058d2e09c9998dcf7c85a2c6`
+- ckpt `a120_stgcn` sha256 `a7e17ddfb9aaa7cb2316181318579ae68bb74c5585b7450782588ea844050b58`
+- ckpt `asl_stgcn` sha256 `e207033c9aca9f80c293079a631c33a5bc5948cfff506d250f50988bea8ea322`
+- ckpt `joint_noaug_stgcn` sha256 `aaad54ecd6fff9f24e49b2f3b6ed33eeb19158f003af645f5c96acc4818b6a81`
+
+- **Where the checkpoints come from:**
+  - J, asl_stgcn and J-noaug: the same files the earlier Kaggle runs loaded (their console logs print these hash
+    prefixes; J is the one PakSign Version A / B reproduced).
+  - J-s1, A120, J2 and J2-s1: this plan's runs, downloaded and checked by the watcher (120 / 120 epochs, sources,
+    validation signers, reload).
+- **On Kaggle** (all private, alifsayali): dataset `rumooz-fdmse-ckpts` (J, J-s1, A120, asl_stgcn, J-noaug; hashes
+  checked before upload, sizes checked after), plus the kernel outputs `rumooz-fdmse-j2` and `rumooz-fdmse-j2-s1`.
+  `kaggle_setup.install_own_checkpoint` refuses two different files with one name.
+- **Pretraining validation top-1 (best epoch; descriptive, not part of any rule):**
+
+  | Arm | Best epoch | GISLR | INCLUDE | FDMSE |
+  |---|---|---|---|---|
+  | J | 113 | 51.58 | 96.94 | - |
+  | J-s1 | 117 | 51.29 | 97.06 | - |
+  | J2 | 107 | 52.43 | 98.16 | 96.35 |
+  | J2-s1 | 114 | 51.17 | 98.77 | 96.35 |
+  | A120 | 114 | 50.87 | - | - |
+
+- **Fine-tuning code:** the commit that adds this addendum. It also contains the Spreadthesign plan's `extra_train`
+  support, which `fdmse_grid.yaml` does not use. The J reproduction gate (§9) catches any drift.
+- **Scorer check:** Claude read `fdmse_stats.py` against §5-§7 before this freeze: Q1, the run-noise formula, the
+  Q3 k values, the product rule, and the leak check (bare clip names, the same form as the runs' `train_clips` and
+  prediction files). The reproduction targets are cell-weighted over seeds 0-2, the same as the saved J.
