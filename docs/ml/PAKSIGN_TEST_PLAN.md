@@ -143,3 +143,18 @@ the model's classes, no model run. The grid dry run loads every list (21 runs).
   `tests/test_fdmse.py::test_no_config_anywhere_trains_on_paksign`).
 - Nothing in Addendum 2's frozen files changes; Version A and B results stand as reported.
 - After this use PakSign may still go into final training, after which it is no longer a test set.
+
+## Addendum 4: look-back at the FDMSE result (31 Oct 2026, after the FDMSE score)
+
+- **Why:** the FDMSE plan's frozen rule found J2 (FDMSE added to pretraining) HURT on PakSign: top-1 about half of J's.
+  This look-back tries to explain why. It is descriptive only.
+- **What it uses:**
+  - the saved PakSign predictions and logits of the 21 FDMSE fine-tuning runs (no new model is scored);
+  - point statistics (framing, body size, hand use, mirroring, clip length) of PakSign clips, compared with FDMSE,
+    HFAD, Hassan and the dictionary.
+- **What it does not do:**
+  - no model is trained, tuned or selected on it;
+  - no PakSign clip is trained on;
+  - the J-vs-J2 decision was already made by the frozen rule and does not change.
+- **If it finds a processing bug in the FDMSE data:** any fix and rerun get their own plan and a new dated addendum.
+- Nothing in Addendum 2's frozen files changes.
