@@ -158,3 +158,18 @@ the model's classes, no model run. The grid dry run loads every list (21 runs).
   - the J-vs-J2 decision was already made by the frozen rule and does not change.
 - **If it finds a processing bug in the FDMSE data:** any fix and rerun get their own plan and a new dated addendum.
 - Nothing in Addendum 2's frozen files changes.
+
+## Addendum 5: fourth scored use as a test set (1 Nov 2026, before the score)
+
+- PakSign (273 clips, `configs/paksign_test.csv`, unchanged) is used once more, as a **test set only**, by the
+  Spreadthesign fine-tuning experiment: `docs/ml/SPREADTHESIGN_FT_PLAN.md` (frozen in its own Addendum 1, with its own
+  scorer `scripts/st_stats.py`). It is one of 3 test sets there (with HFAD and Hassan), each weighing a third of the
+  primary summary.
+- No PakSign clip is trained on: grid `configs/experiments/st/st_grid.yaml`, guards
+  `tests/test_st.py::test_grid_passes_the_paksign_guards` and the recursive
+  `tests/test_fdmse.py::test_no_config_anywhere_trains_on_paksign`.
+- The Spreadthesign plan was written expecting this to be "Addendum 4". That number went to the FDMSE look-back on
+  31 Oct, so this is Addendum 5 (the plan and its scorer were updated before the freeze).
+- Earlier scored uses: Version A, Version B, FDMSE. Addendum 4 scored no model (saved predictions only).
+- Nothing in Addendum 2's frozen files changes. Version A, Version B and the FDMSE results stand as reported.
+- After this use PakSign may still go into final training, after which it is no longer a test set.
