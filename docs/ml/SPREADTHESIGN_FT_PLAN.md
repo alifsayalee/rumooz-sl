@@ -278,4 +278,22 @@ Blind review by Opus 5.5 (high), 31 Oct 2026: "run with fixes". Claude re-checke
 - **Checked:** the Kaggle copy of the landmarks (`alifsayali/rumooz-psl-landmarks`) has the same `parts_manifest.json`
   as `kaggle_upload/rumooz-psl-landmarks/` (sha256 `b8e6a76f…`). The kernel refuses to run unless every landmark file
   matches that manifest in size and sha256, so the scorer's `extra_train_hash` candidates cover the Kaggle run.
+- **Independent scorer review** (Opus 5.5 xhigh, 1 Nov), verdict "fix first"; all fixes taken.
+  - Its own implementation, written from this plan, matched `st_stats.py` to 4e-16 on 6 fake grids (2 built from
+    the real PakSign Version B outputs), with every decision the same. It reproduced §3's floor (0.000139) and the
+    real Kaggle `pak_dup` list hash.
+  - **Fixes:**
+    - non-finite logits are refused (a NaN row would rank the true word first); ties are counted and reported;
+    - all 30 runs must share training, loader and selection settings, environment, data and code; ctrl must also
+      match the reference runs' training settings;
+    - Addendum 1 also freezes the 3 test sets, the Kaggle landmark manifest and J's 21 reproduction reference files;
+    - `--freeze-lines` also prints the plan-commit line; a missing reference file is a clean refusal.
+  - **Tests added:** non-finite logits, mixed settings, the floor as a maximum, HURT blocked by a clearly positive
+    test set, a missing reference file.
+  - **Noted, not changed:**
+    - the review recomputes §3's SE as 0.0137 / 0.0145 (the text says 0.0138 / 0.0147); these are power figures only;
+    - "sha256" in Addendum 1 is taken after CRLF → LF, as in every earlier freeze, so for binary files it can differ
+      from `sha256sum`;
+    - runs save clip names, not paths: the full-path leak check applies to the frozen lists, and the list hash ties
+      each run to its list.
 - No rule, arm, list, test set or seed changed.

@@ -279,7 +279,18 @@ def test_decision_rule_needs_two_of_three_and_no_clearly_opposite_set():
     assert sst.decide({"d": 0.05, "se": 0.01, "t": t(0.15, -0.001, -0.001)}) == "UNCLEAR"    # 1 of 3 above 0
     assert sst.decide({"d": 0.05, "se": 0.01, "t": t(0.1, 0.1, -0.05)}) == "UNCLEAR"         # one clearly negative
     assert sst.decide({"d": -0.05, "se": 0.01, "t": t(-0.05, -0.05, 0.0)}) == "HURT"
+    assert sst.decide({"d": -0.05, "se": 0.01, "t": t(-0.1, -0.1, 0.05)}) == "UNCLEAR"       # one clearly positive
     assert sst.decide({"d": 0.01, "se": 0.01, "t": t(0.05, 0.05, 0.05)}) == "UNCLEAR"        # d below 1.645 SE
+
+
+def test_seed_noise_floor_is_a_maximum(fake, monkeypatch):
+    """With a floor far above the grid's seed variance, the summary SE must use the floor (max, not min)."""
+    monkeypatch.setattr(fake.sst, "FLOOR", 1.0)
+    c = _run(fake, fake.grid, fake.tmp / "o_floor")["q1_contrast"]
+    assert c["seed_var"] < 1.0
+    assert abs(c["se"] ** 2 - (c["se_boot"] ** 2 + 1.0 / len(fake.sst.SEEDS))) < 1e-9
+    for x in c["t"].values():                                    # per test set: var / 6, no floor
+        assert abs(x["se"] ** 2 - (x["se_boot"] ** 2 + x["seed_var"] / len(fake.sst.SEEDS))) < 1e-9
 
 
 def _copy(fake, name):
@@ -312,6 +323,24 @@ def test_scorer_refuses_a_wrong_list_hash_or_a_test_clip_in_training(fake):
         _run(fake, d, fake.tmp / "o3")
 
 
+def test_scorer_refuses_non_finite_logits_and_runs_with_other_settings(fake):
+    d = _copy(fake, "nan")
+    f = d / "st__shots-2__seed-4__hassan__logits.npy"
+    lg = np.load(f)
+    lg[3] = np.nan                                              # a NaN row would otherwise rank the true word first
+    np.save(f, lg)
+    with pytest.raises(SystemExit, match="non-finite"):
+        _run(fake, d, fake.tmp / "o_nan")
+    d = _copy(fake, "settings")
+    f = d / "dup__shots-2__seed-5.json"
+    rec = json.loads(f.read_text())
+    rec["train_cfg"] = {"epochs": 1}                            # e.g. a hand-merged output from another session
+    f.write_text(json.dumps(rec))
+    with pytest.raises(SystemExit, match="differs from .* in \\['train_cfg'\\]"):
+        _run(fake, d, fake.tmp / "o_set")
+    assert _run(fake, fake.grid, fake.tmp / "o_ties")["ties"] == {"rows": 5 * 6 * 414, "ties": 0}
+
+
 def test_reproduction_gate_stops_on_any_difference(fake):
     ref = fake.tmp / "ref_bad"
     shutil.copytree(fake.ref, ref)
@@ -323,6 +352,12 @@ def test_reproduction_gate_stops_on_any_difference(fake):
         _run(fake, fake.grid, fake.tmp / "o4", ref=ref)
     assert "STOPPED" in (fake.tmp / "o4" / "ST.md").read_text(encoding="utf-8")
     assert "hassan logits" in (fake.tmp / "o4" / "ST.md").read_text(encoding="utf-8")
+    ref = fake.tmp / "ref_missing"
+    shutil.copytree(fake.ref, ref)
+    (ref / "pak_ctrl__shots-2__seed-1__paksign__logits.npy").unlink()
+    with pytest.raises(SystemExit, match="does not reproduce"):  # a clean refusal, not a FileNotFoundError
+        _run(fake, fake.grid, fake.tmp / "o5", ref=ref)
+    assert "not found" in (fake.tmp / "o5" / "ST.md").read_text(encoding="utf-8")
 
 
 def test_scorer_refuses_without_addendum_1(tmp_path, monkeypatch):
@@ -345,6 +380,11 @@ def test_scorer_refuses_without_addendum_1(tmp_path, monkeypatch):
     assert "scripts/st_stats.py" in fz and "tests/test_st.py" in fz and "configs/experiments/st/st_grid.yaml" in fz
     assert sum(p.startswith("data/landmarks/spreadthesign/clips/") for p in fz) == 97
     assert sum(p.startswith("data/qc/spreadthesign/") for p in fz) == 12
+    for p in ("configs/paksign_test.csv", "configs/hassan_test_subsets.json",
+              "kaggle_upload/rumooz-psl-landmarks/parts_manifest.json"):   # other scorer inputs (review, 1 Nov)
+        assert p in fz, p
+    ref = [p for p in fz if "/pak_ctrl__shots-2__seed-" in p]          # J's reproduction reference runs
+    assert len(ref) == 3 * 7 and all((sst.ROOT / p).is_file() for p in ref)
 
 
 def test_paksign_plan_needs_addendum_5_pointing_here():

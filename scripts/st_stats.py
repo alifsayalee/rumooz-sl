@@ -73,21 +73,36 @@ NON_ST = sorted(w for w, r in SELECT.items() if r["use"] != "yes")
 
 
 def freeze_files() -> list[str]:
-    """Every file plan §8 says Addendum 1 records (repo-relative, forward slashes)."""
+    """Every file Addendum 1 records (repo-relative, forward slashes): what plan §8 names, plus (scorer review,
+    1 Nov) the other inputs the scorer reads: the 3 test sets, the Kaggle landmark manifest (its sizes enter the
+    extra_train_hash candidates) and the reproduction reference runs of the grid's checkpoint."""
     fixed = ["configs/spreadthesign_select.csv", *[p for _, p in LISTS.values()], "scripts/st_trim.py",
              "scripts/st_make_sets.py", "configs/split_overrides.csv", "configs/extra_variants.csv",
              "configs/experiments/st/st_grid.yaml", "scripts/st_stats.py", "tests/test_st.py"]
     npz = [f"data/landmarks/{r['npz_path']}" for r in SELECT.values() if r["use"] == "yes"]
     qc = ["data/qc/spreadthesign/faces.png", *[f"data/qc/spreadthesign/compare_{i:02d}.png" for i in range(1, 11)],
           "data/qc/spreadthesign/trim.png"]
-    return fixed + sorted(npz) + qc
+    inputs = ["configs/test_pairs_100.csv", "configs/test_subsets.json", "configs/paksign_test.csv",
+              "configs/hassan_test_pairs.csv", "configs/hassan_test_subsets.json",
+              KAGGLE_LM_MANIFEST.relative_to(ROOT).as_posix()]
+    _, ref_cond, ref_dir = CKPTS[grid_checkpoint()]
+    ref = [] if ref_dir is None else [
+        f"{ref_dir.relative_to(ROOT).as_posix()}/{ref_cond}__shots-2__seed-{s}{x}"
+        for s in REPRO_SEEDS for x in (".json", *[f"{SUFFIX[t]}__{k}" for t in TESTS for k in ("pred.csv", "logits.npy")])]
+    return fixed + sorted(npz) + qc + inputs + ref
 
 
 def freeze_lines() -> list[str]:
+    """The hash lines and the plan-commit line of Addendum 1. The plan text must be committed (HEAD) first."""
     missing = [p for p in freeze_files() if not (ROOT / p).is_file()]
     if missing:
         raise SystemExit(f"cannot freeze: {len(missing)} files missing: {missing[:5]}")
-    return [f"- `{p}` sha256 `{text_sha256(ROOT / p)}`" for p in freeze_files()]
+    rel = PLAN.relative_to(ROOT).as_posix()
+    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", rel], cwd=ROOT).returncode:
+        raise SystemExit(f"cannot freeze: {rel} has changes not committed (commit the plan text first)")
+    commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
+    return ([f"- `{p}` sha256 `{text_sha256(ROOT / p)}`" for p in freeze_files()]
+            + [f"- plan text frozen at commit `{commit}`"])
 
 
 def addenda(text: str) -> tuple[dict, dict, str | None]:
@@ -236,6 +251,16 @@ def check_lists() -> None:
             raise SystemExit(f"refusing to score: {arm} trains on clips outside the dictionary / ST: {other[:3]}")
 
 
+SAME = ("train_cfg", "loader_cfg", "select_kw", "env", "data_hash", "git_commit", "config_file", "eval_pad")
+
+
+def settings(rec: dict) -> dict:
+    """What every run of the grid must share (scorer review, 1 Nov): training, loader and selection settings,
+    environment, data and code, and the spec without the arm's extra list."""
+    spec = {k: v for k, v in (rec.get("spec") or {}).items() if k != "extra_train"}
+    return {**{k: rec.get(k) for k in SAME}, "spec": spec}
+
+
 def check_run(rec: dict, arm: str, seed: int, ckpt: str, hashes: dict[str, set[str]]) -> None:
     """One run's JSON against its frozen list (plan §5, §8; review M6, L7)."""
     stem = f"{arm}__shots-{SHOTS[arm]}__seed-{seed}"
@@ -270,14 +295,18 @@ PAK_WORDS = sorted({r["word_id"] for r in PAK.values()})
 PAK_SIGNERS = sorted({r["signer"] for r in PAK.values()})
 SUBSETS = {"hfad": json.loads((ROOT / "configs/test_subsets.json").read_text(encoding="utf-8")),
            "hassan": json.loads((ROOT / "configs/hassan_test_subsets.json").read_text(encoding="utf-8"))}
-METRICS = ("rr", "top1", "top5", "t11", "nonst")
+METRICS = ("rr", "top1", "top5", "t11", "nonst", "tie")
 
 
 def clip_metrics(pred_csv: Path, logits_npy: Path, classes: list[str]) -> dict:
-    """npz name -> {"word", "rr", "top1", "top5", "t11", "nonst"} (rows of pred_csv; logits in the same order).
-    rr = 1 / rank of the true word among all classes; t11 = top-1 among the 11 PakSign words; nonst = the top-1
-    guess is one of the words without a used ST clip."""
+    """npz name -> {"word", "rr", "top1", "top5", "t11", "nonst", "tie"} (rows of pred_csv; logits in the same
+    order). rr = 1 / rank of the true word among all classes (a tie counts for the model); t11 = top-1 among the 11
+    PakSign words; nonst = the top-1 guess is one of the words without a used ST clip; tie = another word has
+    exactly the true word's logit (reported). Refuses non-finite logits (a NaN row would rank first)."""
     lg = np.load(logits_npy, allow_pickle=False)
+    if not np.isfinite(lg).all():
+        raise SystemExit(f"refusing to score: {Path(logits_npy).name} has {int((~np.isfinite(lg)).sum())} "
+                         f"non-finite logits")
     with open(pred_csv, encoding="utf-8") as f:
         rs = list(csv.DictReader(f))
     assert len(rs) == len(lg), (pred_csv, len(rs), len(lg))
@@ -290,7 +319,7 @@ def clip_metrics(pred_csv: Path, logits_npy: Path, classes: list[str]) -> dict:
         rank = int((z > z[y]).sum()) + 1
         out[r["npz"]] = {"word": r["word_id"], "rr": 1.0 / rank, "top1": float(rank == 1), "top5": float(rank <= 5),
                          "t11": float(w11[np.argmax(z[w11])] == y) if r["word_id"] in PAK_WORDS else float("nan"),
-                         "nonst": float(int(np.argmax(z)) in nonst)}
+                         "nonst": float(int(np.argmax(z)) in nonst), "tie": float(int((z == z[y]).sum()) > 1)}
     assert len(out) == len(rs), f"{pred_csv}: clip names repeat"
     return out
 
@@ -298,7 +327,7 @@ def clip_metrics(pred_csv: Path, logits_npy: Path, classes: list[str]) -> dict:
 def load_grid(grid: Path, ckpt: str, hashes: dict[str, set[str]]) -> tuple[dict, list[str]]:
     """-> ({arm: {test: {"names", "words", metric: (n_seeds, n_clips) array}}}, class order). Checks every run."""
     tp = {t: {Path(p).name for p in ps} for t, ps in test_paths().items()}
-    R, classes = {}, None
+    R, classes, first = {}, None, None
     for arm in ARMS:
         R[arm] = {}
         per_test = {t: [] for t in TESTS}
@@ -309,6 +338,10 @@ def load_grid(grid: Path, ckpt: str, hashes: dict[str, set[str]]) -> tuple[dict,
                 raise SystemExit(f"refusing to score: run {stem} missing in {grid}")
             rec = json.loads(f.read_text(encoding="utf-8"))
             check_run(rec, arm, s, ckpt, hashes)
+            first = first or (stem, settings(rec))
+            if settings(rec) != first[1]:
+                diff = [k for k, v in settings(rec).items() if v != first[1][k]]
+                raise SystemExit(f"refusing to score: {stem} differs from {first[0]} in {diff}")
             classes = classes or rec["class_order"]
             if rec["class_order"] != classes or len(classes) != 100:
                 raise SystemExit(f"refusing to score: {stem} has another class order")
@@ -335,10 +368,12 @@ def reproduction(grid: Path, ref_grid: Path, ref_cond: str) -> tuple[bool, list[
     ok, L = True, []
     for s in REPRO_SEEDS:
         a, b = grid / f"ctrl__shots-2__seed-{s}", ref_grid / f"{ref_cond}__shots-2__seed-{s}"
-        if not Path(f"{b}.json").is_file():
-            return False, L + [f"- seed {s}: reference run {b}.json not found"]
+        need = [Path(f"{b}{x}") for x in (".json", *[f"{SUFFIX[t]}__{k}" for t in TESTS for k in ("pred.csv", "logits.npy")])]
+        if any(not p.is_file() for p in need):
+            return False, L + [f"- seed {s}: reference file {next(p for p in need if not p.is_file())} not found"]
         ja, jb = (json.loads(Path(f"{x}.json").read_text(encoding="utf-8")) for x in (a, b))
-        same = {"train clips": ja["train_clips"] == jb["train_clips"], "class order": ja["class_order"] == jb["class_order"]}
+        same = {"train clips": ja["train_clips"] == jb["train_clips"], "class order": ja["class_order"] == jb["class_order"],
+                **{k: ja.get(k) == jb.get(k) for k in ("train_cfg", "loader_cfg", "select_kw")}}
         diffs = []
         for t in TESTS:
             la = np.load(f"{a}{SUFFIX[t]}__logits.npy", allow_pickle=False)
@@ -513,6 +548,10 @@ def run(grid: Path, out: Path, ref_grid: Path | None = None, console: Path | Non
         w.writerow(["arm", *[h.replace(" ", "_") for h in head]])
         for a in ARMS:
             w.writerow([a, *[round(lv[a][c], 6) for c in cols]])
+    ties = {"rows": int(sum(R[a][t]["tie"].size for a in ARMS for t in TESTS)),
+            "ties": int(sum(R[a][t]["tie"].sum() for a in ARMS for t in TESTS))}
+    L += ["", f"Rows where another word has exactly the true word's logit (a tie counts for the model): "
+              f"{ties['ties']} of {ties['rows']}"]
 
     # Q1, Q2, st - ctrl
     q1c, q2c, tot = contrast(R, I, "st", "dup"), contrast(R, I, "mix", "pair"), contrast(R, I, "st", "ctrl")
@@ -570,7 +609,7 @@ def run(grid: Path, out: Path, ref_grid: Path | None = None, console: Path | Non
     L += [f"| {a} | " + " | ".join(f"{R[a][t]['nonst'].mean():.3f}" for t in TESTS) + " |" for a in ARMS]
     L.append("| (true share of those words) | " + " | ".join(f"{true_share[t]:.3f}" for t in TESTS) + " |")
 
-    res = {"checkpoint": ck_name, "reproduced": ok, "q1": q1, "q2": q2r, "q2_reading": q2, "product": product,
+    res = {"checkpoint": ck_name, "reproduced": ok, "ties": ties, "q1": q1, "q2": q2r, "q2_reading": q2, "product": product,
            "q1_contrast": q1c, "q2_contrast": q2c, "st_minus_ctrl": tot,
            "harm_top1": {t: {"d": d, "se": se, "harm": h} for t, (d, se, h) in harm.items()},
            "levels": {a: {" ".join(x for x in c if x): v for c, v in lv[a].items()} for a in ARMS},
