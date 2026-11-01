@@ -137,7 +137,7 @@ fixes are taken into v2 (review log at the end). **Ali approved the plan on 31 O
 - **Reuse:**
   - HFAD and Hassan have been scored about 25 times. PakSign has been scored 3 times (Version A, Version B, FDMSE).
   - Differences between arms fixed in advance suffer less from reuse than levels do; the levels are optimistic.
-  - The PakSign plan gets a dated Addendum 4 pointing here before the first score.
+  - The PakSign plan gets a dated Addendum 5 pointing here before the first score.
 - **Flag mix per test set:**
   - HFAD: 73 same / 24 variant / 3 without a used ST clip;
   - Hassan: 30 / 9 / 2;
@@ -222,7 +222,7 @@ signers stays the plan.
   - the hashes of the select CSV, the 4 lists, `st_trim.py`, `st_make_sets.py`, `configs/split_overrides.csv`,
     `configs/extra_variants.csv`, the grid, the scorer, the tests, the 97 used ST npz files and the QC sheets
     (`faces.png`, `compare_*.png`, `trim.png`);
-  - the PakSign plan's Addendum 4.
+  - the PakSign plan's Addendum 5.
 
 ## 9. What this cannot tell
 
@@ -265,3 +265,17 @@ Blind review by Opus 5.5 (high), 31 Oct 2026: "run with fixes". Claude re-checke
   The run also scored the test sets, at chance level (top-1 0–5% after one epoch of an untrained head). It was a
   pipeline check only, and no number from it is used.
 - Addendum 1 waits for the FDMSE result, which sets the grid's checkpoint.
+
+## Change log before the freeze (1 Nov 2026, before any training on ST data or any score)
+
+- **Checkpoint: J.** The FDMSE plan's frozen rule read Q1 = HURT on 31 Oct (J2 below J on PakSign), so J stays the
+  product checkpoint. The grid already names J (`joint_stgcn/joint_stgcn.ckpt`) in all 5 conditions. The reproduction
+  reference is PakSign Version B's `pak_ctrl` seeds 0-2.
+- **PakSign addendum renumbered 4 → 5** (§5, §8). The PakSign plan's Addendum 4 was used on 31 Oct by the FDMSE
+  look-back. The scorer now checks for an Addendum 5 section that points here.
+- **One test made independent of the real plan's state** (`test_scorer_refuses_without_addendum_1` now uses a temporary
+  unfrozen plan), and a test was added for the Addendum 5 check.
+- **Checked:** the Kaggle copy of the landmarks (`alifsayali/rumooz-psl-landmarks`) has the same `parts_manifest.json`
+  as `kaggle_upload/rumooz-psl-landmarks/` (sha256 `b8e6a76f…`). The kernel refuses to run unless every landmark file
+  matches that manifest in size and sha256, so the scorer's `extra_train_hash` candidates cover the Kaggle run.
+- No rule, arm, list, test set or seed changed.

@@ -7,7 +7,7 @@ the product rule and the secondaries, from the fine-tuning grid's per-run predic
 
 Refuses to run unless (1) every file listed in the plan's Addendum 1 matches its frozen SHA-256 and every file §8
 names is listed there, (2) the plan text above Addendum 1 equals the frozen commit's, (3) the PakSign plan has an
-Addendum 4 pointing to this plan, (4) every run trained on exactly its frozen list (`extra_train_name`,
+Addendum 5 pointing to this plan (its Addendum 4 is the FDMSE look-back of 31 Oct), (4) every run trained on exactly its frozen list (`extra_train_name`,
 `extra_train_hash`, train-clip names and counts) and no training clip is a test clip by full relative path, and (5)
 `ctrl` seeds 0-2 reproduce the chosen checkpoint's saved runs exactly (J: PakSign Version B `pak_ctrl`; J2: the FDMSE
 grid's `j2_C`): bit-identical logits on HFAD, PakSign and Hassan, the same training clips and class order.
@@ -102,6 +102,13 @@ def addenda(text: str) -> tuple[dict, dict, str | None]:
     return files, ckpts, commit
 
 
+def paksign_addendum_ok(text: str) -> bool:
+    """The PakSign plan's Addendum 5 section (up to the next "## " heading) points to this plan."""
+    if "## Addendum 5" not in text:
+        return False
+    return "SPREADTHESIGN_FT_PLAN" in text.split("## Addendum 5", 1)[1].split("\n## ", 1)[0]
+
+
 def check_frozen(console: Path | None) -> None:
     text = PLAN.read_text(encoding="utf-8")
     if "## Addendum 1" not in text:
@@ -120,9 +127,8 @@ def check_frozen(console: Path | None) -> None:
     body = lambda t: t.replace("\r\n", "\n").split("\n## Addendum 1", 1)[0]  # noqa: E731
     if old.returncode or body(old.stdout.decode("utf-8")) != body(text):
         raise SystemExit(f"refusing to score: the plan text above Addendum 1 differs from commit {commit}")
-    pak = PAK_PLAN.read_text(encoding="utf-8")
-    if "## Addendum 4" not in pak or "SPREADTHESIGN_FT_PLAN" not in pak.split("## Addendum 4", 1)[1]:
-        raise SystemExit("refusing to score: the PakSign plan has no Addendum 4 pointing to SPREADTHESIGN_FT_PLAN.md")
+    if not paksign_addendum_ok(PAK_PLAN.read_text(encoding="utf-8")):
+        raise SystemExit("refusing to score: the PakSign plan has no Addendum 5 pointing to SPREADTHESIGN_FT_PLAN.md")
     if ckpts:   # optional: a checkpoint hash frozen in Addendum 1 is checked against the kernel's console log
         if console is None or not console.exists():
             raise SystemExit("refusing to score: Addendum 1 freezes a checkpoint; pass the fine-tuning --console log")

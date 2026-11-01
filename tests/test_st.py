@@ -327,12 +327,13 @@ def test_reproduction_gate_stops_on_any_difference(fake):
 
 def test_scorer_refuses_without_addendum_1(tmp_path, monkeypatch):
     sst = _script("st_stats")
-    with pytest.raises(SystemExit, match="no Addendum 1"):     # the real plan: not frozen yet
-        sst.run(tmp_path, tmp_path / "out")
     plan = tmp_path / "plan.md"
+    plan.write_text("# plan\n## 1. Questions\n", encoding="utf-8")   # a plan not frozen yet (the real one is, later)
+    monkeypatch.setattr(sst, "PLAN", plan)
+    with pytest.raises(SystemExit, match="no Addendum 1"):
+        sst.run(tmp_path, tmp_path / "out")
     lines = "\n".join(f"- `{p}` sha256 `{'0' * 64}`" for p in sst.freeze_files())
     plan.write_text(f"# plan\n## Addendum 1: freeze\n{lines}\n- plan text frozen at commit `abc1234`\n", encoding="utf-8")
-    monkeypatch.setattr(sst, "PLAN", plan)
     with pytest.raises(SystemExit, match="changed or missing"):
         sst.check_frozen(None)
     plan.write_text("# plan\n## Addendum 1: freeze\n- `scripts/st_stats.py` sha256 `" + "0" * 64 + "`\n", encoding="utf-8")
@@ -344,6 +345,14 @@ def test_scorer_refuses_without_addendum_1(tmp_path, monkeypatch):
     assert "scripts/st_stats.py" in fz and "tests/test_st.py" in fz and "configs/experiments/st/st_grid.yaml" in fz
     assert sum(p.startswith("data/landmarks/spreadthesign/clips/") for p in fz) == 97
     assert sum(p.startswith("data/qc/spreadthesign/") for p in fz) == 12
+
+
+def test_paksign_plan_needs_addendum_5_pointing_here():
+    sst = _script("st_stats")
+    ok = sst.paksign_addendum_ok
+    assert ok("## Addendum 4: look-back\n- x\n## Addendum 5: fifth use\n- see `docs/ml/SPREADTHESIGN_FT_PLAN.md`\n")
+    assert not ok("## Addendum 4: fourth use\n- see `docs/ml/SPREADTHESIGN_FT_PLAN.md`\n")          # wrong number
+    assert not ok("## Addendum 5: other\n- x\n## Addendum 6\n- SPREADTHESIGN_FT_PLAN\n")            # not in Addendum 5
 
 
 def test_extra_train_hash_formula_matches_load_extra_train(tmp_path):
