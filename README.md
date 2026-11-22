@@ -144,7 +144,7 @@ py -3.12 -m venv .venv;         .venv\Scripts\pip install -r requirements-core.t
 .venv\Scripts\python scripts\qc_landmarks.py --npz data\landmarks\psl_dictionary --out data\qc\m1
 
 # 2. train a grid of runs (locally on CPU for a smoke test, on Kaggle for real)
-.venv\Scripts\python scripts\train_grid.py --config configs\experiments\<grid>.yaml
+.venv\Scripts\python scripts\train_grid.py configs\experiments\smoke_cpu.yaml
 
 # 3. score a finished grid with its frozen scorer
 .venv\Scripts\python scripts\st_stats.py --grid results\<kaggle run>\results\st_grid
