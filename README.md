@@ -1,53 +1,176 @@
-# Rumooz ML: Pakistan Sign Language recognition toolkit
+# Rumooz: Pakistan Sign Language word recognition
 
-Final-year project (BSCS, NUST SEECS). Recognise PSL words by fine-tuning a pretrained
-Indian Sign Language pose model (OpenHands, AI4Bharat) on PSL dictionary videos from
-https://psl.org.pk (used with written permission from FESF).
+Final-year project, BSCS, NUST SEECS (2026–27).
 
-Started from the claude.ai handover (25 Oct 2026, `docs/ml/handover/`); this repo
-(`D:\rumooz`) holds the former `ml/` folder at its root.
+Rumooz is a classroom app for Pakistan Sign Language (PSL). This repository holds the
+**recognition model**: it watches a short video of one signed word and says which of
+**100 classroom words** it is. The hard part is that it must work for **people it has never
+seen**, filmed on a **phone**.
 
-```
-rumooz_ml/
-  landmarks.py        (T, 543, 3) layout, save/load .npz, shoulder normalisation, OPENHANDS_27
-  augment.py          rotate/scale/shear/translate/jitter/mirror/limb-length/time-warp/crop/drop-hands
-  splitter.py         split a dictionary video into its 2 repetitions (rest pose; fallbacks)
-  stitch.py           fake sentences (Rastgoo 2026) + Zuo 2024 window crops & background
-  postprocess.py      Zuo Algorithm 2 voting decoder, Rastgoo threshold decoder, open-set "unknown"
-  metrics.py          WER with S/D/I breakdown, top-k accuracy
-  splits.py           signer-independent splits (enforced), Hamza & Wali repetition split
-  manifest.py         clips.csv schema
-  crawl.py            psl.org.pk word pages -> video URL (Playwright), download, index CSV   [M1]
-  openhands_compat.py build/load OpenHands ST-GCN / SL-GCN without installing OpenHands   [M1]
-scripts/
-  setup_env.ps1        exact environment setup (both venvs, torch CPU, Playwright, OpenHands)
-  crawl_dictionary.py  crawl word pages -> data/raw/psl_dictionary + data/manifests/psl_dictionary_index.csv
-  extract_landmarks.py MediaPipe Holistic (legacy, model_complexity=2) -> .npz   (.venv-extract)
-  qc_landmarks.py      contact sheets, motion plots, OpenHands-27 check -> data/qc/
-  openhands_smoke.py   load INCLUDE checkpoints, forward pass on dummy / real data
-configs/               hw2023_vocab.txt, hw2025_vocab.txt (the two 80-word baseline sets)
-tests/                 python -m pytest tests -q
-docs/ml/               plan (HANDOFF_BRIEF.md), context, specs/data_format.md, research, papers, M1_report.md
-data/                  raw/ and landmarks/ are gitignored; manifests/ and qc/ are committed
-models/                checkpoints (gitignored)
-third_party/OpenHands  git clone of AI4Bharat/OpenHands (gitignored, not modified)
+| | |
+|---|---|
+| **Team** | Muhammad Ali Usman, Muhammad Waleed Younas, Wania Mateen |
+| **Advisor** | Dr. Aimal Tariq Rextin |
+| **Status** | Model "J" is the current product candidate. Last update: 23 Nov 2026 |
+| **Repo** | Private. Code, plans, configs and result summaries. No videos, no datasets, no model files. |
+
+## How it works
+
+```mermaid
+flowchart LR
+    V["Video of one sign"] --> M["MediaPipe Holistic<br/>finds body and hand points"]
+    M --> P["27 points per frame<br/>(nose, eyes, arms, 10 per hand)"]
+    P --> J["Model J (ST-GCN)<br/>2.9 M parameters, 5.6 MB"]
+    J --> W["Top 3 words<br/>out of 100"]
 ```
 
-## Setup (Windows, everything on D:)
-See `scripts/setup_env.ps1`. In short:
+We do not train from zero. PSL has very little public data (about 2 examples per word).
+So the model first learns from big sign-language datasets in other languages, then is
+taught the 100 PSL words.
+
+```mermaid
+flowchart LR
+    A["American signs<br/>(Google ISLR, 94k clips)"] --> PRE["Step 1: pretraining<br/>learn how signing looks"]
+    I["Indian signs<br/>(INCLUDE, 4k clips)"] --> PRE
+    PRE --> FT["Step 2: fine-tuning<br/>learn the 100 PSL words"]
+    D["PSL dictionary, psl.org.pk<br/>2 examples per word"] --> FT
+    FT --> T["Step 3: test on<br/>people never seen in training"]
 ```
-$env:PIP_CACHE_DIR = "D:\rumooz\.cache\pip"; $env:PLAYWRIGHT_BROWSERS_PATH = "D:\rumooz\.playwright"
+
+## Results so far
+
+All numbers are for **signers the model never saw**, with 2 training examples per word.
+"Top-1" means the first guess is right, out of 100 words.
+
+**Progress of the model** (new signer "HFAD", the 48 words we are sure are the same sign):
+
+| Step | What changed | Top-1 |
+|---|---|---|
+| From scratch | No pretraining | 9% |
+| M3 | Start from an Indian Sign Language model | 28% |
+| M5 | Add augmentation and two-stage fine-tuning | 42% |
+| M4 | Pretrain on American signs (much more data) | 56% |
+| **J** | **Pretrain on American + Indian signs together** | **65%** |
+
+**Model J on all 100 words, three different test groups:**
+
+| Test group | How it was filmed | Top-1 |
+|---|---|---|
+| HFAD (1 signer, 100 words) | Studio, camera on a stand | 44% |
+| Hassan (1 signer, 41 words) | Indoor video | 35% |
+| PakSign (5 signers, 11 words) | **Phone** | **20%** |
+
+Inside a lesson of 10 words, J's first guess is right about 65% of the time on HFAD and 61%
+on Hassan.
+
+**What we tried in order to close the phone gap:**
+
+| Experiment | Result | Decision |
+|---|---|---|
+| Add 40,000 Indian clips (FDMSE, 20 signers) to pretraining | Phone test fell from 20% to about 9% | Not used |
+| Add a second signer per word (Spreadthesign, 97 clips) | Studio tests went up, phone test went down. No clear gain overall | Not used |
+| Add 4 phone-filmed PSL signers for the same words (PakSign) | Held-out phone signer went from 35% to 92% (choosing among 11 words) | **Biggest lever found** |
+
+**The main lesson:** more data from other languages or from studios does not fix phones.
+More PSL signers, filmed the way the app will film them, does.
+
+**Limits to keep in mind:** the test sets are small. HFAD and Hassan have been used about
+25 times, so their numbers are optimistic. The PakSign gain came from the same lab, phone and
+extraction as the test signer. The same-sign labels were made by a non-signer and still need a
+PSL-fluent check.
+
+## How we keep results honest
+
+Each experiment since PakSign follows the same steps:
+
+1. Write the plan and the decision rule **before** any score exists (`docs/ml/*_PLAN.md`).
+2. Get the plan reviewed blind, then **freeze** it: the plan records the SHA-256 hash of every script, list and checkpoint.
+3. Run on Kaggle GPUs. A watcher downloads and verifies the outputs.
+4. Score once with the frozen scorer (`scripts/*_stats.py`). It refuses to run if a hash changed or if a training clip is also a test clip.
+5. Write up the result, including when the answer is "it hurt" or "unclear".
+
+Because of the frozen hashes, **do not move, rename or edit** the files listed in the plan
+addenda. Add new files instead.
+
+## Repository map
+
+```
+rumooz_ml/      the library: landmark format, augmentation, dataset, training, metrics, splits
+scripts/        one script per job (crawl, extract, prepare, train on Kaggle, score)
+  analysis/     checks and write-ups behind each result
+configs/        word lists, same-sign tables, training lists, experiment grids
+docs/ml/        plans (frozen, with addenda), reports, research notes, data format spec
+results/        result summaries and per-run predictions
+  analysis_*/   the findings for each milestone (start here to read results)
+  kaggle_*/     what came back from each Kaggle run
+tests/          python -m pytest tests -q
+data/           manifests and text QC only (videos and landmarks are git-ignored)
+```
+
+Where to read each result:
+
+| Topic | File |
+|---|---|
+| First models (scratch vs Indian) | `results/analysis_m3/FINDINGS.md` |
+| American pretraining | `results/analysis_m4/FINDINGS_d.md` |
+| Augmentation and fine-tuning recipe | `results/analysis_m5/FINDINGS_M5.md` |
+| Model J | `results/analysis_m6_joint/FINDINGS_J.md` |
+| A second PSL signer in training | `results/analysis_m7/FINDINGS_M7.md` |
+| Independent review of all of the above | `results/analysis_review_trackA/REVIEW_trackA.md` |
+| Phone test (PakSign) | `results/analysis_paksign/FINDINGS_PAKSIGN.md` |
+| Indian FDMSE data | `results/analysis_fdmse/FDMSE.md` |
+| Spreadthesign | `results/analysis_st/ST.md` |
+| How differently people sign the same sign | `results/analysis_signer_variation/` |
+
+## Setup (Windows)
+
+Two Python environments are needed: one for MediaPipe (old API, Python 3.11) and one for
+everything else (Python 3.12). See `scripts/setup_env.ps1` and `docs/ml/env_versions.md`.
+
+```
 py -3.11 -m venv .venv-extract; .venv-extract\Scripts\pip install -r requirements-extract.txt
 py -3.12 -m venv .venv;         .venv\Scripts\pip install -r requirements-core.txt pytest
 .venv\Scripts\pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv\Scripts\pip install -r requirements-train.txt; .venv\Scripts\python -m playwright install chromium
+.venv\Scripts\pip install -r requirements-train.txt
 .venv\Scripts\python -m pytest tests -q
 ```
 
-## Data path (M1 smoke test)
+## Main commands
+
 ```
-.venv\Scripts\python scripts\crawl_dictionary.py --urls https://psl.org.pk/dictionary/24-classroom/1306-pen ...
-.venv-extract\Scripts\python scripts\extract_landmarks.py --videos data\raw\psl_dictionary --out data\landmarks\psl_dictionary
+# 1. get dictionary videos and turn them into points
+.venv\Scripts\python scripts\crawl_dictionary.py --urls <psl.org.pk word pages>
+.venv-extract\Scripts\python scripts\extract_landmarks_v2.py --videos data\raw\psl_dictionary --out data\landmarks\psl_dictionary
 .venv\Scripts\python scripts\qc_landmarks.py --npz data\landmarks\psl_dictionary --out data\qc\m1
-.venv\Scripts\python scripts\openhands_smoke.py --npz data\landmarks\psl_dictionary\24-classroom\1306-pen.npz
+
+# 2. train a grid of runs (locally on CPU for a smoke test, on Kaggle for real)
+.venv\Scripts\python scripts\train_grid.py --config configs\experiments\<grid>.yaml
+
+# 3. score a finished grid with its frozen scorer
+.venv\Scripts\python scripts\st_stats.py --grid results\<kaggle run>\results\st_grid
 ```
+
+Training on Kaggle is described in `docs/ml/kaggle_runbook.md`.
+
+## Data: what is used and what is not in this repo
+
+No videos, landmark files or model checkpoints are stored here. They stay on the team's
+machines and in private Kaggle datasets.
+
+| Data | Used for | Terms |
+|---|---|---|
+| PSL dictionary, psl.org.pk (FESF / Deaf Reach) | Training: the 100 words | Used with permission |
+| HFAD dictionary (sign-language-translator) | Test signer | CC BY 4.0 |
+| Hassan videos | Second test signer | Public videos |
+| PakSign (Dr. Neelma Naz, NUST) | Phone test, 5 signers | Academic use only. Never public |
+| Google ISLR (American) and INCLUDE (Indian) | Pretraining | CC BY 4.0 |
+| FDMSE-ISL (Indian) | Pretraining experiment only | Research only. Kept off git and off the cloud drive |
+| Spreadthesign | Training experiment only | Used with written permission |
+
+Pictures that show signers' faces are never committed.
+
+## Credits
+
+The model family and the Indian checkpoints come from
+[OpenHands](https://github.com/AI4Bharat/OpenHands) (AI4Bharat, Apache-2.0). Body points come
+from [MediaPipe](https://github.com/google-ai-edge/mediapipe) Holistic.
