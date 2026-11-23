@@ -52,13 +52,17 @@ All numbers are for **signers the model never saw**, with 2 training examples pe
 | M4 | Pretrain on American signs (much more data) | 56% |
 | **J** | **Pretrain on American + Indian signs together** | **65%** |
 
-**Model J on all 100 words, three different test groups:**
+**Model J on all 100 words, four different test groups:**
 
 | Test group | How it was filmed | Top-1 |
 |---|---|---|
 | HFAD (1 signer, 100 words) | Studio, camera on a stand | 44% |
 | Hassan (1 signer, 41 words) | Indoor video | 35% |
 | PakSign (5 signers, 11 words) | **Phone** | **20%** |
+| person205 (1 signer, 100 words), added 23 Nov | Upright video from a PSL dataset. We only have his points, made by the dataset owner | 37% |
+
+The person205 number comes from a newer set of runs (23 Nov). Those same runs gave 45%, 34% and 20%
+on the three groups above.
 
 Inside a lesson of 10 words, J's first guess is right about 65% of the time on HFAD and 61%
 on Hassan.
@@ -69,6 +73,7 @@ on Hassan.
 |---|---|---|
 | Add 40,000 Indian clips (FDMSE, 20 signers) to pretraining | Phone test fell from 20% to about 9% | Not used |
 | Add a second signer per word (Spreadthesign, 97 clips) | Studio tests went up, phone test went down. No clear gain overall | Not used |
+| Add one new PSL signer (person205, 100 clips) | Hassan went from 37% to 41%, phone test from 21% to 19%. No clear gain overall | Not used in training. Kept as a test signer |
 | Add 4 phone-filmed PSL signers for the same words (PakSign) | Held-out phone signer went from 35% to 92% (choosing among 11 words) | **Biggest lever found** |
 
 **The main lesson:** more data from other languages or from studios does not fix phones.
@@ -120,6 +125,7 @@ Where to read each result:
 | Phone test (PakSign) | `results/analysis_paksign/FINDINGS_PAKSIGN.md` |
 | Indian FDMSE data | `results/analysis_fdmse/FDMSE.md` |
 | Spreadthesign | `results/analysis_st/ST.md` |
+| First new PSL signer (person205) | `results/analysis_hfad_rep/FINDINGS_REP.md` |
 | How differently people sign the same sign | `results/analysis_signer_variation/` |
 
 ## Setup (Windows)
@@ -161,6 +167,7 @@ machines and in private Kaggle datasets.
 |---|---|---|
 | PSL dictionary, psl.org.pk (FESF / Deaf Reach) | Training: the 100 words | Used with permission |
 | HFAD dictionary (sign-language-translator) | Test signer | CC BY 4.0 |
+| HFAD dictionary replications, person205 (sign-language-datasets, release v0.0.4; points only) | Test signer | The repository's licence is CC BY 4.0 |
 | Hassan videos | Second test signer | Public videos |
 | PakSign (Dr. Neelma Naz, NUST) | Phone test, 5 signers | Academic use only. Never public |
 | Google ISLR (American) and INCLUDE (Indian) | Pretraining | CC BY 4.0 |
