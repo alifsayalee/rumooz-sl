@@ -1,0 +1,3 @@
+# per-clip model outputs on test sets, PakSign included: local only
+scores/
+__pycache__/

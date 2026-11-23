@@ -1,0 +1,72 @@
+D:\rumooz\scripts\gap_stats.py:112: RuntimeWarning: Mean of empty slice
+  point += coef * float(lv(np.nanmean(A, 0), False)[0])
+D:\rumooz\scripts\gap_stats.py:113: RuntimeWarning: Mean of empty slice
+  boots = boots + coef * lv(np.nanmean(A, 0), True)
+
+== 7_G_near_zero_ties: gap_stats 'CANNOT TELL' / elbows 'CANNOT TELL';  mine 'CANNOT TELL' / elbows 'CANNOT TELL'
+  G     d        gap_stats -0.0798379752  mine -0.0798379752
+  G     se       gap_stats +0.0583083589  mine +0.0583083589
+  G     se_boot  gap_stats +0.0543642540  mine +0.0543642540
+  G     seed_var gap_stats +0.0026663557  mine +0.0026663557
+  G     z = -1.369
+  F_all d        gap_stats +0.0641562164  mine +0.0641562164
+  F_all se       gap_stats +0.0457270918  mine +0.0457270918
+  F_all se_boot  gap_stats +0.0296530243  mine +0.0296530243
+  F_all seed_var gap_stats +0.0072699904  mine +0.0072699904
+  F_all z = +1.403
+  R_all d        gap_stats +0.0058221613  mine +0.0058221613
+  R_all se       gap_stats +0.0254854163  mine +0.0254854163
+  R_all se_boot  gap_stats +0.0201091421  mine +0.0201091421
+  R_all seed_var gap_stats +0.0014707731  mine +0.0014707731
+  R_all z = +0.228
+  Df    d        gap_stats +0.1040752040  mine +0.1040752040
+  Df    se       gap_stats +0.0440330838  mine +0.0440330838
+  Df    se_boot  gap_stats +0.0359492852  mine +0.0359492852
+  Df    seed_var gap_stats +0.0038793682  mine +0.0038793682
+  Df    z = +2.364
+  Dr    d        gap_stats +0.0457411489  mine +0.0457411489
+  Dr    se       gap_stats +0.0346615049  mine +0.0346615049
+  Dr    se_boot  gap_stats +0.0261869103  mine +0.0261869103
+  Dr    seed_var gap_stats +0.0030939939  mine +0.0030939939
+  Dr    z = +1.320
+  Df_f  d        gap_stats +0.0184954905  mine +0.0184954905
+  Df_f  se       gap_stats +0.0308754549  mine +0.0308754549
+  Df_f  se_boot  gap_stats +0.0280020458  mine +0.0280020458
+  Df_f  seed_var gap_stats +0.0010150749  mine +0.0010150749
+  Df_f  z = +0.599
+  n_undefined G 0
+
+== 8_G_near_zero_b: gap_stats 'CANNOT TELL' / elbows 'CANNOT TELL';  mine 'CANNOT TELL' / elbows 'CANNOT TELL'
+  G     d        gap_stats -0.0051507974  mine -0.0051507974
+  G     se       gap_stats +0.0669607342  mine +0.0669607342
+  G     se_boot  gap_stats +0.0639374986  mine +0.0639374986
+  G     seed_var gap_stats +0.0023744172  mine +0.0023744172
+  G     z = -0.077
+  F_all d        gap_stats +0.0575884245  mine +0.0575884245
+  F_all se       gap_stats +0.0241152829  mine +0.0241152829
+  F_all se_boot  gap_stats +0.0136829770  mine +0.0136829770
+  F_all seed_var gap_stats +0.0023659381  mine +0.0023659381
+  F_all z = +2.388
+  R_all d        gap_stats +0.0149274823  mine +0.0149274823
+  R_all se       gap_stats +0.0221547754  mine +0.0221547754
+  R_all se_boot  gap_stats +0.0194886657  mine +0.0194886657
+  R_all seed_var gap_stats +0.0006661559  mine +0.0006661559
+  R_all z = +0.674
+  Df    d        gap_stats +0.0601638233  mine +0.0601638233
+  Df    se       gap_stats +0.0362730443  mine +0.0362730443
+  Df    se_boot  gap_stats +0.0346302270  mine +0.0346302270
+  Df    seed_var gap_stats +0.0006988867  mine +0.0006988867
+  Df    z = +1.659
+  Dr    d        gap_stats +0.0175028810  mine +0.0175028810
+  Dr    se       gap_stats +0.0403004424  mine +0.0403004424
+  Dr    se_boot  gap_stats +0.0369539623  mine +0.0369539623
+  Dr    seed_var gap_stats +0.0015511820  mine +0.0015511820
+  Dr    z = +0.434
+  Df_f  d        gap_stats -0.0201656559  mine -0.0201656559
+  Df_f  se       gap_stats +0.0314759336  mine +0.0314759336
+  Df_f  se_boot  gap_stats +0.0297343669  mine +0.0297343669
+  Df_f  seed_var gap_stats +0.0006396109  mine +0.0006396109
+  Df_f  z = -0.641
+  n_undefined G 0
+
+largest absolute difference: 1.110e-16
