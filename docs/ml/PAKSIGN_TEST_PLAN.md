@@ -204,3 +204,24 @@ the model's classes, no model run. The grid dry run loads every list (21 runs).
 - Earlier scored uses: Version A, Version B, FDMSE, Spreadthesign, person205. Addendum 4 scored no model.
 - Nothing in Addendum 2's frozen files changes. The earlier results stand as reported.
 - After this use PakSign may still go into final training, after which it is no longer a test set.
+
+## Addendum 8: seventh scored use as a test set (23 Nov 2026, about 17:20 PKT, before the score)
+
+- PakSign (273 clips, `configs/paksign_test.csv`, unchanged) is used once more, as a **test set only**, by the
+  arm-position augmentation experiment: `docs/ml/ARM_AUG_PLAN.md` (frozen in its own Addendum 1, with its own
+  scorer `scripts/arm_stats.py`).
+- **What is scored:** 36 new fine-tuning runs (6 arms × seeds 0-5, checkpoint J) on Kaggle, each scored once on the
+  273 clips in exactly **two versions**: unchanged, and cut to the sign with rule R1 (start / end frames frozen in
+  `configs/arm_test_paksign_cut.csv`, computed from PakSign's points only, as the phone-gap diagnostic's "trim"
+  variant). Scored once; nothing is tuned or selected afterwards.
+- **PakSign points shape one training arm:** `arm_pak` moves the elbows of dictionary training copies toward
+  PakSign's median rest elbow position (aggregate medians already frozen in
+  `results/analysis_phone_gap/calibration/params.json`). This arm is labelled "tuned to the test set's points" and
+  cannot change the recipe on its own. `arm_sym`'s range was chosen from the size of that offset only.
+- No PakSign clip is trained on. Per-clip PakSign numbers stay local; only aggregate numbers are reported.
+- Before the freeze, two 1-epoch local smoke runs (CPU, checks of clip counts) loaded and scored PakSign as part of
+  the trainer's normal end-of-run evaluation. The builder saw the first run's chance-level table by accident and
+  used nothing from it; the second run's output was not read (only its clip-count lines). Both outputs were deleted.
+- Earlier scored uses: Version A, Version B, FDMSE, Spreadthesign, person205, phone-gap diagnostic.
+- Nothing in Addendum 2's frozen files changes. The earlier results stand as reported.
+- After this use PakSign may still go into final training, after which it is no longer a test set.
