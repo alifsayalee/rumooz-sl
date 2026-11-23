@@ -351,7 +351,7 @@ arithmetic, the saved-model precision, the shared file names).
     The power figures in §6 are slightly conservative (the check computes SE 0.0228, threshold 0.037, 80% power at
     0.057).
 
-## Addendum 1: freeze (23 Nov 2026, about 07:00 PKT; before the Kaggle run and before any score)
+## Addendum 1: freeze (23 Nov 2026, about 05:00 PKT; before the Kaggle run and before any score)
 
 - plan text frozen at commit `1e97a0a`
 - **Nobody has scored person205.** The only model run on person205, `hfad_t` or `hassan_t` so far is the 1-epoch
