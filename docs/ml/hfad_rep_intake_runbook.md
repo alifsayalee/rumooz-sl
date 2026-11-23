@@ -98,6 +98,23 @@ exclusion criteria N4–N7: a FAIL excludes the signer (dated note in the log). 
 signing hand right 0.792 (resting left hand 1.0), wrist match 1.0 / 1.0, left share of wrist travel 0.25 (sum over
 our 100 clips; `hfad_rep_qc.py` gives 0.07 as a per-clip median), 1080×1920, about 30 fps.
 
+## Step 5b. Pose-glitch repair (plan v3 §9a, N9; added 24 Nov 2026)
+
+```powershell
+.venv\Scripts\python -I scripts\rep12_fix_glitches.py --signer <p> --angle <a>
+```
+
+Writes repaired COPIES to `data/landmarks/hfad_rep_fixed/<p>_<a>/` (same file names; a file with no repaired run is
+copied byte for byte; `manifest.csv` copied; `glitch_manifest.csv` with per-file counts and SHA-256 before / after)
+and `results/analysis_hfad_rep12/<p>_<a>/glitch_fix_summary.json` (N9 on our 100 words: clips with a run longer than
+15 frames, glitch-frame share; FAIL above 5 clips or 5%). `data/landmarks/hfad_rep/` is never written. Record the N9
+numbers and `glitch_manifest_sha256` in the log. Look by eye at 3 repaired clips before and after. From here on, steps
+8 and 9 read the repaired copies (`--root data\landmarks\hfad_rep_fixed`). person205: 788 byte-identical files, 0 glitch
+frames (run 24 Nov). Plan v3.1: a bad frame is a glitch frame OR a swapped frame (shoulders on the other side from the
+file's usual one); runs of bad frames are repaired, and bad frames are counted again in the copies. person255 (v3.1
+run, 24 Nov): 552 bad frames (400 glitch, 293 swapped) in 224 runs in 138 files, longest run 15, all repaired, 0 left;
+N9 on our 100 words: 46 bad frames (0.57%) in 13 clips, no long run, PASS.
+
 ## Step 6. QC sheets and descriptive statistics
 
 ```powershell
@@ -132,7 +149,10 @@ group rule changes it) in `configs/rep12_roles.csv`, with a dated note. Must be 
 ## Step 8. Same-sign review [scripts being built: `rep12_review_sheets.py`, `rep12_same_sign.py`]
 
 TEST signer: all 100 words by eye; TRAIN signer: automatic distance for all, by eye for the 10 most distant (plan
-§9 item 7, D9). The existing `hfad_rep_identity_review_sheets.py` hard-codes person205 and
+§9 item 7, D9). Automatic distance on the repaired copies (step 5b):
+`.venv\Scripts\python -I scripts\analysis\rep12_same_sign.py distances --signer <p> --angle <a> --root data\landmarks\hfad_rep_fixed`
+(an existing flags file is never overwritten; its `auto_distance` / `auto_rank` columns keep the values of the run that
+wrote it). The existing `hfad_rep_identity_review_sheets.py` hard-codes person205 and
 `hfad_rep_identity_same_sign.py` holds person205's flags typed into the code; both write frozen files: do not run.
 
 ## Step 9. TRAIN signers only: cut to the signing part [script being built: `rep12_trim.py`]
@@ -141,7 +161,10 @@ TEST signer: all 100 words by eye; TRAIN signer: automatic distance for all, by 
 `configs/rep_select.csv`: do not run it. The new script uses the same rule (imported from
 `rumooz_ml.hassan.active_range`: pixel grid, rest pose pooled over this signer's 100 clips, whole-clip fallback under
 40%). Look at every trim sheet; record fallbacks, median kept share, rest-frame share whole → cut (person205:
-0 fallbacks, 59%, 53.0% → 21.1%; person205 plan §5).
+0 fallbacks, 59%, 53.0% → 21.1%; person205 plan §5). The cut is made on the repaired copies (plan v3 §9a):
+`.venv\Scripts\python -I scripts\rep12_trim.py --signer <p> --angle <a> --root data\landmarks\hfad_rep_fixed`
+(`--force` to replace an earlier cut; `npz_path` then names `hfad_rep_fixed/`; `auto_distance` is read from
+`same_sign_distances.csv`, so run step 8's distances first).
 
 ## Step 10. Record in the project log (one block per archive)
 
@@ -159,9 +182,16 @@ TEST signer: all 100 words by eye; TRAIN signer: automatic distance for all, by 
   signers: ...  -> identity_group ..., consequence by plan §3: ...
 - Same-sign: ... same / ... variant / ... different (by eye: all / top 10); clean subset ... words.
 - TRAIN only: trim fallbacks ..., kept ..., rest share ... -> ...
-- Status: READY / EXCLUDED (N1–N8 number, or judgement before any kernel result; dated).
+- Glitch repair (N9): ... glitch frames in ... files; long runs ...; our 100: ... clips with a long run, ...% -> PASS/FAIL;
+  glitch_manifest sha256 ...
+- Status: READY / EXCLUDED (N1–N9 number, or judgement before any kernel result; dated).
 - No model has been run on <p>_<a>.
 ```
+
+Then write the status into `configs/rep12_intake.csv` (read by `scripts/rep12_make_sets.py`; a signer with no roles
+row, or not READY, is never used): `person_code,angle,intake,same_as,scored_in_kernel,note` with intake READY /
+EXCLUDED / PENDING, same_as empty / hassan / dictionary / hfad (step 7), scored_in_kernel yes once a kernel of this
+plan used the signer (its role is then locked). person205 needs a row too (READY).
 
 ## Stop conditions
 
@@ -176,6 +206,7 @@ TEST signer: all 100 words by eye; TRAIN signer: automatic distance for all, by 
 | N5 pose | median pose found < 0.90 on our 100 words | 5 | numeric |
 | N6 signing hand | signing hand found in a median < 0.25 of frames on our 100 words | 5 | numeric |
 | N7 wrist match | median left or right wrist match < 0.90 | 5 | numeric |
+| N9 pose glitches | more than 5 of our 100 clips keep a run longer than 15 frames, or more than 5% glitch frames | 5b | numeric |
 | N8 identity | same as Hassan (never trained on); same as a dictionary signer (TEST: descriptive only) | 7 | rule |
 | Eyeball | hands swapped in many words, points off the body, signs not recognisable | 6 | judgement, only before any kernel result |
 | Same-sign | review not finished before the look's freeze | 8 | process |
@@ -191,12 +222,13 @@ TEST signer: all 100 words by eye; TRAIN signer: automatic distance for all, by 
 | `scripts/analysis/hfad_rep_identity_face_body.py`, `_tasks_face.py`, `_verdicts.py` | target `hfad_rep/person205_front`, labels "person205", fixed output folder | `scripts/analysis/rep12_identity_face.py` (being built) |
 | `scripts/analysis/hfad_rep_identity_signs.py`, `_review_sheets.py`, `_same_sign.py` | person205 paths; flags typed into the code; fixed outputs | `scripts/analysis/rep12_review_sheets.py`, `rep12_same_sign.py` (being built) |
 | `scripts/rep_trim.py` | `P205_DIR`, signer name, writes `configs/rep_select.csv` | `scripts/rep12_trim.py` (being built) |
-| `scripts/rep_common.py` | arms, test sets, `P205_*`, constants of the person205 plan | `scripts/rep12_common.py` (being built: roles table, arms `ctrl` / `dup_K` / `rep_K` / `one_K`, z 1.645, floors 0.000420 / 0.000265, K ≤ 6) |
-| `scripts/rep_make_sets.py` | person205 lists | `scripts/rep12_make_sets.py` (to build; repeated rows for `dup_K` / `one_K` are kept by the loader, plan §5) |
-| `scripts/rep_stats.py` | person205 questions and counted sets | `scripts/rep12_stats.py` (to build; crossed bootstrap over words and people; no R3 / R4 verdict below 3 people; prints no metric when it stops at a gate) |
-| `scripts/rep_kaggle_kernels.py` | copies the working tree (`build_code`) | `scripts/rep12_kaggle_kernels.py` (to build): bundle from `git archive <commit>`, then `scripts/kaggle_preflight.py` must exit 0 |
-| `scripts/rep_kaggle_run.py` | test-set counts 100/41/273/100/41/100/100; prints each run's metrics | `scripts/rep12_kaggle_run.py` (to build): same set-up checks, and **filters every per-test-set metric out of the console** (counts, hashes, losses, progress only; plan §8, review H1) |
-| `tests/test_rep.py` | person205 | `tests/test_rep12.py` (to build); `tests/test_rep12_intake.py` (being built) |
+| `scripts/rep_common.py` | arms, test sets, `P205_*`, constants of the person205 plan | `scripts/rep12_common.py` (built 24 Nov, not run on real data yet: roles / intake / groups, minimum split, K ≤ 6 smallest u, `one_K` rotation, arms `ctrl` / `dup_K` / `rep_K` / `one_K_r<r>`, test sets, z 1.645, floors 0.000420 / 0.000265, leak guard) |
+| `scripts/rep_make_sets.py` | person205 lists | `scripts/rep12_make_sets.py` (built 24 Nov; lists with repeated rows, new test lists, grid YAML, design record; `--check`; needs `configs/rep12_intake.csv`) |
+| `scripts/rep_stats.py` | person205 questions and counted sets | `scripts/rep12_stats.py` (built 24 Nov; tested on synthetic grids only; `--addendum "## Addendum N"`; gates print no metric) |
+| `scripts/rep_kaggle_kernels.py` | copies the working tree (`build_code`) | `scripts/rep12_kaggle_kernels.py` (built 24 Nov): bundle from `git archive <commit>` + vendored OpenHands, then `scripts/kaggle_preflight.py` must exit 0 (checked offline on HEAD with the person205 grid YAML: PASSED, 8f9ea3ffc3cc) |
+| `scripts/rep_kaggle_run.py` | test-set counts 100/41/273/100/41/100/100; prints each run's metrics | `scripts/rep12_kaggle_run.py` (built 24 Nov, not run on Kaggle): same set-up checks, its own claim-mode workers (one condition per `one_K` rank), and **every per-test-set metric filtered out of the console** |
+| `tests/test_rep.py` | person205 | `tests/test_rep12.py` (synthetic), `tests/test_rep12_fix.py` (glitch repair), `tests/test_rep12_intake.py` |
+| (none) | pose-glitch repair | `scripts/rep12_fix_glitches.py` (built and run 24 Nov; step 5b) |
 
 Before each upload (plan §11):
 

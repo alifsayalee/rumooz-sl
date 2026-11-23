@@ -1,0 +1,3 @@
+person_code,angle,intake,same_as,scored_in_kernel,note
+person205,front,READY,,no,"intake done in the person205 plan (HFAD_REP_PLAN.md section 1): cannot tell against 3 dictionary signer groups, recorded, no role change; 0 bad pose frames (repair is a no-op, 788 files byte-identical); not yet used in a kernel of THIS plan"
+person255,front,READY,,no,"intake 23-24 Nov 2026: N1-N7 pass; a different person from HFAD-old, Hassan, the 16 dictionary groups and person205; N9 pass (46 bad pose frames of 8,142 on our 100 words, no run over 15; all 552 bad frames of his 788 files repaired, 0 left); cut made on the repaired copies, 4 trim sheets and 3 repair sheets looked at by Claude on 24 Nov"

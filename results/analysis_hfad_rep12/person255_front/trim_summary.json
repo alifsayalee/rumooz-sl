@@ -2,25 +2,22 @@
  "signer": "person255_front",
  "words": 100,
  "methods": {
-  "rest": 93,
-  "whole": 1,
-  "whole_fallback": 6
+  "rest": 96,
+  "whole_fallback": 4
  },
- "whole_clip_fallbacks": 6,
+ "whole_clip_fallbacks": 4,
  "fallback_words": [
-  "2861:dog",
-  "8033:Six",
   "8041:Week",
   "8043:Tomorrow",
   "248:Now",
   "4380:welcome"
  ],
- "kept_share_median": 0.5975,
- "kept_share_min": 0.4203,
- "frames_kept_total_share": 0.6264,
- "kept_frames_median": 49.0,
- "rest_share_whole_mean": 0.4477,
- "rest_share_cut_mean": 0.1201,
+ "kept_share_median": 0.5971,
+ "kept_share_min": 0.4348,
+ "frames_kept_total_share": 0.6166,
+ "kept_frames_median": 47.5,
+ "rest_share_whole_mean": 0.4475,
+ "rest_share_cut_mean": 0.1026,
  "same_sign": {
   "same": 5,
   "variant": 7,
@@ -33,6 +30,7 @@
  },
  "dictionary_take1_rest_share_mean": 0.1151,
  "select_csv": "configs/rep12_select_person255_front.csv",
+ "clips_from": "data/landmarks/hfad_rep_fixed",
  "trim_sheets": [
   "data/qc/hfad_rep12/person255_front/trim/trim_01.png",
   "data/qc/hfad_rep12/person255_front/trim/trim_02.png",

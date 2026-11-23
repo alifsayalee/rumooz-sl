@@ -143,9 +143,12 @@ Please measure on the phone and send back:
   What a phone adds on top (a lighter model, the graphics chip, dropped frames) is not known. **Test:** record the
   same 10 signs on the phone, save the points the app got, and send the videos and points; we run our extractor on
   the same videos and compare.
-- **Collapsed-shoulder frames.** In two sets that did not come from our own extractor, the two shoulders fall onto
-  one point for a few frames (about 0.5% of frames; `docs/ml/HFAD_REP12_PLAN.md` §9a). The phone test set is one of
-  them. Whether the app's tracker does this is not known; the points saved in the test above will show it.
+- **Swapped and collapsed shoulders.** In two sets that did not come from our own extractor, the tracker gives the
+  left side as the right one for a few frames, hands included, and the two shoulders fall onto one point at the
+  moment it switches (0.6% to 0.8% of frames; `docs/ml/HFAD_REP12_PLAN.md` §9a). The phone test set is one of them.
+  Whether the app's tracker does this is not known; the points saved in the test above will show it. A quick check
+  in the app: the left shoulder (pose point 11) should always be on the picture's right of the right shoulder
+  (point 12) for a signer who faces the camera.
 - **Where a sign starts and ends in the app** (a button, or automatic). The training clips are cut close to the
   sign; the HFAD test clips are whole short videos with a little rest at both ends.
 - **The weights are a float16 copy** of the run's model. Against the scores the Kaggle run itself saved, the first

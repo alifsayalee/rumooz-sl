@@ -1,0 +1,161 @@
+{
+ "sets": {
+  "psl_dictionary (legacy, whole videos)": {
+   "files": 106,
+   "frames": 34769,
+   "glitch_frames": 0,
+   "swapped_frames": 0,
+   "swapped_not_glitch_frames": 0,
+   "bad_frames": 0,
+   "files_with_a_swapped_frame": 0,
+   "files_with_a_bad_frame": 0,
+   "bad_run_lengths": {},
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 106
+   }
+  },
+  "hfad (legacy)": {
+   "files": 100,
+   "frames": 4812,
+   "glitch_frames": 0,
+   "swapped_frames": 0,
+   "swapped_not_glitch_frames": 0,
+   "bad_frames": 0,
+   "files_with_a_swapped_frame": 0,
+   "files_with_a_bad_frame": 0,
+   "bad_run_lengths": {},
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 100
+   }
+  },
+  "hassan (legacy)": {
+   "files": 41,
+   "frames": 11950,
+   "glitch_frames": 0,
+   "swapped_frames": 0,
+   "swapped_not_glitch_frames": 0,
+   "bad_frames": 0,
+   "files_with_a_swapped_frame": 0,
+   "files_with_a_bad_frame": 0,
+   "bad_run_lengths": {},
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 41
+   }
+  },
+  "paksign (authors' Holistic)": {
+   "files": 1279,
+   "frames": 132158,
+   "glitch_frames": 691,
+   "swapped_frames": 246,
+   "swapped_not_glitch_frames": 105,
+   "bad_frames": 796,
+   "files_with_a_swapped_frame": 82,
+   "files_with_a_bad_frame": 162,
+   "bad_runs": 465,
+   "longest_bad_run": 10,
+   "bad_runs_touching_file_start_or_end": 5,
+   "bad_run_lengths": {
+    "1": 323,
+    "2-5": 125,
+    "6-15": 17,
+    "16+": 0
+   },
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 1279
+   }
+  },
+  "spreadthesign (legacy)": {
+   "files": 117,
+   "frames": 5182,
+   "glitch_frames": 0,
+   "swapped_frames": 0,
+   "swapped_not_glitch_frames": 0,
+   "bad_frames": 0,
+   "files_with_a_swapped_frame": 0,
+   "files_with_a_bad_frame": 0,
+   "bad_run_lengths": {},
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 117
+   }
+  },
+  "tasks re-extractions of our videos": {
+   "files": 241,
+   "frames": 50100,
+   "glitch_frames": 2,
+   "swapped_frames": 0,
+   "swapped_not_glitch_frames": 0,
+   "bad_frames": 2,
+   "files_with_a_swapped_frame": 0,
+   "files_with_a_bad_frame": 2,
+   "bad_runs": 2,
+   "longest_bad_run": 1,
+   "bad_runs_touching_file_start_or_end": 0,
+   "bad_run_lengths": {
+    "1": 2,
+    "2-5": 0,
+    "6-15": 0,
+    "16+": 0
+   },
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 241
+   }
+  },
+  "hfad_rep person205_front (Tasks, maintainer)": {
+   "files": 788,
+   "frames": 58440,
+   "glitch_frames": 0,
+   "swapped_frames": 0,
+   "swapped_not_glitch_frames": 0,
+   "bad_frames": 0,
+   "files_with_a_swapped_frame": 0,
+   "files_with_a_bad_frame": 0,
+   "bad_run_lengths": {},
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 788
+   }
+  },
+  "hfad_rep person255_front (Tasks, maintainer)": {
+   "files": 788,
+   "frames": 69559,
+   "glitch_frames": 400,
+   "swapped_frames": 293,
+   "swapped_not_glitch_frames": 152,
+   "bad_frames": 552,
+   "files_with_a_swapped_frame": 95,
+   "files_with_a_bad_frame": 138,
+   "bad_runs": 224,
+   "longest_bad_run": 15,
+   "bad_runs_touching_file_start_or_end": 7,
+   "bad_run_lengths": {
+    "1": 73,
+    "2-5": 137,
+    "6-15": 14,
+    "16+": 0
+   },
+   "files_by_usual_side(+1 = left shoulder on the picture's right)": {
+    "1": 788
+   }
+  }
+ },
+ "detail": {
+  "person255_front": {
+   "swapped_not_glitch_frames": {
+    "face_found": 98,
+    "face_keeps_its_usual_order": 80,
+    "face_not_found": 54
+   },
+   "hands_in_those_frames": {
+    "left": {
+     "hand_not_found": 91,
+     "compared": 51,
+     "nearer_to_the_OTHER_hand's_last_good_place": 43
+    },
+    "right": {
+     "compared": 77,
+     "nearer_to_the_OTHER_hand's_last_good_place": 71,
+     "hand_not_found": 65
+    }
+   }
+  }
+ }
+}

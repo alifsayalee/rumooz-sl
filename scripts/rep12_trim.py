@@ -1,8 +1,12 @@
 r"""Runbook step 9 (plan docs/ml/HFAD_REP12_PLAN.md §5, §9 item 8): cut each of a TRAIN replication signer's 100 clips
 (our words) to its signing part, with person205's rule. Label-free; no model.
 
-    .venv\Scripts\python -I scripts\rep12_trim.py --signer person255 --angle front
+    .venv\Scripts\python -I scripts\rep12_trim.py --signer person255 --angle front --root data\landmarks\hfad_rep_fixed
     .venv\Scripts\python -I scripts\rep12_trim.py --signer person205 --angle front --selftest
+
+--root: the folder holding <person>_<angle>/. Default data/landmarks/hfad_rep (as converted, kept so the person205
+self-test reads what it always read). Plan v3 §9a: the cut of a TRAIN signer is made on the repaired copies,
+data/landmarks/hfad_rep_fixed (scripts/rep12_fix_glitches.py); npz_path in the select CSV then names that folder.
 
 Rule = scripts/rep_trim.py's (its helpers are imported, not copied; its main() is never called):
 rumooz_ml.hassan.active_range on the pixel grid (x * width, y * height), rest pose pooled over THIS signer's 100
@@ -74,20 +78,26 @@ def cut_one(path: Path, ref: np.ndarray) -> tuple[dict, tuple]:
 
 
 def flags_of(person: str, angle: str) -> dict[str, tuple[str, str]]:
-    """word_id -> (same_sign, auto_distance) from the reviewer's flags file, if any."""
+    """word_id -> (same_sign, auto_distance) from the reviewer's flags file, if any. auto_distance is taken from
+    same_sign_distances.csv when that file exists (it is rewritten when the distances are run again, for example on
+    the repaired copies of §9a, while the flags file is never overwritten), else from the flags file."""
     p = rc.out_dir(person, angle, make=False) / "same_sign_flags.csv"
+    dist_csv = rc.out_dir(person, angle, make=False) / "same_sign_distances.csv"
+    dist = {r["word_id"]: r.get("auto_distance", "") for r in rc.read_rows(dist_csv)} if dist_csv.is_file() else {}
     out = {}
     if p.is_file():
         for r in rc.read_rows(p):
             rev = (r.get("reviewed_by_eye") or "").strip().lower() == "yes"
             fl = (r.get("flag") or "").strip().lower()
-            out[r["word_id"]] = (fl if rev and fl in rc.SAME_SIGN_VALUES else "unreviewed", r.get("auto_distance", ""))
+            out[r["word_id"]] = (fl if rev and fl in rc.SAME_SIGN_VALUES else "unreviewed",
+                                 dist.get(r["word_id"], r.get("auto_distance", "")))
     return out
 
 
-def cut_all(person: str, angle: str) -> tuple[list[dict], list[tuple]]:
+def cut_all(person: str, angle: str, root: Path = rc.REP_ROOT) -> tuple[list[dict], list[tuple]]:
+    """root: the folder that holds <person>_<angle>/ (hfad_rep/ = as converted; hfad_rep_fixed/ = repaired, §9a)."""
     pairs = rc.pairs()
-    paths = [rc.clip_path(person, angle, r["hfad_gloss"]) for r in pairs]
+    paths = [rc.clip_path(person, angle, r["hfad_gloss"], root) for r in pairs]
     missing = [str(p) for p in paths if not p.is_file()]
     if missing:
         raise SystemExit(f"{len(missing)} clips missing: {missing[:5]}")
@@ -182,10 +192,14 @@ def main(argv=None) -> None:
     ap.add_argument("--selftest", action="store_true", help="person205 only: compare with configs/rep_select.csv")
     ap.add_argument("--no-sheets", action="store_true")
     ap.add_argument("--force", action="store_true", help="overwrite an existing configs/rep12_select_<...>.csv")
+    ap.add_argument("--root", default=None,
+                    help="folder holding <person>_<angle>/ (default data/landmarks/hfad_rep; the plan's cut uses "
+                         "the repaired copies: data/landmarks/hfad_rep_fixed, §9a)")
     a = ap.parse_args(argv)
     label = rc.tag(a.signer, a.angle)
-    if not rc.is_converted(a.signer, a.angle):
-        raise SystemExit(f"{label}: not converted yet")
+    root = Path(a.root).resolve() if a.root else rc.REP_ROOT
+    if not rc.is_converted(a.signer, a.angle, root):
+        raise SystemExit(f"{label}: not converted yet under {root}")
     if a.selftest:
         if label != "person205_front":
             raise SystemExit("--selftest is for person205_front only")
@@ -196,7 +210,7 @@ def main(argv=None) -> None:
         sel = rc.select_csv(a.signer, a.angle)
         if sel.exists() and not a.force:
             raise SystemExit(f"{sel} exists; pass --force to overwrite")
-    rows, qc = cut_all(a.signer, a.angle)
+    rows, qc = cut_all(a.signer, a.angle, root)
     out = rc.out_dir(a.signer, a.angle)
     if a.selftest:
         rc.write_csv(out / "selftest_rep12_select.csv", rows, FIELDS)
@@ -208,6 +222,7 @@ def main(argv=None) -> None:
         rc.write_csv(sel, rows, FIELDS)
         summ = summary(rows, label, rt.dictionary_take1_share())
         summ["select_csv"] = sel.relative_to(ROOT).as_posix()
+        summ["clips_from"] = root.relative_to(ROOT).as_posix() if root.is_relative_to(ROOT) else str(root)
         if not a.no_sheets:
             summ["trim_sheets"] = [p.relative_to(ROOT).as_posix() for p in plot(qc, rc.qc_dir(a.signer, a.angle, "trim"), label)]
         (out / "trim_summary.json").write_text(json.dumps(summ, indent=1), encoding="utf-8")

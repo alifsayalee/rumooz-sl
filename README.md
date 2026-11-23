@@ -100,8 +100,9 @@ phone test (first guess right 21% → 24%), but it was tuned to that test set, s
 and not a result. Three plain extra copies made the phone test a little worse.
 
 **A lead from the points themselves (24 Nov, not tested yet):** in the phone test set, the two
-shoulder points fall onto one point for a few frames (0.5% of frames, in 151 of 1,279 files). One
-of the two new PSL signers has the same fault (0.6% of frames). Our own extractions of the
+shoulder points fall onto one point for a few frames (0.5% of frames, in 151 of 1,279 files), and
+around those frames the tracker often gives the left side as the right one. One of the two new
+PSL signers has the same fault (0.8% of frames, counting both kinds). Our own extractions of the
 dictionary, HFAD and Hassan have none. Only 21 of the 273 phone test clips hold such a frame, so
 this can be a small part of the phone gap at most; whether it is any part is not known.
 

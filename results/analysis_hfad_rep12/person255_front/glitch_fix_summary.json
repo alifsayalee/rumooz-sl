@@ -1,0 +1,54 @@
+{
+ "signer": "person255_front",
+ "plan": "HFAD_REP12_PLAN.md v3.1 \u00a79a",
+ "rule": {
+  "glitch": "shoulder width (pose 11, 12, pixels) under 0.5 of the file's median over frames with a pose",
+  "swapped": "pose frame whose sign of x(pose 11) - x(pose 12) (pixels) is not the file's usual one",
+  "bad": "glitch or swapped",
+  "max_run_repaired": 15,
+  "points_rebuilt": "0..74 (pose, left hand, right hand), every channel"
+ },
+ "source": "data/landmarks/hfad_rep/person255_front",
+ "output": "data/landmarks/hfad_rep_fixed/person255_front",
+ "glitch_manifest_sha256": "8c2f4a8999d2df5ae3ce78a86ede4e13ca2e5e6787de1fcb32ed126f49b69e66",
+ "all_files": {
+  "files": 788,
+  "frames": 69559,
+  "glitch_frames": 400,
+  "swapped_frames": 293,
+  "swapped_not_glitch_frames": 152,
+  "bad_frames": 552,
+  "bad_frame_share": 0.007936,
+  "files_with_a_bad_frame": 138,
+  "files_with_usual_side_minus": 0,
+  "bad_runs": 224,
+  "repaired_runs": 224,
+  "repaired_frames": 552,
+  "long_runs": 0,
+  "long_run_frames": 0,
+  "longest_run": 15,
+  "files_rewritten": 138,
+  "files_copied_byte_identical": 650,
+  "glitch_frames_left_after_repair": 0,
+  "swapped_frames_left_after_repair": 0,
+  "bad_frames_left_after_repair": 0,
+  "files_with_bad_frames_left": {}
+ },
+ "n9_our_100_words": {
+  "clips": 100,
+  "frames": 8142,
+  "glitch_frames": 40,
+  "swapped_frames": 18,
+  "bad_frames": 46,
+  "bad_frame_share": 0.00565,
+  "clips_with_a_bad_frame": 13,
+  "clips_with_a_long_unrepaired_run": 0,
+  "long_run_clips": [],
+  "bad_frames_left_after_repair": 0,
+  "limits": {
+   "max_clips_with_a_long_run": 5,
+   "max_bad_frame_share": 0.05
+  },
+  "verdict": "PASS"
+ }
+}

@@ -222,6 +222,15 @@ def test_trim_cut_and_fallback(tmp_path):
     assert num["method"] == "whole_fallback" and (num["start_frame"], num["end_frame"]) == (0, 99)
 
 
+def test_trim_and_same_sign_read_the_given_root(tmp_path):
+    import rep12_same_sign as ss
+    import rep12_trim as tr
+    with pytest.raises(SystemExit, match="clips missing"):
+        tr.cut_all("person9", "front", tmp_path)
+    with pytest.raises(SystemExit, match=str(tmp_path).replace("\\", "\\\\")):
+        ss.distances("person9", "front", tmp_path)
+
+
 def test_trim_constants_are_person205s():
     import rep12_trim as tr
     assert tr.MIN_KEEP == 0.4 and tr.PAD_S == 0.0

@@ -1,10 +1,12 @@
-# HFAD replication signers 2 to 12: held-out test signers and the "more people" question (DRAFT v3, not frozen, 24 Nov 2026)
+# HFAD replication signers 2 to 12: held-out test signers and the "more people" question (DRAFT v3.1, not frozen, 24 Nov 2026)
 
-**Status: DRAFT v3, NOT FROZEN.** v1 was committed on 23 Nov 2026 at 15:07 PKT (commit `eeb6f13`), before the name
+**Status: DRAFT v3.1, NOT FROZEN.** v1 was committed on 23 Nov 2026 at 15:07 PKT (commit `eeb6f13`), before the name
 of any replication archive other than person205's was known. It had a blind review: **"FIX FIRST"**. v2 (commit
 `0f2198a`) applied the architect's decisions on that review (review log at the end). **v3 (24 Nov) settles the open
-item D13, the pose-glitch repair rule (§9a), and updates the PakSign use count; it has not had its own review yet,
-and it gets one before the freeze.** The hash rule of §3 is unchanged byte for byte.
+item D13, the pose-glitch repair rule (§9a), and updates the PakSign use count. v3.1 (24 Nov, later the same day)
+widens the rule to frames where the shoulders have swapped sides, after the first repair left 115 glitch frames, and
+writes down the builder's choices (§9b). v3 and v3.1 have not had their own review yet; they get one before the
+freeze.** The hash rule of §3 is unchanged byte for byte.
 `configs/rep12_roles.csv` exists (commit `22a3cfa`). The second archive name, **person255**, was first seen on the
 release page at 16:09 PKT on 23 Nov, after the rule was committed: u = 0.9127, **TRAIN**. Ali approved its download;
 its intake was done on 23 Nov (log §35l, §35m): a different person from every signer we hold, all numeric checks
@@ -342,9 +344,9 @@ seen; review M10):**
   person205 plan §1);
 - **N7** on our 100 words: median left or right wrist match **< 0.90** (hands swapped; person205 1.0 / 1.0);
 - **N8** an identity rule of §3 (Hassan; dictionary signer as TEST: descriptive, not excluded);
-- **N9 (v3)** on our 100 words: more than **5** clips keep a pose-glitch run that is too long to repair, or more than
-  **5%** of the frames are pose-glitch frames (§9a; person255: 12 of his 100 clips have a glitch, none of his 788
-  clips has a long run, 0.58% of all his frames).
+- **N9 (v3; "bad frame" as widened in v3.1)** on our 100 words: more than **5** clips keep a run of bad pose frames
+  that is too long to repair, or more than **5%** of the frames are bad pose frames (§9a; person255: none of his 788
+  clips has a run over 15 frames, and 0.79% of all his frames are bad).
 
 N1–N7 are checked by `scripts/analysis/rep12_archive_check.py` (`archive`, `converted`); N9 by
 `scripts/rep12_fix_glitches.py` (§9a). **Before any kernel result of
@@ -411,8 +413,16 @@ by its shoulders, so the frames reach the model as jumps of the pose points.
 - **Glitch frame (definition unchanged since 23 Nov):** a frame that has a pose and whose shoulder width (pose points
   11 and 12 in pixels: x × width, y × height) is under **0.5** of the median shoulder width over the frames of that
   file that have a pose.
-- **Run:** consecutive glitch frames. The frame just before a run and the frame just after it are its neighbours.
-- **Repair of a run of at most 15 frames** (0.5 s at 30 fps; the longest seen is 8 in person255 and 10 in PakSign):
+- **Swapped frame (added in v3.1, see "What the first repair showed" below):** a frame that has a pose and whose two
+  shoulders are on the other sides from the file's usual ones. Side = the sign of (x of pose 11) − (x of pose 12);
+  the usual side is the one most pose frames of the file have (in every one of the 3,460 files we hold it is "left
+  shoulder on the picture's right").
+- **Bad frame:** a glitch frame or a swapped frame.
+- **Run:** consecutive bad frames. The frame just before a run and the frame just after it are its neighbours; by
+  construction both have the usual side and a normal shoulder width.
+- **Repair of a run of at most 15 frames** (0.5 s at 30 fps; the limit was fixed in v3, when the longest glitch run
+  seen was 8 in person255 and 10 in PakSign; with swapped frames counted, person255's longest run is 15 and
+  PakSign's is 10):
   each of the **75 body and hand points** (pose 33, left hand 21, right hand 21; every stored channel) of each frame
   of the run is replaced. Where the point exists in both neighbours: the straight line in time (by frame number)
   between them. Where it is missing in one or both: the value of the nearer neighbour, which may be "missing" (a tie
@@ -421,6 +431,8 @@ by its shoulders, so the frames reach the model as jumps of the pose points.
 - **A run that touches the first or the last frame of the file** has one neighbour: every one of the 75 points is
   copied from it.
 - **A run longer than 15 frames is not repaired.** It stays as downloaded and is counted (N9, §9).
+- **After the repair the script counts bad frames again** in the repaired copies and reports any that are left, with
+  the file names. N9 counts bad frames (glitch or swapped), before the repair.
 - **Not changed:** the face points, the frame times, `vis`, the meta data, and every frame that is not in a repaired
   run. The identity check uses face points, so its results stand.
 - **Copies, never the originals:** the script writes `data/landmarks/hfad_rep_fixed/<person>_<angle>/` with the same
@@ -433,6 +445,44 @@ by its shoulders, so the frames reach the model as jumps of the pose points.
   script checks it). His frozen files and the `p205` list stay in use.
 - **person255's first cut** (`configs/rep12_select_person255_front.csv`, made on unrepaired files) is replaced by a
   cut made on the repaired copies, and its trim sheets are looked at again.
+
+**What the first repair showed (24 Nov, the builder's run of the v3 rule; points only).** With only glitch frames
+treated, 115 of person255's 400 glitch frames were still glitch frames after the repair. In 84 of his 235 glitch runs
+the good frame before and the good frame after had the shoulders on opposite sides, so the straight line between them
+made the shoulders cross. Checked by the architect
+(`scripts/analysis/rep12_swap_check.py` -> `results/analysis_hfad_rep12/swap_check.json`):
+
+| Set | Glitch frames | Swapped frames | Swapped, not glitch | Bad frames | Bad runs | Longest bad run | Runs over 15 |
+|---|---|---|---|---|---|---|---|
+| Dictionary, HFAD-old, Hassan, Spreadthesign (legacy) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Our videos re-extracted with Tasks | 2 | 0 | 0 | 2 | 2 | 1 | 0 |
+| person205 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| person255 | 400 | 293 | 152 | 552 (0.79% of 69,559) | 224 | 15 | 0 |
+| PakSign, every file we hold | 691 | 246 | 105 | 796 (0.60% of 132,158) | 465 | 10 | 0 |
+
+- **The collapse is the moment of switching.** The tracker gives the left shoulder as the right one for a few frames;
+  the collapsed frames are where it changes over.
+- **It is mostly not a real turn of the body:** in person255's 152 swapped frames that are not glitch frames, the face
+  was found in 98, and in 80 of those the face keeps its usual left-right order.
+- **The hands are swapped with the shoulders:** in those frames a found hand is nearer to where the OTHER hand was in
+  the last good frame in 43 of 51 cases (left) and 71 of 77 (right); the left hand is not found at all in 91 of the
+  152 frames and the right in 65.
+- So a swapped frame gives the model the right hand as the left one. That is worse than a collapsed frame, and the
+  v3 rule did not treat it.
+
+**Result of the v3.1 rule (24 Nov; the builder's run, re-counted by the architect with his own script).**
+- person205: 0 bad frames; all 788 repaired files are byte-identical to the originals.
+- person255: 552 bad frames in 224 runs, in 138 files; all repaired; **0 bad frames left** (the architect's count on
+  the repaired copies: 0 glitch, 0 swapped). 650 files are byte-identical copies. The original folder was not written
+  (newest file 23 Nov, 16:22).
+- N9 on our 100 words: 46 bad frames of 8,142 (0.57%) in 13 clips, no run over 15: pass.
+- **His cut on the repaired copies** (`configs/rep12_select_person255_front.csv`), against the first cut: 11 of 100
+  ranges changed; whole-clip fallbacks 6 -> 4 (Week, Tomorrow, Now, welcome); "wait", where no signing had been
+  found, is now cut 24-57; "dog" 22-66; "Six" 19-51.
+- **Looked at by eye (Claude, 24 Nov):** three repaired clips before and after
+  (`scripts/analysis/rep12_repair_sheets.py`; chaudhary, wait, dog) and the four trim sheets of the new cut. In
+  "chaudhary" the frames with left and right exchanged (27 in that clip) are gone. The 96 cuts sit on the signing
+  part; 4 words keep the whole clip.
 
 **Why hands are rebuilt too.** One in ten found hands is off its path in these frames, and telling which ones would
 need a second rule with its own threshold. Rebuilding all of them moves the nine good ones by a median of 0.003 to
@@ -447,6 +497,15 @@ the nine in ten that are right.
   than 60 degrees; in a run of one frame (135 of the 236 runs) that is very unlikely to be a real movement. For the
   7 runs of 5 to 8 frames a real turn cannot be ruled out. Either way the repair draws a straight line over at most
   half a second.
+- **Frames just above the limit stay (seen by eye, 24 Nov).** The frames next to a bad run are often half
+  collapsed (shoulder width between 0.5 and 0.8 of the median). They are "good" by the rule, so they stay and they
+  are the ends of the straight line. Example: in "wait" the shoulders stay at about 0.7 of their usual width for
+  about 12 frames after the repair. The rule is not changed for this; it is a question for the blind review
+  (a second, higher limit for the neighbours would be the obvious change).
+- **Other tracker faults are not treated.** Seen on the trim sheets: single-frame jumps of a wrist (for example
+  "elephant", "crow"), and in "House" and "nine" about ten frames in the middle of the sign in which neither hand is
+  found and the pose wrists sit at the rest place ("House": checked in the original file, which has no bad pose frame
+  and was copied unchanged). Whether the signer paused there or the tracker lost the arms is NOT VERIFIED.
 - **PakSign has the same kind of frames** (table above; counted on every PakSign file we hold, not only the 273 test
   clips). Its files are **not** repaired in this plan: its test list is frozen by its own plan, both arms of R2 see
   the same PakSign files, and scoring a repaired PakSign would be a new scored use with a new question. It is
@@ -456,6 +515,37 @@ the nine in ten that are right.
   at most 21 of 273 test clips.
 - **The product.** The dictionary videos (legacy points) have no such frame, so today's training data needs no
   repair. Whether the phone's own tracker makes such frames is NOT VERIFIED; PakSign suggests a phone pipeline can.
+
+## 9b. Points the plan left open, fixed with the builder (v3.1, 24 Nov 2026, before any run)
+
+The builder of the scripts listed where the plan did not say enough. The architect accepts these readings; the code
+(`scripts/rep12_common.py`, `rep12_make_sets.py`, `rep12_stats.py`, `rep12_kaggle_run.py`) follows them.
+
+1. **Intake status file.** `configs/rep12_intake.csv` (person_code, angle, intake READY / EXCLUDED / PENDING, same_as
+   "" / hassan / dictionary / hfad, scored_in_kernel, note) is the machine-readable record of §9. The architect fills
+   it in when a signer's intake is finished. A signer with a roles row and no intake row counts as PENDING: he is
+   left out and named in the design notes. An intake row with no roles row is refused.
+2. **Minimum split (§3).** "Nearest 0.40 on the larger side" means the side that has to give a signer up. A switch
+   that would break the other minimum is not made. person205's group, locked signers and anyone matched to Hassan
+   never switch.
+3. **Identity groups.** K counts people, not recordings. A TRAIN group with several recordings trains only its
+   smallest-u member. A TRAIN signer matched to Hassan is dropped from training and is not a test person. A "new TEST
+   signer" excludes person205's group and anyone matched to Hassan.
+4. **`one_K` in the grid.** The trainer cannot run different seeds per condition, so each rank is its own condition
+   (`one_<K>_r<r>`), run only on its seeds (seed s uses rank (s mod K) + 1). The GPU hours of §10 do not include the
+   extra data loading of this and are not re-measured.
+5. **Names and row order.** Arms are `dup_<K>`, `rep_<K>`, `one_<K>_r<r>`. Repeated rows are written as blocks, words
+   in word-id order inside each block.
+6. **Stage 1 kernel test sets:** `hfad`, `p205` and the new TEST signers; no Hassan, no PakSign. Its reproduction
+   check uses `hfad` and `p205`.
+7. **Addendum numbers.** The scorer takes the look's Addendum heading as an argument. The PakSign addendum number is
+   the one that is free on the day of the look (9 today) and is checked against the code before the freeze.
+8. **R3 / R4, per person.** "d_s" is one held-out person's difference; SE_s is a word bootstrap plus that person's
+   seed variance, with no floor.
+9. **Bootstrap.** The headline family without person205 reuses the same draws of people; replicates in which only
+   person205 was drawn are left out and counted.
+10. **Same-sign flags.** person205's come from `configs/rep_select.csv`; every other signer's from his own
+    `same_sign_flags.csv`. A group uses its first member's flags.
 
 ## 10. GPU budget
 
@@ -579,7 +669,8 @@ architect's decisions on the blind review. Ali can overrule any of them until th
 | D10 | **Applied:** a root `.gitattributes` pins `configs/split_overrides.csv`, `configs/test_pairs_100.csv` and `configs/test_subsets.json` to CRLF in the working tree (checked: git reports no change; index stays LF; sizes 2,002 / 12,714 / 2,143 bytes). The pre-flight stays required. |
 | D11 | **New in v2:** K = min(TRAIN signers through intake, 6), the smallest-u signers; one kernel. |
 | D12 | **New in v2:** z = 1.645 (one look). R3 / R4 verdicts need at least 3 held-out people. |
-| D13 | **New in v3 (24 Nov):** pose-glitch frames (shoulder width under half the file's median) are repaired in copies of every replication signer's files, in both roles: the 75 body and hand points are rebuilt from the good frame before and after, runs of at most 15 frames; longer runs stay and are counted (N9). The cut and all lists use the repaired copies. PakSign, Hassan and HFAD-old are not touched (§9a). |
+| D13 | **New in v3, widened in v3.1 (24 Nov):** bad pose frames (shoulder width under half the file's median, or shoulders on swapped sides) are repaired in copies of every replication signer's files, in both roles: the 75 body and hand points are rebuilt from the good frame before and after, runs of at most 15 frames; longer runs stay and are counted (N9). The cut and all lists use the repaired copies. PakSign, Hassan and HFAD-old are not touched (§9a). |
+| D14 | **New in v3.1:** the builder's choices of §9b are part of the plan. |
 
 ## To build before the first kernel (new files only)
 
@@ -591,10 +682,21 @@ model string, requires 788 distinct glosses and checks the signing hand) with `t
 `scripts/kaggle_preflight.py` with `tests/test_kaggle_preflight.py`. Done (24 Nov):
 `scripts/analysis/rep12_glitch_sets.py` (the evidence table of §9a).
 
-Being built (24 Nov): `scripts/rep12_fix_glitches.py` (§9a; N9) with its tests, and the cut and the automatic
-same-sign distance re-run on person255's repaired copies.
+Done (24 Nov, by a builder; 107 tests pass on made-up signers and grids, re-run by the architect):
+`scripts/rep12_fix_glitches.py` (§9a; N9) with `tests/test_rep12_fix.py`; the cut and the automatic same-sign
+distance re-run on person255's repaired copies; `scripts/rep12_common.py` (experiment part),
+`scripts/rep12_make_sets.py`, `scripts/rep12_stats.py`, `scripts/rep12_kaggle_kernels.py`,
+`scripts/rep12_kaggle_run.py`, `tests/test_rep12.py`; `configs/rep12_intake.csv` (person205 and person255 READY).
+On the real signers `rep12_make_sets.py --check` answers "no look: 1 TRAIN people and 0 new TEST people", as it
+should today.
 
-Still to build: `scripts/rep12_make_sets.py` (lists, with repeated rows for `dup_K` / `one_K`, §5),
+**Still to do before the freeze:** (1) a blind review of v3 and v3.1; (2) the independent scorer check (a second
+implementation of §6 run on the same made-up grids, as for person205 and the arm experiment); (3) the smoke test of
+§11 (one local 1-epoch run of `dup_K` and `one_K`, counting clips), which needs at least 2 TRAIN signers; (4) the
+Kaggle wrapper has only been tested offline: its console filter on sample lines, the bundle path on an existing
+grid. Nothing has been run on Kaggle.
+
+The original to-build list, kept for the record: `scripts/rep12_make_sets.py` (lists, with repeated rows for `dup_K` / `one_K`, §5),
 `scripts/rep12_kaggle_kernels.py` (bundle from `git archive <commit>`, then the pre-flight must exit 0),
 **`scripts/rep12_kaggle_run.py`** (the wrapper: set-up checks as `rep_kaggle_run.py`, and it must **filter every
 per-test-set metric** out of the console, keeping counts, hashes, losses and progress only; review H1),
@@ -663,3 +765,14 @@ No review yet: v3 is the architect's own change and gets a blind review before t
   looked (project log §35i), said openly.
 - **Status text:** person255's intake is done; the release still holds two signer archives on 24 Nov.
 - Not changed: the role rule, the questions, the arms, every decision number of §6, the one look of §8.
+
+## Review log (v3 -> v3.1, 24 Nov 2026)
+
+No review yet (see above). Changes, all made before any kernel has used a new signer and with points only:
+
+- **§9a widened to swapped frames.** The builder ran the v3 rule on person255 and reported that 115 of his 400 glitch
+  frames were still glitch frames afterwards, because in 84 runs the two neighbours had the shoulders on opposite
+  sides. The architect confirmed it with his own count (table in §9a) and added "swapped frame" to the rule. The limit
+  of 15 frames, fixed in v3, is unchanged; person255's longest run of bad frames is exactly 15.
+- **§9b added:** ten points the plan had left open, as the builder read them.
+- No model was run and no score was looked at between v3 and v3.1.

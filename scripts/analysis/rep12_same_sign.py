@@ -1,7 +1,7 @@
 r"""Runbook step 8 (plan docs/ml/HFAD_REP12_PLAN.md §9 item 7, decision D9): does a new replication signer make each of
 our 100 words the same way as our TRAINING form (PSL dictionary take 1)? Points only, no model.
 
-    .venv\Scripts\python -I scripts\analysis\rep12_same_sign.py distances --signer person255 --angle front
+    .venv\Scripts\python -I scripts\analysis\rep12_same_sign.py distances --signer person255 --angle front --root data\landmarks\hfad_rep_fixed
     .venv\Scripts\python -I scripts\analysis\rep12_same_sign.py check --signer person255 --angle front
     .venv\Scripts\python -I scripts\analysis\rep12_same_sign.py distances --signer person205 --angle front --selftest
 
@@ -64,12 +64,13 @@ def path_dist(a: dict, b: dict):
     return round(float(sv.dtw_batch(A["path"][None], B["path"][None])[0]), 3) if A and B else ""
 
 
-def distances(person: str, angle: str) -> list[dict]:
+def distances(person: str, angle: str, root: Path = rc.REP_ROOT) -> list[dict]:
+    """root: the folder holding <person>_<angle>/ (hfad_rep/ as converted; hfad_rep_fixed/ repaired, plan §9a)."""
     takes = {r["word_id"]: r for r in rc.read_rows(rc.TAKES_CSV)}
     rows = []
     for n, r in enumerate(rc.pairs()):
         w, g = r["word_id"], r["hfad_gloss"]
-        sp = rc.clip_path(person, angle, g)
+        sp = rc.clip_path(person, angle, g, root)
         if not sp.is_file():
             raise SystemExit(f"missing clip {sp}")
         t = takes.get(w)
@@ -183,6 +184,9 @@ def main(argv=None):
     ap.add_argument("--angle", default="front")
     ap.add_argument("--selftest", action="store_true", help="person205 only: compare with the published distances")
     ap.add_argument("--flags", default=None, help="flags CSV (default: same_sign_flags.csv in the output folder)")
+    ap.add_argument("--root", default=None,
+                    help="folder holding <person>_<angle>/ (default data/landmarks/hfad_rep; plan v3 §9a: use the "
+                         "repaired copies, data/landmarks/hfad_rep_fixed)")
     a = ap.parse_args(argv)
     label = rc.tag(a.signer, a.angle)
     out = rc.out_dir(a.signer, a.angle)
@@ -192,15 +196,17 @@ def main(argv=None):
         (out / "same_sign_summary.json").write_text(json.dumps(summ, indent=1), encoding="utf-8")
         print(json.dumps(summ, indent=1))
         return
-    if not rc.is_converted(a.signer, a.angle):
-        raise SystemExit(f"{label}: not converted yet")
+    root = Path(a.root).resolve() if a.root else rc.REP_ROOT
+    if not rc.is_converted(a.signer, a.angle, root):
+        raise SystemExit(f"{label}: not converted yet under {root}")
     if a.selftest and label != "person205_front":
         raise SystemExit("--selftest is for person205_front only")
-    rows = distances(a.signer, a.angle)
+    rows = distances(a.signer, a.angle, root)
     pre = "selftest_" if a.selftest else ""
     rc.write_csv(out / f"{pre}same_sign_distances.csv", rows)
     d = np.array([r["auto_distance"] for r in rows if r["auto_distance"] != ""], float)
-    summ = {"signer": label, "words_scored": int(len(d)),
+    summ = {"signer": label, "clips_from": root.relative_to(ROOT).as_posix() if root.is_relative_to(ROOT) else str(root),
+            "words_scored": int(len(d)),
             "auto_distance_quantiles": {f"p{q}": round(float(np.percentile(d, q)), 3) for q in (0, 10, 25, 50, 75, 90, 100)},
             "share_le_0.17": round(float((d <= 0.17).mean()), 3), "share_0.17_0.40": round(float(((d > 0.17) & (d < 0.40)).mean()), 3),
             "share_ge_0.40": round(float((d >= 0.40).mean()), 3),
