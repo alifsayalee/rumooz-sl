@@ -1,0 +1,3 @@
+configs/split_overrides.csv text eol=crlf
+configs/test_pairs_100.csv text eol=crlf
+configs/test_subsets.json text eol=crlf
