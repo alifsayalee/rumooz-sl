@@ -105,6 +105,9 @@ On Ali's PC, one processor thread, ONNX Runtime 1.32.0 (VERIFIED 24 Nov; a PC is
 | 3 seconds | 75 | 49 ms |
 | 4 seconds | 100 | 69 ms |
 
+(The PyTorch model, measured earlier on the same laptop, took 37 ms for 2 seconds and 77 ms for 4 seconds on one
+thread: `results/analysis_review_trackA/REVIEW_trackA.md`.)
+
 Please measure on the phone and send back:
 
 1. The phone model and Android version.

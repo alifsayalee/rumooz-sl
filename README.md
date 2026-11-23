@@ -11,7 +11,7 @@ seen**, filmed on a **phone**.
 |---|---|
 | **Team** | Muhammad Ali Usman, Muhammad Waleed Younas, Wania Mateen |
 | **Advisor** | Dr. Aimal Tariq Rextin |
-| **Status** | Model "J" is the current product candidate. Last update: 23 Nov 2026 |
+| **Status** | Model "J" is the current product candidate. Last update: 24 Nov 2026 |
 | **Repo** | Private. Code, plans, configs and result summaries. No videos, no datasets, no model files. |
 
 ## How it works
@@ -99,6 +99,18 @@ second version moved the elbows toward where the phone signers hold theirs and d
 phone test (first guess right 21% → 24%), but it was tuned to that test set, so it is a lead
 and not a result. Three plain extra copies made the phone test a little worse.
 
+**A lead from the points themselves (24 Nov, not tested yet):** in the phone test set, the two
+shoulder points fall onto one point for a few frames (0.5% of frames, in 151 of 1,279 files). One
+of the two new PSL signers has the same fault (0.6% of frames). Our own extractions of the
+dictionary, HFAD and Hassan have none. Whether this is part of why phones are harder is not known.
+
+**Model J on the phone (24 Nov):** the model now exists as a phone-format file (ONNX, 11.6 MB at
+full precision). On a PC it gives the same first guess as the training code on 100 of 100 test
+clips and needs about 32 ms for a two-second sign on one processor thread (the PyTorch model
+needed 37 ms on the same laptop). **Nothing has been
+run on a phone yet:** speed on a phone, and whether the phone's MediaPipe gives the same points as
+ours, are open. See `docs/ml/phone_export.md`.
+
 **Limits to keep in mind:** the test sets are small. HFAD and Hassan have been used more than
 25 times, so their numbers are optimistic. The PakSign gain came from the same lab, phone and
 extraction as the test signer. The same-sign labels were made by a non-signer and still need a
@@ -149,6 +161,8 @@ Where to read each result:
 | Why phones are harder (no training) | `results/analysis_phone_gap/FINDINGS_GAP.md` |
 | Training with moved elbows | `results/analysis_arm_aug/FINDINGS_ARM.md` |
 | How differently people sign the same sign | `results/analysis_signer_variation/` |
+| Next test: 11 more PSL signers (plan, not run yet) | `docs/ml/HFAD_REP12_PLAN.md` |
+| Model J on the phone: export, checks, what the app must do | `docs/ml/phone_export.md` |
 
 ## Setup (Windows)
 
@@ -176,6 +190,10 @@ py -3.12 -m venv .venv;         .venv\Scripts\pip install -r requirements-core.t
 
 # 3. score a finished grid with its frozen scorer
 .venv\Scripts\python scripts\st_stats.py --grid results\<kaggle run>\results\st_grid
+
+# 4. export a trained run for the phone and check the file (needs .venv-export, see docs/ml/phone_export.md)
+.venv\Scripts\python -I scripts\phone_export.py --run <run path without suffix> --out models\phone\<name>
+.venv-export\Scripts\python -I scripts\phone_check_onnx.py --dir models\phone\<name>
 ```
 
 Training on Kaggle is described in `docs/ml/kaggle_runbook.md`.
