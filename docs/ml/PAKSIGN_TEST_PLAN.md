@@ -173,3 +173,16 @@ the model's classes, no model run. The grid dry run loads every list (21 runs).
 - Earlier scored uses: Version A, Version B, FDMSE. Addendum 4 scored no model (saved predictions only).
 - Nothing in Addendum 2's frozen files changes. Version A, Version B and the FDMSE results stand as reported.
 - After this use PakSign may still go into final training, after which it is no longer a test set.
+
+## Addendum 6: fifth scored use as a test set (23 Nov 2026, before the score)
+
+- PakSign (273 clips, `configs/paksign_test.csv`, unchanged) is used once more, as a **test set only**, by the
+  person205 experiment: `docs/ml/HFAD_REP_PLAN.md` (frozen in its own Addendum 1, with its own scorer
+  `scripts/rep_stats.py`). It is one of the two counted test sets there for the training questions Q3 and Q5 (with
+  Hassan), each weighing half of the primary summary, and one of the test sets reported for Q4.
+- No PakSign clip is trained on: grid `configs/experiments/rep/rep_grid.yaml`, guards in `tests/test_rep.py` and the
+  recursive `tests/test_fdmse.py::test_no_config_anywhere_trains_on_paksign`.
+- Earlier scored uses: Version A, Version B, FDMSE, Spreadthesign. Addendum 4 scored no model (saved predictions
+  only).
+- Nothing in Addendum 2's frozen files changes. The earlier results stand as reported.
+- After this use PakSign may still go into final training, after which it is no longer a test set.
