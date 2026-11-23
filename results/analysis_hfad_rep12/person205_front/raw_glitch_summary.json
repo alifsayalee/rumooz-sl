@@ -1,0 +1,17 @@
+{
+ "zip": "pk-hfad-1_person205_front.landmarks-mediapipe-v1m2p3-holistic-json.zip",
+ "json_files": 788,
+ "models": [
+  "MediapipeHolisticLandmarker:1.2.3"
+ ],
+ "sizes": [
+  [
+   1080,
+   1920
+  ]
+ ],
+ "frames": 58440,
+ "bad_frames": 0,
+ "bad_clips": 0,
+ "bad_frame_pct": 0.0
+}

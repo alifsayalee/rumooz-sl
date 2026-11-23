@@ -1,0 +1,175 @@
+{
+ "zip": "pk-hfad-1_person255_front.landmarks-mediapipe-v1m2p3-holistic-json.zip",
+ "json_files": 788,
+ "models": [
+  "MediapipeHolisticLandmarker:1.2.3"
+ ],
+ "sizes": [
+  [
+   1080,
+   1920
+  ]
+ ],
+ "frames": 69559,
+ "bad_frames": 401,
+ "bad_clips": 134,
+ "bad_frame_pct": 0.576,
+ "runs": 236,
+ "run_len_max": 8,
+ "frames_in_runs_of_1": 135,
+ "frames_in_runs_of_2": 130,
+ "frames_in_runs_ge3": 136,
+ "frame0_bad": 3,
+ "pos_in_clip": {
+  "n": 401,
+  "min": 0.0,
+  "p25": 0.253,
+  "median": 0.413,
+  "p75": 0.618,
+  "max": 1.0
+ },
+ "sw_ratio": {
+  "n": 401,
+  "min": 0.009,
+  "p25": 0.14,
+  "median": 0.271,
+  "p75": 0.383,
+  "max": 0.499
+ },
+ "face_w_ratio": {
+  "n": 305,
+  "min": 0.763,
+  "p25": 0.953,
+  "median": 0.978,
+  "p75": 1.0,
+  "max": 1.135
+ },
+ "hip_w_ratio": {
+  "n": 401,
+  "min": 0.032,
+  "p25": 0.163,
+  "median": 0.26,
+  "p75": 0.39,
+  "max": 0.682
+ },
+ "world_sw_ratio": {
+  "n": 401,
+  "min": 0.03,
+  "p25": 0.204,
+  "median": 0.309,
+  "p75": 0.443,
+  "max": 0.753
+ },
+ "sh_mid_shift_in_sw": {
+  "n": 401,
+  "min": 0.002,
+  "p25": 0.039,
+  "median": 0.07,
+  "p75": 0.107,
+  "max": 0.225
+ },
+ "nose_shift_in_sw": {
+  "n": 401,
+  "min": 0.001,
+  "p25": 0.029,
+  "median": 0.05,
+  "p75": 0.084,
+  "max": 0.234
+ },
+ "vis_l": {
+  "n": 401,
+  "min": 0.999,
+  "p25": 1.0,
+  "median": 1.0,
+  "p75": 1.0,
+  "max": 1.0
+ },
+ "vis_r": {
+  "n": 401,
+  "min": 0.999,
+  "p25": 0.999,
+  "median": 1.0,
+  "p75": 1.0,
+  "max": 1.0
+ },
+ "pres_l": {
+  "n": 401,
+  "min": 0.944,
+  "p25": 0.995,
+  "median": 0.997,
+  "p75": 0.999,
+  "max": 1.0
+ },
+ "pres_r": {
+  "n": 401,
+  "min": 0.943,
+  "p25": 0.995,
+  "median": 0.998,
+  "p75": 0.999,
+  "max": 1.0
+ },
+ "right_hand_found_share": 0.711,
+ "left_hand_found_share": 0.783,
+ "most_bad_frames": [
+  {
+   "file": "pk-hfad-1_chaudhary_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 137,
+   "bad": 14,
+   "min_ratio": 0.037
+  },
+  {
+   "file": "pk-hfad-1_prophet_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 132,
+   "bad": 12,
+   "min_ratio": 0.101
+  },
+  {
+   "file": "pk-hfad-1_badshahi-mosque_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 117,
+   "bad": 11,
+   "min_ratio": 0.04
+  },
+  {
+   "file": "pk-hfad-1_selfishness_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 96,
+   "bad": 10,
+   "min_ratio": 0.016
+  },
+  {
+   "file": "pk-hfad-1_ginger_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 124,
+   "bad": 9,
+   "min_ratio": 0.07
+  },
+  {
+   "file": "pk-hfad-1_owl_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 93,
+   "bad": 9,
+   "min_ratio": 0.074
+  },
+  {
+   "file": "pk-hfad-1_hmari-zban-ki-grh-khol_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 195,
+   "bad": 8,
+   "min_ratio": 0.064
+  },
+  {
+   "file": "pk-hfad-1_tmhara_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 82,
+   "bad": 8,
+   "min_ratio": 0.067
+  },
+  {
+   "file": "pk-hfad-1_infidel_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 90,
+   "bad": 8,
+   "min_ratio": 0.159
+  },
+  {
+   "file": "pk-hfad-1_donkey_person255_front.landmarks-mediapipe-v1m2p3-holistic.json",
+   "frames": 96,
+   "bad": 7,
+   "min_ratio": 0.064
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "frames": 69559,
+ "bad_frames": 401,
+ "runs": 236,
+ "found_rate_all_frames face/left/right": [
+  0.9863,
+  0.9891,
+  0.9818
+ ],
+ "found_rate_bad_frames face/left/right": [
+  0.7606,
+  0.783,
+  0.7107
+ ],
+ "bad frames with face found": 305,
+ "bad frames with face found AND face width within 10% of the clip median": 290,
+ "frames with shoulder width under 25% of median": 176,
+ "under 10%": 55,
+ "runs of 1-2 frames with >=80% width on the frame before AND after": 22,
+ "frames in those runs": 26,
+ "clips with at least one such run": 18,
+ "single frames that drop from >=80% to <25% in one step": 38,
+ "run length counts": {
+  "1": 135,
+  "2": 65,
+  "3": 21,
+  "4": 8,
+  "5": 4,
+  "6": 1,
+  "7": 1,
+  "8": 1
+ }
+}
