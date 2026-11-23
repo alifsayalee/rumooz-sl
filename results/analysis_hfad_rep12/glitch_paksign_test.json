@@ -1,0 +1,54 @@
+{
+ "definition": "shoulder width (pose 11, 12, pixels) under 0.5 of the file's median",
+ "list": "configs/paksign_test.csv",
+ "by_person": {
+  "P1": {
+   "clips": 55,
+   "frames": 5583,
+   "glitch_frames": 0,
+   "clips_with_a_glitch": 0,
+   "longest_run": 0,
+   "glitch_share": 0.0
+  },
+  "P2": {
+   "clips": 55,
+   "frames": 5076,
+   "glitch_frames": 39,
+   "clips_with_a_glitch": 13,
+   "longest_run": 3,
+   "glitch_share": 0.00768
+  },
+  "P3": {
+   "clips": 55,
+   "frames": 5430,
+   "glitch_frames": 0,
+   "clips_with_a_glitch": 0,
+   "longest_run": 0,
+   "glitch_share": 0.0
+  },
+  "P4": {
+   "clips": 53,
+   "frames": 5271,
+   "glitch_frames": 19,
+   "clips_with_a_glitch": 6,
+   "longest_run": 4,
+   "glitch_share": 0.0036
+  },
+  "P5": {
+   "clips": 55,
+   "frames": 5883,
+   "glitch_frames": 3,
+   "clips_with_a_glitch": 2,
+   "longest_run": 1,
+   "glitch_share": 0.00051
+  },
+  "all": {
+   "clips": 273,
+   "frames": 27243,
+   "glitch_frames": 61,
+   "clips_with_a_glitch": 21,
+   "longest_run": 4,
+   "glitch_share": 0.00224
+  }
+ }
+}

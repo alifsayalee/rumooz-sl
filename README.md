@@ -102,7 +102,8 @@ and not a result. Three plain extra copies made the phone test a little worse.
 **A lead from the points themselves (24 Nov, not tested yet):** in the phone test set, the two
 shoulder points fall onto one point for a few frames (0.5% of frames, in 151 of 1,279 files). One
 of the two new PSL signers has the same fault (0.6% of frames). Our own extractions of the
-dictionary, HFAD and Hassan have none. Whether this is part of why phones are harder is not known.
+dictionary, HFAD and Hassan have none. Only 21 of the 273 phone test clips hold such a frame, so
+this can be a small part of the phone gap at most; whether it is any part is not known.
 
 **Model J on the phone (24 Nov):** the model now exists as a phone-format file (ONNX, 11.6 MB at
 full precision). On a PC it gives the same first guess as the training code on 100 of 100 test

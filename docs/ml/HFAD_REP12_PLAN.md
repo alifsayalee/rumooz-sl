@@ -450,7 +450,10 @@ the nine in ten that are right.
 - **PakSign has the same kind of frames** (table above; counted on every PakSign file we hold, not only the 273 test
   clips). Its files are **not** repaired in this plan: its test list is frozen by its own plan, both arms of R2 see
   the same PakSign files, and scoring a repaired PakSign would be a new scored use with a new question. It is
-  recorded as a lead for the phone gap, nothing more.
+  recorded as a lead for the phone gap, nothing more. **Its size is small:** of the 273 PakSign TEST clips, 21 hold
+  a glitch frame (61 of 27,243 frames; 13 of the clips are person P2's, 6 are P4's, 2 are P5's, none P1's or P3's;
+  longest run 4; `scripts/analysis/rep12_glitch_paksign_test.py`, points only, no prediction read). So it can touch
+  at most 21 of 273 test clips.
 - **The product.** The dictionary videos (legacy points) have no such frame, so today's training data needs no
   repair. Whether the phone's own tracker makes such frames is NOT VERIFIED; PakSign suggests a phone pipeline can.
 
