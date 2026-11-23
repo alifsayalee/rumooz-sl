@@ -1,0 +1,42 @@
+{
+ "from_st_results": {
+  "dup-ctrl (Q3 floor)": 0.00041972932078385383,
+  "mix-pair (Q5 floor)": 0.0005219066689214315,
+  "st-dup": 0.00032559500727409845,
+  "st-ctrl": 8.56777412183881e-05,
+  "dup-ctrl, ddof 0": 0.00034977443398654485,
+  "dup-ctrl, 3 sets (hfad too)": 0.0002326084524981586
+ },
+ "from_st_grid_logits": {
+  "dup-ctrl": {
+   "seed_var": 0.00041972932078385394,
+   "se_boot": 0.010326813822641044,
+   "d": 0.019489596086663494
+  },
+  "pair_t(=mix)-pair": {
+   "seed_var": 0.0005219066689214315,
+   "se_boot": 0.028867291348979206,
+   "d": -0.015747254303514105
+  },
+  "rep(=st)-dup": {
+   "seed_var": 0.0003255950072740985,
+   "se_boot": 0.02116009256830492,
+   "d": -0.032042463403308845
+  },
+  "rep(=st)-ctrl": {
+   "seed_var": 8.567774121838815e-05,
+   "se_boot": 0.021660866150590506,
+   "d": -0.012552867316645344
+  }
+ },
+ "levels_vs_st_scorer_max_abs_diff": 2.220446049250313e-16,
+ "replicates_without_a_paksign_word": 0,
+ "replicates_without_a_hassan_word": 0,
+ "min_paksign_word_draws": 1,
+ "power": {
+  "se_boot_st-dup_two_sets": 0.02116009256830492,
+  "SE_with_floor": 0.022754109903470914,
+  "1.645SE": 0.037430510791209654,
+  "2.49SE": 0.05658947132993217
+ }
+}

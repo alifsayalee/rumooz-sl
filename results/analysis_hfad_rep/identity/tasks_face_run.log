@@ -1,0 +1,31 @@
+0 tasks person205
+200 tasks person205
+400 tasks person205
+600 tasks person205
+800 legacy hfad
+1000 legacy hassan
+1200 legacy dictionary
+full2d same-video 2.139 offsets {'hfad': 2.559, 'hassan': 1.98, 'dict:woman_A': 1.709, 'dict:man_young': 1.561} S 3.606
+full3d same-video 2.092 offsets {'hfad': 2.036, 'hassan': 2.056, 'dict:woman_A': 1.933, 'dict:man_young': 1.709} S 2.268
+upper2d same-video 2.255 offsets {'hfad': 2.877, 'hassan': 1.63, 'dict:woman_A': 1.873, 'dict:man_young': 1.723} S 4.436
+upper3d same-video 2.083 offsets {'hfad': 2.088, 'hassan': 1.829, 'dict:woman_A': 1.902, 'dict:man_young': 1.823} S 2.178
+inner2d same-video 2.893 offsets {'hfad': 4.705, 'hassan': 2.264, 'dict:woman_A': 2.291, 'dict:man_young': 2.098} S 5.249
+inner3d same-video 2.891 offsets {'hfad': 3.079, 'hassan': 2.417, 'dict:woman_A': 2.434, 'dict:man_young': 2.414} S 3.039
+dict:woman_purple          clips=  1 different person (strong evidence)  full2d=5.649/7 full3d=3.52/1 upper2d=7.188/8 upper3d=3.975/3 inner2d=7.825/13 inner3d=4.179/5
+dict:boy_child             clips=  7 different person (strong evidence)  full2d=5.054/4 full3d=3.579/2 upper2d=5.626/4 upper3d=3.303/1 inner2d=6.898/9 inner3d=4.385/6
+dict:woman_glasses         clips=  9 different person (strong evidence)  full2d=7.977/15 full3d=3.846/3 upper2d=9.954/16 upper3d=3.897/2 inner2d=9.57/16 inner3d=4.878/10
+dict:woman_A               clips= 25 different person (strong evidence)  full2d=6.737/10 full3d=4.077/4 upper2d=8.003/10 upper3d=4.092/4 inner2d=8.261/14 inner3d=3.844/1
+dict:woman_teal_black      clips=  3 different person (strong evidence)  full2d=5.544/6 full3d=4.955/5 upper2d=6.144/5 upper3d=4.811/5 inner2d=6.323/7 inner3d=4.14/4
+dict:man_bald              clips=  8 different person (strong evidence)  full2d=7.295/12 full3d=5.187/6 upper2d=8.771/13 upper3d=5.296/7 inner2d=7.626/12 inner3d=4.602/9
+dict:woman_cream           clips=  4 different person (strong evidence)  full2d=4.658/2 full3d=5.226/7 upper2d=5.022/2 upper3d=5.127/6 inner2d=5.744/4 inner3d=4.435/7
+dict:man_young             clips= 12 different person (strong evidence)  full2d=6.953/11 full3d=5.618/8 upper2d=8.211/11 upper3d=5.993/9 inner2d=6.455/8 inner3d=4.949/12
+dict:man_black_older       clips=  3 cannot tell  full2d=4.689/3 full3d=5.713/9 upper2d=5.484/3 upper3d=6.194/12 inner2d=3.765/1 inner3d=4.052/3
+dict:man_lilac             clips=  3 different person (strong evidence)  full2d=7.306/13 full3d=5.756/10 upper2d=8.805/14 upper3d=5.98/8 inner2d=7.134/10 inner3d=4.537/8
+dict:man_mustard           clips=  2 different person (strong evidence)  full2d=7.545/14 full3d=5.805/11 upper2d=8.898/15 upper3d=6.021/10 inner2d=7.281/11 inner3d=5.744/16
+dict:woman_yellow          clips=  9 cannot tell  full2d=3.596/1 full3d=5.832/12 upper2d=4.109/1 upper3d=6.119/11 inner2d=5.285/3 inner3d=5.315/14
+dict:man_red_shirt         clips=  9 different person (strong evidence)  full2d=5.512/5 full3d=6.095/13 upper2d=6.683/6 upper3d=6.819/14 inner2d=5.852/5 inner3d=4.894/11
+dict:man_green_bg          clips=  3 different person (strong evidence)  full2d=6.401/9 full3d=6.371/14 upper2d=7.289/9 upper3d=6.506/13 inner2d=6.123/6 inner3d=5.05/13
+dict:boy_teen              clips=  1 cannot tell  full2d=6.164/8 full3d=6.568/15 upper2d=6.84/7 upper3d=6.976/15 inner2d=3.886/2 inner3d=3.9/2
+hfad                       clips= 84 different person (strong evidence)  full2d=11.801/17 full3d=7.689/16 upper2d=14.287/18 upper3d=7.171/16 inner2d=10.562/17 inner3d=5.935/17
+hassan                     clips= 41 different person (strong evidence)  full2d=8.741/16 full3d=8.756/17 upper2d=8.72/12 upper3d=8.712/17 inner2d=8.317/15 inner3d=5.619/15
+dict:man_white_uniform     clips=  1 different person (strong evidence)  full2d=13.269/18 full3d=12.67/18 upper2d=14.09/17 upper3d=12.482/18 inner2d=13.015/18 inner3d=10.028/18

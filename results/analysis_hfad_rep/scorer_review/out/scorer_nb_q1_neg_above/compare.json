@@ -1,0 +1,72 @@
+{
+ "n": 401,
+ "max_abs_diff": 2.220446049250313e-16,
+ "top": [
+  [
+   "level.dup/paksign/top5",
+   0.5894949494949493,
+   0.5894949494949495,
+   2.220446049250313e-16
+  ],
+  [
+   "level.pair_t/paksign/t11",
+   0.6004040404040403,
+   0.6004040404040405,
+   2.220446049250313e-16
+  ],
+  [
+   "q2.p205_cut.top1",
+   0.325,
+   0.32499999999999984,
+   1.6653345369377348e-16
+  ]
+ ],
+ "verdicts": [
+  [
+   "Q1",
+   "the Tasks extractor costs accuracy",
+   "the Tasks extractor costs accuracy"
+  ],
+  [
+   "Q3",
+   "UNCLEAR",
+   "UNCLEAR"
+  ],
+  [
+   "Q5",
+   "HURT",
+   "HURT"
+  ],
+  [
+   "Q4 tasks",
+   false,
+   false
+  ],
+  [
+   "Q4 old",
+   false,
+   false
+  ],
+  [
+   "harm hassan",
+   false,
+   false
+  ],
+  [
+   "harm paksign",
+   false,
+   false
+  ],
+  [
+   "role",
+   "test",
+   "test"
+  ],
+  [
+   "ties",
+   0,
+   0
+  ]
+ ],
+ "mismatches": []
+}

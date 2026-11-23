@@ -1,0 +1,118 @@
+{
+ "thresholds": {
+  "full2d": {
+   "S_max": 4.156,
+   "S_rob": 4.156,
+   "dropped": [],
+   "within_median": 2.682
+  },
+  "full3d": {
+   "S_max": 3.223,
+   "S_rob": 3.223,
+   "dropped": [],
+   "within_median": 1.635
+  },
+  "upper2d": {
+   "S_max": 5.202,
+   "S_rob": 5.202,
+   "dropped": [],
+   "within_median": 3.376
+  },
+  "upper3d": {
+   "S_max": 3.472,
+   "S_rob": 2.333,
+   "dropped": [
+    "dict:man_bald"
+   ],
+   "within_median": 1.506
+  },
+  "inner2d": {
+   "S_max": 5.819,
+   "S_rob": 5.819,
+   "dropped": [],
+   "within_median": 4.013
+  },
+  "inner3d": {
+   "S_max": 5.003,
+   "S_rob": 2.52,
+   "dropped": [
+    "dict:man_bald"
+   ],
+   "within_median": 1.678
+  }
+ },
+ "verdicts": {
+  "dict:woman_purple": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "dict:woman_glasses": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "dict:boy_child": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "dict:woman_A": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "dict:man_bald": {
+   "S_max": "cannot tell",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:woman_teal_black": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "dict:man_young": {
+   "S_max": "cannot tell",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:woman_cream": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "dict:man_lilac": {
+   "S_max": "cannot tell",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:man_mustard": {
+   "S_max": "different person (strong evidence)",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:man_red_shirt": {
+   "S_max": "cannot tell",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:woman_yellow": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "dict:man_green_bg": {
+   "S_max": "cannot tell",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:man_black_older": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "hfad": {
+   "S_max": "cannot tell",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:boy_teen": {
+   "S_max": "cannot tell",
+   "S_rob": "cannot tell"
+  },
+  "hassan": {
+   "S_max": "different person (strong evidence)",
+   "S_rob": "different person (strong evidence)"
+  },
+  "dict:man_white_uniform": {
+   "S_max": "different person (strong evidence)",
+   "S_rob": "different person (strong evidence)"
+  }
+ }
+}

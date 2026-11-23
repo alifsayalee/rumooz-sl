@@ -1,0 +1,1310 @@
+{
+ "full2d": {
+  "same_video_legacy_vs_tasks": {
+   "hfad": {
+    "p5": 1.977,
+    "p25": 2.413,
+    "p50": 2.617,
+    "p75": 2.986,
+    "p95": 3.595,
+    "n": 82
+   },
+   "hassan": {
+    "p5": 1.811,
+    "p25": 2.057,
+    "p50": 2.142,
+    "p75": 2.325,
+    "p95": 2.474,
+    "n": 41
+   },
+   "dictionary": {
+    "p5": 1.407,
+    "p25": 1.616,
+    "p50": 1.88,
+    "p75": 2.04,
+    "p95": 2.348,
+    "n": 100
+   }
+  },
+  "same_video_all": {
+   "p5": 1.521,
+   "p25": 1.881,
+   "p50": 2.139,
+   "p75": 2.533,
+   "p95": 3.146,
+   "n": 223
+  },
+  "same_person_diff_clip_legacy": {
+   "hfad": {
+    "p5": 0.87,
+    "p25": 1.759,
+    "p50": 2.801,
+    "p75": 4.054,
+    "p95": 6.204,
+    "n": 3321
+   },
+   "hassan": {
+    "p5": 0.674,
+    "p25": 1.171,
+    "p50": 1.687,
+    "p75": 2.335,
+    "p95": 3.416,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 1.111,
+    "p25": 1.959,
+    "p50": 3.002,
+    "p75": 4.793,
+    "p95": 7.679,
+    "n": 300
+   }
+  },
+  "same_person_diff_clip_tasks": {
+   "hfad": {
+    "p5": 1.02,
+    "p25": 1.952,
+    "p50": 3.041,
+    "p75": 4.342,
+    "p95": 6.588,
+    "n": 3486
+   },
+   "hassan": {
+    "p5": 0.709,
+    "p25": 1.247,
+    "p50": 1.804,
+    "p75": 2.944,
+    "p95": 4.247,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 1.345,
+    "p25": 2.379,
+    "p50": 3.606,
+    "p75": 5.679,
+    "p95": 8.899,
+    "n": 300
+   },
+   "person205": {
+    "p5": 1.229,
+    "p25": 2.062,
+    "p50": 2.859,
+    "p75": 3.825,
+    "p95": 5.711,
+    "n": 310078
+   }
+  },
+  "person_mean_offset_legacy_vs_tasks": {
+   "hfad": 2.559,
+   "hassan": 1.98,
+   "dict:woman_A": 1.709,
+   "dict:man_young": 1.561
+  },
+  "diff_person_pair_medians_dictionary_legacy": {
+   "p5": 2.751,
+   "p25": 3.95,
+   "p50": 4.587,
+   "p75": 5.217,
+   "p95": 5.79,
+   "n": 66
+  },
+  "diff_person_pair_medians_dictionary_tasks": {
+   "p5": 2.973,
+   "p25": 4.043,
+   "p50": 4.881,
+   "p75": 5.39,
+   "p95": 6.039,
+   "n": 66
+  },
+  "person205_to_tasks_candidates": {
+   "dict:woman_yellow": {
+    "clips": 9,
+    "median": 3.596,
+    "rank": 1
+   },
+   "dict:woman_cream": {
+    "clips": 4,
+    "median": 4.658,
+    "rank": 2
+   },
+   "dict:man_black_older": {
+    "clips": 3,
+    "median": 4.689,
+    "rank": 3
+   },
+   "dict:boy_child": {
+    "clips": 7,
+    "median": 5.054,
+    "rank": 4
+   },
+   "dict:man_red_shirt": {
+    "clips": 9,
+    "median": 5.512,
+    "rank": 5
+   },
+   "dict:woman_teal_black": {
+    "clips": 3,
+    "median": 5.544,
+    "rank": 6
+   },
+   "dict:woman_purple": {
+    "clips": 1,
+    "median": 5.649,
+    "rank": 7
+   },
+   "dict:boy_teen": {
+    "clips": 1,
+    "median": 6.164,
+    "rank": 8
+   },
+   "dict:man_green_bg": {
+    "clips": 3,
+    "median": 6.401,
+    "rank": 9
+   },
+   "dict:woman_A": {
+    "clips": 25,
+    "median": 6.737,
+    "rank": 10
+   },
+   "dict:man_young": {
+    "clips": 12,
+    "median": 6.953,
+    "rank": 11
+   },
+   "dict:man_bald": {
+    "clips": 8,
+    "median": 7.295,
+    "rank": 12
+   },
+   "dict:man_lilac": {
+    "clips": 3,
+    "median": 7.306,
+    "rank": 13
+   },
+   "dict:man_mustard": {
+    "clips": 2,
+    "median": 7.545,
+    "rank": 14
+   },
+   "dict:woman_glasses": {
+    "clips": 9,
+    "median": 7.977,
+    "rank": 15
+   },
+   "hassan": {
+    "clips": 41,
+    "median": 8.741,
+    "rank": 16
+   },
+   "hfad": {
+    "clips": 84,
+    "median": 11.801,
+    "rank": 17
+   },
+   "dict:man_white_uniform": {
+    "clips": 1,
+    "median": 13.269,
+    "rank": 18
+   }
+  },
+  "person205_to_legacy_candidates": {
+   "hfad": 11.897,
+   "hassan": 7.534,
+   "dict:woman_A": 6.164,
+   "dict:woman_glasses": 8.476,
+   "dict:woman_purple": 4.832,
+   "dict:boy_child": 5.678
+  }
+ },
+ "full3d": {
+  "same_video_legacy_vs_tasks": {
+   "hfad": {
+    "p5": 1.874,
+    "p25": 2.076,
+    "p50": 2.199,
+    "p75": 2.368,
+    "p95": 2.656,
+    "n": 93
+   },
+   "hassan": {
+    "p5": 1.888,
+    "p25": 2.001,
+    "p50": 2.186,
+    "p75": 2.344,
+    "p95": 2.483,
+    "n": 41
+   },
+   "dictionary": {
+    "p5": 1.4,
+    "p25": 1.665,
+    "p50": 1.828,
+    "p75": 2.059,
+    "p95": 2.636,
+    "n": 100
+   }
+  },
+  "same_video_all": {
+   "p5": 1.469,
+   "p25": 1.85,
+   "p50": 2.092,
+   "p75": 2.306,
+   "p95": 2.636,
+   "n": 234
+  },
+  "same_person_diff_clip_legacy": {
+   "hfad": {
+    "p5": 0.659,
+    "p25": 1.032,
+    "p50": 1.418,
+    "p75": 1.945,
+    "p95": 2.784,
+    "n": 4278
+   },
+   "hassan": {
+    "p5": 0.445,
+    "p25": 0.868,
+    "p50": 1.347,
+    "p75": 2.047,
+    "p95": 2.524,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 0.894,
+    "p25": 1.44,
+    "p50": 2.028,
+    "p75": 2.998,
+    "p95": 6.397,
+    "n": 300
+   }
+  },
+  "same_person_diff_clip_tasks": {
+   "hfad": {
+    "p5": 0.684,
+    "p25": 1.035,
+    "p50": 1.317,
+    "p75": 1.718,
+    "p95": 2.498,
+    "n": 4278
+   },
+   "hassan": {
+    "p5": 0.433,
+    "p25": 0.845,
+    "p50": 1.303,
+    "p75": 2.104,
+    "p95": 2.457,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 0.986,
+    "p25": 1.455,
+    "p50": 1.986,
+    "p75": 2.754,
+    "p95": 7.288,
+    "n": 300
+   },
+   "person205": {
+    "p5": 0.985,
+    "p25": 1.501,
+    "p50": 1.981,
+    "p75": 2.593,
+    "p95": 3.813,
+    "n": 310078
+   }
+  },
+  "person_mean_offset_legacy_vs_tasks": {
+   "hfad": 2.036,
+   "hassan": 2.056,
+   "dict:woman_A": 1.933,
+   "dict:man_young": 1.709
+  },
+  "diff_person_pair_medians_dictionary_legacy": {
+   "p5": 2.24,
+   "p25": 3.161,
+   "p50": 3.861,
+   "p75": 4.411,
+   "p95": 5.019,
+   "n": 66
+  },
+  "diff_person_pair_medians_dictionary_tasks": {
+   "p5": 2.231,
+   "p25": 3.317,
+   "p50": 3.793,
+   "p75": 4.314,
+   "p95": 5.513,
+   "n": 66
+  },
+  "person205_to_tasks_candidates": {
+   "dict:woman_purple": {
+    "clips": 1,
+    "median": 3.52,
+    "rank": 1
+   },
+   "dict:boy_child": {
+    "clips": 7,
+    "median": 3.579,
+    "rank": 2
+   },
+   "dict:woman_glasses": {
+    "clips": 9,
+    "median": 3.846,
+    "rank": 3
+   },
+   "dict:woman_A": {
+    "clips": 25,
+    "median": 4.077,
+    "rank": 4
+   },
+   "dict:woman_teal_black": {
+    "clips": 3,
+    "median": 4.955,
+    "rank": 5
+   },
+   "dict:man_bald": {
+    "clips": 8,
+    "median": 5.187,
+    "rank": 6
+   },
+   "dict:woman_cream": {
+    "clips": 4,
+    "median": 5.226,
+    "rank": 7
+   },
+   "dict:man_young": {
+    "clips": 12,
+    "median": 5.618,
+    "rank": 8
+   },
+   "dict:man_black_older": {
+    "clips": 3,
+    "median": 5.713,
+    "rank": 9
+   },
+   "dict:man_lilac": {
+    "clips": 3,
+    "median": 5.756,
+    "rank": 10
+   },
+   "dict:man_mustard": {
+    "clips": 2,
+    "median": 5.805,
+    "rank": 11
+   },
+   "dict:woman_yellow": {
+    "clips": 9,
+    "median": 5.832,
+    "rank": 12
+   },
+   "dict:man_red_shirt": {
+    "clips": 9,
+    "median": 6.095,
+    "rank": 13
+   },
+   "dict:man_green_bg": {
+    "clips": 3,
+    "median": 6.371,
+    "rank": 14
+   },
+   "dict:boy_teen": {
+    "clips": 1,
+    "median": 6.568,
+    "rank": 15
+   },
+   "hfad": {
+    "clips": 93,
+    "median": 7.689,
+    "rank": 16
+   },
+   "hassan": {
+    "clips": 41,
+    "median": 8.756,
+    "rank": 17
+   },
+   "dict:man_white_uniform": {
+    "clips": 1,
+    "median": 12.67,
+    "rank": 18
+   }
+  },
+  "person205_to_legacy_candidates": {
+   "hfad": 6.301,
+   "hassan": 7.172,
+   "dict:woman_A": 3.83,
+   "dict:woman_glasses": 3.605,
+   "dict:woman_purple": 2.647,
+   "dict:boy_child": 3.768
+  }
+ },
+ "upper2d": {
+  "same_video_legacy_vs_tasks": {
+   "hfad": {
+    "p5": 2.249,
+    "p25": 2.687,
+    "p50": 2.877,
+    "p75": 3.298,
+    "p95": 4.046,
+    "n": 82
+   },
+   "hassan": {
+    "p5": 1.337,
+    "p25": 1.562,
+    "p50": 1.855,
+    "p75": 2.195,
+    "p95": 2.42,
+    "n": 41
+   },
+   "dictionary": {
+    "p5": 1.527,
+    "p25": 1.79,
+    "p50": 2.046,
+    "p75": 2.254,
+    "p95": 2.573,
+    "n": 100
+   }
+  },
+  "same_video_all": {
+   "p5": 1.466,
+   "p25": 1.882,
+   "p50": 2.255,
+   "p75": 2.788,
+   "p95": 3.607,
+   "n": 223
+  },
+  "same_person_diff_clip_legacy": {
+   "hfad": {
+    "p5": 0.969,
+    "p25": 2.169,
+    "p50": 3.518,
+    "p75": 5.142,
+    "p95": 8.003,
+    "n": 3321
+   },
+   "hassan": {
+    "p5": 0.787,
+    "p25": 1.393,
+    "p50": 2.095,
+    "p75": 2.969,
+    "p95": 4.411,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 1.107,
+    "p25": 2.277,
+    "p50": 3.725,
+    "p75": 5.665,
+    "p95": 9.2,
+    "n": 300
+   }
+  },
+  "same_person_diff_clip_tasks": {
+   "hfad": {
+    "p5": 1.118,
+    "p25": 2.319,
+    "p50": 3.718,
+    "p75": 5.396,
+    "p95": 8.238,
+    "n": 3486
+   },
+   "hassan": {
+    "p5": 0.873,
+    "p25": 1.456,
+    "p50": 2.231,
+    "p75": 3.742,
+    "p95": 5.399,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 1.496,
+    "p25": 2.76,
+    "p50": 4.436,
+    "p75": 6.831,
+    "p95": 10.421,
+    "n": 300
+   },
+   "person205": {
+    "p5": 1.342,
+    "p25": 2.37,
+    "p50": 3.386,
+    "p75": 4.638,
+    "p95": 7.053,
+    "n": 310078
+   }
+  },
+  "person_mean_offset_legacy_vs_tasks": {
+   "hfad": 2.877,
+   "hassan": 1.63,
+   "dict:woman_A": 1.873,
+   "dict:man_young": 1.723
+  },
+  "diff_person_pair_medians_dictionary_legacy": {
+   "p5": 3.21,
+   "p25": 4.402,
+   "p50": 5.199,
+   "p75": 6.199,
+   "p95": 7.141,
+   "n": 66
+  },
+  "diff_person_pair_medians_dictionary_tasks": {
+   "p5": 3.254,
+   "p25": 4.157,
+   "p50": 5.485,
+   "p75": 6.306,
+   "p95": 7.012,
+   "n": 66
+  },
+  "person205_to_tasks_candidates": {
+   "dict:woman_yellow": {
+    "clips": 9,
+    "median": 4.109,
+    "rank": 1
+   },
+   "dict:woman_cream": {
+    "clips": 4,
+    "median": 5.022,
+    "rank": 2
+   },
+   "dict:man_black_older": {
+    "clips": 3,
+    "median": 5.484,
+    "rank": 3
+   },
+   "dict:boy_child": {
+    "clips": 7,
+    "median": 5.626,
+    "rank": 4
+   },
+   "dict:woman_teal_black": {
+    "clips": 3,
+    "median": 6.144,
+    "rank": 5
+   },
+   "dict:man_red_shirt": {
+    "clips": 9,
+    "median": 6.683,
+    "rank": 6
+   },
+   "dict:boy_teen": {
+    "clips": 1,
+    "median": 6.84,
+    "rank": 7
+   },
+   "dict:woman_purple": {
+    "clips": 1,
+    "median": 7.188,
+    "rank": 8
+   },
+   "dict:man_green_bg": {
+    "clips": 3,
+    "median": 7.289,
+    "rank": 9
+   },
+   "dict:woman_A": {
+    "clips": 25,
+    "median": 8.003,
+    "rank": 10
+   },
+   "dict:man_young": {
+    "clips": 12,
+    "median": 8.211,
+    "rank": 11
+   },
+   "hassan": {
+    "clips": 41,
+    "median": 8.72,
+    "rank": 12
+   },
+   "dict:man_bald": {
+    "clips": 8,
+    "median": 8.771,
+    "rank": 13
+   },
+   "dict:man_lilac": {
+    "clips": 3,
+    "median": 8.805,
+    "rank": 14
+   },
+   "dict:man_mustard": {
+    "clips": 2,
+    "median": 8.898,
+    "rank": 15
+   },
+   "dict:woman_glasses": {
+    "clips": 9,
+    "median": 9.954,
+    "rank": 16
+   },
+   "dict:man_white_uniform": {
+    "clips": 1,
+    "median": 14.09,
+    "rank": 17
+   },
+   "hfad": {
+    "clips": 84,
+    "median": 14.287,
+    "rank": 18
+   }
+  },
+  "person205_to_legacy_candidates": {
+   "hfad": 15.03,
+   "hassan": 8.165,
+   "dict:woman_A": 7.272,
+   "dict:woman_glasses": 10.758,
+   "dict:woman_purple": 5.855,
+   "dict:boy_child": 6.508
+  }
+ },
+ "upper3d": {
+  "same_video_legacy_vs_tasks": {
+   "hfad": {
+    "p5": 1.922,
+    "p25": 2.116,
+    "p50": 2.268,
+    "p75": 2.41,
+    "p95": 2.671,
+    "n": 93
+   },
+   "hassan": {
+    "p5": 1.506,
+    "p25": 1.759,
+    "p50": 1.946,
+    "p75": 2.116,
+    "p95": 2.413,
+    "n": 41
+   },
+   "dictionary": {
+    "p5": 1.363,
+    "p25": 1.74,
+    "p50": 1.874,
+    "p75": 2.104,
+    "p95": 2.549,
+    "n": 100
+   }
+  },
+  "same_video_all": {
+   "p5": 1.506,
+   "p25": 1.849,
+   "p50": 2.083,
+   "p75": 2.296,
+   "p95": 2.606,
+   "n": 234
+  },
+  "same_person_diff_clip_legacy": {
+   "hfad": {
+    "p5": 0.61,
+    "p25": 1.02,
+    "p50": 1.452,
+    "p75": 2.041,
+    "p95": 2.966,
+    "n": 4278
+   },
+   "hassan": {
+    "p5": 0.447,
+    "p25": 0.813,
+    "p50": 1.431,
+    "p75": 2.314,
+    "p95": 2.819,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 0.753,
+    "p25": 1.258,
+    "p50": 1.839,
+    "p75": 2.694,
+    "p95": 5.97,
+    "n": 300
+   }
+  },
+  "same_person_diff_clip_tasks": {
+   "hfad": {
+    "p5": 0.616,
+    "p25": 0.976,
+    "p50": 1.285,
+    "p75": 1.769,
+    "p95": 2.612,
+    "n": 4278
+   },
+   "hassan": {
+    "p5": 0.385,
+    "p25": 0.83,
+    "p50": 1.364,
+    "p75": 2.148,
+    "p95": 2.524,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 0.85,
+    "p25": 1.266,
+    "p50": 1.829,
+    "p75": 2.55,
+    "p95": 6.934,
+    "n": 300
+   },
+   "person205": {
+    "p5": 0.949,
+    "p25": 1.455,
+    "p50": 1.92,
+    "p75": 2.501,
+    "p95": 3.599,
+    "n": 310078
+   }
+  },
+  "person_mean_offset_legacy_vs_tasks": {
+   "hfad": 2.088,
+   "hassan": 1.829,
+   "dict:woman_A": 1.902,
+   "dict:man_young": 1.823
+  },
+  "diff_person_pair_medians_dictionary_legacy": {
+   "p5": 1.975,
+   "p25": 2.855,
+   "p50": 3.807,
+   "p75": 4.383,
+   "p95": 5.167,
+   "n": 66
+  },
+  "diff_person_pair_medians_dictionary_tasks": {
+   "p5": 2.141,
+   "p25": 3.155,
+   "p50": 3.788,
+   "p75": 4.401,
+   "p95": 5.38,
+   "n": 66
+  },
+  "person205_to_tasks_candidates": {
+   "dict:boy_child": {
+    "clips": 7,
+    "median": 3.303,
+    "rank": 1
+   },
+   "dict:woman_glasses": {
+    "clips": 9,
+    "median": 3.897,
+    "rank": 2
+   },
+   "dict:woman_purple": {
+    "clips": 1,
+    "median": 3.975,
+    "rank": 3
+   },
+   "dict:woman_A": {
+    "clips": 25,
+    "median": 4.092,
+    "rank": 4
+   },
+   "dict:woman_teal_black": {
+    "clips": 3,
+    "median": 4.811,
+    "rank": 5
+   },
+   "dict:woman_cream": {
+    "clips": 4,
+    "median": 5.127,
+    "rank": 6
+   },
+   "dict:man_bald": {
+    "clips": 8,
+    "median": 5.296,
+    "rank": 7
+   },
+   "dict:man_lilac": {
+    "clips": 3,
+    "median": 5.98,
+    "rank": 8
+   },
+   "dict:man_young": {
+    "clips": 12,
+    "median": 5.993,
+    "rank": 9
+   },
+   "dict:man_mustard": {
+    "clips": 2,
+    "median": 6.021,
+    "rank": 10
+   },
+   "dict:woman_yellow": {
+    "clips": 9,
+    "median": 6.119,
+    "rank": 11
+   },
+   "dict:man_black_older": {
+    "clips": 3,
+    "median": 6.194,
+    "rank": 12
+   },
+   "dict:man_green_bg": {
+    "clips": 3,
+    "median": 6.506,
+    "rank": 13
+   },
+   "dict:man_red_shirt": {
+    "clips": 9,
+    "median": 6.819,
+    "rank": 14
+   },
+   "dict:boy_teen": {
+    "clips": 1,
+    "median": 6.976,
+    "rank": 15
+   },
+   "hfad": {
+    "clips": 93,
+    "median": 7.171,
+    "rank": 16
+   },
+   "hassan": {
+    "clips": 41,
+    "median": 8.712,
+    "rank": 17
+   },
+   "dict:man_white_uniform": {
+    "clips": 1,
+    "median": 12.482,
+    "rank": 18
+   }
+  },
+  "person205_to_legacy_candidates": {
+   "hfad": 5.953,
+   "hassan": 7.509,
+   "dict:woman_A": 3.575,
+   "dict:woman_glasses": 3.514,
+   "dict:woman_purple": 2.562,
+   "dict:boy_child": 3.618
+  }
+ },
+ "inner2d": {
+  "same_video_legacy_vs_tasks": {
+   "hfad": {
+    "p5": 3.366,
+    "p25": 4.356,
+    "p50": 4.7,
+    "p75": 5.268,
+    "p95": 6.341,
+    "n": 82
+   },
+   "hassan": {
+    "p5": 1.983,
+    "p25": 2.231,
+    "p50": 2.455,
+    "p75": 2.572,
+    "p95": 2.866,
+    "n": 41
+   },
+   "dictionary": {
+    "p5": 1.857,
+    "p25": 2.2,
+    "p50": 2.454,
+    "p75": 2.96,
+    "p95": 4.098,
+    "n": 100
+   }
+  },
+  "same_video_all": {
+   "p5": 1.929,
+   "p25": 2.384,
+   "p50": 2.893,
+   "p75": 4.542,
+   "p95": 5.842,
+   "n": 223
+  },
+  "same_person_diff_clip_legacy": {
+   "hfad": {
+    "p5": 1.321,
+    "p25": 2.895,
+    "p50": 4.522,
+    "p75": 6.534,
+    "p95": 10.179,
+    "n": 3321
+   },
+   "hassan": {
+    "p5": 0.845,
+    "p25": 1.659,
+    "p50": 2.72,
+    "p75": 3.567,
+    "p95": 5.002,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 1.699,
+    "p25": 2.709,
+    "p50": 4.658,
+    "p75": 6.806,
+    "p95": 11.666,
+    "n": 300
+   }
+  },
+  "same_person_diff_clip_tasks": {
+   "hfad": {
+    "p5": 1.513,
+    "p25": 3.125,
+    "p50": 4.832,
+    "p75": 7.014,
+    "p95": 10.65,
+    "n": 3486
+   },
+   "hassan": {
+    "p5": 0.768,
+    "p25": 1.456,
+    "p50": 2.422,
+    "p75": 3.407,
+    "p95": 4.966,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 2.05,
+    "p25": 3.481,
+    "p50": 5.249,
+    "p75": 7.658,
+    "p95": 13.283,
+    "n": 300
+   },
+   "person205": {
+    "p5": 1.51,
+    "p25": 2.601,
+    "p50": 3.721,
+    "p75": 5.168,
+    "p95": 7.857,
+    "n": 310078
+   }
+  },
+  "person_mean_offset_legacy_vs_tasks": {
+   "hfad": 4.705,
+   "hassan": 2.264,
+   "dict:woman_A": 2.291,
+   "dict:man_young": 2.098
+  },
+  "diff_person_pair_medians_dictionary_legacy": {
+   "p5": 4.1,
+   "p25": 5.307,
+   "p50": 6.05,
+   "p75": 6.942,
+   "p95": 8.994,
+   "n": 66
+  },
+  "diff_person_pair_medians_dictionary_tasks": {
+   "p5": 4.279,
+   "p25": 5.186,
+   "p50": 6.295,
+   "p75": 7.243,
+   "p95": 8.698,
+   "n": 66
+  },
+  "person205_to_tasks_candidates": {
+   "dict:man_black_older": {
+    "clips": 3,
+    "median": 3.765,
+    "rank": 1
+   },
+   "dict:boy_teen": {
+    "clips": 1,
+    "median": 3.886,
+    "rank": 2
+   },
+   "dict:woman_yellow": {
+    "clips": 9,
+    "median": 5.285,
+    "rank": 3
+   },
+   "dict:woman_cream": {
+    "clips": 4,
+    "median": 5.744,
+    "rank": 4
+   },
+   "dict:man_red_shirt": {
+    "clips": 9,
+    "median": 5.852,
+    "rank": 5
+   },
+   "dict:man_green_bg": {
+    "clips": 3,
+    "median": 6.123,
+    "rank": 6
+   },
+   "dict:woman_teal_black": {
+    "clips": 3,
+    "median": 6.323,
+    "rank": 7
+   },
+   "dict:man_young": {
+    "clips": 12,
+    "median": 6.455,
+    "rank": 8
+   },
+   "dict:boy_child": {
+    "clips": 7,
+    "median": 6.898,
+    "rank": 9
+   },
+   "dict:man_lilac": {
+    "clips": 3,
+    "median": 7.134,
+    "rank": 10
+   },
+   "dict:man_mustard": {
+    "clips": 2,
+    "median": 7.281,
+    "rank": 11
+   },
+   "dict:man_bald": {
+    "clips": 8,
+    "median": 7.626,
+    "rank": 12
+   },
+   "dict:woman_purple": {
+    "clips": 1,
+    "median": 7.825,
+    "rank": 13
+   },
+   "dict:woman_A": {
+    "clips": 25,
+    "median": 8.261,
+    "rank": 14
+   },
+   "hassan": {
+    "clips": 41,
+    "median": 8.317,
+    "rank": 15
+   },
+   "dict:woman_glasses": {
+    "clips": 9,
+    "median": 9.57,
+    "rank": 16
+   },
+   "hfad": {
+    "clips": 84,
+    "median": 10.562,
+    "rank": 17
+   },
+   "dict:man_white_uniform": {
+    "clips": 1,
+    "median": 13.015,
+    "rank": 18
+   }
+  },
+  "person205_to_legacy_candidates": {
+   "hfad": 12.238,
+   "hassan": 9.019,
+   "dict:woman_A": 7.027,
+   "dict:woman_glasses": 9.577,
+   "dict:woman_purple": 5.549,
+   "dict:boy_child": 6.436
+  }
+ },
+ "inner3d": {
+  "same_video_legacy_vs_tasks": {
+   "hfad": {
+    "p5": 2.644,
+    "p25": 3.039,
+    "p50": 3.239,
+    "p75": 3.485,
+    "p95": 3.755,
+    "n": 93
+   },
+   "hassan": {
+    "p5": 2.126,
+    "p25": 2.315,
+    "p50": 2.504,
+    "p75": 2.736,
+    "p95": 3.141,
+    "n": 41
+   },
+   "dictionary": {
+    "p5": 1.936,
+    "p25": 2.412,
+    "p50": 2.651,
+    "p75": 2.893,
+    "p95": 3.7,
+    "n": 100
+   }
+  },
+  "same_video_all": {
+   "p5": 2.118,
+   "p25": 2.521,
+   "p50": 2.891,
+   "p75": 3.248,
+   "p95": 3.714,
+   "n": 234
+  },
+  "same_person_diff_clip_legacy": {
+   "hfad": {
+    "p5": 0.693,
+    "p25": 1.13,
+    "p50": 1.531,
+    "p75": 2.059,
+    "p95": 3.136,
+    "n": 4278
+   },
+   "hassan": {
+    "p5": 0.504,
+    "p25": 0.898,
+    "p50": 1.515,
+    "p75": 3.094,
+    "p95": 3.813,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 0.933,
+    "p25": 1.387,
+    "p50": 1.9,
+    "p75": 2.726,
+    "p95": 5.984,
+    "n": 300
+   }
+  },
+  "same_person_diff_clip_tasks": {
+   "hfad": {
+    "p5": 0.781,
+    "p25": 1.222,
+    "p50": 1.626,
+    "p75": 2.257,
+    "p95": 3.742,
+    "n": 4278
+   },
+   "hassan": {
+    "p5": 0.473,
+    "p25": 0.845,
+    "p50": 1.48,
+    "p75": 2.381,
+    "p95": 2.934,
+    "n": 820
+   },
+   "dict:woman_A": {
+    "p5": 0.993,
+    "p25": 1.524,
+    "p50": 2.136,
+    "p75": 3.046,
+    "p95": 6.195,
+    "n": 300
+   },
+   "person205": {
+    "p5": 1.033,
+    "p25": 1.586,
+    "p50": 2.076,
+    "p75": 2.665,
+    "p95": 3.806,
+    "n": 310078
+   }
+  },
+  "person_mean_offset_legacy_vs_tasks": {
+   "hfad": 3.079,
+   "hassan": 2.417,
+   "dict:woman_A": 2.434,
+   "dict:man_young": 2.414
+  },
+  "diff_person_pair_medians_dictionary_legacy": {
+   "p5": 2.143,
+   "p25": 3.338,
+   "p50": 3.902,
+   "p75": 4.849,
+   "p95": 6.026,
+   "n": 66
+  },
+  "diff_person_pair_medians_dictionary_tasks": {
+   "p5": 2.516,
+   "p25": 3.24,
+   "p50": 3.706,
+   "p75": 4.193,
+   "p95": 5.526,
+   "n": 66
+  },
+  "person205_to_tasks_candidates": {
+   "dict:woman_A": {
+    "clips": 25,
+    "median": 3.844,
+    "rank": 1
+   },
+   "dict:boy_teen": {
+    "clips": 1,
+    "median": 3.9,
+    "rank": 2
+   },
+   "dict:man_black_older": {
+    "clips": 3,
+    "median": 4.052,
+    "rank": 3
+   },
+   "dict:woman_teal_black": {
+    "clips": 3,
+    "median": 4.14,
+    "rank": 4
+   },
+   "dict:woman_purple": {
+    "clips": 1,
+    "median": 4.179,
+    "rank": 5
+   },
+   "dict:boy_child": {
+    "clips": 7,
+    "median": 4.385,
+    "rank": 6
+   },
+   "dict:woman_cream": {
+    "clips": 4,
+    "median": 4.435,
+    "rank": 7
+   },
+   "dict:man_lilac": {
+    "clips": 3,
+    "median": 4.537,
+    "rank": 8
+   },
+   "dict:man_bald": {
+    "clips": 8,
+    "median": 4.602,
+    "rank": 9
+   },
+   "dict:woman_glasses": {
+    "clips": 9,
+    "median": 4.878,
+    "rank": 10
+   },
+   "dict:man_red_shirt": {
+    "clips": 9,
+    "median": 4.894,
+    "rank": 11
+   },
+   "dict:man_young": {
+    "clips": 12,
+    "median": 4.949,
+    "rank": 12
+   },
+   "dict:man_green_bg": {
+    "clips": 3,
+    "median": 5.05,
+    "rank": 13
+   },
+   "dict:woman_yellow": {
+    "clips": 9,
+    "median": 5.315,
+    "rank": 14
+   },
+   "hassan": {
+    "clips": 41,
+    "median": 5.619,
+    "rank": 15
+   },
+   "dict:man_mustard": {
+    "clips": 2,
+    "median": 5.744,
+    "rank": 16
+   },
+   "hfad": {
+    "clips": 93,
+    "median": 5.935,
+    "rank": 17
+   },
+   "dict:man_white_uniform": {
+    "clips": 1,
+    "median": 10.028,
+    "rank": 18
+   }
+  },
+  "person205_to_legacy_candidates": {
+   "hfad": 4.566,
+   "hassan": 5.883,
+   "dict:woman_A": 3.046,
+   "dict:woman_glasses": 3.737,
+   "dict:woman_purple": 3.165,
+   "dict:boy_child": 3.604
+  }
+ }
+}

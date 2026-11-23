@@ -1,0 +1,348 @@
+[
+ {
+  "attack": "baseline syn_helped",
+  "expected": "accepted, exact",
+  "observed": "ACCEPTED, exact",
+  "note": ""
+ },
+ {
+  "attack": "freeze: real repo state (no Addendum 1 yet)",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: the plan has no Addendum 1 (freeze) yet",
+  "note": ""
+ },
+ {
+  "attack": "freeze: Addendum 1 with one file unlisted",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: Addendum 1 does not freeze 1 files plan \u00a77 names: ['configs/rep_select.csv']",
+  "note": "(files the freeze list names but absent now: 0 [])"
+ },
+ {
+  "attack": "freeze: Addendum 1 with one wrong hash",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: frozen files changed or missing: ['configs/rep_select.csv']",
+  "note": "(files the freeze list names but absent now: 0 [])"
+ },
+ {
+  "attack": "freeze: Addendum 1 with all listed, commit HEAD (plan not committed)",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: the plan text above Addendum 1 differs from commit 322975b",
+  "note": "(files the freeze list names but absent now: 0 [])"
+ },
+ {
+  "attack": "repro: real0 (ctrl/dup/pair = ST bytes) vs real ST reference",
+  "expected": "exact",
+  "observed": "ACCEPTED, exact",
+  "note": ""
+ },
+ {
+  "attack": "repro: dup seed 3 one hassan logit +1e-4",
+  "expected": "approximate (stats reported)",
+  "observed": "ACCEPTED, approximate {'max_abs_diff': 0.00010013580322265625, 'top5_identical_share': 1.0}",
+  "note": ""
+ },
+ {
+  "attack": "repro: logits differ AND data hash differs from the reference (all runs)",
+  "expected": "stop",
+  "observed": "REFUSED: a reproduction gate failed: see D:\\rumooz\\results\\analysis_hfad_rep\\scorer_review\\attack_work\\out\\REP.md",
+  "note": ""
+ },
+ {
+  "attack": "repro: logits bit-identical but data hash differs (all runs)",
+  "expected": "exact (+note) or stop: plan silent",
+  "observed": "ACCEPTED, exact",
+  "note": ""
+ },
+ {
+  "attack": "repro: train_cfg.lr differs from the reference (all runs)",
+  "expected": "stop",
+  "observed": "REFUSED: a reproduction gate failed: see D:\\rumooz\\results\\analysis_hfad_rep\\scorer_review\\attack_work\\out\\REP.md",
+  "note": ""
+ },
+ {
+  "attack": "repro: loader_cfg differs from reference, logits identical",
+  "expected": "stop",
+  "observed": "REFUSED: a reproduction gate failed: see D:\\rumooz\\results\\analysis_hfad_rep\\scorer_review\\attack_work\\out\\REP.md",
+  "note": ""
+ },
+ {
+  "attack": "repro: env.torch differs from the reference (all runs), logits identical",
+  "expected": "exact (env not a 'setting')",
+  "observed": "ACCEPTED, exact",
+  "note": ""
+ },
+ {
+  "attack": "repro: one reference file missing",
+  "expected": "stop (clean)",
+  "observed": "REFUSED: a reproduction gate failed: see D:\\rumooz\\results\\analysis_hfad_rep\\scorer_review\\attack_work\\out\\REP.md",
+  "note": ""
+ },
+ {
+  "attack": "repro: reference ctrl seed 1 train_clips in another order",
+  "expected": "stop (or exact: plan silent)",
+  "observed": "REFUSED: a reproduction gate failed: see D:\\rumooz\\results\\analysis_hfad_rep\\scorer_review\\attack_work\\out\\REP.md",
+  "note": ""
+ },
+ {
+  "attack": "repro: code_commit_problems(e14fc3e, rep_stats.py frozen)",
+  "expected": "problem (file absent there)",
+  "observed": [
+   "at code commit e14fc3e, 1 frozen files differ or are absent: ['scripts/rep_stats.py']"
+  ],
+  "note": ""
+ },
+ {
+  "attack": "repro: code_commit_problems('<c>-dirty')",
+  "expected": "problem",
+  "observed": [
+   "code commit 'e14fc3e-dirty' is not a clean commit"
+  ],
+  "note": ""
+ },
+ {
+  "attack": "repro: code_commit_problems(e14fc3e, st_stats.py as at that commit)",
+  "expected": "no problem",
+  "observed": [],
+  "note": ""
+ },
+ {
+  "attack": "leak: the real frozen lists",
+  "expected": "pass",
+  "observed": "PASS",
+  "note": ""
+ },
+ {
+  "attack": "leak: dup_t list holds a tasks/hfad test clip",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup_t trains on 1 hfad_t test clips: ['tasks/hfad/pk-hfad-1_airplane.npz']",
+  "note": ""
+ },
+ {
+  "attack": "leak: dup list holds a hfad_rep clip (p205 scored on dup)",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup trains on 1 p205 test clips: ['hfad_rep/person205_front/pk-hfad-1_airplane.npz']",
+  "note": ""
+ },
+ {
+  "attack": "leak: rep list holds a hassan test clip",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep trains on 1 hassan test clips: ['hassan/u5rmVpqgzDs_11.npz']",
+  "note": ""
+ },
+ {
+  "attack": "leak: pair list holds a legacy hfad clip",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: pair trains on 1 hfad test clips: ['hfad/pk-hfad-1_airplane.npz']",
+  "note": ""
+ },
+ {
+  "attack": "leak: rep_t list holds a tasks/hassan clip",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep_t trains on 1 hassan_t test clips: ['tasks/hassan/u5rmVpqgzDs_11.npz']",
+  "note": ""
+ },
+ {
+  "attack": "leak: ctrl ... (shots-2 draw) cannot be injected; dup gets a paksign clip",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup trains on 1 paksign test clips: ['paksign/P1_S9_V1.npz']",
+  "note": ""
+ },
+ {
+  "attack": "leak: dup seed 2 train_clips has an HFAD clip name",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup__shots-2__seed-2 trained on clips other than its frozen lists (extra: ['pk-hfad-1_airplane.npz'], missing: ['1015-library.npz']",
+  "note": ""
+ },
+ {
+  "attack": "list: pair_t seed 0 carries pair's list hash (same clip names)",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: pair_t__shots-0__seed-0 extra_train_hash 2a72e2a2fe82 is not the frozen configs/rep_pair_t.csv's ['061d70c44d4d', 'ba85898dea5d']",
+  "note": ""
+ },
+ {
+  "attack": "list: dup_t seed 2 is a rep_t run relabelled dup_t",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup_t__shots-0__seed-2 trained on clips other than its frozen lists (extra: ['pk-hfad-1_1.npz', 'pk-hfad-1_10.npz', 'pk-hfad-1_4.np",
+  "note": ""
+ },
+ {
+  "attack": "list: dup_t seed 2 JSON is rep_t's file",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup_t__shots-0__seed-2.json is run rep_t 0 2",
+  "note": ""
+ },
+ {
+  "attack": "membership: rep seed 4 hassan has 40 of 41 clips",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep__shots-2__seed-4 scored 40 hassan clips, not the frozen 41",
+  "note": ""
+ },
+ {
+  "attack": "membership: pair_t seed 1 p205 repeats one clip in place of another",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: D:\\rumooz\\results\\analysis_hfad_rep\\scorer_review\\attack_work\\dupclip\\pair_t__shots-0__seed-1__p205__pred.csv repeats clip names",
+  "note": ""
+ },
+ {
+  "attack": "membership: ctrl seed 0 hfad_t has a clip outside the list",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: ctrl__shots-2__seed-0 scored 100 hfad_t clips, not the frozen 100",
+  "note": ""
+ },
+ {
+  "attack": "membership: every run says it loaded 99 p205_cut clips",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: ctrl__shots-2__seed-0 loaded 99 p205_cut clips, the plan says 100",
+  "note": ""
+ },
+ {
+  "attack": "membership: rows permuted consistently (pred + logits) in two files",
+  "expected": "accepted, same numbers",
+  "observed": "ACCEPTED, same numbers: True",
+  "note": ""
+ },
+ {
+  "attack": "membership: ctrl seed 0 p205 <-> p205_cut files swapped (start/end columns disagree with the list)",
+  "expected": "refused",
+  "observed": "ACCEPTED; Q2 p205 rr 0.3721 -> 0.3801",
+  "note": ""
+ },
+ {
+  "attack": "membership: dup (all seeds) hassan <-> hassan_t files swapped",
+  "expected": "refused",
+  "observed": "ACCEPTED; Q3 d +0.1421 -> +0.1784",
+  "note": ""
+ },
+ {
+  "attack": "membership: rep seed 0 hassan row 3 carries another word id (name unchanged)",
+  "expected": "refused",
+  "observed": "ACCEPTED",
+  "note": ""
+ },
+ {
+  "attack": "p205: rep / rep_t p205 + p205_cut logits replaced by garbage",
+  "expected": "accepted, numbers unchanged",
+  "observed": "ACCEPTED, unchanged: False; dropped {'rep': ['p205', 'p205_cut'], 'rep_t': ['p205', 'p205_cut']}",
+  "note": ""
+ },
+ {
+  "attack": "p205: rep / rep_t p205 files absent",
+  "expected": "accepted, unchanged",
+  "observed": "ACCEPTED, unchanged: True",
+  "note": ""
+ },
+ {
+  "attack": "non-finite: NaN in rep_t seed 3 hassan_t",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep_t__shots-0__seed-3__hassan_t__logits.npy has 1 non-finite logits",
+  "note": ""
+ },
+ {
+  "attack": "non-finite: +inf in ctrl seed 0 p205_cut",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: ctrl__shots-2__seed-0__p205_cut__logits.npy has 1 non-finite logits",
+  "note": ""
+ },
+ {
+  "attack": "non-finite: -inf in dup seed 5 paksign",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup__shots-2__seed-5__paksign__logits.npy has 1 non-finite logits",
+  "note": ""
+ },
+ {
+  "attack": "mixed: env.torch in rep seed 4",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep__shots-2__seed-4 differs from ctrl__shots-2__seed-0 in ['env']",
+  "note": ""
+ },
+ {
+  "attack": "mixed: loader_cfg in pair_t seed 1",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: pair_t__shots-0__seed-1 differs from ctrl__shots-2__seed-0 in ['loader_cfg']",
+  "note": ""
+ },
+ {
+  "attack": "mixed: git_commit in dup_t seed 0",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup_t__shots-0__seed-0 differs from ctrl__shots-2__seed-0 in ['git_commit']",
+  "note": ""
+ },
+ {
+  "attack": "mixed: select_kw in rep_t seed 5",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep_t__shots-0__seed-5 differs from ctrl__shots-2__seed-0 in ['select_kw']",
+  "note": ""
+ },
+ {
+  "attack": "mixed: spec.head_init in rep seed 0",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep__shots-2__seed-0 differs from ctrl__shots-2__seed-0 in ['spec']",
+  "note": ""
+ },
+ {
+  "attack": "mixed: spec.ckpt (another checkpoint) in all runs",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: ctrl__shots-2__seed-0 used checkpoint include_stgcn/x.ckpt, grid joint_stgcn/joint_stgcn.ckpt",
+  "note": ""
+ },
+ {
+  "attack": "mixed: extra_test_sets hash of p205 in rep seed 1",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: rep__shots-2__seed-1 differs from ctrl__shots-2__seed-0 in ['extra_test_sets']",
+  "note": ""
+ },
+ {
+  "attack": "mixed: data_hash in pair seed 2",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: pair__shots-0__seed-2 differs from ctrl__shots-2__seed-0 in ['data_hash']",
+  "note": ""
+ },
+ {
+  "attack": "missing: rep_t seed 5 (all files)",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: run rep_t__shots-0__seed-5 missing in D:\\rumooz\\results\\analysis_hfad_rep\\scorer_review\\attack_work\\missing_run",
+  "note": ""
+ },
+ {
+  "attack": "missing: one logits file (pair_t seed 2 hfad_t)",
+  "expected": "refused",
+  "observed": "CRASH FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\rumooz\\\\results\\\\analysis_hfad_rep\\\\scorer_review\\\\attack_work\\\\missing_file\\\\",
+  "note": ""
+ },
+ {
+  "attack": "extra: a seed-6 rep run is present too",
+  "expected": "refused or ignored",
+  "observed": "ACCEPTED",
+  "note": ""
+ },
+ {
+  "attack": "seeds: rep seed 1 outputs are byte copies of seed 0 (JSON says seed 1)",
+  "expected": "refused",
+  "observed": "ACCEPTED; Q3 seed var 0.001591 -> 0.001598",
+  "note": ""
+ },
+ {
+  "attack": "seeds: pair and pair_t seeds 1-5 = copies of seed 0 (JSONs correct)",
+  "expected": "refused",
+  "observed": "ACCEPTED; Q4 tasks SE 0.0116 -> 0.0170",
+  "note": ""
+ },
+ {
+  "attack": "seeds: dup seed 1 / seed 2 JSON files swapped",
+  "expected": "refused",
+  "observed": "REFUSED: refusing to score: dup__shots-2__seed-1.json is run dup 2 2",
+  "note": ""
+ },
+ {
+  "attack": "seeds: dup seeds 1 and 2 swapped consistently (files + JSON seed field)",
+  "expected": "accepted; only the seed pairing moves",
+  "observed": "ACCEPTED; Q3 d same True, seed var 0.001591 -> 0.001755",
+  "note": ""
+ },
+ {
+  "attack": "class order: one run with permuted class order (logit columns permuted consistently)",
+  "expected": "accepted (same numbers) or refused",
+  "observed": "REFUSED: refusing to score: rep__shots-2__seed-2 has another class order",
+  "note": ""
+ }
+]

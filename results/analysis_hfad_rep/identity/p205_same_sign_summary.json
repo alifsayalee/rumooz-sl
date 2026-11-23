@@ -1,0 +1,209 @@
+{
+ "reviewer_note": "Claude, not PSL-fluent; calls from skeleton drawings only",
+ "count_vs_dictionary": {
+  "variant": 49,
+  "same": 46,
+  "different": 5
+ },
+ "count_vs_hfad": {
+  "same": 77,
+  "variant": 21,
+  "different": 2
+ },
+ "eye_vs_distance_disagreements_vs_dictionary": [
+  [
+   "421",
+   "Garden",
+   "same",
+   "distance 0.45 > 0.40"
+  ],
+  [
+   "742",
+   "crow",
+   "same",
+   "distance 0.49 > 0.40"
+  ],
+  [
+   "2863",
+   "elephant",
+   "same",
+   "distance 0.49 > 0.40"
+  ],
+  [
+   "1313",
+   "school",
+   "variant",
+   "distance 0.17 <= 0.20"
+  ],
+  [
+   "1317",
+   "sharpener",
+   "same",
+   "distance 0.66 > 0.40"
+  ],
+  [
+   "1281",
+   "desk",
+   "same",
+   "distance 0.54 > 0.40"
+  ],
+  [
+   "1288",
+   "examination",
+   "same",
+   "distance 0.84 > 0.40"
+  ],
+  [
+   "1052",
+   "university",
+   "same",
+   "distance 0.48 > 0.40"
+  ],
+  [
+   "4079",
+   "teacher",
+   "same",
+   "distance 0.85 > 0.40"
+  ],
+  [
+   "3702",
+   "10",
+   "same",
+   "distance 0.63 > 0.40"
+  ],
+  [
+   "1446",
+   "pink",
+   "same",
+   "distance 0.59 > 0.40"
+  ],
+  [
+   "1732",
+   "son",
+   "variant",
+   "distance 0.17 <= 0.20"
+  ],
+  [
+   "1175",
+   "month",
+   "same",
+   "distance 0.56 > 0.40"
+  ],
+  [
+   "1173",
+   "minute",
+   "same",
+   "distance 0.56 > 0.40"
+  ],
+  [
+   "248",
+   "Now",
+   "variant",
+   "no distance"
+  ],
+  [
+   "5059",
+   "go",
+   "variant",
+   "distance 0.13 <= 0.20"
+  ],
+  [
+   "5071",
+   "help",
+   "same",
+   "distance 0.71 > 0.40"
+  ],
+  [
+   "5751",
+   "new",
+   "same",
+   "distance 0.52 > 0.40"
+  ],
+  [
+   "5539",
+   "difficult",
+   "same",
+   "distance 0.50 > 0.40"
+  ],
+  [
+   "5456",
+   "beautiful",
+   "same",
+   "distance 0.43 > 0.40"
+  ],
+  [
+   "600",
+   "name",
+   "same",
+   "distance 0.57 > 0.40"
+  ]
+ ],
+ "proposed_person205_clean_rule": "flag_vs_dictionary == same",
+ "proposed_person205_clean": [
+  "421",
+  "435",
+  "742",
+  "2863",
+  "4124",
+  "4123",
+  "1317",
+  "1303",
+  "1281",
+  "1288",
+  "1289",
+  "1052",
+  "4072",
+  "4079",
+  "7708",
+  "3702",
+  "1435",
+  "1436",
+  "1442",
+  "1446",
+  "1448",
+  "1451",
+  "1608",
+  "1728",
+  "1696",
+  "1670",
+  "1745",
+  "4391",
+  "4387",
+  "1157",
+  "1175",
+  "1193",
+  "1160",
+  "1162",
+  "1173",
+  "5058",
+  "5071",
+  "5322",
+  "8102",
+  "5124",
+  "8037",
+  "5751",
+  "5539",
+  "5456",
+  "600",
+  "1715"
+ ],
+ "proposed_person205_clean_size": 46,
+ "overlap_with_hfad_clean": 33,
+ "hfad_clean_words_not_same_for_person205": [
+  "2861:dog:variant",
+  "1273:book:variant",
+  "4043:principal:variant",
+  "6006:One:variant",
+  "8032:Four:variant",
+  "7426:five:variant",
+  "7378:eight:variant",
+  "1450:white:variant",
+  "4113:our:variant",
+  "7483:here:variant",
+  "8041:Week:variant",
+  "8046:Start:variant",
+  "5478:busy:variant",
+  "5937:TRUE:variant",
+  "4380:welcome:variant"
+ ]
+}

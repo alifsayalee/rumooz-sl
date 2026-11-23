@@ -1,0 +1,60 @@
+{
+ "n": 401,
+ "max_abs_diff": 2.8990995637606654e-06,
+ "top": [
+  [
+   "q1.hassan.se_boot",
+   0.05798054168891724,
+   0.05797764258935348,
+   2.8990995637606654e-06
+  ]
+ ],
+ "verdicts": [
+  [
+   "Q1",
+   "no clear extractor effect",
+   "no clear extractor effect"
+  ],
+  [
+   "Q3",
+   "HELPED",
+   "HELPED"
+  ],
+  [
+   "Q5",
+   "UNCLEAR",
+   "UNCLEAR"
+  ],
+  [
+   "Q4 tasks",
+   false,
+   false
+  ],
+  [
+   "Q4 old",
+   false,
+   false
+  ],
+  [
+   "harm hassan",
+   false,
+   false
+  ],
+  [
+   "harm paksign",
+   false,
+   false
+  ],
+  [
+   "role",
+   "training",
+   "training"
+  ],
+  [
+   "ties",
+   0,
+   0
+  ]
+ ],
+ "mismatches": []
+}

@@ -1,0 +1,78 @@
+=== nb_q3_above
+INDEP Q1: no clear extractor effect | Q3: HELPED | Q5: HURT | Q4: False False | role: training | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: HELPED | Q5: HURT | Q4: False False | role: training | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.97e-06
+=== nb_q3_below
+INDEP Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.97e-06
+=== nb_floor_below
+INDEP Q1: no clear extractor effect | Q3: UNCLEAR | Q5: UNCLEAR | Q4: False False | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: UNCLEAR | Q5: UNCLEAR | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 1.12e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.9e-06
+=== nb_floor_above
+INDEP Q1: no clear extractor effect | Q3: HELPED | Q5: UNCLEAR | Q4: False False | role: training | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: HELPED | Q5: UNCLEAR | Q4: False False | role: training | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.9e-06
+=== nb_q1_neg_above
+INDEP Q1: the Tasks extractor costs accuracy | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | ties: 0 
+SCORER Q1: the Tasks extractor costs accuracy | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.93e-06
+=== nb_q1_neg_below
+INDEP Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.93e-06
+=== nb_q1_pos_above
+INDEP Q1: it gains | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | ties: 0 
+SCORER Q1: the Tasks extractor gains accuracy | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.8e-06
+=== nb_harm_above
+INDEP Q1: no clear extractor effect | Q3: HELPED | Q5: HURT | Q4: False False | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: HELPED | Q5: HURT | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 1.98e-06
+=== nb_harm_below
+INDEP Q1: no clear extractor effect | Q3: HELPED | Q5: HURT | Q4: False False | role: training | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: HELPED | Q5: HURT | Q4: False False | role: training | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 1.98e-06
+=== nb_q4t_above
+INDEP Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: True False | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: True False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.97e-06
+=== nb_q4t_below
+INDEP Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.97e-06
+=== nb_q4o_above
+INDEP Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False True | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False True | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.97e-06
+=== nb_q4o_below
+INDEP Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | ties: 0 
+SCORER Q1: no clear extractor effect | Q3: UNCLEAR | Q5: HURT | Q4: False False | role: test | repro: exact | ties: {'rows': 29310, 'ties': 0} 
+compared 401 numbers; max |diff| 2.22e-16
+VERDICT MISMATCHES: none 
+ddof1: compared 401 numbers; max |diff| 2.97e-06

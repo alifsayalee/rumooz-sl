@@ -1,0 +1,60 @@
+{
+ "n": 401,
+ "max_abs_diff": 1.249000902703301e-16,
+ "top": [
+  [
+   "q3.hassan.d",
+   0.062429432692474876,
+   0.06242943269247475,
+   1.249000902703301e-16
+  ]
+ ],
+ "verdicts": [
+  [
+   "Q1",
+   "no clear extractor effect",
+   "no clear extractor effect"
+  ],
+  [
+   "Q3",
+   "HELPED",
+   "HELPED"
+  ],
+  [
+   "Q5",
+   "HELPED",
+   "HELPED"
+  ],
+  [
+   "Q4 tasks",
+   false,
+   false
+  ],
+  [
+   "Q4 old",
+   false,
+   false
+  ],
+  [
+   "harm hassan",
+   false,
+   false
+  ],
+  [
+   "harm paksign",
+   false,
+   false
+  ],
+  [
+   "role",
+   "training",
+   "training"
+  ],
+  [
+   "ties",
+   0,
+   0
+  ]
+ ],
+ "mismatches": []
+}

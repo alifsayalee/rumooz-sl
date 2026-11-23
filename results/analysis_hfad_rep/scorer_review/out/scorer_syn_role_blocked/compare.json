@@ -1,0 +1,60 @@
+{
+ "n": 401,
+ "max_abs_diff": 2.220446049250313e-16,
+ "top": [
+  [
+   "level.rep_t/hfad/top5",
+   0.5666666666666668,
+   0.5666666666666665,
+   2.220446049250313e-16
+  ]
+ ],
+ "verdicts": [
+  [
+   "Q1",
+   "no clear extractor effect",
+   "no clear extractor effect"
+  ],
+  [
+   "Q3",
+   "HELPED",
+   "HELPED"
+  ],
+  [
+   "Q5",
+   "HURT",
+   "HURT"
+  ],
+  [
+   "Q4 tasks",
+   false,
+   false
+  ],
+  [
+   "Q4 old",
+   false,
+   false
+  ],
+  [
+   "harm hassan",
+   false,
+   false
+  ],
+  [
+   "harm paksign",
+   true,
+   true
+  ],
+  [
+   "role",
+   "test",
+   "test"
+  ],
+  [
+   "ties",
+   0,
+   0
+  ]
+ ],
+ "mismatches": []
+}

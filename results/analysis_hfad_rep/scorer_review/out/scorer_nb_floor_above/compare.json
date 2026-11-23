@@ -1,0 +1,72 @@
+{
+ "n": 401,
+ "max_abs_diff": 2.220446049250313e-16,
+ "top": [
+  [
+   "level.rep/paksign/top5",
+   0.6371717171717171,
+   0.6371717171717173,
+   2.220446049250313e-16
+  ],
+  [
+   "level.rep/paksign/t11",
+   0.6630303030303029,
+   0.6630303030303031,
+   2.220446049250313e-16
+  ],
+  [
+   "q4.p205.d",
+   -0.001743761937728184,
+   -0.0017437619377280722,
+   1.1188966420050406e-16
+  ]
+ ],
+ "verdicts": [
+  [
+   "Q1",
+   "no clear extractor effect",
+   "no clear extractor effect"
+  ],
+  [
+   "Q3",
+   "HELPED",
+   "HELPED"
+  ],
+  [
+   "Q5",
+   "UNCLEAR",
+   "UNCLEAR"
+  ],
+  [
+   "Q4 tasks",
+   false,
+   false
+  ],
+  [
+   "Q4 old",
+   false,
+   false
+  ],
+  [
+   "harm hassan",
+   false,
+   false
+  ],
+  [
+   "harm paksign",
+   false,
+   false
+  ],
+  [
+   "role",
+   "training",
+   "training"
+  ],
+  [
+   "ties",
+   0,
+   0
+  ]
+ ],
+ "mismatches": []
+}

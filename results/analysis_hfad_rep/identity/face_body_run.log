@@ -1,0 +1,139 @@
+0 person205
+200 person205
+400 person205
+600 person205
+800 hfad
+1000 hassan
+1200 wlpsl
+1400 fdmse
+1600 fdmse
+1800 fdmse
+clips 1874
+full2d target median 11.897 person-level 11.543
+full3d target median 6.301 person-level 6.056
+upper2d target median 15.03 person-level 14.589
+upper3d target median 5.953 person-level 5.763
+inner2d target median 12.238 person-level 11.64
+inner3d target median 4.566 person-level 4.2
+{
+ "upper_arm_L": {
+  "person205": 0.871,
+  "hfad": 0.877,
+  "diff": -0.006,
+  "legacy_between_person_sd": 0.035,
+  "diff_in_sd": -0.17,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.088
+ },
+ "upper_arm_R": {
+  "person205": 0.833,
+  "hfad": 0.863,
+  "diff": -0.03,
+  "legacy_between_person_sd": 0.039,
+  "diff_in_sd": -0.77,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.399
+ },
+ "forearm_L": {
+  "person205": 0.721,
+  "hfad": 0.789,
+  "diff": -0.068,
+  "legacy_between_person_sd": 0.039,
+  "diff_in_sd": -1.77,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.783
+ },
+ "forearm_R": {
+  "person205": 0.717,
+  "hfad": 0.809,
+  "diff": -0.092,
+  "legacy_between_person_sd": 0.039,
+  "diff_in_sd": -2.38,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.897
+ },
+ "hand_L": {
+  "person205": 0.251,
+  "hfad": 0.277,
+  "diff": -0.026,
+  "legacy_between_person_sd": 0.021,
+  "diff_in_sd": -1.24,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.692
+ },
+ "hand_R": {
+  "person205": 0.276,
+  "hfad": 0.299,
+  "diff": -0.023,
+  "legacy_between_person_sd": 0.012,
+  "diff_in_sd": -1.86,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.829
+ },
+ "head_up": {
+  "person205": 0.567,
+  "hfad": 0.576,
+  "diff": -0.009,
+  "legacy_between_person_sd": 0.043,
+  "diff_in_sd": -0.21,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.097
+ },
+ "face_w": {
+  "person205": 0.484,
+  "hfad": 0.445,
+  "diff": 0.039,
+  "legacy_between_person_sd": 0.024,
+  "diff_in_sd": 1.65,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.803
+ },
+ "face_h": {
+  "person205": 0.551,
+  "hfad": 0.554,
+  "diff": -0.003,
+  "legacy_between_person_sd": 0.03,
+  "diff_in_sd": -0.1,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.023
+ },
+ "interocular": {
+  "person205": 0.305,
+  "hfad": 0.279,
+  "diff": 0.026,
+  "legacy_between_person_sd": 0.018,
+  "diff_in_sd": 1.41,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.689
+ },
+ "face_h_over_w": {
+  "person205": 1.138,
+  "hfad": 1.242,
+  "diff": -0.104,
+  "legacy_between_person_sd": 0.04,
+  "diff_in_sd": -2.58,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.937
+ },
+ "hand_over_face_h": {
+  "person205": 0.481,
+  "hfad": 0.531,
+  "diff": -0.05,
+  "legacy_between_person_sd": 0.037,
+  "diff_in_sd": -1.35,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.687
+ },
+ "eye_pose_dist": {
+  "person205": 0.232,
+  "hfad": 0.213,
+  "diff": 0.019,
+  "legacy_between_person_sd": 0.012,
+  "diff_in_sd": 1.57,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.809
+ },
+ "head_roll_deg": {
+  "person205": -0.627,
+  "hfad": -1.882,
+  "diff": 1.255,
+  "legacy_between_person_sd": 2.229,
+  "diff_in_sd": 0.56,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.296
+ },
+ "shoulder_tilt_deg": {
+  "person205": -2.488,
+  "hfad": 2.53,
+  "diff": -5.018,
+  "legacy_between_person_sd": 1.463,
+  "diff_in_sd": -3.43,
+  "share_of_legacy_person_pairs_with_smaller_abs_diff": 0.977
+ },
+ "res

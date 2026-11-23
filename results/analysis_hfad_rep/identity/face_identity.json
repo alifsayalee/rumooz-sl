@@ -1,0 +1,3460 @@
+{
+ "variants": {
+  "full2d": {
+   "TARGET person205 vs HFAD": {
+    "p5": 7.848,
+    "p25": 10.282,
+    "p50": 11.897,
+    "p75": 13.373,
+    "p95": 15.35,
+    "n": 64616
+   },
+   "diff person, cross dataset (legacy)": {
+    "p5": 2.942,
+    "p25": 4.626,
+    "p50": 6.297,
+    "p75": 8.593,
+    "p95": 13.956,
+    "n": 308263
+   },
+   "diff person, cross dataset: hfad vs other legacy": {
+    "p5": 4.371,
+    "p25": 6.335,
+    "p50": 8.275,
+    "p75": 10.69,
+    "p95": 16.076,
+    "n": 79212
+   },
+   "diff person, same dataset: dictionary": {
+    "p5": 2.354,
+    "p25": 3.615,
+    "p50": 4.769,
+    "p75": 5.803,
+    "p95": 8.417,
+    "n": 4408
+   },
+   "diff person, same dataset: fdmse": {
+    "p5": 2.789,
+    "p25": 4.218,
+    "p50": 5.626,
+    "p75": 7.453,
+    "p95": 10.798,
+    "n": 112635
+   },
+   "diff person, same dataset: spreadthesign": {
+    "p5": 2.447,
+    "p25": 3.727,
+    "p50": 5.168,
+    "p75": 6.999,
+    "p95": 10.251,
+    "n": 1343
+   },
+   "diff person, same dataset: wlpsl same word": {
+    "p5": 3.077,
+    "p25": 5.031,
+    "p50": 7.069,
+    "p75": 10.182,
+    "p95": 15.417,
+    "n": 827
+   },
+   "person205 vs dictionary (different person, Tasks vs legacy)": {
+    "p5": 3.52,
+    "p25": 4.876,
+    "p50": 6.126,
+    "p75": 7.537,
+    "p95": 9.918,
+    "n": 78800
+   },
+   "person205 vs fdmse (different person, Tasks vs legacy)": {
+    "p5": 3.384,
+    "p25": 5.215,
+    "p50": 6.881,
+    "p75": 8.795,
+    "p95": 11.841,
+    "n": 383756
+   },
+   "person205 vs hassan (different person, Tasks vs legacy)": {
+    "p5": 5.701,
+    "p25": 6.787,
+    "p50": 7.534,
+    "p75": 8.273,
+    "p95": 9.467,
+    "n": 32308
+   },
+   "person205 vs spreadthesign (different person, Tasks vs legacy)": {
+    "p5": 2.21,
+    "p25": 3.189,
+    "p50": 4.456,
+    "p75": 6.17,
+    "p95": 8.719,
+    "n": 75648
+   },
+   "person205 vs wlpsl (different person, Tasks vs legacy)": {
+    "p5": 3.247,
+    "p25": 5.17,
+    "p50": 6.795,
+    "p75": 8.6,
+    "p95": 11.428,
+    "n": 190696
+   },
+   "same person: dictionary": {
+    "p5": 0.963,
+    "p25": 1.622,
+    "p50": 2.482,
+    "p75": 4.104,
+    "p95": 6.962,
+    "n": 542
+   },
+   "same person: fdmse": {
+    "p5": 0.993,
+    "p25": 1.85,
+    "p50": 2.689,
+    "p75": 3.816,
+    "p95": 6.194,
+    "n": 5706
+   },
+   "same person: hassan other video": {
+    "p5": 0.774,
+    "p25": 1.298,
+    "p50": 1.775,
+    "p75": 2.44,
+    "p95": 3.609,
+    "n": 715
+   },
+   "same person: hassan same video": {
+    "p5": 0.444,
+    "p25": 0.745,
+    "p50": 1.028,
+    "p75": 1.569,
+    "p95": 2.309,
+    "n": 105
+   },
+   "same person: hfad": {
+    "p5": 0.87,
+    "p25": 1.759,
+    "p50": 2.801,
+    "p75": 4.054,
+    "p95": 6.204,
+    "n": 3321
+   },
+   "same person: person205": {
+    "p5": 1.229,
+    "p25": 2.062,
+    "p50": 2.859,
+    "p75": 3.825,
+    "p95": 5.711,
+    "n": 310078
+   },
+   "same person: spreadthesign": {
+    "p5": 1.058,
+    "p25": 2.155,
+    "p50": 3.184,
+    "p75": 4.693,
+    "p95": 7.903,
+    "n": 3217
+   },
+   "TARGET person205 vs HFAD, same word only": {
+    "p5": 7.405,
+    "p25": 9.723,
+    "p50": 11.067,
+    "p75": 12.603,
+    "p95": 14.451,
+    "n": 82
+   },
+   "target_median_percentile_in_same_person_pairs": 99.6,
+   "target_median_percentile_in_diff_person_same_dataset_pairs": 97.3,
+   "person_level": {
+    "n_persons": 32,
+    "clips_per_person": {
+     "dict:boy_child": 7,
+     "dict:man_bald": 8,
+     "dict:man_red_shirt": 9,
+     "dict:man_young": 12,
+     "dict:woman_A": 25,
+     "dict:woman_glasses": 9,
+     "dict:woman_yellow": 9,
+     "fdmse:s0001": 25,
+     "fdmse:s0002": 25,
+     "fdmse:s0003": 25,
+     "fdmse:s0004": 25,
+     "fdmse:s0005": 25,
+     "fdmse:s0006": 24,
+     "fdmse:s0007": 25,
+     "fdmse:s0008": 24,
+     "fdmse:s0009": 22,
+     "fdmse:s0010": 25,
+     "fdmse:s0011": 25,
+     "fdmse:s0012": 25,
+     "fdmse:s0013": 19,
+     "fdmse:s0014": 25,
+     "fdmse:s0015": 25,
+     "fdmse:s0016": 24,
+     "fdmse:s0017": 25,
+     "fdmse:s0018": 25,
+     "fdmse:s0019": 25,
+     "fdmse:s0020": 24,
+     "hassan": 41,
+     "hfad": 82,
+     "person205": 788,
+     "st:st_man": 79,
+     "st:st_woman": 17
+    },
+    "split_half_same_person": {
+     "person205": 0.179,
+     "hfad": 0.46,
+     "dict:woman_A": 1.247,
+     "dict:man_young": 1.267,
+     "hassan": 0.421,
+     "st:st_man": 0.628,
+     "st:st_woman": 1.984,
+     "fdmse:s0001": 0.71,
+     "fdmse:s0002": 1.015,
+     "fdmse:s0003": 0.893,
+     "fdmse:s0004": 0.67,
+     "fdmse:s0005": 0.907,
+     "fdmse:s0006": 1.112,
+     "fdmse:s0007": 0.791,
+     "fdmse:s0008": 1.341,
+     "fdmse:s0009": 1.346,
+     "fdmse:s0010": 0.834,
+     "fdmse:s0011": 0.803,
+     "fdmse:s0012": 0.916,
+     "fdmse:s0013": 1.144,
+     "fdmse:s0014": 1.188,
+     "fdmse:s0015": 0.677,
+     "fdmse:s0016": 1.055,
+     "fdmse:s0017": 0.582,
+     "fdmse:s0018": 0.59,
+     "fdmse:s0019": 0.756,
+     "fdmse:s0020": 0.727
+    },
+    "person205_vs_hfad": 11.543,
+    "legacy_between_person_all": {
+     "p5": 2.559,
+     "p25": 3.646,
+     "p50": 4.83,
+     "p75": 6.35,
+     "p95": 9.275,
+     "n": 465
+    },
+    "legacy_between_person_same_dataset": {
+     "p5": 2.545,
+     "p25": 3.654,
+     "p50": 4.819,
+     "p75": 6.21,
+     "p95": 9.262,
+     "n": 212
+    },
+    "person205_nearest": [
+     [
+      "fdmse:s0003",
+      1.826
+     ],
+     [
+      "st:st_man",
+      2.939
+     ],
+     [
+      "dict:woman_yellow",
+      3.613
+     ],
+     [
+      "fdmse:s0012",
+      4.386
+     ],
+     [
+      "fdmse:s0007",
+      4.531
+     ],
+     [
+      "st:st_woman",
+      4.958
+     ]
+    ],
+    "hfad_nearest": [
+     [
+      "fdmse:s0004",
+      5.219
+     ],
+     [
+      "fdmse:s0005",
+      5.316
+     ],
+     [
+      "fdmse:s0011",
+      5.391
+     ],
+     [
+      "fdmse:s0002",
+      5.403
+     ],
+     [
+      "fdmse:s0017",
+      5.535
+     ],
+     [
+      "fdmse:s0006",
+      5.608
+     ]
+    ],
+    "hfad_rank_among_person205_neighbours": 31,
+    "person205_rank_among_hfad_neighbours": 30,
+    "distance_to_legacy_grand_mean": {
+     "person205": 5.428,
+     "hfad": 6.663,
+     "legacy_persons": {
+      "p5": 1.85,
+      "p25": 2.695,
+      "p50": 3.188,
+      "p75": 3.804,
+      "p95": 6.933,
+      "n": 31
+     },
+     "person205_rank_of_all": 6
+    }
+   },
+   "candidates": {
+    "same_person_known_medians": {
+     "dict:boy_child": 2.349,
+     "dict:man_bald": 2.962,
+     "dict:man_red_shirt": 1.738,
+     "dict:man_young": 2.305,
+     "dict:woman_A": 3.002,
+     "dict:woman_glasses": 1.278,
+     "dict:woman_yellow": 2.13,
+     "fdmse:s0001": 2.254,
+     "fdmse:s0002": 3.236,
+     "fdmse:s0003": 3.07,
+     "fdmse:s0004": 2.185,
+     "fdmse:s0005": 3.312,
+     "fdmse:s0006": 3.126,
+     "fdmse:s0007": 2.921,
+     "fdmse:s0008": 3.243,
+     "fdmse:s0009": 3.336,
+     "fdmse:s0010": 2.682,
+     "fdmse:s0011": 2.671,
+     "fdmse:s0012": 2.257,
+     "fdmse:s0013": 3.614,
+     "fdmse:s0014": 3.409,
+     "fdmse:s0015": 2.267,
+     "fdmse:s0016": 3.344,
+     "fdmse:s0017": 2.019,
+     "fdmse:s0018": 2.213,
+     "fdmse:s0019": 2.673,
+     "fdmse:s0020": 2.22,
+     "hassan": 1.687,
+     "hfad": 2.801,
+     "person205": 2.859,
+     "st:st_man": 3.157,
+     "st:st_woman": 4.156,
+     "hassan (across videos)": 1.775
+    },
+    "same_person_max": 4.156,
+    "diff_person_known_pair_medians": {
+     "p5": 3.311,
+     "p25": 4.309,
+     "p50": 5.168,
+     "p75": 6.375,
+     "p95": 9.397,
+     "n": 257
+    },
+    "diff_person_known_pair_min": 2.091,
+    "n_known_diff_pairs": 257,
+    "person205_to": {
+     "fdmse:s0003": {
+      "clips": 25,
+      "median": 3.453,
+      "rank": 1
+     },
+     "st:st_man": {
+      "clips": 79,
+      "median": 4.053,
+      "rank": 2
+     },
+     "dict:woman_yellow": {
+      "clips": 9,
+      "median": 4.161,
+      "rank": 3
+     },
+     "dict:woman_purple": {
+      "clips": 1,
+      "median": 4.832,
+      "rank": 4
+     },
+     "fdmse:s0012": {
+      "clips": 25,
+      "median": 5.002,
+      "rank": 5
+     },
+     "dict:woman_cream": {
+      "clips": 4,
+      "median": 5.18,
+      "rank": 6
+     },
+     "fdmse:s0007": {
+      "clips": 25,
+      "median": 5.251,
+      "rank": 7
+     },
+     "fdmse:s0018": {
+      "clips": 25,
+      "median": 5.556,
+      "rank": 8
+     },
+     "dict:man_black_older": {
+      "clips": 3,
+      "median": 5.658,
+      "rank": 9
+     },
+     "fdmse:s0001": {
+      "clips": 25,
+      "median": 5.676,
+      "rank": 10
+     },
+     "dict:boy_child": {
+      "clips": 7,
+      "median": 5.678,
+      "rank": 11
+     },
+     "dict:woman_teal_black": {
+      "clips": 3,
+      "median": 5.719,
+      "rank": 12
+     },
+     "dict:man_green_bg": {
+      "clips": 3,
+      "median": 5.837,
+      "rank": 13
+     },
+     "fdmse:s0015": {
+      "clips": 25,
+      "median": 5.845,
+      "rank": 14
+     },
+     "dict:boy_teen": {
+      "clips": 1,
+      "median": 6.053,
+      "rank": 15
+     },
+     "dict:man_red_shirt": {
+      "clips": 9,
+      "median": 6.107,
+      "rank": 16
+     },
+     "dict:woman_A": {
+      "clips": 25,
+      "median": 6.164,
+      "rank": 17
+     },
+     "fdmse:s0016": {
+      "clips": 24,
+      "median": 6.197,
+      "rank": 18
+     },
+     "dict:man_young": {
+      "clips": 12,
+      "median": 6.213,
+      "rank": 19
+     },
+     "fdmse:s0013": {
+      "clips": 19,
+      "median": 6.245,
+      "rank": 20
+     },
+     "dict:man_mustard": {
+      "clips": 2,
+      "median": 6.69,
+      "rank": 21
+     },
+     "fdmse:s0019": {
+      "clips": 25,
+      "median": 6.74,
+      "rank": 22
+     },
+     "st:st_woman": {
+      "clips": 17,
+      "median": 6.745,
+      "rank": 23
+     },
+     "dict:man_bald": {
+      "clips": 8,
+      "median": 6.809,
+      "rank": 24
+     },
+     "dict:man_lilac": {
+      "clips": 3,
+      "median": 6.871,
+      "rank": 25
+     },
+     "fdmse:s0002": {
+      "clips": 25,
+      "median": 6.998,
+      "rank": 26
+     },
+     "fdmse:s0010": {
+      "clips": 25,
+      "median": 7.143,
+      "rank": 27
+     },
+     "fdmse:s0017": {
+      "clips": 25,
+      "median": 7.202,
+      "rank": 28
+     },
+     "hassan": {
+      "clips": 41,
+      "median": 7.534,
+      "rank": 29
+     },
+     "fdmse:s0009": {
+      "clips": 22,
+      "median": 7.534,
+      "rank": 30
+     },
+     "fdmse:s0011": {
+      "clips": 25,
+      "median": 7.827,
+      "rank": 31
+     },
+     "fdmse:s0014": {
+      "clips": 25,
+      "median": 8.104,
+      "rank": 32
+     },
+     "fdmse:s0006": {
+      "clips": 24,
+      "median": 8.255,
+      "rank": 33
+     },
+     "fdmse:s0005": {
+      "clips": 25,
+      "median": 8.301,
+      "rank": 34
+     },
+     "dict:woman_glasses": {
+      "clips": 9,
+      "median": 8.476,
+      "rank": 35
+     },
+     "fdmse:s0020": {
+      "clips": 24,
+      "median": 8.51,
+      "rank": 36
+     },
+     "dict:man_white_uniform": {
+      "clips": 1,
+      "median": 9.799,
+      "rank": 37
+     },
+     "fdmse:s0004": {
+      "clips": 25,
+      "median": 10.464,
+      "rank": 38
+     },
+     "fdmse:s0008": {
+      "clips": 24,
+      "median": 11.03,
+      "rank": 39
+     },
+     "hfad": {
+      "clips": 82,
+      "median": 11.897,
+      "rank": 40
+     }
+    }
+   }
+  },
+  "full3d": {
+   "TARGET person205 vs HFAD": {
+    "p5": 5.042,
+    "p25": 5.761,
+    "p50": 6.301,
+    "p75": 6.87,
+    "p95": 7.724,
+    "n": 73284
+   },
+   "diff person, cross dataset (legacy)": {
+    "p5": 2.288,
+    "p25": 3.323,
+    "p50": 4.312,
+    "p75": 5.421,
+    "p95": 7.237,
+    "n": 319801
+   },
+   "diff person, cross dataset: hfad vs other legacy": {
+    "p5": 2.567,
+    "p25": 3.525,
+    "p50": 4.388,
+    "p75": 5.264,
+    "p95": 6.872,
+    "n": 91698
+   },
+   "diff person, same dataset: dictionary": {
+    "p5": 1.94,
+    "p25": 3.046,
+    "p50": 4.0,
+    "p75": 4.887,
+    "p95": 7.253,
+    "n": 4408
+   },
+   "diff person, same dataset: fdmse": {
+    "p5": 2.174,
+    "p25": 3.197,
+    "p50": 4.125,
+    "p75": 5.264,
+    "p95": 7.13,
+    "n": 118750
+   },
+   "diff person, same dataset: spreadthesign": {
+    "p5": 3.323,
+    "p25": 4.608,
+    "p50": 5.379,
+    "p75": 6.06,
+    "p95": 6.893,
+    "n": 1422
+   },
+   "diff person, same dataset: wlpsl same word": {
+    "p5": 2.203,
+    "p25": 3.158,
+    "p50": 4.106,
+    "p75": 5.073,
+    "p95": 6.718,
+    "n": 868
+   },
+   "person205 vs dictionary (different person, Tasks vs legacy)": {
+    "p5": 2.846,
+    "p25": 3.691,
+    "p50": 4.52,
+    "p75": 5.496,
+    "p95": 7.202,
+    "n": 78800
+   },
+   "person205 vs fdmse (different person, Tasks vs legacy)": {
+    "p5": 3.413,
+    "p25": 4.402,
+    "p50": 5.185,
+    "p75": 6.157,
+    "p95": 7.676,
+    "n": 394000
+   },
+   "person205 vs hassan (different person, Tasks vs legacy)": {
+    "p5": 5.884,
+    "p25": 6.633,
+    "p50": 7.172,
+    "p75": 7.698,
+    "p95": 8.452,
+    "n": 32308
+   },
+   "person205 vs spreadthesign (different person, Tasks vs legacy)": {
+    "p5": 3.212,
+    "p25": 4.25,
+    "p50": 4.938,
+    "p75": 5.599,
+    "p95": 6.575,
+    "n": 76436
+   },
+   "person205 vs wlpsl (different person, Tasks vs legacy)": {
+    "p5": 3.67,
+    "p25": 4.91,
+    "p50": 5.826,
+    "p75": 6.818,
+    "p95": 8.15,
+    "n": 195424
+   },
+   "same person: dictionary": {
+    "p5": 0.596,
+    "p25": 1.147,
+    "p50": 1.713,
+    "p75": 2.57,
+    "p95": 6.401,
+    "n": 542
+   },
+   "same person: fdmse": {
+    "p5": 0.702,
+    "p25": 1.168,
+    "p50": 1.622,
+    "p75": 2.199,
+    "p95": 3.27,
+    "n": 6000
+   },
+   "same person: hassan other video": {
+    "p5": 0.556,
+    "p25": 1.009,
+    "p50": 1.49,
+    "p75": 2.109,
+    "p95": 2.544,
+    "n": 715
+   },
+   "same person: hassan same video": {
+    "p5": 0.312,
+    "p25": 0.439,
+    "p50": 0.611,
+    "p75": 0.876,
+    "p95": 1.584,
+    "n": 105
+   },
+   "same person: hfad": {
+    "p5": 0.659,
+    "p25": 1.032,
+    "p50": 1.418,
+    "p75": 1.945,
+    "p95": 2.784,
+    "n": 4278
+   },
+   "same person: person205": {
+    "p5": 0.986,
+    "p25": 1.501,
+    "p50": 1.981,
+    "p75": 2.593,
+    "p95": 3.813,
+    "n": 310078
+   },
+   "same person: spreadthesign": {
+    "p5": 0.668,
+    "p25": 1.14,
+    "p50": 1.537,
+    "p75": 1.988,
+    "p95": 2.969,
+    "n": 3234
+   },
+   "TARGET person205 vs HFAD, same word only": {
+    "p5": 4.804,
+    "p25": 5.652,
+    "p50": 6.226,
+    "p75": 6.665,
+    "p95": 7.796,
+    "n": 93
+   },
+   "target_median_percentile_in_same_person_pairs": 99.8,
+   "target_median_percentile_in_diff_person_same_dataset_pairs": 89.1,
+   "person_level": {
+    "n_persons": 32,
+    "clips_per_person": {
+     "dict:boy_child": 7,
+     "dict:man_bald": 8,
+     "dict:man_red_shirt": 9,
+     "dict:man_young": 12,
+     "dict:woman_A": 25,
+     "dict:woman_glasses": 9,
+     "dict:woman_yellow": 9,
+     "fdmse:s0001": 25,
+     "fdmse:s0002": 25,
+     "fdmse:s0003": 25,
+     "fdmse:s0004": 25,
+     "fdmse:s0005": 25,
+     "fdmse:s0006": 25,
+     "fdmse:s0007": 25,
+     "fdmse:s0008": 25,
+     "fdmse:s0009": 25,
+     "fdmse:s0010": 25,
+     "fdmse:s0011": 25,
+     "fdmse:s0012": 25,
+     "fdmse:s0013": 25,
+     "fdmse:s0014": 25,
+     "fdmse:s0015": 25,
+     "fdmse:s0016": 25,
+     "fdmse:s0017": 25,
+     "fdmse:s0018": 25,
+     "fdmse:s0019": 25,
+     "fdmse:s0020": 25,
+     "hassan": 41,
+     "hfad": 93,
+     "person205": 788,
+     "st:st_man": 79,
+     "st:st_woman": 18
+    },
+    "split_half_same_person": {
+     "person205": 0.112,
+     "hfad": 0.269,
+     "dict:woman_A": 0.759,
+     "dict:man_young": 1.171,
+     "hassan": 0.295,
+     "st:st_man": 0.298,
+     "st:st_woman": 0.893,
+     "fdmse:s0001": 0.423,
+     "fdmse:s0002": 0.575,
+     "fdmse:s0003": 0.528,
+     "fdmse:s0004": 0.375,
+     "fdmse:s0005": 0.46,
+     "fdmse:s0006": 0.514,
+     "fdmse:s0007": 0.664,
+     "fdmse:s0008": 0.642,
+     "fdmse:s0009": 0.526,
+     "fdmse:s0010": 0.418,
+     "fdmse:s0011": 0.596,
+     "fdmse:s0012": 0.327,
+     "fdmse:s0013": 0.473,
+     "fdmse:s0014": 0.553,
+     "fdmse:s0015": 0.406,
+     "fdmse:s0016": 0.762,
+     "fdmse:s0017": 0.388,
+     "fdmse:s0018": 0.413,
+     "fdmse:s0019": 0.519,
+     "fdmse:s0020": 0.273
+    },
+    "person205_vs_hfad": 6.056,
+    "legacy_between_person_all": {
+     "p5": 1.992,
+     "p25": 2.895,
+     "p50": 3.781,
+     "p75": 4.838,
+     "p95": 6.259,
+     "n": 465
+    },
+    "legacy_between_person_same_dataset": {
+     "p5": 1.983,
+     "p25": 2.904,
+     "p50": 3.675,
+     "p75": 4.841,
+     "p95": 6.323,
+     "n": 212
+    },
+    "person205_nearest": [
+     [
+      "dict:woman_glasses",
+      3.219
+     ],
+     [
+      "dict:woman_A",
+      3.227
+     ],
+     [
+      "st:st_woman",
+      3.36
+     ],
+     [
+      "dict:man_bald",
+      3.43
+     ],
+     [
+      "dict:boy_child",
+      3.449
+     ],
+     [
+      "fdmse:s0017",
+      3.699
+     ]
+    ],
+    "hfad_nearest": [
+     [
+      "fdmse:s0007",
+      2.364
+     ],
+     [
+      "fdmse:s0010",
+      2.524
+     ],
+     [
+      "fdmse:s0002",
+      2.68
+     ],
+     [
+      "dict:man_young",
+      2.751
+     ],
+     [
+      "fdmse:s0013",
+      3.379
+     ],
+     [
+      "fdmse:s0020",
+      3.38
+     ]
+    ],
+    "hfad_rank_among_person205_neighbours": 27,
+    "person205_rank_among_hfad_neighbours": 29,
+    "distance_to_legacy_grand_mean": {
+     "person205": 4.007,
+     "hfad": 3.466,
+     "legacy_persons": {
+      "p5": 1.542,
+      "p25": 1.876,
+      "p50": 2.367,
+      "p75": 3.401,
+      "p95": 4.365,
+      "n": 31
+     },
+     "person205_rank_of_all": 7
+    }
+   },
+   "candidates": {
+    "same_person_known_medians": {
+     "dict:boy_child": 1.017,
+     "dict:man_bald": 3.223,
+     "dict:man_red_shirt": 0.789,
+     "dict:man_young": 1.44,
+     "dict:woman_A": 2.028,
+     "dict:woman_glasses": 1.072,
+     "dict:woman_yellow": 1.723,
+     "fdmse:s0001": 1.649,
+     "fdmse:s0002": 1.863,
+     "fdmse:s0003": 1.821,
+     "fdmse:s0004": 1.388,
+     "fdmse:s0005": 1.626,
+     "fdmse:s0006": 2.013,
+     "fdmse:s0007": 2.219,
+     "fdmse:s0008": 2.332,
+     "fdmse:s0009": 1.666,
+     "fdmse:s0010": 1.323,
+     "fdmse:s0011": 1.881,
+     "fdmse:s0012": 1.181,
+     "fdmse:s0013": 1.635,
+     "fdmse:s0014": 1.865,
+     "fdmse:s0015": 1.421,
+     "fdmse:s0016": 2.036,
+     "fdmse:s0017": 1.161,
+     "fdmse:s0018": 1.469,
+     "fdmse:s0019": 1.908,
+     "fdmse:s0020": 0.853,
+     "hassan": 1.347,
+     "hfad": 1.418,
+     "person205": 1.981,
+     "st:st_man": 1.516,
+     "st:st_woman": 2.177,
+     "hassan (across videos)": 1.49
+    },
+    "same_person_max": 3.223,
+    "diff_person_known_pair_medians": {
+     "p5": 2.426,
+     "p25": 3.293,
+     "p50": 3.964,
+     "p75": 4.826,
+     "p95": 6.468,
+     "n": 257
+    },
+    "diff_person_known_pair_min": 1.115,
+    "n_known_diff_pairs": 257,
+    "person205_to": {
+     "dict:woman_purple": {
+      "clips": 1,
+      "median": 2.647,
+      "rank": 1
+     },
+     "dict:woman_glasses": {
+      "clips": 9,
+      "median": 3.605,
+      "rank": 2
+     },
+     "dict:boy_child": {
+      "clips": 7,
+      "median": 3.768,
+      "rank": 3
+     },
+     "dict:woman_A": {
+      "clips": 25,
+      "median": 3.83,
+      "rank": 4
+     },
+     "fdmse:s0017": {
+      "clips": 25,
+      "median": 3.997,
+      "rank": 5
+     },
+     "st:st_woman": {
+      "clips": 18,
+      "median": 4.007,
+      "rank": 6
+     },
+     "dict:man_bald": {
+      "clips": 8,
+      "median": 4.084,
+      "rank": 7
+     },
+     "fdmse:s0016": {
+      "clips": 25,
+      "median": 4.203,
+      "rank": 8
+     },
+     "fdmse:s0014": {
+      "clips": 25,
+      "median": 4.257,
+      "rank": 9
+     },
+     "fdmse:s0020": {
+      "clips": 25,
+      "median": 4.431,
+      "rank": 10
+     },
+     "fdmse:s0011": {
+      "clips": 25,
+      "median": 4.531,
+      "rank": 11
+     },
+     "fdmse:s0018": {
+      "clips": 25,
+      "median": 4.617,
+      "rank": 12
+     },
+     "dict:woman_teal_black": {
+      "clips": 3,
+      "median": 4.641,
+      "rank": 13
+     },
+     "fdmse:s0002": {
+      "clips": 25,
+      "median": 4.69,
+      "rank": 14
+     },
+     "fdmse:s0004": {
+      "clips": 25,
+      "median": 4.691,
+      "rank": 15
+     },
+     "fdmse:s0008": {
+      "clips": 25,
+      "median": 4.794,
+      "rank": 16
+     },
+     "dict:man_young": {
+      "clips": 12,
+      "median": 4.805,
+      "rank": 17
+     },
+     "dict:woman_cream": {
+      "clips": 4,
+      "median": 4.928,
+      "rank": 18
+     },
+     "dict:man_lilac": {
+      "clips": 3,
+      "median": 4.964,
+      "rank": 19
+     },
+     "dict:man_mustard": {
+      "clips": 2,
+      "median": 5.046,
+      "rank": 20
+     },
+     "fdmse:s0013": {
+      "clips": 25,
+      "median": 5.07,
+      "rank": 21
+     },
+     "st:st_man": {
+      "clips": 79,
+      "median": 5.086,
+      "rank": 22
+     },
+     "fdmse:s0006": {
+      "clips": 25,
+      "median": 5.243,
+      "rank": 23
+     },
+     "fdmse:s0001": {
+      "clips": 25,
+      "median": 5.311,
+      "rank": 24
+     },
+     "fdmse:s0010": {
+      "clips": 25,
+      "median": 5.413,
+      "rank": 25
+     },
+     "fdmse:s0005": {
+      "clips": 25,
+      "median": 5.417,
+      "rank": 26
+     },
+     "dict:man_red_shirt": {
+      "clips": 9,
+      "median": 5.486,
+      "rank": 27
+     },
+     "dict:woman_yellow": {
+      "clips": 9,
+      "median": 5.605,
+      "rank": 28
+     },
+     "dict:man_green_bg": {
+      "clips": 3,
+      "median": 5.657,
+      "rank": 29
+     },
+     "fdmse:s0015": {
+      "clips": 25,
+      "median": 5.745,
+      "rank": 30
+     },
+     "dict:man_black_older": {
+      "clips": 3,
+      "median": 6.008,
+      "rank": 31
+     },
+     "fdmse:s0003": {
+      "clips": 25,
+      "median": 6.115,
+      "rank": 32
+     },
+     "fdmse:s0007": {
+      "clips": 25,
+      "median": 6.176,
+      "rank": 33
+     },
+     "hfad": {
+      "clips": 93,
+      "median": 6.301,
+      "rank": 34
+     },
+     "dict:boy_teen": {
+      "clips": 1,
+      "median": 6.497,
+      "rank": 35
+     },
+     "fdmse:s0012": {
+      "clips": 25,
+      "median": 6.773,
+      "rank": 36
+     },
+     "hassan": {
+      "clips": 41,
+      "median": 7.172,
+      "rank": 37
+     },
+     "fdmse:s0019": {
+      "clips": 25,
+      "median": 7.222,
+      "rank": 38
+     },
+     "fdmse:s0009": {
+      "clips": 25,
+      "median": 7.312,
+      "rank": 39
+     },
+     "dict:man_white_uniform": {
+      "clips": 1,
+      "median": 10.085,
+      "rank": 40
+     }
+    }
+   }
+  },
+  "upper2d": {
+   "TARGET person205 vs HFAD": {
+    "p5": 9.529,
+    "p25": 12.858,
+    "p50": 15.03,
+    "p75": 16.996,
+    "p95": 19.551,
+    "n": 64616
+   },
+   "diff person, cross dataset (legacy)": {
+    "p5": 3.073,
+    "p25": 5.137,
+    "p50": 7.235,
+    "p75": 10.309,
+    "p95": 17.49,
+    "n": 308263
+   },
+   "diff person, cross dataset: hfad vs other legacy": {
+    "p5": 4.928,
+    "p25": 7.505,
+    "p50": 10.099,
+    "p75": 13.421,
+    "p95": 20.57,
+    "n": 79212
+   },
+   "diff person, same dataset: dictionary": {
+    "p5": 2.469,
+    "p25": 3.994,
+    "p50": 5.465,
+    "p75": 6.868,
+    "p95": 9.216,
+    "n": 4408
+   },
+   "diff person, same dataset: fdmse": {
+    "p5": 2.865,
+    "p25": 4.589,
+    "p50": 6.377,
+    "p75": 8.786,
+    "p95": 13.088,
+    "n": 112635
+   },
+   "diff person, same dataset: spreadthesign": {
+    "p5": 2.885,
+    "p25": 4.438,
+    "p50": 6.305,
+    "p75": 8.625,
+    "p95": 12.968,
+    "n": 1343
+   },
+   "diff person, same dataset: wlpsl same word": {
+    "p5": 3.515,
+    "p25": 5.897,
+    "p50": 8.511,
+    "p75": 12.701,
+    "p95": 19.558,
+    "n": 827
+   },
+   "person205 vs dictionary (different person, Tasks vs legacy)": {
+    "p5": 3.545,
+    "p25": 5.582,
+    "p50": 7.358,
+    "p75": 9.276,
+    "p95": 12.093,
+    "n": 78800
+   },
+   "person205 vs fdmse (different person, Tasks vs legacy)": {
+    "p5": 3.692,
+    "p25": 6.05,
+    "p50": 8.283,
+    "p75": 10.971,
+    "p95": 14.963,
+    "n": 383756
+   },
+   "person205 vs hassan (different person, Tasks vs legacy)": {
+    "p5": 6.003,
+    "p25": 7.254,
+    "p50": 8.166,
+    "p75": 9.065,
+    "p95": 10.516,
+    "n": 32308
+   },
+   "person205 vs spreadthesign (different person, Tasks vs legacy)": {
+    "p5": 2.334,
+    "p25": 3.655,
+    "p50": 5.399,
+    "p75": 7.655,
+    "p95": 10.913,
+    "n": 75648
+   },
+   "person205 vs wlpsl (different person, Tasks vs legacy)": {
+    "p5": 3.671,
+    "p25": 5.991,
+    "p50": 7.894,
+    "p75": 10.258,
+    "p95": 14.062,
+    "n": 190696
+   },
+   "same person: dictionary": {
+    "p5": 1.063,
+    "p25": 1.899,
+    "p50": 3.058,
+    "p75": 5.041,
+    "p95": 7.68,
+    "n": 542
+   },
+   "same person: fdmse": {
+    "p5": 1.077,
+    "p25": 2.172,
+    "p50": 3.272,
+    "p75": 4.734,
+    "p95": 7.71,
+    "n": 5706
+   },
+   "same person: hassan other video": {
+    "p5": 0.861,
+    "p25": 1.569,
+    "p50": 2.201,
+    "p75": 3.095,
+    "p95": 4.707,
+    "n": 715
+   },
+   "same person: hassan same video": {
+    "p5": 0.53,
+    "p25": 0.901,
+    "p50": 1.316,
+    "p75": 2.016,
+    "p95": 2.997,
+    "n": 105
+   },
+   "same person: hfad": {
+    "p5": 0.969,
+    "p25": 2.169,
+    "p50": 3.518,
+    "p75": 5.14,
+    "p95": 8.003,
+    "n": 3321
+   },
+   "same person: person205": {
+    "p5": 1.342,
+    "p25": 2.37,
+    "p50": 3.386,
+    "p75": 4.638,
+    "p95": 7.053,
+    "n": 310078
+   },
+   "same person: spreadthesign": {
+    "p5": 1.122,
+    "p25": 2.56,
+    "p50": 3.919,
+    "p75": 5.9,
+    "p95": 10.062,
+    "n": 3217
+   },
+   "TARGET person205 vs HFAD, same word only": {
+    "p5": 9.269,
+    "p25": 12.037,
+    "p50": 13.875,
+    "p75": 16.185,
+    "p95": 18.576,
+    "n": 82
+   },
+   "target_median_percentile_in_same_person_pairs": 99.7,
+   "target_median_percentile_in_diff_person_same_dataset_pairs": 97.9,
+   "person_level": {
+    "n_persons": 32,
+    "clips_per_person": {
+     "dict:boy_child": 7,
+     "dict:man_bald": 8,
+     "dict:man_red_shirt": 9,
+     "dict:man_young": 12,
+     "dict:woman_A": 25,
+     "dict:woman_glasses": 9,
+     "dict:woman_yellow": 9,
+     "fdmse:s0001": 25,
+     "fdmse:s0002": 25,
+     "fdmse:s0003": 25,
+     "fdmse:s0004": 25,
+     "fdmse:s0005": 25,
+     "fdmse:s0006": 24,
+     "fdmse:s0007": 25,
+     "fdmse:s0008": 24,
+     "fdmse:s0009": 22,
+     "fdmse:s0010": 25,
+     "fdmse:s0011": 25,
+     "fdmse:s0012": 25,
+     "fdmse:s0013": 19,
+     "fdmse:s0014": 25,
+     "fdmse:s0015": 25,
+     "fdmse:s0016": 24,
+     "fdmse:s0017": 25,
+     "fdmse:s0018": 25,
+     "fdmse:s0019": 25,
+     "fdmse:s0020": 24,
+     "hassan": 41,
+     "hfad": 82,
+     "person205": 788,
+     "st:st_man": 79,
+     "st:st_woman": 17
+    },
+    "split_half_same_person": {
+     "person205": 0.22,
+     "hfad": 0.582,
+     "dict:woman_A": 1.442,
+     "dict:man_young": 1.359,
+     "hassan": 0.532,
+     "st:st_man": 0.783,
+     "st:st_woman": 2.424,
+     "fdmse:s0001": 0.868,
+     "fdmse:s0002": 1.266,
+     "fdmse:s0003": 1.076,
+     "fdmse:s0004": 0.833,
+     "fdmse:s0005": 1.136,
+     "fdmse:s0006": 1.396,
+     "fdmse:s0007": 0.963,
+     "fdmse:s0008": 1.557,
+     "fdmse:s0009": 1.559,
+     "fdmse:s0010": 1.05,
+     "fdmse:s0011": 0.965,
+     "fdmse:s0012": 1.142,
+     "fdmse:s0013": 1.365,
+     "fdmse:s0014": 1.414,
+     "fdmse:s0015": 0.843,
+     "fdmse:s0016": 1.302,
+     "fdmse:s0017": 0.696,
+     "fdmse:s0018": 0.693,
+     "fdmse:s0019": 0.952,
+     "fdmse:s0020": 0.926
+    },
+    "person205_vs_hfad": 14.589,
+    "legacy_between_person_all": {
+     "p5": 2.621,
+     "p25": 4.033,
+     "p50": 5.451,
+     "p75": 7.489,
+     "p95": 11.404,
+     "n": 465
+    },
+    "legacy_between_person_same_dataset": {
+     "p5": 2.685,
+     "p25": 3.907,
+     "p50": 5.262,
+     "p75": 7.279,
+     "p95": 11.223,
+     "n": 212
+    },
+    "person205_nearest": [
+     [
+      "fdmse:s0003",
+      2.251
+     ],
+     [
+      "st:st_man",
+      3.565
+     ],
+     [
+      "dict:woman_yellow",
+      4.088
+     ],
+     [
+      "fdmse:s0007",
+      4.741
+     ],
+     [
+      "fdmse:s0012",
+      4.794
+     ],
+     [
+      "fdmse:s0018",
+      5.952
+     ]
+    ],
+    "hfad_nearest": [
+     [
+      "fdmse:s0004",
+      5.641
+     ],
+     [
+      "fdmse:s0006",
+      5.865
+     ],
+     [
+      "fdmse:s0011",
+      6.265
+     ],
+     [
+      "fdmse:s0005",
+      6.403
+     ],
+     [
+      "fdmse:s0017",
+      6.435
+     ],
+     [
+      "fdmse:s0002",
+      6.721
+     ]
+    ],
+    "hfad_rank_among_person205_neighbours": 31,
+    "person205_rank_among_hfad_neighbours": 30,
+    "distance_to_legacy_grand_mean": {
+     "person205": 6.848,
+     "hfad": 8.245,
+     "legacy_persons": {
+      "p5": 2.087,
+      "p25": 2.73,
+      "p50": 3.765,
+      "p75": 4.224,
+      "p95": 8.194,
+      "n": 31
+     },
+     "person205_rank_of_all": 6
+    }
+   },
+   "candidates": {
+    "same_person_known_medians": {
+     "dict:boy_child": 2.869,
+     "dict:man_bald": 3.593,
+     "dict:man_red_shirt": 2.165,
+     "dict:man_young": 2.767,
+     "dict:woman_A": 3.725,
+     "dict:woman_glasses": 1.486,
+     "dict:woman_yellow": 2.652,
+     "fdmse:s0001": 2.759,
+     "fdmse:s0002": 4.088,
+     "fdmse:s0003": 3.76,
+     "fdmse:s0004": 2.66,
+     "fdmse:s0005": 4.078,
+     "fdmse:s0006": 3.917,
+     "fdmse:s0007": 3.43,
+     "fdmse:s0008": 3.641,
+     "fdmse:s0009": 4.145,
+     "fdmse:s0010": 3.376,
+     "fdmse:s0011": 3.249,
+     "fdmse:s0012": 2.773,
+     "fdmse:s0013": 4.412,
+     "fdmse:s0014": 3.822,
+     "fdmse:s0015": 2.861,
+     "fdmse:s0016": 4.159,
+     "fdmse:s0017": 2.452,
+     "fdmse:s0018": 2.615,
+     "fdmse:s0019": 3.297,
+     "fdmse:s0020": 2.776,
+     "hassan": 2.095,
+     "hfad": 3.518,
+     "person205": 3.386,
+     "st:st_man": 3.894,
+     "st:st_woman": 5.202,
+     "hassan (across videos)": 2.201
+    },
+    "same_person_max": 5.202,
+    "diff_person_known_pair_medians": {
+     "p5": 3.887,
+     "p25": 4.896,
+     "p50": 5.842,
+     "p75": 7.305,
+     "p95": 11.08,
+     "n": 257
+    },
+    "diff_person_known_pair_min": 2.587,
+    "n_known_diff_pairs": 257,
+    "person205_to": {
+     "fdmse:s0003": {
+      "clips": 25,
+      "median": 4.182,
+      "rank": 1
+     },
+     "dict:woman_yellow": {
+      "clips": 9,
+      "median": 4.713,
+      "rank": 2
+     },
+     "st:st_man": {
+      "clips": 79,
+      "median": 4.879,
+      "rank": 3
+     },
+     "dict:woman_cream": {
+      "clips": 4,
+      "median": 5.505,
+      "rank": 4
+     },
+     "fdmse:s0012": {
+      "clips": 25,
+      "median": 5.602,
+      "rank": 5
+     },
+     "fdmse:s0007": {
+      "clips": 25,
+      "median": 5.701,
+      "rank": 6
+     },
+     "dict:woman_purple": {
+      "clips": 1,
+      "median": 5.855,
+      "rank": 7
+     },
+     "dict:woman_teal_black": {
+      "clips": 3,
+      "median": 6.29,
+      "rank": 8
+     },
+     "fdmse:s0018": {
+      "clips": 25,
+      "median": 6.46,
+      "rank": 9
+     },
+     "dict:boy_child": {
+      "clips": 7,
+      "median": 6.508,
+      "rank": 10
+     },
+     "fdmse:s0015": {
+      "clips": 25,
+      "median": 6.698,
+      "rank": 11
+     },
+     "dict:man_black_older": {
+      "clips": 3,
+      "median": 6.778,
+      "rank": 12
+     },
+     "dict:man_green_bg": {
+      "clips": 3,
+      "median": 6.958,
+      "rank": 13
+     },
+     "fdmse:s0001": {
+      "clips": 25,
+      "median": 7.124,
+      "rank": 14
+     },
+     "dict:woman_A": {
+      "clips": 25,
+      "median": 7.272,
+      "rank": 15
+     },
+     "fdmse:s0016": {
+      "clips": 24,
+      "median": 7.277,
+      "rank": 16
+     },
+     "dict:boy_teen": {
+      "clips": 1,
+      "median": 7.301,
+      "rank": 17
+     },
+     "dict:man_young": {
+      "clips": 12,
+      "median": 7.396,
+      "rank": 18
+     },
+     "fdmse:s0013": {
+      "clips": 19,
+      "median": 7.498,
+      "rank": 19
+     },
+     "dict:man_red_shirt": {
+      "clips": 9,
+      "median": 7.787,
+      "rank": 20
+     },
+     "dict:man_mustard": {
+      "clips": 2,
+      "median": 7.994,
+      "rank": 21
+     },
+     "hassan": {
+      "clips": 41,
+      "median": 8.166,
+      "rank": 22
+     },
+     "st:st_woman": {
+      "clips": 17,
+      "median": 8.225,
+      "rank": 23
+     },
+     "fdmse:s0009": {
+      "clips": 22,
+      "median": 8.241,
+      "rank": 24
+     },
+     "dict:man_bald": {
+      "clips": 8,
+      "median": 8.446,
+      "rank": 25
+     },
+     "fdmse:s0019": {
+      "clips": 25,
+      "median": 8.469,
+      "rank": 26
+     },
+     "dict:man_lilac": {
+      "clips": 3,
+      "median": 8.576,
+      "rank": 27
+     },
+     "fdmse:s0010": {
+      "clips": 25,
+      "median": 8.608,
+      "rank": 28
+     },
+     "fdmse:s0002": {
+      "clips": 25,
+      "median": 8.827,
+      "rank": 29
+     },
+     "fdmse:s0017": {
+      "clips": 25,
+      "median": 9.271,
+      "rank": 30
+     },
+     "fdmse:s0011": {
+      "clips": 25,
+      "median": 9.537,
+      "rank": 31
+     },
+     "fdmse:s0014": {
+      "clips": 25,
+      "median": 9.58,
+      "rank": 32
+     },
+     "dict:man_white_uniform": {
+      "clips": 1,
+      "median": 10.383,
+      "rank": 33
+     },
+     "fdmse:s0006": {
+      "clips": 24,
+      "median": 10.521,
+      "rank": 34
+     },
+     "fdmse:s0005": {
+      "clips": 25,
+      "median": 10.54,
+      "rank": 35
+     },
+     "dict:woman_glasses": {
+      "clips": 9,
+      "median": 10.758,
+      "rank": 36
+     },
+     "fdmse:s0020": {
+      "clips": 24,
+      "median": 10.827,
+      "rank": 37
+     },
+     "fdmse:s0004": {
+      "clips": 25,
+      "median": 13.507,
+      "rank": 38
+     },
+     "fdmse:s0008": {
+      "clips": 24,
+      "median": 13.663,
+      "rank": 39
+     },
+     "hfad": {
+      "clips": 82,
+      "median": 15.03,
+      "rank": 40
+     }
+    }
+   }
+  },
+  "upper3d": {
+   "TARGET person205 vs HFAD": {
+    "p5": 4.583,
+    "p25": 5.339,
+    "p50": 5.953,
+    "p75": 6.633,
+    "p95": 7.692,
+    "n": 73284
+   },
+   "diff person, cross dataset (legacy)": {
+    "p5": 2.102,
+    "p25": 3.112,
+    "p50": 4.173,
+    "p75": 5.38,
+    "p95": 7.411,
+    "n": 319801
+   },
+   "diff person, cross dataset: hfad vs other legacy": {
+    "p5": 2.177,
+    "p25": 3.019,
+    "p50": 3.664,
+    "p75": 4.407,
+    "p95": 5.99,
+    "n": 91698
+   },
+   "diff person, same dataset: dictionary": {
+    "p5": 1.722,
+    "p25": 2.733,
+    "p50": 3.871,
+    "p75": 4.884,
+    "p95": 7.079,
+    "n": 4408
+   },
+   "diff person, same dataset: fdmse": {
+    "p5": 1.93,
+    "p25": 2.949,
+    "p50": 3.939,
+    "p75": 5.134,
+    "p95": 7.244,
+    "n": 118750
+   },
+   "diff person, same dataset: spreadthesign": {
+    "p5": 3.74,
+    "p25": 4.942,
+    "p50": 5.658,
+    "p75": 6.258,
+    "p95": 7.058,
+    "n": 1422
+   },
+   "diff person, same dataset: wlpsl same word": {
+    "p5": 2.116,
+    "p25": 2.956,
+    "p50": 3.826,
+    "p75": 4.93,
+    "p95": 6.639,
+    "n": 868
+   },
+   "person205 vs dictionary (different person, Tasks vs legacy)": {
+    "p5": 2.741,
+    "p25": 3.566,
+    "p50": 4.551,
+    "p75": 5.832,
+    "p95": 7.556,
+    "n": 78800
+   },
+   "person205 vs fdmse (different person, Tasks vs legacy)": {
+    "p5": 3.479,
+    "p25": 4.542,
+    "p50": 5.442,
+    "p75": 6.536,
+    "p95": 8.178,
+    "n": 394000
+   },
+   "person205 vs hassan (different person, Tasks vs legacy)": {
+    "p5": 6.102,
+    "p25": 6.924,
+    "p50": 7.509,
+    "p75": 8.082,
+    "p95": 8.841,
+    "n": 32308
+   },
+   "person205 vs spreadthesign (different person, Tasks vs legacy)": {
+    "p5": 3.136,
+    "p25": 4.398,
+    "p50": 5.239,
+    "p75": 5.972,
+    "p95": 7.013,
+    "n": 76436
+   },
+   "person205 vs wlpsl (different person, Tasks vs legacy)": {
+    "p5": 3.609,
+    "p25": 5.047,
+    "p50": 6.089,
+    "p75": 7.067,
+    "p95": 8.44,
+    "n": 195424
+   },
+   "same person: dictionary": {
+    "p5": 0.576,
+    "p25": 1.045,
+    "p50": 1.511,
+    "p75": 2.419,
+    "p95": 5.921,
+    "n": 542
+   },
+   "same person: fdmse": {
+    "p5": 0.662,
+    "p25": 1.074,
+    "p50": 1.512,
+    "p75": 2.116,
+    "p95": 3.303,
+    "n": 6000
+   },
+   "same person: hassan other video": {
+    "p5": 0.539,
+    "p25": 0.998,
+    "p50": 1.605,
+    "p75": 2.399,
+    "p95": 2.834,
+    "n": 715
+   },
+   "same person: hassan same video": {
+    "p5": 0.313,
+    "p25": 0.449,
+    "p50": 0.608,
+    "p75": 0.806,
+    "p95": 1.551,
+    "n": 105
+   },
+   "same person: hfad": {
+    "p5": 0.61,
+    "p25": 1.02,
+    "p50": 1.452,
+    "p75": 2.041,
+    "p95": 2.966,
+    "n": 4278
+   },
+   "same person: person205": {
+    "p5": 0.949,
+    "p25": 1.455,
+    "p50": 1.92,
+    "p75": 2.501,
+    "p95": 3.599,
+    "n": 310078
+   },
+   "same person: spreadthesign": {
+    "p5": 0.599,
+    "p25": 1.079,
+    "p50": 1.518,
+    "p75": 2.061,
+    "p95": 3.162,
+    "n": 3234
+   },
+   "TARGET person205 vs HFAD, same word only": {
+    "p5": 4.597,
+    "p25": 5.372,
+    "p50": 5.849,
+    "p75": 6.647,
+    "p95": 8.089,
+    "n": 93
+   },
+   "target_median_percentile_in_same_person_pairs": 99.9,
+   "target_median_percentile_in_diff_person_same_dataset_pairs": 85.4,
+   "person_level": {
+    "n_persons": 32,
+    "clips_per_person": {
+     "dict:boy_child": 7,
+     "dict:man_bald": 8,
+     "dict:man_red_shirt": 9,
+     "dict:man_young": 12,
+     "dict:woman_A": 25,
+     "dict:woman_glasses": 9,
+     "dict:woman_yellow": 9,
+     "fdmse:s0001": 25,
+     "fdmse:s0002": 25,
+     "fdmse:s0003": 25,
+     "fdmse:s0004": 25,
+     "fdmse:s0005": 25,
+     "fdmse:s0006": 25,
+     "fdmse:s0007": 25,
+     "fdmse:s0008": 25,
+     "fdmse:s0009": 25,
+     "fdmse:s0010": 25,
+     "fdmse:s0011": 25,
+     "fdmse:s0012": 25,
+     "fdmse:s0013": 25,
+     "fdmse:s0014": 25,
+     "fdmse:s0015": 25,
+     "fdmse:s0016": 25,
+     "fdmse:s0017": 25,
+     "fdmse:s0018": 25,
+     "fdmse:s0019": 25,
+     "fdmse:s0020": 25,
+     "hassan": 41,
+     "hfad": 93,
+     "person205": 788,
+     "st:st_man": 79,
+     "st:st_woman": 18
+    },
+    "split_half_same_person": {
+     "person205": 0.11,
+     "hfad": 0.291,
+     "dict:woman_A": 0.694,
+     "dict:man_young": 1.082,
+     "hassan": 0.309,
+     "st:st_man": 0.312,
+     "st:st_woman": 0.751,
+     "fdmse:s0001": 0.413,
+     "fdmse:s0002": 0.535,
+     "fdmse:s0003": 0.493,
+     "fdmse:s0004": 0.377,
+     "fdmse:s0005": 0.495,
+     "fdmse:s0006": 0.546,
+     "fdmse:s0007": 0.712,
+     "fdmse:s0008": 0.618,
+     "fdmse:s0009": 0.47,
+     "fdmse:s0010": 0.402,
+     "fdmse:s0011": 0.558,
+     "fdmse:s0012": 0.329,
+     "fdmse:s0013": 0.44,
+     "fdmse:s0014": 0.436,
+     "fdmse:s0015": 0.364,
+     "fdmse:s0016": 0.741,
+     "fdmse:s0017": 0.331,
+     "fdmse:s0018": 0.383,
+     "fdmse:s0019": 0.538,
+     "fdmse:s0020": 0.281
+    },
+    "person205_vs_hfad": 5.763,
+    "legacy_between_person_all": {
+     "p5": 1.764,
+     "p25": 2.634,
+     "p50": 3.615,
+     "p75": 4.701,
+     "p95": 6.43,
+     "n": 465
+    },
+    "legacy_between_person_same_dataset": {
+     "p5": 1.67,
+     "p25": 2.7,
+     "p50": 3.599,
+     "p75": 4.647,
+     "p95": 6.346,
+     "n": 212
+    },
+    "person205_nearest": [
+     [
+      "dict:woman_A",
+      3.158
+     ],
+     [
+      "dict:woman_glasses",
+      3.202
+     ],
+     [
+      "st:st_woman",
+      3.259
+     ],
+     [
+      "dict:boy_child",
+      3.309
+     ],
+     [
+      "fdmse:s0014",
+      3.609
+     ],
+     [
+      "fdmse:s0016",
+      3.712
+     ]
+    ],
+    "hfad_nearest": [
+     [
+      "fdmse:s0010",
+      1.641
+     ],
+     [
+      "fdmse:s0007",
+      1.773
+     ],
+     [
+      "fdmse:s0011",
+      1.907
+     ],
+     [
+      "fdmse:s0002",
+      2.266
+     ],
+     [
+      "fdmse:s0015",
+      2.454
+     ],
+     [
+      "dict:man_young",
+      2.509
+     ]
+    ],
+    "hfad_rank_among_person205_neighbours": 22,
+    "person205_rank_among_hfad_neighbours": 30,
+    "distance_to_legacy_grand_mean": {
+     "person205": 4.415,
+     "hfad": 2.28,
+     "legacy_persons": {
+      "p5": 1.29,
+      "p25": 1.748,
+      "p50": 2.39,
+      "p75": 3.166,
+      "p95": 4.692,
+      "n": 31
+     },
+     "person205_rank_of_all": 4
+    }
+   },
+   "candidates": {
+    "same_person_known_medians": {
+     "dict:boy_child": 0.879,
+     "dict:man_bald": 3.472,
+     "dict:man_red_shirt": 0.82,
+     "dict:man_young": 1.398,
+     "dict:woman_A": 1.839,
+     "dict:woman_glasses": 0.966,
+     "dict:woman_yellow": 1.597,
+     "fdmse:s0001": 1.506,
+     "fdmse:s0002": 1.705,
+     "fdmse:s0003": 1.679,
+     "fdmse:s0004": 1.27,
+     "fdmse:s0005": 1.683,
+     "fdmse:s0006": 2.016,
+     "fdmse:s0007": 2.333,
+     "fdmse:s0008": 2.156,
+     "fdmse:s0009": 1.51,
+     "fdmse:s0010": 1.281,
+     "fdmse:s0011": 1.762,
+     "fdmse:s0012": 1.16,
+     "fdmse:s0013": 1.415,
+     "fdmse:s0014": 1.47,
+     "fdmse:s0015": 1.303,
+     "fdmse:s0016": 1.965,
+     "fdmse:s0017": 1.034,
+     "fdmse:s0018": 1.399,
+     "fdmse:s0019": 1.975,
+     "fdmse:s0020": 0.856,
+     "hassan": 1.431,
+     "hfad": 1.452,
+     "person205": 1.92,
+     "st:st_man": 1.498,
+     "st:st_woman": 1.902,
+     "hassan (across videos)": 1.605
+    },
+    "same_person_max": 3.472,
+    "diff_person_known_pair_medians": {
+     "p5": 2.172,
+     "p25": 3.075,
+     "p50": 3.829,
+     "p75": 4.797,
+     "p95": 6.574,
+     "n": 257
+    },
+    "diff_person_known_pair_min": 1.096,
+    "n_known_diff_pairs": 257,
+    "person205_to": {
+     "dict:woman_purple": {
+      "clips": 1,
+      "median": 2.563,
+      "rank": 1
+     },
+     "dict:woman_glasses": {
+      "clips": 9,
+      "median": 3.514,
+      "rank": 2
+     },
+     "dict:woman_A": {
+      "clips": 25,
+      "median": 3.575,
+      "rank": 3
+     },
+     "dict:boy_child": {
+      "clips": 7,
+      "median": 3.618,
+      "rank": 4
+     },
+     "st:st_woman": {
+      "clips": 18,
+      "median": 3.808,
+      "rank": 5
+     },
+     "fdmse:s0014": {
+      "clips": 25,
+      "median": 3.967,
+      "rank": 6
+     },
+     "fdmse:s0016": {
+      "clips": 25,
+      "median": 4.186,
+      "rank": 7
+     },
+     "dict:woman_teal_black": {
+      "clips": 3,
+      "median": 4.355,
+      "rank": 8
+     },
+     "dict:man_bald": {
+      "clips": 8,
+      "median": 4.399,
+      "rank": 9
+     },
+     "fdmse:s0017": {
+      "clips": 25,
+      "median": 4.563,
+      "rank": 10
+     },
+     "dict:woman_cream": {
+      "clips": 4,
+      "median": 4.603,
+      "rank": 11
+     },
+     "fdmse:s0020": {
+      "clips": 25,
+      "median": 4.613,
+      "rank": 12
+     },
+     "fdmse:s0004": {
+      "clips": 25,
+      "median": 4.678,
+      "rank": 13
+     },
+     "fdmse:s0011": {
+      "clips": 25,
+      "median": 4.679,
+      "rank": 14
+     },
+     "fdmse:s0018": {
+      "clips": 25,
+      "median": 4.718,
+      "rank": 15
+     },
+     "fdmse:s0002": {
+      "clips": 25,
+      "median": 4.725,
+      "rank": 16
+     },
+     "dict:man_young": {
+      "clips": 12,
+      "median": 5.114,
+      "rank": 17
+     },
+     "fdmse:s0008": {
+      "clips": 25,
+      "median": 5.216,
+      "rank": 18
+     },
+     "dict:man_mustard": {
+      "clips": 2,
+      "median": 5.241,
+      "rank": 19
+     },
+     "fdmse:s0013": {
+      "clips": 25,
+      "median": 5.421,
+      "rank": 20
+     },
+     "fdmse:s0010": {
+      "clips": 25,
+      "median": 5.461,
+      "rank": 21
+     },
+     "st:st_man": {
+      "clips": 79,
+      "median": 5.466,
+      "rank": 22
+     },
+     "dict:man_lilac": {
+      "clips": 3,
+      "median": 5.472,
+      "rank": 23
+     },
+     "fdmse:s0006": {
+      "clips": 25,
+      "median": 5.759,
+      "rank": 24
+     },
+     "fdmse:s0005": {
+      "clips": 25,
+      "median": 5.773,
+      "rank": 25
+     },
+     "dict:woman_yellow": {
+      "clips": 9,
+      "median": 5.8,
+      "rank": 26
+     },
+     "hfad": {
+      "clips": 93,
+      "median": 5.953,
+      "rank": 27
+     },
+     "fdmse:s0001": {
+      "clips": 25,
+      "median": 5.978,
+      "rank": 28
+     },
+     "fdmse:s0015": {
+      "clips": 25,
+      "median": 6.018,
+      "rank": 29
+     },
+     "dict:man_green_bg": {
+      "clips": 3,
+      "median": 6.072,
+      "rank": 30
+     },
+     "dict:man_red_shirt": {
+      "clips": 9,
+      "median": 6.254,
+      "rank": 31
+     },
+     "fdmse:s0007": {
+      "clips": 25,
+      "median": 6.356,
+      "rank": 32
+     },
+     "dict:man_black_older": {
+      "clips": 3,
+      "median": 6.496,
+      "rank": 33
+     },
+     "fdmse:s0003": {
+      "clips": 25,
+      "median": 6.764,
+      "rank": 34
+     },
+     "fdmse:s0012": {
+      "clips": 25,
+      "median": 7.004,
+      "rank": 35
+     },
+     "dict:boy_teen": {
+      "clips": 1,
+      "median": 7.134,
+      "rank": 36
+     },
+     "fdmse:s0009": {
+      "clips": 25,
+      "median": 7.448,
+      "rank": 37
+     },
+     "hassan": {
+      "clips": 41,
+      "median": 7.509,
+      "rank": 38
+     },
+     "fdmse:s0019": {
+      "clips": 25,
+      "median": 8.051,
+      "rank": 39
+     },
+     "dict:man_white_uniform": {
+      "clips": 1,
+      "median": 10.193,
+      "rank": 40
+     }
+    }
+   }
+  },
+  "inner2d": {
+   "TARGET person205 vs HFAD": {
+    "p5": 6.65,
+    "p25": 9.805,
+    "p50": 12.238,
+    "p75": 14.641,
+    "p95": 17.815,
+    "n": 64616
+   },
+   "diff person, cross dataset (legacy)": {
+    "p5": 3.811,
+    "p25": 6.196,
+    "p50": 8.625,
+    "p75": 12.372,
+    "p95": 20.544,
+    "n": 308263
+   },
+   "diff person, cross dataset: hfad vs other legacy": {
+    "p5": 5.271,
+    "p25": 7.988,
+    "p50": 10.737,
+    "p75": 14.394,
+    "p95": 21.704,
+    "n": 79212
+   },
+   "diff person, same dataset: dictionary": {
+    "p5": 3.133,
+    "p25": 4.864,
+    "p50": 6.5,
+    "p75": 8.238,
+    "p95": 11.426,
+    "n": 4408
+   },
+   "diff person, same dataset: fdmse": {
+    "p5": 3.693,
+    "p25": 5.858,
+    "p50": 8.009,
+    "p75": 11.09,
+    "p95": 17.071,
+    "n": 112635
+   },
+   "diff person, same dataset: spreadthesign": {
+    "p5": 2.717,
+    "p25": 4.491,
+    "p50": 6.387,
+    "p75": 9.085,
+    "p95": 14.128,
+    "n": 1343
+   },
+   "diff person, same dataset: wlpsl same word": {
+    "p5": 3.643,
+    "p25": 6.045,
+    "p50": 8.96,
+    "p75": 12.923,
+    "p95": 19.301,
+    "n": 827
+   },
+   "person205 vs dictionary (different person, Tasks vs legacy)": {
+    "p5": 3.338,
+    "p25": 5.041,
+    "p50": 6.536,
+    "p75": 8.425,
+    "p95": 11.404,
+    "n": 78800
+   },
+   "person205 vs fdmse (different person, Tasks vs legacy)": {
+    "p5": 3.587,
+    "p25": 5.5,
+    "p50": 7.433,
+    "p75": 10.231,
+    "p95": 16.191,
+    "n": 383756
+   },
+   "person205 vs hassan (different person, Tasks vs legacy)": {
+    "p5": 6.069,
+    "p25": 7.599,
+    "p50": 9.019,
+    "p75": 10.731,
+    "p95": 13.213,
+    "n": 32308
+   },
+   "person205 vs spreadthesign (different person, Tasks vs legacy)": {
+    "p5": 3.576,
+    "p25": 4.567,
+    "p50": 5.706,
+    "p75": 7.562,
+    "p95": 10.865,
+    "n": 75648
+   },
+   "person205 vs wlpsl (different person, Tasks vs legacy)": {
+    "p5": 4.226,
+    "p25": 5.937,
+    "p50": 7.424,
+    "p75": 9.833,
+    "p95": 16.553,
+    "n": 190696
+   },
+   "same person: dictionary": {
+    "p5": 1.366,
+    "p25": 2.395,
+    "p50": 3.734,
+    "p75": 5.97,
+    "p95": 9.59,
+    "n": 542
+   },
+   "same person: fdmse": {
+    "p5": 1.388,
+    "p25": 2.578,
+    "p50": 3.853,
+    "p75": 5.579,
+    "p95": 9.404,
+    "n": 5706
+   },
+   "same person: hassan other video": {
+    "p5": 0.961,
+    "p25": 1.906,
+    "p50": 2.932,
+    "p75": 3.687,
+    "p95": 5.135,
+    "n": 715
+   },
+   "same person: hassan same video": {
+    "p5": 0.565,
+    "p25": 1.066,
+    "p50": 1.389,
+    "p75": 2.118,
+    "p95": 3.443,
+    "n": 105
+   },
+   "same person: hfad": {
+    "p5": 1.321,
+    "p25": 2.895,
+    "p50": 4.522,
+    "p75": 6.534,
+    "p95": 10.179,
+    "n": 3321
+   },
+   "same person: person205": {
+    "p5": 1.51,
+    "p25": 2.601,
+    "p50": 3.721,
+    "p75": 5.168,
+    "p95": 7.857,
+    "n": 310078
+   },
+   "same person: spreadthesign": {
+    "p5": 1.352,
+    "p25": 3.034,
+    "p50": 4.485,
+    "p75": 6.708,
+    "p95": 11.657,
+    "n": 3217
+   },
+   "TARGET person205 vs HFAD, same word only": {
+    "p5": 6.178,
+    "p25": 8.944,
+    "p50": 10.988,
+    "p75": 13.896,
+    "p95": 17.174,
+    "n": 82
+   },
+   "target_median_percentile_in_same_person_pairs": 99.4,
+   "target_median_percentile_in_diff_person_same_dataset_pairs": 81.6,
+   "person_level": {
+    "n_persons": 32,
+    "clips_per_person": {
+     "dict:boy_child": 7,
+     "dict:man_bald": 8,
+     "dict:man_red_shirt": 9,
+     "dict:man_young": 12,
+     "dict:woman_A": 25,
+     "dict:woman_glasses": 9,
+     "dict:woman_yellow": 9,
+     "fdmse:s0001": 25,
+     "fdmse:s0002": 25,
+     "fdmse:s0003": 25,
+     "fdmse:s0004": 25,
+     "fdmse:s0005": 25,
+     "fdmse:s0006": 24,
+     "fdmse:s0007": 25,
+     "fdmse:s0008": 24,
+     "fdmse:s0009": 22,
+     "fdmse:s0010": 25,
+     "fdmse:s0011": 25,
+     "fdmse:s0012": 25,
+     "fdmse:s0013": 19,
+     "fdmse:s0014": 25,
+     "fdmse:s0015": 25,
+     "fdmse:s0016": 24,
+     "fdmse:s0017": 25,
+     "fdmse:s0018": 25,
+     "fdmse:s0019": 25,
+     "fdmse:s0020": 24,
+     "hassan": 41,
+     "hfad": 82,
+     "person205": 788,
+     "st:st_man": 79,
+     "st:st_woman": 17
+    },
+    "split_half_same_person": {
+     "person205": 0.227,
+     "hfad": 0.759,
+     "dict:woman_A": 1.783,
+     "dict:man_young": 1.438,
+     "hassan": 0.639,
+     "st:st_man": 0.954,
+     "st:st_woman": 2.585,
+     "fdmse:s0001": 1.126,
+     "fdmse:s0002": 1.505,
+     "fdmse:s0003": 1.242,
+     "fdmse:s0004": 1.213,
+     "fdmse:s0005": 1.385,
+     "fdmse:s0006": 1.823,
+     "fdmse:s0007": 1.223,
+     "fdmse:s0008": 1.887,
+     "fdmse:s0009": 1.55,
+     "fdmse:s0010": 1.114,
+     "fdmse:s0011": 1.142,
+     "fdmse:s0012": 1.163,
+     "fdmse:s0013": 1.552,
+     "fdmse:s0014": 1.858,
+     "fdmse:s0015": 0.972,
+     "fdmse:s0016": 1.517,
+     "fdmse:s0017": 0.767,
+     "fdmse:s0018": 0.714,
+     "fdmse:s0019": 1.187,
+     "fdmse:s0020": 1.123
+    },
+    "person205_vs_hfad": 11.64,
+    "legacy_between_person_all": {
+     "p5": 3.24,
+     "p25": 5.047,
+     "p50": 6.823,
+     "p75": 9.193,
+     "p95": 14.505,
+     "n": 465
+    },
+    "legacy_between_person_same_dataset": {
+     "p5": 3.257,
+     "p25": 5.085,
+     "p50": 6.61,
+     "p75": 9.301,
+     "p95": 14.256,
+     "n": 212
+    },
+    "person205_nearest": [
+     [
+      "dict:woman_yellow",
+      2.879
+     ],
+     [
+      "fdmse:s0003",
+      3.416
+     ],
+     [
+      "st:st_man",
+      3.504
+     ],
+     [
+      "fdmse:s0012",
+      3.541
+     ],
+     [
+      "fdmse:s0007",
+      3.915
+     ],
+     [
+      "st:st_woman",
+      4.192
+     ]
+    ],
+    "hfad_nearest": [
+     [
+      "fdmse:s0004",
+      3.629
+     ],
+     [
+      "fdmse:s0017",
+      6.008
+     ],
+     [
+      "fdmse:s0011",
+      6.056
+     ],
+     [
+      "fdmse:s0014",
+      6.279
+     ],
+     [
+      "fdmse:s0006",
+      6.724
+     ],
+     [
+      "fdmse:s0005",
+      6.827
+     ]
+    ],
+    "hfad_rank_among_person205_neighbours": 30,
+    "person205_rank_among_hfad_neighbours": 25,
+    "distance_to_legacy_grand_mean": {
+     "person205": 4.739,
+     "hfad": 7.82,
+     "legacy_persons": {
+      "p5": 2.772,
+      "p25": 3.452,
+      "p50": 4.788,
+      "p75": 6.284,
+      "p95": 10.049,
+      "n": 31
+     },
+     "person205_rank_of_all": 17
+    }
+   },
+   "candidates": {
+    "same_person_known_medians": {
+     "dict:boy_child": 3.023,
+     "dict:man_bald": 4.823,
+     "dict:man_red_shirt": 2.431,
+     "dict:man_young": 3.515,
+     "dict:woman_A": 4.658,
+     "dict:woman_glasses": 1.875,
+     "dict:woman_yellow": 2.875,
+     "fdmse:s0001": 3.491,
+     "fdmse:s0002": 4.657,
+     "fdmse:s0003": 4.254,
+     "fdmse:s0004": 4.013,
+     "fdmse:s0005": 4.996,
+     "fdmse:s0006": 4.774,
+     "fdmse:s0007": 4.152,
+     "fdmse:s0008": 4.65,
+     "fdmse:s0009": 4.139,
+     "fdmse:s0010": 3.588,
+     "fdmse:s0011": 3.762,
+     "fdmse:s0012": 3.096,
+     "fdmse:s0013": 5.037,
+     "fdmse:s0014": 4.763,
+     "fdmse:s0015": 3.327,
+     "fdmse:s0016": 4.883,
+     "fdmse:s0017": 2.655,
+     "fdmse:s0018": 2.78,
+     "fdmse:s0019": 4.077,
+     "fdmse:s0020": 3.364,
+     "hassan": 2.72,
+     "hfad": 4.522,
+     "person205": 3.721,
+     "st:st_man": 4.44,
+     "st:st_woman": 5.819,
+     "hassan (across videos)": 2.932
+    },
+    "same_person_max": 5.819,
+    "diff_person_known_pair_medians": {
+     "p5": 4.812,
+     "p25": 6.028,
+     "p50": 7.087,
+     "p75": 9.189,
+     "p95": 14.263,
+     "n": 257
+    },
+    "diff_person_known_pair_min": 3.024,
+    "n_known_diff_pairs": 257,
+    "person205_to": {
+     "dict:woman_yellow": {
+      "clips": 9,
+      "median": 4.213,
+      "rank": 1
+     },
+     "dict:boy_teen": {
+      "clips": 1,
+      "median": 4.437,
+      "rank": 2
+     },
+     "dict:man_black_older": {
+      "clips": 3,
+      "median": 4.568,
+      "rank": 3
+     },
+     "fdmse:s0012": {
+      "clips": 25,
+      "median": 4.848,
+      "rank": 4
+     },
+     "fdmse:s0003": {
+      "clips": 25,
+      "median": 5.143,
+      "rank": 5
+     },
+     "st:st_man": {
+      "clips": 79,
+      "median": 5.434,
+      "rank": 6
+     },
+     "dict:woman_cream": {
+      "clips": 4,
+      "median": 5.477,
+      "rank": 7
+     },
+     "dict:woman_purple": {
+      "clips": 1,
+      "median": 5.549,
+      "rank": 8
+     },
+     "fdmse:s0007": {
+      "clips": 25,
+      "median": 5.559,
+      "rank": 9
+     },
+     "fdmse:s0001": {
+      "clips": 25,
+      "median": 5.662,
+      "rank": 10
+     },
+     "fdmse:s0015": {
+      "clips": 25,
+      "median": 5.714,
+      "rank": 11
+     },
+     "dict:woman_teal_black": {
+      "clips": 3,
+      "median": 5.807,
+      "rank": 12
+     },
+     "dict:man_young": {
+      "clips": 12,
+      "median": 6.119,
+      "rank": 13
+     },
+     "fdmse:s0013": {
+      "clips": 19,
+      "median": 6.196,
+      "rank": 14
+     },
+     "dict:man_green_bg": {
+      "clips": 3,
+      "median": 6.372,
+      "rank": 15
+     },
+     "dict:boy_child": {
+      "clips": 7,
+      "median": 6.436,
+      "rank": 16
+     },
+     "dict:man_mustard": {
+      "clips": 2,
+      "median": 6.55,
+      "rank": 17
+     },
+     "fdmse:s0018": {
+      "clips": 25,
+      "median": 6.743,
+      "rank": 18
+     },
+     "fdmse:s0016": {
+      "clips": 24,
+      "median": 6.763,
+      "rank": 19
+     },
+     "fdmse:s0002": {
+      "clips": 25,
+      "median": 6.803,
+      "rank": 20
+     },
+     "dict:man_red_shirt": {
+      "clips": 9,
+      "median": 6.816,
+      "rank": 21
+     },
+     "dict:woman_A": {
+      "clips": 25,
+      "median": 7.027,
+      "rank": 22
+     },
+     "fdmse:s0010": {
+      "clips": 25,
+      "median": 7.182,
+      "rank": 23
+     },
+     "dict:man_bald": {
+      "clips": 8,
+      "median": 7.227,
+      "rank": 24
+     },
+     "fdmse:s0011": {
+      "clips": 25,
+      "median": 7.322,
+      "rank": 25
+     },
+     "dict:man_lilac": {
+      "clips": 3,
+      "median": 7.462,
+      "rank": 26
+     },
+     "st:st_woman": {
+      "clips": 17,
+      "median": 7.546,
+      "rank": 27
+     },
+     "fdmse:s0019": {
+      "clips": 25,
+      "median": 7.806,
+      "rank": 28
+     },
+     "fdmse:s0009": {
+      "clips": 22,
+      "median": 8.042,
+      "rank": 29
+     },
+     "fdmse:s0017": {
+      "clips": 25,
+      "median": 8.448,
+      "rank": 30
+     },
+     "hassan": {
+      "clips": 41,
+      "median": 9.019,
+      "rank": 31
+     },
+     "dict:woman_glasses": {
+      "clips": 9,
+      "median": 9.577,
+      "rank": 32
+     },
+     "fdmse:s0020": {
+      "clips": 24,
+      "median": 9.649,
+      "rank": 33
+     },
+     "fdmse:s0014": {
+      "clips": 25,
+      "median": 10.294,
+      "rank": 34
+     },
+     "fdmse:s0005": {
+      "clips": 25,
+      "median": 10.441,
+      "rank": 35
+     },
+     "fdmse:s0006": {
+      "clips": 24,
+      "median": 10.512,
+      "rank": 36
+     },
+     "fdmse:s0004": {
+      "clips": 25,
+      "median": 11.123,
+      "rank": 37
+     },
+     "dict:man_white_uniform": {
+      "clips": 1,
+      "median": 11.234,
+      "rank": 38
+     },
+     "hfad": {
+      "clips": 82,
+      "median": 12.238,
+      "rank": 39
+     },
+     "fdmse:s0008": {
+      "clips": 24,
+      "median": 17.469,
+      "rank": 40
+     }
+    }
+   }
+  },
+  "inner3d": {
+   "TARGET person205 vs HFAD": {
+    "p5": 3.462,
+    "p25": 4.086,
+    "p50": 4.566,
+    "p75": 5.094,
+    "p95": 6.042,
+    "n": 73284
+   },
+   "diff person, cross dataset (legacy)": {
+    "p5": 2.384,
+    "p25": 3.461,
+    "p50": 4.589,
+    "p75": 6.088,
+    "p95": 8.803,
+    "n": 319801
+   },
+   "diff person, cross dataset: hfad vs other legacy": {
+    "p5": 2.464,
+    "p25": 3.406,
+    "p50": 4.281,
+    "p75": 5.179,
+    "p95": 6.837,
+    "n": 91698
+   },
+   "diff person, same dataset: dictionary": {
+    "p5": 2.02,
+    "p25": 2.99,
+    "p50": 4.013,
+    "p75": 5.297,
+    "p95": 7.866,
+    "n": 4408
+   },
+   "diff person, same dataset: fdmse": {
+    "p5": 2.139,
+    "p25": 3.178,
+    "p50": 4.254,
+    "p75": 5.784,
+    "p95": 8.48,
+    "n": 118750
+   },
+   "diff person, same dataset: spreadthesign": {
+    "p5": 4.681,
+    "p25": 5.179,
+    "p50": 5.689,
+    "p75": 6.258,
+    "p95": 7.032,
+    "n": 1422
+   },
+   "diff person, same dataset: wlpsl same word": {
+    "p5": 2.163,
+    "p25": 2.944,
+    "p50": 3.808,
+    "p75": 5.226,
+    "p95": 8.364,
+    "n": 868
+   },
+   "person205 vs dictionary (different person, Tasks vs legacy)": {
+    "p5": 2.434,
+    "p25": 3.144,
+    "p50": 3.735,
+    "p75": 4.465,
+    "p95": 6.358,
+    "n": 78800
+   },
+   "person205 vs fdmse (different person, Tasks vs legacy)": {
+    "p5": 2.644,
+    "p25": 3.377,
+    "p50": 4.155,
+    "p75": 5.233,
+    "p95": 6.954,
+    "n": 394000
+   },
+   "person205 vs hassan (different person, Tasks vs legacy)": {
+    "p5": 4.392,
+    "p25": 5.225,
+    "p50": 5.884,
+    "p75": 6.658,
+    "p95": 7.916,
+    "n": 32308
+   },
+   "person205 vs spreadthesign (different person, Tasks vs legacy)": {
+    "p5": 3.311,
+    "p25": 4.095,
+    "p50": 4.599,
+    "p75": 5.073,
+    "p95": 5.878,
+    "n": 76436
+   },
+   "person205 vs wlpsl (different person, Tasks vs legacy)": {
+    "p5": 3.106,
+    "p25": 4.008,
+    "p50": 4.852,
+    "p75": 5.724,
+    "p95": 6.967,
+    "n": 195424
+   },
+   "same person: dictionary": {
+    "p5": 0.634,
+    "p25": 1.189,
+    "p50": 1.638,
+    "p75": 2.462,
+    "p95": 5.805,
+    "n": 542
+   },
+   "same person: fdmse": {
+    "p5": 0.769,
+    "p25": 1.197,
+    "p50": 1.664,
+    "p75": 2.265,
+    "p95": 3.372,
+    "n": 6000
+   },
+   "same person: hassan other video": {
+    "p5": 0.621,
+    "p25": 1.02,
+    "p50": 1.85,
+    "p75": 3.199,
+    "p95": 3.84,
+    "n": 715
+   },
+   "same person: hassan same video": {
+    "p5": 0.336,
+    "p25": 0.494,
+    "p50": 0.726,
+    "p75": 0.922,
+    "p95": 1.406,
+    "n": 105
+   },
+   "same person: hfad": {
+    "p5": 0.693,
+    "p25": 1.13,
+    "p50": 1.531,
+    "p75": 2.059,
+    "p95": 3.136,
+    "n": 4278
+   },
+   "same person: person205": {
+    "p5": 1.033,
+    "p25": 1.586,
+    "p50": 2.076,
+    "p75": 2.665,
+    "p95": 3.806,
+    "n": 310078
+   },
+   "same person: spreadthesign": {
+    "p5": 0.632,
+    "p25": 1.117,
+    "p50": 1.624,
+    "p75": 2.125,
+    "p95": 3.13,
+    "n": 3234
+   },
+   "TARGET person205 vs HFAD, same word only": {
+    "p5": 3.331,
+    "p25": 4.04,
+    "p50": 4.475,
+    "p75": 5.138,
+    "p95": 5.913,
+    "n": 93
+   },
+   "target_median_percentile_in_same_person_pairs": 98.5,
+   "target_median_percentile_in_diff_person_same_dataset_pairs": 55.9,
+   "person_level": {
+    "n_persons": 32,
+    "clips_per_person": {
+     "dict:boy_child": 7,
+     "dict:man_bald": 8,
+     "dict:man_red_shirt": 9,
+     "dict:man_young": 12,
+     "dict:woman_A": 25,
+     "dict:woman_glasses": 9,
+     "dict:woman_yellow": 9,
+     "fdmse:s0001": 25,
+     "fdmse:s0002": 25,
+     "fdmse:s0003": 25,
+     "fdmse:s0004": 25,
+     "fdmse:s0005": 25,
+     "fdmse:s0006": 25,
+     "fdmse:s0007": 25,
+     "fdmse:s0008": 25,
+     "fdmse:s0009": 25,
+     "fdmse:s0010": 25,
+     "fdmse:s0011": 25,
+     "fdmse:s0012": 25,
+     "fdmse:s0013": 25,
+     "fdmse:s0014": 25,
+     "fdmse:s0015": 25,
+     "fdmse:s0016": 25,
+     "fdmse:s0017": 25,
+     "fdmse:s0018": 25,
+     "fdmse:s0019": 25,
+     "fdmse:s0020": 25,
+     "hassan": 41,
+     "hfad": 93,
+     "person205": 788,
+     "st:st_man": 79,
+     "st:st_woman": 18
+    },
+    "split_half_same_person": {
+     "person205": 0.114,
+     "hfad": 0.294,
+     "dict:woman_A": 0.687,
+     "dict:man_young": 1.07,
+     "hassan": 0.391,
+     "st:st_man": 0.319,
+     "st:st_woman": 0.779,
+     "fdmse:s0001": 0.485,
+     "fdmse:s0002": 0.577,
+     "fdmse:s0003": 0.594,
+     "fdmse:s0004": 0.493,
+     "fdmse:s0005": 0.51,
+     "fdmse:s0006": 0.64,
+     "fdmse:s0007": 0.652,
+     "fdmse:s0008": 0.677,
+     "fdmse:s0009": 0.575,
+     "fdmse:s0010": 0.43,
+     "fdmse:s0011": 0.607,
+     "fdmse:s0012": 0.403,
+     "fdmse:s0013": 0.45,
+     "fdmse:s0014": 0.453,
+     "fdmse:s0015": 0.37,
+     "fdmse:s0016": 0.577,
+     "fdmse:s0017": 0.432,
+     "fdmse:s0018": 0.395,
+     "fdmse:s0019": 0.556,
+     "fdmse:s0020": 0.305
+    },
+    "person205_vs_hfad": 4.2,
+    "legacy_between_person_all": {
+     "p5": 2.02,
+     "p25": 2.999,
+     "p50": 3.922,
+     "p75": 5.224,
+     "p95": 7.477,
+     "n": 465
+    },
+    "legacy_between_person_same_dataset": {
+     "p5": 1.98,
+     "p25": 2.905,
+     "p50": 3.772,
+     "p75": 5.248,
+     "p95": 7.459,
+     "n": 212
+    },
+    "person205_nearest": [
+     [
+      "dict:woman_A",
+      2.281
+     ],
+     [
+      "fdmse:s0002",
+      2.363
+     ],
+     [
+      "fdmse:s0016",
+      2.426
+     ],
+     [
+      "fdmse:s0020",
+      2.557
+     ],
+     [
+      "fdmse:s0004",
+      2.759
+     ],
+     [
+      "fdmse:s0014",
+      2.882
+     ]
+    ],
+    "hfad_nearest": [
+     [
+      "fdmse:s0007",
+      1.773
+     ],
+     [
+      "fdmse:s0011",
+      1.94
+     ],
+     [
+      "fdmse:s0020",
+      2.858
+     ],
+     [
+      "fdmse:s0004",
+      2.991
+     ],
+     [
+      "fdmse:s0015",
+      3.055
+     ],
+     [
+      "fdmse:s0010",
+      3.059
+     ]
+    ],
+    "hfad_rank_among_person205_neighbours": 21,
+    "person205_rank_among_hfad_neighbours": 14,
+    "distance_to_legacy_grand_mean": {
+     "person205": 2.32,
+     "hfad": 2.863,
+     "legacy_persons": {
+      "p5": 1.399,
+      "p25": 2.336,
+      "p50": 2.736,
+      "p75": 3.59,
+      "p95": 4.954,
+      "n": 31
+     },
+     "person205_rank_of_all": 24
+    }
+   },
+   "candidates": {
+    "same_person_known_medians": {
+     "dict:boy_child": 1.027,
+     "dict:man_bald": 5.003,
+     "dict:man_red_shirt": 0.942,
+     "dict:man_young": 1.689,
+     "dict:woman_A": 1.9,
+     "dict:woman_glasses": 1.064,
+     "dict:woman_yellow": 1.517,
+     "fdmse:s0001": 1.678,
+     "fdmse:s0002": 1.918,
+     "fdmse:s0003": 2.078,
+     "fdmse:s0004": 1.482,
+     "fdmse:s0005": 1.921,
+     "fdmse:s0006": 2.074,
+     "fdmse:s0007": 2.207,
+     "fdmse:s0008": 2.52,
+     "fdmse:s0009": 1.793,
+     "fdmse:s0010": 1.354,
+     "fdmse:s0011": 1.76,
+     "fdmse:s0012": 1.397,
+     "fdmse:s0013": 1.522,
+     "fdmse:s0014": 1.485,
+     "fdmse:s0015": 1.369,
+     "fdmse:s0016": 1.891,
+     "fdmse:s0017": 1.116,
+     "fdmse:s0018": 1.529,
+     "fdmse:s0019": 2.03,
+     "fdmse:s0020": 1.024,
+     "hassan": 1.515,
+     "hfad": 1.531,
+     "person205": 2.076,
+     "st:st_man": 1.612,
+     "st:st_woman": 2.021,
+     "hassan (across videos)": 1.85
+    },
+    "same_person_max": 5.003,
+    "diff_person_known_pair_medians": {
+     "p5": 2.254,
+     "p25": 3.314,
+     "p50": 3.996,
+     "p75": 5.386,
+     "p95": 7.594,
+     "n": 257
+    },
+    "diff_person_known_pair_min": 1.14,
+    "n_known_diff_pairs": 257,
+    "person205_to": {
+     "fdmse:s0020": {
+      "clips": 25,
+      "median": 3.044,
+      "rank": 1
+     },
+     "dict:woman_A": {
+      "clips": 25,
+      "median": 3.046,
+      "rank": 2
+     },
+     "fdmse:s0002": {
+      "clips": 25,
+      "median": 3.117,
+      "rank": 3
+     },
+     "dict:woman_purple": {
+      "clips": 1,
+      "median": 3.165,
+      "rank": 4
+     },
+     "fdmse:s0016": {
+      "clips": 25,
+      "median": 3.186,
+      "rank": 5
+     },
+     "dict:woman_teal_black": {
+      "clips": 3,
+      "median": 3.299,
+      "rank": 6
+     },
+     "fdmse:s0004": {
+      "clips": 25,
+      "median": 3.322,
+      "rank": 7
+     },
+     "fdmse:s0017": {
+      "clips": 25,
+      "median": 3.426,
+      "rank": 8
+     },
+     "fdmse:s0014": {
+      "clips": 25,
+      "median": 3.431,
+      "rank": 9
+     },
+     "fdmse:s0011": {
+      "clips": 25,
+      "median": 3.481,
+      "rank": 10
+     },
+     "dict:woman_cream": {
+      "clips": 4,
+      "median": 3.498,
+      "rank": 11
+     },
+     "dict:boy_child": {
+      "clips": 7,
+      "median": 3.604,
+      "rank": 12
+     },
+     "dict:woman_yellow": {
+      "clips": 9,
+      "median": 3.711,
+      "rank": 13
+     },
+     "dict:woman_glasses": {
+      "clips": 9,
+      "median": 3.737,
+      "rank": 14
+     },
+     "fdmse:s0013": {
+      "clips": 25,
+      "median": 3.739,
+      "rank": 15
+     },
+     "dict:man_black_older": {
+      "clips": 3,
+      "median": 3.853,
+      "rank": 16
+     },
+     "fdmse:s0015": {
+      "clips": 25,
+      "median": 4.067,
+      "rank": 17
+     },
+     "dict:man_lilac": {
+      "clips": 3,
+      "median": 4.158,
+      "rank": 18
+     },
+     "dict:man_red_shirt": {
+      "clips": 9,
+      "median": 4.166,
+      "rank": 19
+     },
+     "dict:man_bald": {
+      "clips": 8,
+      "median": 4.167,
+      "rank": 20
+     },
+     "fdmse:s0007": {
+      "clips": 25,
+      "median": 4.18,
+      "rank": 21
+     },
+     "fdmse:s0001": {
+      "clips": 25,
+      "median": 4.184,
+      "rank": 22
+     },
+     "fdmse:s0006": {
+      "clips": 25,
+      "median": 4.249,
+      "rank": 23
+     },
+     "st:st_woman": {
+      "clips": 18,
+      "median": 4.261,
+      "rank": 24
+     },
+     "dict:boy_teen": {
+      "clips": 1,
+      "median": 4.281,
+      "rank": 25
+     },
+     "dict:man_young": {
+      "clips": 12,
+      "median": 4.507,
+      "rank": 26
+     },
+     "hfad": {
+      "clips": 93,
+      "median": 4.566,
+      "rank": 27
+     },
+     "st:st_man": {
+      "clips": 79,
+      "median": 4.653,
+      "rank": 28
+     },
+     "fdmse:s0003": {
+      "clips": 25,
+      "median": 4.675,
+      "rank": 29
+     },
+     "fdmse:s0005": {
+      "clips": 25,
+      "median": 4.78,
+      "rank": 30
+     },
+     "fdmse:s0010": {
+      "clips": 25,
+      "median": 4.839,
+      "rank": 31
+     },
+     "dict:man_green_bg": {
+      "clips": 3,
+      "median": 4.839,
+      "rank": 32
+     },
+     "fdmse:s0012": {
+      "clips": 25,
+      "median": 5.029,
+      "rank": 33
+     },
+     "dict:man_mustard": {
+      "clips": 2,
+      "median": 5.259,
+      "rank": 34
+     },
+     "fdmse:s0018": {
+      "clips": 25,
+      "median": 5.264,
+      "rank": 35
+     },
+     "hassan": {
+      "clips": 41,
+      "median": 5.884,
+      "rank": 36
+     },
+     "fdmse:s0009": {
+      "clips": 25,
+      "median": 5.959,
+      "rank": 37
+     },
+     "fdmse:s0019": {
+      "clips": 25,
+      "median": 6.368,
+      "rank": 38
+     },
+     "fdmse:s0008": {
+      "clips": 25,
+      "median": 6.893,
+      "rank": 39
+     },
+     "dict:man_white_uniform": {
+      "clips": 1,
+      "median": 8.897,
+      "rank": 40
+     }
+    }
+   }
+  }
+ },
+ "coverage": {
+  "person205": {
+   "clips": 788,
+   "resolution": "1080x1920",
+   "clips_with_full2d": 788,
+   "clips_with_full3d": 788,
+   "median_frames_used_2d": 62.0,
+   "median_frames_used_3d": 65.0,
+   "median_hand_over_face_share": 0.032,
+   "median_within_clip_spread_full2d": 1.637
+  },
+  "hfad": {
+   "clips": 100,
+   "resolution": "640x480",
+   "clips_with_full2d": 82,
+   "clips_with_full3d": 93,
+   "median_frames_used_2d": 22.5,
+   "median_frames_used_3d": 40.5,
+   "median_hand_over_face_share": 0.071,
+   "median_within_clip_spread_full2d": 1.334
+  },
+  "dictionary": {
+   "clips": 100,
+   "resolution": "1280x720",
+   "clips_with_full2d": 100,
+   "clips_with_full3d": 100,
+   "median_frames_used_2d": 176.5,
+   "median_frames_used_3d": 223.0,
+   "median_hand_over_face_share": 0.036,
+   "median_within_clip_spread_full2d": 2.291
+  },
+  "hassan": {
+   "clips": 41,
+   "resolution": "1920x1080",
+   "clips_with_full2d": 41,
+   "clips_with_full3d": 41,
+   "median_frames_used_2d": 178.0,
+   "median_frames_used_3d": 209.0,
+   "median_hand_over_face_share": 0.269,
+   "median_within_clip_spread_full2d": 1.364
+  },
+  "spreadthesign": {
+   "clips": 97,
+   "resolution": "320x240",
+   "clips_with_full2d": 96,
+   "clips_with_full3d": 97,
+   "median_frames_used_2d": 34.0,
+   "median_frames_used_3d": 35.0,
+   "median_hand_over_face_share": 0.079,
+   "median_within_clip_spread_full2d": 3.211
+  },
+  "wlpsl": {
+   "clips": 248,
+   "resolution": "1080x1920",
+   "clips_with_full2d": 242,
+   "clips_with_full3d": 248,
+   "median_frames_used_2d": 76.5,
+   "median_frames_used_3d": 88.0,
+   "median_hand_over_face_share": 0.0,
+   "median_within_clip_spread_full2d": 1.33
+  },
+  "fdmse": {
+   "clips": 500,
+   "resolution": "1200x950",
+   "clips_with_full2d": 487,
+   "clips_with_full3d": 500,
+   "median_frames_used_2d": 53.0,
+   "median_frames_used_3d": 80.0,
+   "median_hand_over_face_share": 0.108,
+   "median_within_clip_spread_full2d": 2.263
+  }
+ }
+}

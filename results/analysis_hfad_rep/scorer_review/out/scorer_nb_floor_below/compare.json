@@ -1,0 +1,72 @@
+{
+ "n": 401,
+ "max_abs_diff": 1.1188966420050406e-16,
+ "top": [
+  [
+   "q4.p205.d",
+   -0.001743761937728184,
+   -0.0017437619377280722,
+   1.1188966420050406e-16
+  ],
+  [
+   "q2.p205.hi",
+   0.47765897230988436,
+   0.47765897230988424,
+   1.1102230246251565e-16
+  ],
+  [
+   "q2.p205_cut.lo",
+   0.40000244153797765,
+   0.40000244153797776,
+   1.1102230246251565e-16
+  ]
+ ],
+ "verdicts": [
+  [
+   "Q1",
+   "no clear extractor effect",
+   "no clear extractor effect"
+  ],
+  [
+   "Q3",
+   "UNCLEAR",
+   "UNCLEAR"
+  ],
+  [
+   "Q5",
+   "UNCLEAR",
+   "UNCLEAR"
+  ],
+  [
+   "Q4 tasks",
+   false,
+   false
+  ],
+  [
+   "Q4 old",
+   false,
+   false
+  ],
+  [
+   "harm hassan",
+   false,
+   false
+  ],
+  [
+   "harm paksign",
+   false,
+   false
+  ],
+  [
+   "role",
+   "test",
+   "test"
+  ],
+  [
+   "ties",
+   0,
+   0
+  ]
+ ],
+ "mismatches": []
+}

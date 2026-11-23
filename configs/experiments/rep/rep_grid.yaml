@@ -1,0 +1,104 @@
+# HFAD replication signer person205 (docs/ml/HFAD_REP_PLAN.md §5): Stage 1 (Q1, Q2) is read from the ctrl runs;
+# Stage 2: does one person205 clip per word help recognise other people, beyond repeating a dictionary clip (Q3);
+# what changes when the dictionary training clips come from the MediaPipe Tasks extractor (Q4); Q3 with Tasks
+# dictionary clips (Q5). Checkpoint J, M5 rung C,
+# 200 epochs, seeds 0-5. Everything except `name`, `paths.out_dir`, `conditions`, `eval.extra_test_sets` and this
+# header is copied unchanged from configs/experiments/st/st_grid.yaml, and ctrl / dup / pair are the Spreadthesign
+# grid's conditions unchanged (same lists and extra-list names), so they reproduce its saved runs (tests/test_rep.py
+# checks both). Each new extra list has its own `name` (train_grid caches extra lists by name). The test sets are
+# never trained on, except person205 in rep / rep_t, whose p205 / p205_cut scores the analysis drops
+# (scripts/rep_stats.py). Every run scores seven test sets: hfad (test_on), the PakSign one (test only) and the five
+# other extra sets below.
+#   ctrl    2-shot dictionary takes (legacy)                            Stage 1; reproduction gate
+#   dup     2-shot takes + take 1 again (configs/st_dup_takes.csv)      reproduction gate; Q3 control
+#   rep     2-shot takes + the cut person205 clip (configs/rep_train.csv)                 Q3
+#   pair    shots 0 + take 1 + take 2 (configs/st_pair.csv)             reproduction gate; Q4 control
+#   pair_t  shots 0 + the same two takes, Tasks points (configs/rep_pair_t.csv)           Q4
+#   dup_t   shots 0 + Tasks take 1 + take 2 + take 1 again (configs/rep_dup_t.csv)        Q5 control
+#   rep_t   shots 0 + Tasks take 1 + take 2 + the person205 clip (configs/rep_rep_t.csv)  Q5
+#   Kaggle: scripts/rep_kaggle_kernels.py -> scripts/rep_kaggle_run.py; scoring: scripts/rep_stats.py
+name: rep_grid
+device: auto
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: configs/test_subsets.json
+  out_dir: results/rep_grid
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: 100
+  split_overrides: configs/split_overrides.csv   # M5 data fix (a): re-cut the 7 fallback-split takes (+ variant cuts)
+  dedupe_duplicate_takes: true                   # M5 data fix (b): a video showing one take twice counts once
+  extra_variants: all_only                       # M5 data fix (c): second dictionary videos, used by shots "all"
+  extra_variants_csv: configs/extra_variants.csv
+loader:                      # identical to m3_grid.yaml
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy: [-3.78, -2.94]
+train:                       # identical to m3_grid.yaml (rung A); rungs B / C add their keys below
+  epochs: 200
+  batch_size: 32
+  lr: 1.0e-3
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  bn_recalibrate: false
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 50
+  save_checkpoint: true      # <run>__model.pt (fp16 weights + class order + configs) for scoring new test sets later
+
+m5_presets:                  # YAML anchors only (train_grid ignores this key)
+  aug: &aug                  # rung B: augmentations on the normalised 27-point clip, before the M3 ones
+    mirror_p: 0.1            # left <-> right swap + x flip (left-handed signers)
+    stretch_p: 0.5           # head / upper arm / forearm / hand length ~ N(1, 0.1) at fixed shoulder width
+    stretch_std: 0.1
+    bottom_crop_p: 0.5       # tighter framing: hands reaching below a random line 0.8-2.2 shoulder widths under the
+    bottom_crop_y: [0.8, 2.2] # shoulders vanish (label-free framing statistic: the image's bottom edge lies at a median
+                             # 1.9 shoulder widths below the shoulders in HFAD vs 2.6 in the PSL dictionary videos)
+    hand_drop_p: 0.5         # one hand (30%: both) missing for 10-60% of the frames
+    hand_drop_both_p: 0.3
+    hand_drop_frac: [0.1, 0.6]
+    jitter_std: 0.01         # landmark noise, shoulder widths
+    frame_drop_p: 0.3        # drop up to 20% of the frames
+    frame_drop_max: 0.2
+  two_stage: &two_stage      # rung C: B + two-stage fine-tuning
+    <<: *aug
+    freeze_frac: 0.1         # stage 1: 10% of the epochs, head only (backbone frozen, eval mode)
+    stage1_lr: 1.0e-2        # head-only stage: linear probe from a zero head
+    stage1_bn_eval: true     # stage 2: all layers, head lr 1e-3, backbone lr 1e-4 (as M3)
+
+conditions:
+  ctrl:   {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2]}
+  dup:    {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+           extra_train: {name: st_dup, kind: pairs_csv, pairs_csv: configs/st_dup_takes.csv, source: psl_dictionary, signer_id: dictionary}}
+  rep:    {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [2],
+           extra_train: {name: rep_train, kind: pairs_csv, pairs_csv: configs/rep_train.csv, source: hfad_rep, signer_id: person205}}
+  pair:   {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [0],
+           extra_train: {name: st_pair, kind: pairs_csv, pairs_csv: configs/st_pair.csv, source: psl_dictionary, signer_id: dictionary}}
+  pair_t: {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [0],
+           extra_train: {name: rep_pair_t, kind: pairs_csv, pairs_csv: configs/rep_pair_t.csv, source: psl_dictionary, signer_id: dictionary}}
+  dup_t:  {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [0],
+           extra_train: {name: rep_dup_t, kind: pairs_csv, pairs_csv: configs/rep_dup_t.csv, source: psl_dictionary, signer_id: dictionary}}
+  rep_t:  {kind: openhands, config: include_stgcn/include/st_gcn/config.yaml, ckpt: joint_stgcn/joint_stgcn.ckpt, head_init: zero, train: *two_stage, shots: [0],
+           extra_train: {name: rep_rep_t, kind: pairs_csv, pairs_csv: configs/rep_rep_t.csv, source: hfad_rep, signer_id: person205}}
+shots: [0, 2]
+seeds: [0, 1, 2, 3, 4, 5]
+skip_duplicate_shots: true
+eval:
+  test_on: hfad
+  loso: false
+  signer_csv: null
+  extra_test_sets:
+    - {name: paksign, pairs_csv: configs/paksign_test.csv, source: paksign, signer_id: paksign}
+    - {name: hassan, pairs_csv: configs/hassan_test_pairs.csv, subsets_json: configs/hassan_test_subsets.json, source: hassan, signer_id: hassan}
+    - {name: hfad_t, pairs_csv: configs/rep_test_hfad_t.csv, subsets_json: configs/test_subsets.json, source: hfad, signer_id: hfad_m1}
+    - {name: hassan_t, pairs_csv: configs/rep_test_hassan_t.csv, subsets_json: configs/hassan_test_subsets.json, source: hassan, signer_id: hassan}
+    - {name: p205, pairs_csv: configs/rep_test_p205.csv, source: hfad_rep, signer_id: person205}
+    - {name: p205_cut, pairs_csv: configs/rep_test_p205_cut.csv, source: hfad_rep, signer_id: person205}

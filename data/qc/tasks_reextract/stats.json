@@ -1,0 +1,301 @@
+{
+ "hfad": {
+  "n_clips": 100,
+  "n_frames": 4812,
+  "frames_found": {
+   "pose_L": 1.0,
+   "pose_T": 0.9996,
+   "pose_B": 0.9996,
+   "lh_L": 0.196,
+   "lh_T": 0.2003,
+   "lh_B": 0.1816,
+   "rh_L": 0.6201,
+   "rh_T": 0.6151,
+   "rh_B": 0.5935
+  },
+  "lr_agreement": {
+   "L_left_own": {
+    "share": 0.9873,
+    "n_frames": 943
+   },
+   "L_right_own": {
+    "share": 0.9772,
+    "n_frames": 2984
+   },
+   "T_left_own": {
+    "share": 0.9429,
+    "n_frames": 964
+   },
+   "T_right_own": {
+    "share": 0.9679,
+    "n_frames": 2960
+   },
+   "T_left_vs_legacy_pose": {
+    "share": 0.9346,
+    "n_frames": 964
+   },
+   "T_right_vs_legacy_pose": {
+    "share": 0.9706,
+    "n_frames": 2960
+   },
+   "T_vs_L_left_same_hand": {
+    "share": 0.956,
+    "n_frames": 796
+   },
+   "T_vs_L_right_same_hand": {
+    "share": 0.9236,
+    "n_frames": 811
+   },
+   "L_shoulder_order": {
+    "share": 1.0,
+    "n_frames": 4812
+   },
+   "T_shoulder_order": {
+    "share": 1.0,
+    "n_frames": 4810
+   }
+  },
+  "point_distance_px": {
+   "pose_upper(0-16)": {
+    "median": 5.107,
+    "p90": 17.776,
+    "n_points": 81770
+   },
+   "left_hand": {
+    "median": 0.966,
+    "p90": 9.763,
+    "n_points": 18354
+   },
+   "right_hand": {
+    "median": 0.769,
+    "p90": 6.968,
+    "n_points": 59976
+   }
+  },
+  "point_distance_shoulder_widths": {
+   "pose_upper(0-16)": {
+    "median": 0.024,
+    "p90": 0.087
+   },
+   "left_hand": {
+    "median": 0.005,
+    "p90": 0.047
+   },
+   "right_hand": {
+    "median": 0.004,
+    "p90": 0.034
+   }
+  },
+  "timing": {
+   "total_s": 233.7,
+   "per_clip_s_median": 2.015,
+   "per_clip_s_max": 7.74,
+   "ms_per_frame_median": 43.45,
+   "legacy_per_clip_s_median": 16.275,
+   "frame_sizes": [
+    "640x480"
+   ]
+  },
+  "t_ms_max_abs_diff_vs_legacy_timing_ms": 0.0
+ },
+ "psl_dictionary": {
+  "n_clips": 100,
+  "n_frames": 33338,
+  "frames_found": {
+   "pose_L": 0.9801,
+   "pose_T": 0.9801,
+   "pose_B": 0.98,
+   "lh_L": 0.1254,
+   "lh_T": 0.1287,
+   "lh_B": 0.1152,
+   "rh_L": 0.417,
+   "rh_T": 0.4101,
+   "rh_B": 0.3956
+  },
+  "lr_agreement": {
+   "L_left_own": {
+    "share": 0.9627,
+    "n_frames": 4181
+   },
+   "L_right_own": {
+    "share": 0.9991,
+    "n_frames": 13901
+   },
+   "T_left_own": {
+    "share": 0.9387,
+    "n_frames": 4289
+   },
+   "T_right_own": {
+    "share": 0.9967,
+    "n_frames": 13673
+   },
+   "T_left_vs_legacy_pose": {
+    "share": 0.931,
+    "n_frames": 4289
+   },
+   "T_right_vs_legacy_pose": {
+    "share": 0.9978,
+    "n_frames": 13673
+   },
+   "T_vs_L_left_same_hand": {
+    "share": 0.9665,
+    "n_frames": 3552
+   },
+   "T_vs_L_right_same_hand": {
+    "share": 0.976,
+    "n_frames": 3538
+   },
+   "L_shoulder_order": {
+    "share": 1.0,
+    "n_frames": 32675
+   },
+   "T_shoulder_order": {
+    "share": 1.0,
+    "n_frames": 32673
+   }
+  },
+  "point_distance_px": {
+   "pose_upper(0-16)": {
+    "median": 6.978,
+    "p90": 18.976,
+    "n_points": 555424
+   },
+   "left_hand": {
+    "median": 1.602,
+    "p90": 14.792,
+    "n_points": 80661
+   },
+   "right_hand": {
+    "median": 0.501,
+    "p90": 8.203,
+    "n_points": 276969
+   }
+  },
+  "point_distance_shoulder_widths": {
+   "pose_upper(0-16)": {
+    "median": 0.023,
+    "p90": 0.063
+   },
+   "left_hand": {
+    "median": 0.006,
+    "p90": 0.052
+   },
+   "right_hand": {
+    "median": 0.002,
+    "p90": 0.029
+   }
+  },
+  "timing": {
+   "total_s": 1688.5,
+   "per_clip_s_median": 11.335,
+   "per_clip_s_max": 86.04,
+   "ms_per_frame_median": 45.25,
+   "legacy_per_clip_s_median": 106.74,
+   "frame_sizes": [
+    "1280x720",
+    "1920x1080",
+    "720x480"
+   ]
+  },
+  "t_ms_max_abs_diff_vs_legacy_timing_ms": 0.5
+ },
+ "hassan": {
+  "n_clips": 41,
+  "n_frames": 11950,
+  "frames_found": {
+   "pose_L": 1.0,
+   "pose_T": 1.0,
+   "pose_B": 1.0,
+   "lh_L": 0.9972,
+   "lh_T": 0.9938,
+   "lh_B": 0.9921,
+   "rh_L": 0.9854,
+   "rh_T": 0.99,
+   "rh_B": 0.9801
+  },
+  "lr_agreement": {
+   "L_left_own": {
+    "share": 0.9993,
+    "n_frames": 11916
+   },
+   "L_right_own": {
+    "share": 0.9994,
+    "n_frames": 11776
+   },
+   "T_left_own": {
+    "share": 0.9992,
+    "n_frames": 11876
+   },
+   "T_right_own": {
+    "share": 0.9995,
+    "n_frames": 11831
+   },
+   "T_left_vs_legacy_pose": {
+    "share": 0.9992,
+    "n_frames": 11876
+   },
+   "T_right_vs_legacy_pose": {
+    "share": 0.9995,
+    "n_frames": 11831
+   },
+   "T_vs_L_left_same_hand": {
+    "share": 0.9994,
+    "n_frames": 11683
+   },
+   "T_vs_L_right_same_hand": {
+    "share": 0.9997,
+    "n_frames": 11682
+   },
+   "L_shoulder_order": {
+    "share": 1.0,
+    "n_frames": 11950
+   },
+   "T_shoulder_order": {
+    "share": 1.0,
+    "n_frames": 11950
+   }
+  },
+  "point_distance_px": {
+   "pose_upper(0-16)": {
+    "median": 8.477,
+    "p90": 17.21,
+    "n_points": 203150
+   },
+   "left_hand": {
+    "median": 0.469,
+    "p90": 3.153,
+    "n_points": 248976
+   },
+   "right_hand": {
+    "median": 0.706,
+    "p90": 5.098,
+    "n_points": 245952
+   }
+  },
+  "point_distance_shoulder_widths": {
+   "pose_upper(0-16)": {
+    "median": 0.024,
+    "p90": 0.048
+   },
+   "left_hand": {
+    "median": 0.001,
+    "p90": 0.009
+   },
+   "right_hand": {
+    "median": 0.002,
+    "p90": 0.014
+   }
+  },
+  "timing": {
+   "total_s": 725.0,
+   "per_clip_s_median": 17.33,
+   "per_clip_s_max": 24.01,
+   "ms_per_frame_median": 58.0,
+   "legacy_per_clip_s_median": 152.48,
+   "frame_sizes": [
+    "1920x1080"
+   ]
+  },
+  "t_ms_max_abs_diff_vs_legacy_timing_ms": 0.333
+ }
+}
