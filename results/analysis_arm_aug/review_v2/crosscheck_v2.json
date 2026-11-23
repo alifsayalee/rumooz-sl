@@ -1,0 +1,171 @@
+{
+ "s1_helped_reduced": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 1.6653345369377348e-16,
+  "verdict_mismatch_v2": [],
+  "verdicts_v2": {
+   "q0": "REDUCED",
+   "q1": "HELPED",
+   "q2": "HELPED",
+   "q1_low": null,
+   "dose": "dose-response consistent",
+   "role": "joins",
+   "q3.ctrl": "no clear effect",
+   "q3.dup": "no clear effect",
+   "q3.arm_sym": "no clear effect",
+   "q3.arm_pak": "cutting costs",
+   "q3.dup3": "no clear effect",
+   "q3.arm_sym3": "no clear effect"
+  },
+  "expected_changes_from_v1.1_rules": [
+   "q1: SE 0.020398 (v1.1, no floor) -> 0.022582 (v2 floor 0.00077)",
+   "q1_low: SE 0.007961 (v1.1, no floor) -> 0.013347 (v2 floor 0.00077)",
+   "q2: SE 0.017029 (v1.1, no floor) -> 0.019219 (v2 floor 0.00077)"
+  ],
+  "q0_label": "",
+  "q0_reason": ""
+ },
+ "s2_null": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 5.2909066017292616e-17,
+  "verdict_mismatch_v2": [],
+  "verdicts_v2": {
+   "q0": "UNCLEAR",
+   "q1": "UNCLEAR",
+   "q2": "UNCLEAR",
+   "q1_low": null,
+   "dose": "dose-response not consistent",
+   "role": "does not join",
+   "q3.ctrl": "no clear effect",
+   "q3.dup": "no clear effect",
+   "q3.arm_sym": "no clear effect",
+   "q3.arm_pak": "no clear effect",
+   "q3.dup3": "no clear effect",
+   "q3.arm_sym3": "no clear effect"
+  },
+  "expected_changes_from_v1.1_rules": [
+   "q1: SE 0.010325 (v1.1, no floor) -> 0.014735 (v2 floor 0.00077)",
+   "q1_low: SE 0.007961 (v1.1, no floor) -> 0.013347 (v2 floor 0.00077)",
+   "q2: SE 0.007727 (v1.1, no floor) -> 0.013275 (v2 floor 0.00077)"
+  ],
+  "q0_label": "",
+  "q0_reason": "no clear cost of the elbow shift under dup3"
+ },
+ "s3_notreduced_hurt": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 5.2909066017292616e-17,
+  "verdict_mismatch_v2": [],
+  "verdicts_v2": {
+   "q0": "NOT REDUCED",
+   "q1": "HURT",
+   "q2": "UNCLEAR",
+   "q1_low": null,
+   "dose": "dose-response not consistent",
+   "role": "does not join",
+   "q3.ctrl": "no clear effect",
+   "q3.dup": "no clear effect",
+   "q3.arm_sym": "no clear effect",
+   "q3.arm_pak": "no clear effect",
+   "q3.dup3": "no clear effect",
+   "q3.arm_sym3": "cutting helps"
+  },
+  "expected_changes_from_v1.1_rules": [
+   "q1: SE 0.011850 (v1.1, no floor) -> 0.014962 (v2 floor 0.00077)",
+   "q1_low: SE 0.007961 (v1.1, no floor) -> 0.013347 (v2 floor 0.00077)",
+   "q2: SE 0.007727 (v1.1, no floor) -> 0.013275 (v2 floor 0.00077)"
+  ],
+  "q0_label": "",
+  "q0_reason": ""
+ },
+ "s4_gain_with_harm_partial": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 1.6653345369377348e-16,
+  "verdict_mismatch_v2": [],
+  "verdicts_v2": {
+   "q0": "REDUCED",
+   "q1": "UNCLEAR",
+   "q2": "UNCLEAR",
+   "q1_low": null,
+   "dose": "dose-response not consistent",
+   "role": "does not join",
+   "q3.ctrl": "no clear effect",
+   "q3.dup": "no clear effect",
+   "q3.arm_sym": "no clear effect",
+   "q3.arm_pak": "no clear effect",
+   "q3.dup3": "no clear effect",
+   "q3.arm_sym3": "cutting costs"
+  },
+  "expected_changes_from_v1.1_rules": [
+   "q1: SE 0.020398 (v1.1, no floor) -> 0.022582 (v2 floor 0.00077)",
+   "q1_low: SE 0.007961 (v1.1, no floor) -> 0.013347 (v2 floor 0.00077)",
+   "q2: SE 0.007727 (v1.1, no floor) -> 0.013275 (v2 floor 0.00077)"
+  ],
+  "q0_label": "",
+  "q0_reason": ""
+ },
+ "s5_edge_negative_cost": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 1.1102230246251565e-16,
+  "verdict_mismatch_v2": [],
+  "verdicts_v2": {
+   "q0": "UNCLEAR",
+   "q1": "UNCLEAR",
+   "q2": "UNCLEAR",
+   "q1_low": null,
+   "dose": "dose-response consistent",
+   "role": "does not join",
+   "q3.ctrl": "cutting helps",
+   "q3.dup": "no clear effect",
+   "q3.arm_sym": "no clear effect",
+   "q3.arm_pak": "no clear effect",
+   "q3.dup3": "no clear effect",
+   "q3.arm_sym3": "no clear effect"
+  },
+  "expected_changes_from_v1.1_rules": [
+   "q1: SE 0.010325 (v1.1, no floor) -> 0.014735 (v2 floor 0.00077)",
+   "q1_low: SE 0.007961 (v1.1, no floor) -> 0.013347 (v2 floor 0.00077)",
+   "q2: SE 0.007727 (v1.1, no floor) -> 0.013275 (v2 floor 0.00077)",
+   "q0: v1.1 rule REDUCED -> v2 rule UNCLEAR"
+  ],
+  "q0_label": "",
+  "q0_reason": "no clear cost of the elbow shift under dup3"
+ },
+ "s6_borderline": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 5.2909066017292616e-17,
+  "verdict_mismatch_v2": [],
+  "verdicts_v2": {
+   "q0": "REDUCED",
+   "q1": "HELPED",
+   "q2": "HURT",
+   "q1_low": null,
+   "dose": "dose-response consistent",
+   "role": "joins",
+   "q3.ctrl": "no clear effect",
+   "q3.dup": "no clear effect",
+   "q3.arm_sym": "no clear effect",
+   "q3.arm_pak": "cutting helps",
+   "q3.dup3": "no clear effect",
+   "q3.arm_sym3": "cutting costs"
+  },
+  "expected_changes_from_v1.1_rules": [
+   "q1: SE 0.013264 (v1.1, no floor) -> 0.016075 (v2 floor 0.00077)",
+   "q1_low: SE 0.007961 (v1.1, no floor) -> 0.013347 (v2 floor 0.00077)",
+   "q2: SE 0.006963 (v1.1, no floor) -> 0.012798 (v2 floor 0.00077)"
+  ],
+  "q0_label": "partly reduced",
+  "q0_reason": ""
+ }
+}

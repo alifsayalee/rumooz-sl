@@ -1,0 +1,102 @@
+{
+ "n_train": 400,
+ "n_test": 241,
+ "problems": [
+  [
+   "aug_arm/sym/psl_dictionary/62-professions/3957-doctor.npz",
+   [
+    "stored elbows are not float16(source + delta)"
+   ]
+  ],
+  [
+   "aug_arm/sym2/psl_dictionary/27-colors/1437-brown.npz",
+   [
+    "stored elbows are not float16(source + delta)"
+   ]
+  ]
+ ],
+ "max_delta_err_px_sw": 2.162439150729667e-07,
+ "max_f16_resid": 0.0003927687274553199,
+ "pak_vec": {
+  "dom": [
+   0.06602000000000002,
+   -0.20221999999999996
+  ],
+  "non": [
+   0.16224000000000002,
+   -0.24295
+  ]
+ },
+ "draw_rule_mismatches": 0,
+ "sym_draws": {
+  "n_copies": 300,
+  "min": [
+   -0.2983291929137038,
+   -0.29922968799636823
+  ],
+  "max": [
+   0.29992149301348076,
+   0.2986944182777201
+  ],
+  "mean": [
+   -0.004942197266846746,
+   -0.0019097920000506756
+  ],
+  "median": [
+   -0.017598829309773578,
+   -0.010270024764688468
+  ],
+  "share_positive": [
+   0.48,
+   0.49
+  ]
+ },
+ "sym_ks_D": 0.03977525573495777,
+ "sym_ks_crit_5pct": 0.05552176750308538,
+ "copy_independence_corr": {
+  "1-2": [
+   0.12156523341257061,
+   -0.05812700893705785
+  ],
+  "1-2_identical_pairs": 0,
+  "1-3": [
+   -0.10695240200522421,
+   -0.05991968608410991
+  ],
+  "1-3_identical_pairs": 0,
+  "2-3": [
+   0.12601985314138775,
+   -0.12556242674908416
+  ],
+  "2-3_identical_pairs": 0
+ },
+ "dup3_vs_sym3_same_word_frames": true,
+ "dup3_is_st_dup_x3": true,
+ "sym3_sources": true,
+ "copy_frames_equal_list_frames": true,
+ "kaggle_dictionary_vs_local_source": {
+  "identical_first75_and_keys": 100,
+  "missing_in_staging": 0,
+  "sha_mismatch_vs_parts_manifest": 0,
+  "differ": [],
+  "n_differ": 0
+ },
+ "elb_lists_vs_clean": {
+  "configs/arm_test_hfad_elb.csv": [
+   100,
+   100,
+   true
+  ],
+  "configs/arm_test_hassan_elb.csv": [
+   41,
+   41,
+   true
+  ],
+  "configs/arm_test_p205_elb.csv": [
+   100,
+   100,
+   true
+  ]
+ },
+ "problems_n": 2
+}

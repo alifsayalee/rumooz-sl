@@ -1,0 +1,6 @@
+s1_helped_reduced 88 0 1.6653345369377348e-16 [] {'q0': 'REDUCED', 'q1': 'HELPED', 'q2': 'HELPED', 'q1_low': None, 'dose': 'dose-response consistent', 'role': 'joins'}
+s2_null 88 0 5.2909066017292616e-17 [] {'q0': 'UNCLEAR', 'q1': 'UNCLEAR', 'q2': 'UNCLEAR', 'q1_low': None, 'dose': 'dose-response not consistent', 'role': 'does not join'}
+s3_notreduced_hurt 88 0 5.2909066017292616e-17 [] {'q0': 'NOT REDUCED', 'q1': 'HURT', 'q2': 'UNCLEAR', 'q1_low': None, 'dose': 'dose-response not consistent', 'role': 'does not join'}
+s4_gain_with_harm_partial 88 0 1.6653345369377348e-16 [] {'q0': 'REDUCED', 'q1': 'UNCLEAR', 'q2': 'UNCLEAR', 'q1_low': None, 'dose': 'dose-response not consistent', 'role': 'does not join'}
+s5_edge_negative_cost 88 0 1.1102230246251565e-16 [] {'q0': 'REDUCED', 'q1': 'UNCLEAR', 'q2': 'UNCLEAR', 'q1_low': None, 'dose': 'dose-response consistent', 'role': 'does not join'}
+s6_borderline 88 0 5.2909066017292616e-17 [] {'q0': 'REDUCED', 'q1': 'HELPED', 'q2': 'HURT', 'q1_low': None, 'dose': 'dose-response consistent', 'role': 'joins'}

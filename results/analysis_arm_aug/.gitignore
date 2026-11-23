@@ -1,0 +1,6 @@
+# synthetic grids of the scorer cross-check (large, reproducible from the scripts)
+review/grids/
+review/official/
+review_v2/grids/
+review_v2/official/
+__pycache__/

@@ -1,0 +1,416 @@
+{
+ "s1_helped_reduced": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 1.6653345369377348e-16,
+  "verdicts": {
+   "q0": [
+    "REDUCED",
+    "REDUCED"
+   ],
+   "q1": [
+    "HELPED",
+    "HELPED"
+   ],
+   "q2": [
+    "HELPED",
+    "HELPED"
+   ],
+   "q1_low": [
+    null,
+    null
+   ],
+   "dose": [
+    "dose-response consistent",
+    "dose-response consistent"
+   ],
+   "role": [
+    "joins",
+    "joins"
+   ],
+   "q3.ctrl": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_pak": [
+    "cutting costs",
+    "cutting costs"
+   ],
+   "q3.dup3": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym3": [
+    "no clear effect",
+    "no clear effect"
+   ]
+  },
+  "verdict_mismatch": [],
+  "key_numbers": {
+   "D": 0.12267088275500937,
+   "SE_D": 0.012927058219188825,
+   "C_dup3": 0.118603386308244,
+   "C_sym3": -0.004067496446765366,
+   "H": -0.06336918960088737,
+   "SE_H": 0.009190523329789622,
+   "d_q1": 0.4225041560936117,
+   "SE_q1": 0.020397881564788996,
+   "harm": 0.005225029153350311,
+   "SE_harm": 0.008969520775441683
+  }
+ },
+ "s2_null": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 5.2909066017292616e-17,
+  "verdicts": {
+   "q0": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q1": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q2": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q1_low": [
+    null,
+    null
+   ],
+   "dose": [
+    "dose-response not consistent",
+    "dose-response not consistent"
+   ],
+   "role": [
+    "does not join",
+    "does not join"
+   ],
+   "q3.ctrl": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_pak": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup3": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym3": [
+    "no clear effect",
+    "no clear effect"
+   ]
+  },
+  "verdict_mismatch": [],
+  "key_numbers": {
+   "D": 0.0038535952447807833,
+   "SE_D": 0.00851892027754417,
+   "C_dup3": -0.00021390120198458285,
+   "C_sym3": -0.004067496446765366,
+   "H": -0.003960545845773075,
+   "SE_H": 0.006961060295542502,
+   "d_q1": 0.0017866592814959892,
+   "SE_q1": 0.010325255775613242,
+   "harm": 0.005225029153350311,
+   "SE_harm": 0.008969520775441683
+  }
+ },
+ "s3_notreduced_hurt": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 5.2909066017292616e-17,
+  "verdicts": {
+   "q0": [
+    "NOT REDUCED",
+    "NOT REDUCED"
+   ],
+   "q1": [
+    "HURT",
+    "HURT"
+   ],
+   "q2": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q1_low": [
+    null,
+    null
+   ],
+   "dose": [
+    "dose-response not consistent",
+    "dose-response not consistent"
+   ],
+   "role": [
+    "does not join",
+    "does not join"
+   ],
+   "q3.ctrl": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_pak": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup3": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym3": [
+    "cutting helps",
+    "cutting helps"
+   ]
+  },
+  "verdict_mismatch": [],
+  "key_numbers": {
+   "D": -0.0024260755048327773,
+   "SE_D": 0.008512711915565472,
+   "C_dup3": 0.118603386308244,
+   "C_sym3": 0.12102946181307678,
+   "H": 0.061727768658954775,
+   "SE_H": 0.0068907917274332086,
+   "d_q1": -0.1405942030370661,
+   "SE_q1": 0.011849776706298708,
+   "harm": 0.005225029153350311,
+   "SE_harm": 0.008969520775441683
+  }
+ },
+ "s4_gain_with_harm_partial": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 1.6653345369377348e-16,
+  "verdicts": {
+   "q0": [
+    "REDUCED",
+    "REDUCED"
+   ],
+   "q1": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q2": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q1_low": [
+    null,
+    null
+   ],
+   "dose": [
+    "dose-response not consistent",
+    "dose-response not consistent"
+   ],
+   "role": [
+    "does not join",
+    "does not join"
+   ],
+   "q3.ctrl": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_pak": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup3": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym3": [
+    "cutting costs",
+    "cutting costs"
+   ]
+  },
+  "verdict_mismatch": [],
+  "key_numbers": {
+   "D": 0.13170721015271133,
+   "SE_D": 0.013756001294809389,
+   "C_dup3": 0.12988324080530758,
+   "C_sym3": -0.0018239693474037348,
+   "H": -0.06676558975005753,
+   "SE_H": 0.009221074558235521,
+   "d_q1": 0.4225041560936117,
+   "SE_q1": 0.020397881564788996,
+   "harm": -0.14315518408669123,
+   "SE_harm": 0.014705372237348115
+  }
+ },
+ "s5_edge_negative_cost": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 1.1102230246251565e-16,
+  "verdicts": {
+   "q0": [
+    "REDUCED",
+    "REDUCED"
+   ],
+   "q1": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q2": [
+    "UNCLEAR",
+    "UNCLEAR"
+   ],
+   "q1_low": [
+    null,
+    null
+   ],
+   "dose": [
+    "dose-response consistent",
+    "dose-response consistent"
+   ],
+   "role": [
+    "does not join",
+    "does not join"
+   ],
+   "q3.ctrl": [
+    "cutting helps",
+    "cutting helps"
+   ],
+   "q3.dup": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_pak": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup3": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym3": [
+    "no clear effect",
+    "no clear effect"
+   ]
+  },
+  "verdict_mismatch": [],
+  "key_numbers": {
+   "D": 0.2667688962177423,
+   "SE_D": 0.01253252728501567,
+   "C_dup3": -0.00021390120198458285,
+   "C_sym3": -0.26698279741972686,
+   "H": -0.26687584681873455,
+   "SE_H": 0.011418473830667398,
+   "d_q1": 0.0017866592814959892,
+   "SE_q1": 0.010325255775613242,
+   "harm": 0.005225029153350311,
+   "SE_harm": 0.008969520775441683
+  }
+ },
+ "s6_borderline": {
+  "n_numbers": 88,
+  "n_diff_gt_1e-9": 0,
+  "diffs": [],
+  "max_abs_diff": 5.2909066017292616e-17,
+  "verdicts": {
+   "q0": [
+    "REDUCED",
+    "REDUCED"
+   ],
+   "q1": [
+    "HELPED",
+    "HELPED"
+   ],
+   "q2": [
+    "HURT",
+    "HURT"
+   ],
+   "q1_low": [
+    null,
+    null
+   ],
+   "dose": [
+    "dose-response consistent",
+    "dose-response consistent"
+   ],
+   "role": [
+    "joins",
+    "joins"
+   ],
+   "q3.ctrl": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.dup": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_pak": [
+    "cutting helps",
+    "cutting helps"
+   ],
+   "q3.dup3": [
+    "no clear effect",
+    "no clear effect"
+   ],
+   "q3.arm_sym3": [
+    "cutting costs",
+    "cutting costs"
+   ]
+  },
+  "verdict_mismatch": [],
+  "key_numbers": {
+   "D": 0.028701387935163847,
+   "SE_D": 0.008839739709286908,
+   "C_dup3": 0.07624835958617412,
+   "C_sym3": 0.04754697165101027,
+   "H": 0.00942279185792321,
+   "SE_H": 0.0065398734829194985,
+   "d_q1": 0.07789441385944482,
+   "SE_q1": 0.013263646355563787,
+   "harm": 0.005225029153350311,
+   "SE_harm": 0.008969520775441683
+  }
+ }
+}
