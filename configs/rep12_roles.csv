@@ -1,3 +1,3 @@
-person_code,u,role,rule_role,written_at_pkt,archive_name_seen,note
-person205,0.5292,TEST,TRAIN,2026-11-23 15:07,pk-hfad-1_person205_front.landmarks-mediapipe-v1m2p3-holistic-json.zip,"TEST by the person205 plan's frozen role decision (HFAD_REP12_PLAN.md D3), not by the hash rule"
-person255,0.9127,TRAIN,TRAIN,2026-11-23 16:09,pk-hfad-1_person255_front.landmarks-mediapipe-v1m2p3-holistic-json.zip,"name first seen on the release page 23 Nov 16:09 PKT, after the rule was committed (eeb6f13, 15:07 PKT); archive not downloaded or opened when this row was written"
+person_code,angle,u,role,rule_role,identity_group,written_at_pkt,archive_name_seen,note
+person205,front,0.5292,TEST,TRAIN,person205,2026-11-23 15:07,pk-hfad-1_person205_front.landmarks-mediapipe-v1m2p3-holistic-json.zip,"TEST by the person205 plan's frozen role decision (HFAD_REP12_PLAN.md D3), not by the hash rule"
+person255,front,0.9127,TRAIN,TRAIN,person255,2026-11-23 16:09,pk-hfad-1_person255_front.landmarks-mediapipe-v1m2p3-holistic-json.zip,"name first seen on the release page 23 Nov 16:09 PKT, after the rule was committed (eeb6f13, 15:07 PKT); archive not downloaded or opened when this row was written"
