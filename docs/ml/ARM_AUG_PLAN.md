@@ -464,7 +464,6 @@ and the guards, and its own scorer agreed with `arm_stats.py` to 1.7e-16 on 6 sy
 - **Power text:** §6 now uses the reviewer's measured SE 0.0173 for `dup` − `ctrl` (threshold about 0.029 RR with the
   floor, about 0.043 RR for 80% power), marked NOT VERIFIED for the high-dose contrast.
 - **Cross-check of the changed scorer:** see the build record (v2 cross-check).
-
 ## Addendum 1: freeze (23 Nov 2026, about 17:20 PKT; before the Kaggle run and before any score)
 
 - plan text frozen at commit `96bf79d`
@@ -1909,3 +1908,16 @@ and the guards, and its own scorer agreed with `arm_stats.py` to 1.7e-16 on 6 sy
 - `results/kaggle_alifsayali_rumooz-rep-ft/results/rep_grid/dup__shots-2__seed-5__paksign__logits.npy` sha256 `f128f75b537d91509318bb9a8d5b1064cad03fbf3a8bc138d0be0f0b1622c3f0`
 - `results/kaggle_alifsayali_rumooz-rep-ft/results/rep_grid/dup__shots-2__seed-5__p205__pred.csv` sha256 `478cf9bcf9c89d6d3af3e12748bce8cb82d6eb852cfa291984801b8dcb7fd733`
 - `results/kaggle_alifsayali_rumooz-rep-ft/results/rep_grid/dup__shots-2__seed-5__p205__logits.npy` sha256 `cb5faef3e78c125e665c98f47323e1838244ddac16de5beb1154e54c16e96045`
+
+## Addendum 2: the scorer stopped at its plan-text gate; one blank line removed (23 Nov 2026, about 21:54 PKT; before any score)
+
+- **Run:** the Kaggle kernel ended at 21:38 PKT. The watcher verified 36 runs x 8 test sets and the frozen checkpoint
+  line in the console log.
+- **First scorer call (about 22:00 PKT):** "refusing to score: the plan text above Addendum 1 differs from commit
+  96bf79d". This gate comes before any result file is read. No ARM.md was written. Nobody has opened a result file.
+- **Cause (VERIFIED):** the freeze script left one blank line between the plan text and the Addendum 1 heading. The
+  gate compares the two texts exactly, and that blank line counts as plan text: 40,927 characters against 40,926. The
+  two texts are equal once that last line break is ignored.
+- **Fix:** that one blank line is removed. No word of the plan or of Addendum 1 changes. No frozen file changes. Data,
+  code and results are untouched.
+- **Then:** the scorer is run again, once.
