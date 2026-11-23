@@ -78,6 +78,7 @@ on Hassan. Lessons made of similar words from one dictionary category score 6–
 | Add 40,000 Indian clips (FDMSE, 20 signers) to pretraining | Phone test fell from 20% to about 9% | Not used |
 | Add a second signer per word (Spreadthesign, 97 clips) | Studio tests went up, phone test went down. No clear gain overall | Not used |
 | Add one new PSL signer (person205, 100 clips) | Hassan went from 37% to 41%, phone test from 21% to 19%. No clear gain overall | Not used in training. Kept as a test signer |
+| Train with copies whose elbows are moved at random | The model cared half as much about elbow position, but the phone test did not move (no clear gain) | Not used |
 | Add 4 phone-filmed PSL signers for the same words (PakSign) | Held-out phone signer went from 35% to 92% (choosing among 11 words) | **Biggest lever found** |
 
 **The main lesson:** more data from other languages or from studios does not fix phones.
@@ -89,6 +90,14 @@ almost nothing: 3% of the gap. Moving the elbows to where the phone signers hold
 only change that cost accuracy. Cleaning the phone clips won back about 12% of the gap, not
 clearly. By the rule fixed in advance the verdict is "cannot tell", but the easy-to-fix causes
 are not what makes phones hard.
+
+**Does training with moved elbows help? (23 Nov, 36 trainings):** partly. With three extra
+copies of each word whose elbows were moved at random, the cost of the elbow move on clean
+clips fell by half. On the phone test this gave no clear gain (+0.006 in reciprocal rank,
+where 0.030 was needed), so by the rule fixed in advance it is not added to the recipe. A
+second version moved the elbows toward where the phone signers hold theirs and did lift the
+phone test (first guess right 21% → 24%), but it was tuned to that test set, so it is a lead
+and not a result. Three plain extra copies made the phone test a little worse.
 
 **Limits to keep in mind:** the test sets are small. HFAD and Hassan have been used more than
 25 times, so their numbers are optimistic. The PakSign gain came from the same lab, phone and
@@ -138,6 +147,7 @@ Where to read each result:
 | Spreadthesign | `results/analysis_st/ST.md` |
 | First new PSL signer (person205) | `results/analysis_hfad_rep/FINDINGS_REP.md` |
 | Why phones are harder (no training) | `results/analysis_phone_gap/FINDINGS_GAP.md` |
+| Training with moved elbows | `results/analysis_arm_aug/FINDINGS_ARM.md` |
 | How differently people sign the same sign | `results/analysis_signer_variation/` |
 
 ## Setup (Windows)

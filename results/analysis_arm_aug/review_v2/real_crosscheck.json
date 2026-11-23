@@ -1,0 +1,119 @@
+{
+ "n_numbers": 90,
+ "n_diff_gt_1e-9": 0,
+ "diffs": [],
+ "max_abs_diff": 1.0061396160665481e-16,
+ "verdicts scorer / independent": {
+  "q0": [
+   "REDUCED",
+   "REDUCED"
+  ],
+  "q1": [
+   "UNCLEAR",
+   "UNCLEAR"
+  ],
+  "q2": [
+   "HELPED",
+   "HELPED"
+  ],
+  "dose": [
+   "dose-response consistent",
+   "dose-response consistent"
+  ],
+  "role": [
+   "does not join",
+   "does not join"
+  ],
+  "q3.ctrl": [
+   "no clear effect",
+   "no clear effect"
+  ],
+  "q3.dup": [
+   "no clear effect",
+   "no clear effect"
+  ],
+  "q3.arm_sym": [
+   "no clear effect",
+   "no clear effect"
+  ],
+  "q3.arm_pak": [
+   "no clear effect",
+   "no clear effect"
+  ],
+  "q3.dup3": [
+   "no clear effect",
+   "no clear effect"
+  ],
+  "q3.arm_sym3": [
+   "no clear effect",
+   "no clear effect"
+  ]
+ },
+ "verdict_mismatch": [],
+ "independent high_minus_ctrl": {
+  "d": -0.02109885510163171,
+  "se_floored": 0.029993394981905515
+ },
+ "independent levels (RR)": {
+  "ctrl": {
+   "hfad": 0.5322379966289967,
+   "hassan": 0.45079664572349115,
+   "paksign": 0.2898152762121423,
+   "p205": 0.45835059299999076,
+   "paksign_cut": 0.32032858504014505,
+   "hfad_elb": 0.5117239395689839,
+   "hassan_elb": 0.4064443606842343,
+   "p205_elb": 0.443629694084429
+  },
+  "dup": {
+   "hfad": 0.5364232036938382,
+   "hassan": 0.47743790310388967,
+   "paksign": 0.29728899800779435,
+   "p205": 0.4701459337976346,
+   "paksign_cut": 0.32297349473642145,
+   "hfad_elb": 0.5184910529352582,
+   "hassan_elb": 0.42726635776638516,
+   "p205_elb": 0.4636110516253178
+  },
+  "arm_sym": {
+   "hfad": 0.5345912426107813,
+   "hassan": 0.4571929849108488,
+   "paksign": 0.2996805769411798,
+   "p205": 0.46680720486803406,
+   "paksign_cut": 0.316756820754792,
+   "hfad_elb": 0.521414184931551,
+   "hassan_elb": 0.41259930392357264,
+   "p205_elb": 0.4695508299539579
+  },
+  "arm_pak": {
+   "hfad": 0.537806268612086,
+   "hassan": 0.46793599080725135,
+   "paksign": 0.32899099812821336,
+   "p205": 0.4828758661573551,
+   "paksign_cut": 0.3397555731702693,
+   "hfad_elb": 0.532329797630958,
+   "hassan_elb": 0.44128061976276195,
+   "p205_elb": 0.47515805611590023
+  },
+  "dup3": {
+   "hfad": 0.5248858130259817,
+   "hassan": 0.46038852750498227,
+   "paksign": 0.2626601871653927,
+   "p205": 0.47110058905067725,
+   "paksign_cut": 0.29413956480411313,
+   "hfad_elb": 0.48637822563912764,
+   "hassan_elb": 0.3822500045968457,
+   "p205_elb": 0.45407356743123883
+  },
+  "arm_sym3": {
+   "hfad": 0.5376014262625559,
+   "hassan": 0.42970721380762733,
+   "paksign": 0.2687164211105106,
+   "p205": 0.4673217991378158,
+   "paksign_cut": 0.29993970202210735,
+   "hfad_elb": 0.5214006421203562,
+   "hassan_elb": 0.38406858379294323,
+   "p205_elb": 0.46260588549542553
+  }
+ }
+}

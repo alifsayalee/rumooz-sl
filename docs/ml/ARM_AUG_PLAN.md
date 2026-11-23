@@ -1921,3 +1921,4 @@ and the guards, and its own scorer agreed with `arm_stats.py` to 1.7e-16 on 6 sy
 - **Fix:** that one blank line is removed. No word of the plan or of Addendum 1 changes. No frozen file changes. Data,
   code and results are untouched.
 - **Then:** the scorer is run again, once.
+- **Correction (23 Nov, 21:58 PKT, after the score):** the first scorer call was at 21:53 PKT (the time on its log file), not "about 22:00". The second call wrote `ARM.md` at 21:55 PKT.
