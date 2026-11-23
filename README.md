@@ -83,6 +83,13 @@ on Hassan. Lessons made of similar words from one dictionary category score 6–
 **The main lesson:** more data from other languages or from studios does not fix phones.
 More PSL signers, filmed the way the app will film them, does.
 
+**Why are phones harder? (a test without training, 23 Nov):** we made clean clips look like
+phone clips (lost hands, shaky points, long rests, phone framing and frame rate) and they lost
+almost nothing: 3% of the gap. Moving the elbows to where the phone signers hold theirs was the
+only change that cost accuracy. Cleaning the phone clips won back about 12% of the gap, not
+clearly. By the rule fixed in advance the verdict is "cannot tell", but the easy-to-fix causes
+are not what makes phones hard.
+
 **Limits to keep in mind:** the test sets are small. HFAD and Hassan have been used more than
 25 times, so their numbers are optimistic. The PakSign gain came from the same lab, phone and
 extraction as the test signer. The same-sign labels were made by a non-signer and still need a
@@ -130,6 +137,7 @@ Where to read each result:
 | Indian FDMSE data | `results/analysis_fdmse/FDMSE.md` |
 | Spreadthesign | `results/analysis_st/ST.md` |
 | First new PSL signer (person205) | `results/analysis_hfad_rep/FINDINGS_REP.md` |
+| Why phones are harder (no training) | `results/analysis_phone_gap/FINDINGS_GAP.md` |
 | How differently people sign the same sign | `results/analysis_signer_variation/` |
 
 ## Setup (Windows)
