@@ -904,3 +904,40 @@ arithmetic, the saved-model precision, the shared file names).
 - `results/kaggle_alifsayali_rumooz-st-ft/results/st_grid/pair__shots-0__seed-5__hassan__logits.npy` sha256 `e210448e5d8724bf83df11cf71953a8a9d7f294200177aaa8366310135b6e583`
 - `results/kaggle_alifsayali_rumooz-st-ft/results/st_grid/pair__shots-0__seed-5__paksign__pred.csv` sha256 `d51eee93c6bbf537ee7e9238d3a78f4c147286f367a7c0b5d6f989af7200f485`
 - `results/kaggle_alifsayali_rumooz-st-ft/results/st_grid/pair__shots-0__seed-5__paksign__logits.npy` sha256 `d8514cbb8ea17d9be10f906e9acd87d430efbda89a29acb6202d7b3fa3fb477e`
+
+## Addendum 2: first run stopped at the reproduction gate; same grid run again (23 Nov 2026, about 09:15 PKT; before any score by the scorer)
+
+- **What happened.** Kernel `alifsayali/rumooz-rep-ft` version 1 finished (42 runs, 3.63 h, exit code 0; set-up
+  checks passed: 855 files verified by SHA-256, test clips 100 / 41 / 273 / 100 / 41 / 100 / 100). The frozen scorer
+  was run once and **stopped** at the reproduction gate (§7, §9): logits differ from the Spreadthesign run's and every
+  run's `data_hash` is `57a32170c679`, not the reference's `8f9ea3ffc3cc`. No contrast, interval or verdict was
+  computed. The stopped report is kept as `results/analysis_hfad_rep/REP_run1_STOPPED.md`.
+- **Why the data hash differs (found, checked byte by byte).** The hash covers the bytes of three config files. In
+  this run's code bundle `configs/split_overrides.csv` had LF line endings (1,975 bytes); in the Spreadthesign run's
+  bundle it had CRLF (2,002 bytes = 1,975 + 27 lines). With the CR bytes removed both copies have the SHA-256 frozen
+  in Addendum 1 (`05245da9…`). Of the 16 line-ending / file-size variants the scorer accepts for the frozen data, the
+  variant "CRLF, CRLF, LF, Kaggle sizes" gives `57a32170c679` and "CRLF, CRLF, CRLF, Kaggle sizes" gives
+  `8f9ea3ffc3cc`. So the data are the same; one file's line endings are not. The training clips, class order,
+  training settings, loader settings and selection switches equal the reference run's (the gate lists no such
+  difference).
+- **Why the logits differ.** Not settled by this. The Kaggle image changed between the two runs (reference: Python
+  3.13.15, torch 2.11.0+cu128, CUDA 12.8; this run: Python 3.13.16, torch 2.11.0+cu130, CUDA 13.0; both Tesla T4).
+  That this is the cause is likely but NOT verified.
+- **What Claude has seen of run 1 (said openly).** The kernel's own console log, which prints each run's top-1 /
+  top-5 lines and, at the end, the grid's aggregate table (top-1 / top-5 mean ± SD per arm and test set). Nothing
+  from the scorer: no RR, no contrast, no interval, no verdict.
+- **Remedy, following §9 ("stop, find out why, do not score").** The frozen scorer is not changed and run 1 is not
+  scored. The working copy of `configs/split_overrides.csv` is checked out again with CRLF line endings (git sees no
+  change; its frozen hash is computed after CRLF → LF), the code bundle is rebuilt from the commit of this addendum,
+  and **all 42 runs are run again in one session** (same lists, same seeds, same grid file, same data datasets).
+  Run 1's download is kept as `results/kaggle_alifsayali_rumooz-rep-ft_run1_lf/`.
+- **Rules fixed now, before run 2 exists.**
+  - Run 2 is scored once with the frozen scorer, as planned. If its gate says "approximate" (logits differ, data hash
+    and code as frozen), the §7 fallback applies as written.
+  - Run 1 is never scored with the scorer. Before scoring run 2, its logits are compared file by file with run 1's
+    (equal or not, largest difference). If they are bit-identical, the two runs are the same result and the second
+    run changed nothing but a recorded hash. If they are not, the report says so and shows the kernel's own top-1
+    aggregate table of both runs side by side; verdicts come from run 2 only.
+  - If run 2 stops at a gate again, nothing is scored and the cause is reported to Ali.
+- **PakSign.** This is still the fifth scored use (the PakSign plan's Addendum 6): the same 42 runs repeated, no new
+  list, no new question.
