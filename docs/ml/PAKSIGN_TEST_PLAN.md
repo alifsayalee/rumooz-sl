@@ -186,3 +186,21 @@ the model's classes, no model run. The grid dry run loads every list (21 runs).
   only).
 - Nothing in Addendum 2's frozen files changes. The earlier results stand as reported.
 - After this use PakSign may still go into final training, after which it is no longer a test set.
+
+## Addendum 7: sixth scored use as a test set (23 Nov 2026, about 15:35 PKT, before the score)
+
+- PakSign (273 clips, `configs/paksign_test.csv`, unchanged) is used once more, as a **test set only**, by the
+  phone-gap diagnostic: `docs/ml/PHONE_GAP_PLAN.md` (frozen in its own Addendum 1, with its own scorer
+  `scripts/gap_stats.py`).
+- **What is scored:** the six saved `ctrl` models of the person205 run (no training), locally, on the 273 clips in
+  exactly 5 versions: unchanged, cut to the sign, short hand gaps filled, smoothed, and smoothed + cut. No parameter
+  value is set from a PakSign score (every parameter comes from non-PakSign evidence or from PakSign's points only),
+  but the choice of which factors to look at was made knowing the correlations of Addendum 4's look-back (model J's
+  per-clip correctness against clip length, wrist position and hand loss). Scored once; nothing is tuned or selected
+  afterwards.
+- **Point statistics** of PakSign (no model) set the strength of the transforms applied to the clean test sets
+  (HFAD, Hassan, person205). Per-clip PakSign numbers stay local; only aggregate numbers are frozen.
+- No PakSign clip is trained on. No model is trained.
+- Earlier scored uses: Version A, Version B, FDMSE, Spreadthesign, person205. Addendum 4 scored no model.
+- Nothing in Addendum 2's frozen files changes. The earlier results stand as reported.
+- After this use PakSign may still go into final training, after which it is no longer a test set.
