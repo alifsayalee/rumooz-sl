@@ -1,0 +1,51 @@
+name: m3_prelim_cpu
+device: cpu
+paths:
+  landmarks_root: data/landmarks
+  models_root: models/openhands
+  pairs_csv: configs/test_pairs_100.csv
+  subsets_json: configs/test_subsets.json
+  out_dir: results/m3_prelim_cpu
+data:
+  dictionary_only: false
+  word_ids: null
+  expect_classes: 100
+loader:
+  target_fps: 25.0
+  max_gap_s: 0.0
+  canvas_aspect: 1.7777778
+  missing_xy:
+  - -3.78
+  - -2.94
+train:
+  epochs: 100
+  batch_size: 32
+  lr: 0.001
+  backbone_lr_mult: 0.1
+  weight_decay: 0.0
+  pad_mode: batch_max
+  eval_pad: none
+  bn_recalibrate: false
+  shear_std: 0.1
+  rotation_std: 0.1
+  scale_std: 0.1
+  time_stretch: 0.2
+  log_every: 10
+conditions:
+  stgcn_scratch:
+    kind: openhands
+    config: include_stgcn/include/st_gcn/config.yaml
+    ckpt: null
+  include_stgcn:
+    kind: openhands
+    config: include_stgcn/include/st_gcn/config.yaml
+    ckpt: include_stgcn/include/st_gcn/epoch=215-step=23543.ckpt
+shots:
+- 2
+seeds:
+- 0
+skip_duplicate_shots: true
+eval:
+  test_on: hfad
+  loso: false
+  signer_csv: null
