@@ -1,0 +1,42 @@
+{
+ "signer": "person205_front",
+ "words": 100,
+ "methods": {
+  "rest": 100
+ },
+ "whole_clip_fallbacks": 0,
+ "fallback_words": [],
+ "kept_share_median": 0.5881,
+ "kept_share_min": 0.4667,
+ "frames_kept_total_share": 0.5996,
+ "kept_frames_median": 37.5,
+ "rest_share_whole_mean": 0.5304,
+ "rest_share_cut_mean": 0.2105,
+ "same_sign": {
+  "same": 0,
+  "variant": 0,
+  "different": 0,
+  "unreviewed": 100
+ },
+ "hands": {
+  "one": 65,
+  "two": 35
+ },
+ "selftest_vs_frozen_rep_select": {
+  "words": 100,
+  "words_in_frozen": 100,
+  "same_start_and_end": 100,
+  "words_with_any_difference": 0,
+  "compared_columns": [
+   "npz_path",
+   "n_frames",
+   "start_frame",
+   "end_frame",
+   "method",
+   "kept_share",
+   "rest_share_whole",
+   "rest_share_cut",
+   "hands"
+  ]
+ }
+}

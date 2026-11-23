@@ -1,0 +1,34 @@
+{
+ "signer": "person205_front",
+ "words_scored": 99,
+ "auto_distance_quantiles": {
+  "p0": 0.103,
+  "p10": 0.178,
+  "p25": 0.288,
+  "p50": 0.482,
+  "p75": 0.628,
+  "p90": 0.841,
+  "p100": 1.424
+ },
+ "share_le_0.17": 0.091,
+ "share_0.17_0.40": 0.333,
+ "share_ge_0.40": 0.576,
+ "top10_most_distant": [
+  "5314:walk:1.424",
+  "8033:Six:1.407",
+  "4106:mine:1.1",
+  "761:Peacock:1.063",
+  "3957:doctor:0.971",
+  "4324:how?:0.953",
+  "5478:busy:0.942",
+  "4092:all:0.894",
+  "1176:morning:0.875",
+  "4079:teacher:0.851"
+ ],
+ "selftest_vs_published": {
+  "words": 100,
+  "words_equal_both_distances_or_both_blank": 100,
+  "largest_abs_diff_vs_dict": 0.0,
+  "largest_abs_diff_vs_hfad": 0.0
+ }
+}

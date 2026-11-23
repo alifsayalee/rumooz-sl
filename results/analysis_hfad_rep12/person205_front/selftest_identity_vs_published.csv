@@ -1,0 +1,19 @@
+candidate,published_verdict,new_verdict,verdict_equal,full2d_median_abs_diff,full2d_rank_equal,full3d_median_abs_diff,full3d_rank_equal,upper2d_median_abs_diff,upper2d_rank_equal,upper3d_median_abs_diff,upper3d_rank_equal,inner2d_median_abs_diff,inner2d_rank_equal,inner3d_median_abs_diff,inner3d_rank_equal
+dict:boy_child,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:boy_teen,cannot tell,cannot tell,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_bald,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_black_older,cannot tell,cannot tell,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_green_bg,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_lilac,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_mustard,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_red_shirt,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_white_uniform,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:man_young,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:woman_A,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:woman_cream,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:woman_glasses,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:woman_purple,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:woman_teal_black,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+dict:woman_yellow,cannot tell,cannot tell,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+hassan,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1
+hfad,different person (strong evidence),different person (strong evidence),1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1

@@ -1,0 +1,146 @@
+{
+ "target": "person205_front",
+ "others": [],
+ "thresholds": {
+  "full2d": {
+   "S": 3.606,
+   "within_known": {
+    "dict:boy_child": 2.853,
+    "dict:man_bald": 3.231,
+    "dict:man_red_shirt": 1.674,
+    "dict:man_young": 2.39,
+    "dict:woman_A": 3.606,
+    "dict:woman_glasses": 1.703,
+    "dict:woman_yellow": 2.555,
+    "hassan": 1.804,
+    "hfad": 3.041,
+    "person205_front": 2.859
+   },
+   "dropped": [],
+   "hassan_across_videos": 2.012,
+   "within_median": 2.704,
+   "gap_1st_2nd": 1.062,
+   "nearest": "dict:woman_yellow"
+  },
+  "full3d": {
+   "S": 2.268,
+   "within_known": {
+    "dict:boy_child": 1.255,
+    "dict:man_bald": 2.268,
+    "dict:man_red_shirt": 0.758,
+    "dict:man_young": 1.337,
+    "dict:woman_A": 1.986,
+    "dict:woman_glasses": 1.14,
+    "dict:woman_yellow": 1.85,
+    "hassan": 1.303,
+    "hfad": 1.317,
+    "person205_front": 1.981
+   },
+   "dropped": [],
+   "hassan_across_videos": 1.444,
+   "within_median": 1.327,
+   "gap_1st_2nd": 0.059,
+   "nearest": "dict:woman_purple"
+  },
+  "upper2d": {
+   "S": 4.436,
+   "within_known": {
+    "dict:boy_child": 3.515,
+    "dict:man_bald": 3.852,
+    "dict:man_red_shirt": 2.012,
+    "dict:man_young": 3.004,
+    "dict:woman_A": 4.436,
+    "dict:woman_glasses": 1.684,
+    "dict:woman_yellow": 3.048,
+    "hassan": 2.231,
+    "hfad": 3.718,
+    "person205_front": 3.386
+   },
+   "dropped": [],
+   "hassan_across_videos": 2.48,
+   "within_median": 3.217,
+   "gap_1st_2nd": 0.913,
+   "nearest": "dict:woman_yellow"
+  },
+  "upper3d": {
+   "S": 2.178,
+   "within_known": {
+    "dict:boy_child": 1.1,
+    "dict:man_bald": 2.178,
+    "dict:man_red_shirt": 0.687,
+    "dict:man_young": 1.357,
+    "dict:woman_A": 1.829,
+    "dict:woman_glasses": 0.789,
+    "dict:woman_yellow": 1.876,
+    "hassan": 1.364,
+    "hfad": 1.285,
+    "person205_front": 1.92
+   },
+   "dropped": [],
+   "hassan_across_videos": 1.475,
+   "within_median": 1.361,
+   "gap_1st_2nd": 0.594,
+   "nearest": "dict:boy_child"
+  },
+  "inner2d": {
+   "S": 5.249,
+   "within_known": {
+    "dict:boy_child": 3.734,
+    "dict:man_bald": 5.085,
+    "dict:man_red_shirt": 2.426,
+    "dict:man_young": 3.757,
+    "dict:woman_A": 5.249,
+    "dict:woman_glasses": 1.82,
+    "dict:woman_yellow": 3.626,
+    "hassan": 2.422,
+    "hfad": 4.832,
+    "person205_front": 3.721
+   },
+   "dropped": [],
+   "hassan_across_videos": 2.606,
+   "within_median": 3.727,
+   "gap_1st_2nd": 0.121,
+   "nearest": "dict:man_black_older"
+  },
+  "inner3d": {
+   "S": 3.039,
+   "within_known": {
+    "dict:boy_child": 1.157,
+    "dict:man_bald": 3.039,
+    "dict:man_red_shirt": 0.874,
+    "dict:man_young": 1.782,
+    "dict:woman_A": 2.136,
+    "dict:woman_glasses": 0.877,
+    "dict:woman_yellow": 2.071,
+    "hassan": 1.48,
+    "hfad": 1.626,
+    "person205_front": 2.076
+   },
+   "dropped": [],
+   "hassan_across_videos": 1.648,
+   "within_median": 1.704,
+   "gap_1st_2nd": 0.056,
+   "nearest": "dict:woman_A"
+  }
+ },
+ "verdicts": {
+  "dict:woman_purple": "different person (strong evidence)",
+  "dict:boy_child": "different person (strong evidence)",
+  "dict:woman_glasses": "different person (strong evidence)",
+  "dict:woman_A": "different person (strong evidence)",
+  "dict:woman_teal_black": "different person (strong evidence)",
+  "dict:man_bald": "different person (strong evidence)",
+  "dict:woman_cream": "different person (strong evidence)",
+  "dict:man_young": "different person (strong evidence)",
+  "dict:man_black_older": "cannot tell",
+  "dict:man_lilac": "different person (strong evidence)",
+  "dict:man_mustard": "different person (strong evidence)",
+  "dict:woman_yellow": "cannot tell",
+  "dict:man_red_shirt": "different person (strong evidence)",
+  "dict:man_green_bg": "different person (strong evidence)",
+  "dict:boy_teen": "cannot tell",
+  "hfad": "different person (strong evidence)",
+  "hassan": "different person (strong evidence)",
+  "dict:man_white_uniform": "different person (strong evidence)"
+ }
+}

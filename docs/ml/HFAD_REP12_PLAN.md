@@ -539,3 +539,22 @@ design" and decided every point below; v2 (this text) applies them. The §3 hash
   with 2 TRAIN signers, which §7 says is not worth reading, and it uses up a look and a PakSign use". M6 was "R5's
   only rule needs the k = 1 dose, which the budget fallback drops". Both are removed by the simplified design: there
   is no Look 1 and no R5.
+
+## Open item found at person255's intake (23 Nov 2026, before any kernel has used a new signer)
+
+- **D13, pose glitches (OPEN; must be settled in v3, before the freeze).** In person255's files the two pose
+  shoulders collapse to almost one point for a few frames in some clips: 134 of his 788 clips (12 of our 100 words)
+  have at least one frame whose shoulder width is under half of that clip's median; 400 of 69,559 frames (0.58%).
+  person205 has none (0 of 788 clips). Counted by Claude on 23 Nov from the converted files, points only. Whether it
+  is a tracking glitch or a real body turn is NOT VERIFIED.
+- **Why it matters:** the cut rule divides by shoulder width, so these frames look like huge movements. At
+  person255's intake they caused 1 clip where the rule found no signing ("wait") and at least 1 of his 6 whole-clip
+  fallbacks ("dog"), and stretched a few other cuts. The model's loader scales each clip by its shoulders, so such
+  frames also reach the model as jumps.
+- **Recommendation (not applied):** one rule for every replication signer in both roles, fixed before any score: a
+  frame is a pose glitch if its shoulder width is under half of the clip's median; glitch frames are repaired by
+  interpolating every point between the nearest good frames, in copies of the files (the originals stay as
+  downloaded); the cut rule and all lists use the repaired copies; intake reports the count per signer. The
+  alternative is to leave the files as they are and report the count.
+- person255's cut selection made today (`configs/rep12_select_person255_front.csv`) used the unrepaired files and is
+  provisional until D13 is settled.

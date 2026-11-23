@@ -1,0 +1,16 @@
+sheet,row_block,word_id,english_label,why,auto_distance,auto_rank
+review_01.png,1,5314,walk,most distant,1.734,1
+review_01.png,2,8033,Six,most distant,1.384,2
+review_01.png,3,761,Peacock,most distant,1.105,3
+review_01.png,4,3957,doctor,most distant,0.905,4
+review_02.png,1,4106,mine,most distant,0.893,5
+review_02.png,2,7598,nine,most distant,0.823,6
+review_02.png,3,5990,wrong,most distant,0.814,7
+review_02.png,4,1176,morning,most distant,0.749,8
+review_03.png,1,7764,timetable,most distant,0.734,9
+review_03.png,2,1015,library,most distant,0.699,10
+review_03.png,3,7426,five,nearest,0.04,100
+review_03.png,4,1670,husband,nearest,0.067,99
+review_04.png,1,8037,Good,nearest,0.07,98
+review_04.png,2,1173,minute,nearest,0.071,97
+review_04.png,3,5058,give,nearest,0.079,96

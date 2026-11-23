@@ -1,0 +1,155 @@
+{
+ "target": "person255_front",
+ "others": [
+  "person205_front"
+ ],
+ "thresholds": {
+  "full2d": {
+   "S": 3.606,
+   "within_known": {
+    "dict:boy_child": 2.853,
+    "dict:man_bald": 3.232,
+    "dict:man_red_shirt": 1.675,
+    "dict:man_young": 2.39,
+    "dict:woman_A": 3.606,
+    "dict:woman_glasses": 1.703,
+    "dict:woman_yellow": 2.555,
+    "hassan": 1.804,
+    "hfad": 3.041,
+    "person205_front": 2.859,
+    "person255_front": 3.599
+   },
+   "dropped": [],
+   "hassan_across_videos": 2.012,
+   "within_median": 2.853,
+   "gap_1st_2nd": 0.319,
+   "nearest": "person205_front"
+  },
+  "full3d": {
+   "S": 2.463,
+   "within_known": {
+    "dict:boy_child": 1.255,
+    "dict:man_bald": 2.268,
+    "dict:man_red_shirt": 0.759,
+    "dict:man_young": 1.337,
+    "dict:woman_A": 1.988,
+    "dict:woman_glasses": 1.14,
+    "dict:woman_yellow": 1.855,
+    "hassan": 1.304,
+    "hfad": 1.317,
+    "person205_front": 1.981,
+    "person255_front": 2.463
+   },
+   "dropped": [],
+   "hassan_across_videos": 1.444,
+   "within_median": 1.337,
+   "gap_1st_2nd": 1.276,
+   "nearest": "person205_front"
+  },
+  "upper2d": {
+   "S": 4.439,
+   "within_known": {
+    "dict:boy_child": 3.516,
+    "dict:man_bald": 3.854,
+    "dict:man_red_shirt": 2.01,
+    "dict:man_young": 3.004,
+    "dict:woman_A": 4.439,
+    "dict:woman_glasses": 1.684,
+    "dict:woman_yellow": 3.047,
+    "hassan": 2.231,
+    "hfad": 3.717,
+    "person205_front": 3.385,
+    "person255_front": 4.227
+   },
+   "dropped": [],
+   "hassan_across_videos": 2.48,
+   "within_median": 3.385,
+   "gap_1st_2nd": 0.041,
+   "nearest": "person205_front"
+  },
+  "upper3d": {
+   "S": 2.488,
+   "within_known": {
+    "dict:boy_child": 1.102,
+    "dict:man_bald": 2.178,
+    "dict:man_red_shirt": 0.689,
+    "dict:man_young": 1.357,
+    "dict:woman_A": 1.83,
+    "dict:woman_glasses": 0.789,
+    "dict:woman_yellow": 1.882,
+    "hassan": 1.366,
+    "hfad": 1.285,
+    "person205_front": 1.92,
+    "person255_front": 2.488
+   },
+   "dropped": [],
+   "hassan_across_videos": 1.478,
+   "within_median": 1.366,
+   "gap_1st_2nd": 1.809,
+   "nearest": "person205_front"
+  },
+  "inner2d": {
+   "S": 5.248,
+   "within_known": {
+    "dict:boy_child": 3.734,
+    "dict:man_bald": 5.087,
+    "dict:man_red_shirt": 2.425,
+    "dict:man_young": 3.757,
+    "dict:woman_A": 5.248,
+    "dict:woman_glasses": 1.819,
+    "dict:woman_yellow": 3.625,
+    "hassan": 2.423,
+    "hfad": 4.831,
+    "person205_front": 3.721,
+    "person255_front": 4.667
+   },
+   "dropped": [],
+   "hassan_across_videos": 2.606,
+   "within_median": 3.734,
+   "gap_1st_2nd": 0.536,
+   "nearest": "dict:boy_child"
+  },
+  "inner3d": {
+   "S": 3.039,
+   "within_known": {
+    "dict:boy_child": 1.157,
+    "dict:man_bald": 3.039,
+    "dict:man_red_shirt": 0.874,
+    "dict:man_young": 1.782,
+    "dict:woman_A": 2.136,
+    "dict:woman_glasses": 0.877,
+    "dict:woman_yellow": 2.07,
+    "hassan": 1.48,
+    "hfad": 1.626,
+    "person205_front": 2.076,
+    "person255_front": 2.205
+   },
+   "dropped": [],
+   "hassan_across_videos": 1.648,
+   "within_median": 1.782,
+   "gap_1st_2nd": 0.462,
+   "nearest": "dict:boy_child"
+  }
+ },
+ "verdicts": {
+  "person205_front": "different person (strong evidence)",
+  "dict:woman_glasses": "different person (strong evidence)",
+  "dict:man_mustard": "different person (strong evidence)",
+  "dict:man_young": "different person (strong evidence)",
+  "dict:woman_purple": "different person (strong evidence)",
+  "dict:woman_A": "different person (strong evidence)",
+  "dict:boy_child": "different person (strong evidence)",
+  "hfad": "different person (strong evidence)",
+  "dict:woman_teal_black": "different person (strong evidence)",
+  "dict:woman_cream": "different person (strong evidence)",
+  "dict:boy_teen": "different person (strong evidence)",
+  "dict:man_black_older": "different person (strong evidence)",
+  "hassan": "different person (strong evidence)",
+  "dict:man_bald": "different person (strong evidence)",
+  "dict:man_red_shirt": "different person (strong evidence)",
+  "dict:man_white_uniform": "different person (strong evidence)",
+  "dict:woman_yellow": "different person (strong evidence)",
+  "dict:man_lilac": "different person (strong evidence)",
+  "dict:man_green_bg": "different person (strong evidence)"
+ }
+}

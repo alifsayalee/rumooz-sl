@@ -1,0 +1,12 @@
+{
+ "role": "TRAIN",
+ "reviewed_by_eye": 15,
+ "counts_reviewed": {
+  "variant": 7,
+  "different": 3,
+  "same": 5
+ },
+ "not_reviewed": 85,
+ "eye_vs_distance_disagreements": [],
+ "reviewer_note": "flags from skeleton drawings only; the reviewer is not PSL-fluent"
+}

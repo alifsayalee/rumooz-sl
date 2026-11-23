@@ -1,0 +1,19 @@
+candidate,kind,clips,full2d_median,full2d_rank,full3d_median,full3d_rank,upper2d_median,upper2d_rank,upper3d_median,upper3d_rank,inner2d_median,inner2d_rank,inner3d_median,inner3d_rank,verdict_same_extractor
+dict:woman_purple,dictionary,1,5.649,7,3.52,1,7.188,8,3.975,3,7.825,13,4.179,5,different person (strong evidence)
+dict:boy_child,dictionary,7,5.054,4,3.579,2,5.626,4,3.303,1,6.898,9,4.385,6,different person (strong evidence)
+dict:woman_glasses,dictionary,9,7.977,15,3.846,3,9.954,16,3.897,2,9.57,16,4.878,10,different person (strong evidence)
+dict:woman_A,dictionary,25,6.737,10,4.077,4,8.003,10,4.092,4,8.261,14,3.844,1,different person (strong evidence)
+dict:woman_teal_black,dictionary,3,5.544,6,4.955,5,6.144,5,4.811,5,6.323,7,4.14,4,different person (strong evidence)
+dict:man_bald,dictionary,8,7.295,12,5.187,6,8.771,13,5.296,7,7.626,12,4.602,9,different person (strong evidence)
+dict:woman_cream,dictionary,4,4.658,2,5.226,7,5.022,2,5.127,6,5.744,4,4.435,7,different person (strong evidence)
+dict:man_young,dictionary,12,6.953,11,5.618,8,8.211,11,5.993,9,6.455,8,4.949,12,different person (strong evidence)
+dict:man_black_older,dictionary,3,4.689,3,5.713,9,5.484,3,6.194,12,3.765,1,4.052,3,cannot tell
+dict:man_lilac,dictionary,3,7.306,13,5.756,10,8.805,14,5.98,8,7.134,10,4.537,8,different person (strong evidence)
+dict:man_mustard,dictionary,2,7.545,14,5.805,11,8.898,15,6.021,10,7.281,11,5.744,16,different person (strong evidence)
+dict:woman_yellow,dictionary,9,3.596,1,5.832,12,4.109,1,6.119,11,5.285,3,5.315,14,cannot tell
+dict:man_red_shirt,dictionary,9,5.512,5,6.095,13,6.683,6,6.819,14,5.852,5,4.894,11,different person (strong evidence)
+dict:man_green_bg,dictionary,3,6.401,9,6.371,14,7.289,9,6.506,13,6.123,6,5.05,13,different person (strong evidence)
+dict:boy_teen,dictionary,1,6.164,8,6.568,15,6.84,7,6.976,15,3.886,2,3.9,2,cannot tell
+hfad,hfad,84,11.801,17,7.689,16,14.287,18,7.171,16,10.562,17,5.935,17,different person (strong evidence)
+hassan,hassan,41,8.741,16,8.756,17,8.72,12,8.712,17,8.317,15,5.619,15,different person (strong evidence)
+dict:man_white_uniform,dictionary,1,13.269,18,12.67,18,14.09,17,12.482,18,13.015,18,10.028,18,different person (strong evidence)

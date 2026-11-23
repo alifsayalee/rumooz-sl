@@ -1,0 +1,28 @@
+{
+ "signer": "person255_front",
+ "words_scored": 100,
+ "auto_distance_quantiles": {
+  "p0": 0.04,
+  "p10": 0.127,
+  "p25": 0.236,
+  "p50": 0.351,
+  "p75": 0.451,
+  "p90": 0.692,
+  "p100": 1.734
+ },
+ "share_le_0.17": 0.17,
+ "share_0.17_0.40": 0.47,
+ "share_ge_0.40": 0.36,
+ "top10_most_distant": [
+  "5314:walk:1.734",
+  "8033:Six:1.384",
+  "761:Peacock:1.105",
+  "3957:doctor:0.905",
+  "4106:mine:0.893",
+  "7598:nine:0.823",
+  "5990:wrong:0.814",
+  "1176:morning:0.749",
+  "7764:timetable:0.734",
+  "1015:library:0.699"
+ ]
+}
