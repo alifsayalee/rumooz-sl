@@ -22,7 +22,7 @@ single-signer test set (HFAD-old, Hassan, person205), next to PakSign's five pho
 
 - **HFAD-old jumped from 46.7% to 78.0% top-1 when he joined training. This does not count**, and the plan said so
   in advance: he re-performs the HFAD dictionary, so his clips teach the model HFAD's own sign forms.
-- The gain on Hassan was positive in all six seeds (+0.020 to +0.086 RR). The phone test did not move. One signer
+- The gain on Hassan was positive in all six seeds (+0.020 to +0.086 RR). The phone test barely changed (top-1 20.6% → 19.3%, RR −0.002). One signer
   and 100 clips are too few to settle it: the plan put the size needed for a clear verdict at about 0.058 RR.
 - On the 5 words where his sign is a different sign from our dictionary's, adding him lowered Hassan's score
   (RR −0.52). Five words only, so this is a pointer, not a result.

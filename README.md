@@ -52,6 +52,9 @@ All numbers are for **signers the model never saw**, with 2 training examples pe
 | M4 | Pretrain on American signs (much more data) | 56% |
 | **J** | **Pretrain on American + Indian signs together** | **65%** |
 
+The rows are separate experiments, not one added to the next: M4 was run without the M5
+training tricks, J with them. With the augmentation tricks, the from-scratch model reaches 20%.
+
 **Model J on all 100 words, four different test groups:**
 
 | Test group | How it was filmed | Top-1 |
@@ -65,7 +68,8 @@ The person205 number comes from a newer set of runs (23 Nov). Those same runs ga
 on the three groups above.
 
 Inside a lesson of 10 words, J's first guess is right about 65% of the time on HFAD and 61%
-on Hassan.
+on Hassan. Lessons made of similar words from one dictionary category score 6–8 points lower
+(61% on HFAD, 57% on Hassan).
 
 **What we tried in order to close the phone gap:**
 
@@ -79,7 +83,7 @@ on Hassan.
 **The main lesson:** more data from other languages or from studios does not fix phones.
 More PSL signers, filmed the way the app will film them, does.
 
-**Limits to keep in mind:** the test sets are small. HFAD and Hassan have been used about
+**Limits to keep in mind:** the test sets are small. HFAD and Hassan have been used more than
 25 times, so their numbers are optimistic. The PakSign gain came from the same lab, phone and
 extraction as the test signer. The same-sign labels were made by a non-signer and still need a
 PSL-fluent check.
@@ -165,7 +169,7 @@ machines and in private Kaggle datasets.
 
 | Data | Used for | Terms |
 |---|---|---|
-| PSL dictionary, psl.org.pk (FESF / Deaf Reach) | Training: the 100 words | Used with permission |
+| PSL dictionary, psl.org.pk (FESF / Deaf Reach) | Training: the 100 words | Public website. Written permission from FESF is still to be obtained |
 | HFAD dictionary (sign-language-translator) | Test signer | CC BY 4.0 |
 | HFAD dictionary replications, person205 (sign-language-datasets, release v0.0.4; points only) | Test signer | The repository's licence is CC BY 4.0 |
 | Hassan videos | Second test signer | Public videos |
