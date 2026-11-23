@@ -1,0 +1,128 @@
+{
+ "definition": "shoulder width (pose 11, 12, pixels) under 0.5 of the file's median",
+ "sets": {
+  "psl_dictionary (legacy, whole videos)": {
+   "files": 106,
+   "frames": 34769,
+   "glitch_frames": 0,
+   "glitch_share": 0.0,
+   "files_with_a_glitch": 0,
+   "longest_run": 0,
+   "files_with_no_pose_at_all": 0
+  },
+  "hfad (legacy)": {
+   "files": 100,
+   "frames": 4812,
+   "glitch_frames": 0,
+   "glitch_share": 0.0,
+   "files_with_a_glitch": 0,
+   "longest_run": 0,
+   "files_with_no_pose_at_all": 0
+  },
+  "hassan (legacy)": {
+   "files": 41,
+   "frames": 11950,
+   "glitch_frames": 0,
+   "glitch_share": 0.0,
+   "files_with_a_glitch": 0,
+   "longest_run": 0,
+   "files_with_no_pose_at_all": 0
+  },
+  "paksign (authors' Holistic)": {
+   "files": 1279,
+   "frames": 132158,
+   "glitch_frames": 691,
+   "glitch_share": 0.005229,
+   "files_with_a_glitch": 151,
+   "longest_run": 10,
+   "files_with_no_pose_at_all": 0
+  },
+  "spreadthesign (legacy)": {
+   "files": 117,
+   "frames": 5182,
+   "glitch_frames": 0,
+   "glitch_share": 0.0,
+   "files_with_a_glitch": 0,
+   "longest_run": 0,
+   "files_with_no_pose_at_all": 0
+  },
+  "tasks re-extractions of our videos": {
+   "files": 241,
+   "frames": 50100,
+   "glitch_frames": 2,
+   "glitch_share": 4e-05,
+   "files_with_a_glitch": 2,
+   "longest_run": 1,
+   "files_with_no_pose_at_all": 0
+  },
+  "hfad_rep person205_front (Tasks, maintainer)": {
+   "files": 788,
+   "frames": 58440,
+   "glitch_frames": 0,
+   "glitch_share": 0.0,
+   "files_with_a_glitch": 0,
+   "longest_run": 0,
+   "files_with_no_pose_at_all": 0
+  },
+  "hfad_rep person255_front (Tasks, maintainer)": {
+   "files": 788,
+   "frames": 69559,
+   "glitch_frames": 400,
+   "glitch_share": 0.005751,
+   "files_with_a_glitch": 134,
+   "longest_run": 8,
+   "files_with_no_pose_at_all": 0
+  }
+ },
+ "hands_in_glitch_frames": {
+  "person255_front": {
+   "glitch_left": {
+    "n": 242,
+    "median": 0.0034,
+    "p90": 0.2286,
+    "share_over_0.25": 0.095,
+    "share_over_0.5": 0.0579,
+    "share_over_1.0": 0.0
+   },
+   "glitch_right": {
+    "n": 228,
+    "median": 0.0196,
+    "p90": 0.2861,
+    "share_over_0.25": 0.1053,
+    "share_over_0.5": 0.0526,
+    "share_over_1.0": 0.0088
+   },
+   "good_left": {
+    "n": 65953,
+    "median": 0.0029,
+    "p90": 0.0192,
+    "share_over_0.25": 0.0015,
+    "share_over_0.5": 0.0001,
+    "share_over_1.0": 0.0
+   },
+   "good_right": {
+    "n": 64940,
+    "median": 0.0082,
+    "p90": 0.0368,
+    "share_over_0.25": 0.0016,
+    "share_over_0.5": 0.0002,
+    "share_over_1.0": 0.0
+   },
+   "hand_found_in_glitch_frames": {
+    "left": {
+     "found": 314,
+     "glitch_frames": 400
+    },
+    "right": {
+     "found": 285,
+     "glitch_frames": 400
+    }
+   },
+   "glitch_frames_usable_for_the_distance": {
+    "left": 242,
+    "right": 228
+   },
+   "unit": "median shoulder widths of the file"
+  }
+ }
+}
