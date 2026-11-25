@@ -1,0 +1,23 @@
+{
+ "bad_runs": 224,
+ "bad_runs_with_a_swapped_frame": 135,
+ "bad_runs_with_no_swapped_frame": 89,
+ "collapsed_and_swapped_frames": 143,
+ "collapsed_frames": 401,
+ "collapsed_frames_in_a_run_with_a_swapped_frame": 265,
+ "collapsed_frames_in_a_run_with_no_swapped_frame": 136,
+ "collapsed_runs": 236,
+ "collapsed_runs_neighbours_on_opposite_sides": 84,
+ "collapsed_runs_with_both_neighbours": 231,
+ "elbow_left_compared": 148,
+ "elbow_left_nearer_to_the_other_side": 141,
+ "elbow_right_compared": 148,
+ "elbow_right_nearer_to_the_other_side": 145,
+ "elbow_too_close_to_tell": 1,
+ "swapped_only_frames_with_no_good_frame_before": 2,
+ "wrist_left_compared": 141,
+ "wrist_left_nearer_to_the_other_side": 94,
+ "wrist_right_compared": 141,
+ "wrist_right_nearer_to_the_other_side": 127,
+ "wrist_too_close_to_tell": 8
+}
