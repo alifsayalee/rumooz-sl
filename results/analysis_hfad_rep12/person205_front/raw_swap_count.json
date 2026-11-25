@@ -1,0 +1,16 @@
+{
+ "zip": "pk-hfad-1_person205_front.landmarks-mediapipe-v1m2p3-holistic-json.zip",
+ "files": 788,
+ "frames": 58440,
+ "collapsed": 0,
+ "swapped": 0,
+ "swapped_not_collapsed": 0,
+ "bad": 0,
+ "files_with_swapped": 0,
+ "files_with_bad": 0,
+ "usual_side_plus": 788,
+ "swapped_not_collapsed_face_found": 0,
+ "swapped_not_collapsed_face_usual_order": 0,
+ "bad_run_lengths": {},
+ "runs_with_5_or_more_swapped_frames": []
+}
