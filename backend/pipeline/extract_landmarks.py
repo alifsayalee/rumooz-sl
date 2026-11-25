@@ -16,11 +16,18 @@ Usage:
     python backend/pipeline/extract_landmarks.py --category english-alphabet
     python backend/pipeline/extract_landmarks.py --video data/raw/psl_dictionary/videos/101-english-alphabet/134-a_v1.mp4
     python backend/pipeline/extract_landmarks.py --category english-alphabet --force   # redo existing
+    python backend/pipeline/extract_landmarks.py --workers 4    # how many videos at the same time
+
+Videos are processed in parallel (one process per video, --workers at a time). Every video is
+still processed exactly as before - from the first frame, with its own fresh trackers - so the
+results are the same as a one-at-a-time run, only faster.
 """
 import argparse
 import json
+import os
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import cv2
@@ -201,6 +208,30 @@ def landmark_path(video_path):
     return config.LANDMARKS_DIR / video_path.parent.name / (video_path.stem + ".npz")
 
 
+def default_workers():
+    """Half the logical CPUs, at most 8: leaves room for MediaPipe's own threads and the rest of the PC."""
+    return max(1, min(8, (os.cpu_count() or 2) // 2))
+
+
+def process_one(video, pose_model, use_face):
+    """Extract one video with its own fresh trackers and save the .npz. Runs in a worker process."""
+    t0 = time.time()
+    lm = Landmarkers(pose_model, use_face=use_face)
+    try:
+        data = extract_video(video, lm)
+    finally:
+        lm.close()
+    out = landmark_path(video)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".tmp.npz")          # write to a temp file, then rename: never a half file
+    np.savez_compressed(tmp, **data, video=str(video))
+    tmp.replace(out)
+    n = len(data["frame"])
+    hand_ok = (~np.isnan(data["hands_img"][:, :, 0, 0])).mean(axis=0)
+    return (f"{Path(video).name}: {n} frames, hands found L {hand_ok[0]:.0%} "
+            f"R {hand_ok[1]:.0%}, {time.time() - t0:.1f}s")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--category", help="substring of the category folder, e.g. english-alphabet")
@@ -209,6 +240,8 @@ def main():
     ap.add_argument("--force", action="store_true", help="re-extract even if .npz exists")
     ap.add_argument("--pose-model", default=config.POSE_MODEL)
     ap.add_argument("--no-face", action="store_true")
+    ap.add_argument("--workers", type=int, default=default_workers(),
+                    help=f"videos processed at the same time (default on this PC: {default_workers()}; 1 = one by one)")
     args = ap.parse_args()
 
     if args.video:
@@ -226,29 +259,28 @@ def main():
     if not todo:
         return
 
-    lm = Landmarkers(args.pose_model, use_face=not args.no_face)
+    # check the model files once here, so a missing model gives one clear message
+    Landmarkers(args.pose_model, use_face=not args.no_face).close()
+    workers = max(1, min(args.workers, len(todo)))
+    print(f"processing with {workers} worker(s)")
+    t_start = time.time()
+    done = 0
+    pool = ProcessPoolExecutor(max_workers=workers)
     try:
-        for i, v in enumerate(todo, 1):
-            t0 = time.time()
+        futures = {pool.submit(process_one, v, args.pose_model, not args.no_face): v for v in todo}
+        for fut in as_completed(futures):
+            done += 1
             try:
-                data = extract_video(v, lm)
-            except Exception as e:  # keep going with the next video
-                print(f"[{i}/{len(todo)}] FAIL {v.name}: {e}")
-                continue
-            out = landmark_path(v)
-            out.parent.mkdir(parents=True, exist_ok=True)
-            tmp = out.with_suffix(".tmp.npz")
-            np.savez_compressed(tmp, **data, video=str(v))
-            tmp.replace(out)
-            n = len(data["frame"])
-            hand_ok = (~np.isnan(data["hands_img"][:, :, 0, 0])).mean(axis=0)
-            print(f"[{i}/{len(todo)}] {v.name}: {n} frames, hands found L {hand_ok[0]:.0%} "
-                  f"R {hand_ok[1]:.0%}, {time.time() - t0:.1f}s")
-            # MediaPipe VIDEO mode needs increasing timestamps -> fresh trackers per video
-            lm.close()
-            lm = Landmarkers(args.pose_model, use_face=not args.no_face)
-    finally:
-        lm.close()
+                print(f"[{done}/{len(todo)}] {fut.result()}", flush=True)
+            except Exception as e:  # keep going with the other videos
+                print(f"[{done}/{len(todo)}] FAIL {futures[fut].name}: {e}", flush=True)
+        pool.shutdown()
+    except KeyboardInterrupt:
+        print("\nStopped (Ctrl+C). Finished videos are saved; run again to continue with the rest.")
+        pool.shutdown(wait=False, cancel_futures=True)
+        raise
+    el = time.time() - t_start
+    print(f"extracted {done} videos in {el / 60:.1f} min ({el / max(done, 1):.1f}s per video on average)")
 
 
 if __name__ == "__main__":

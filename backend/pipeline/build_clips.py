@@ -48,12 +48,15 @@ def main():
     ap.add_argument("--category", help="substring of the category folder, e.g. english-alphabet")
     ap.add_argument("--force", action="store_true", help="rebuild clips that already exist")
     ap.add_argument("--no-extract", action="store_true", help="only use existing landmark files")
+    ap.add_argument("--workers", type=int, help="videos extracted at the same time (default: auto)")
     args = ap.parse_args()
 
     if not args.no_extract:
         cmd = [sys.executable, str(Path(__file__).parent / "extract_landmarks.py")]
         if args.category:
             cmd += ["--category", args.category]
+        if args.workers:
+            cmd += ["--workers", str(args.workers)]
         subprocess.run(cmd, check=False)
 
     meta_by_video = {Path(r["local_path"]).stem: r for r in load_manifest()}
