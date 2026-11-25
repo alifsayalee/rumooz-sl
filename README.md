@@ -203,11 +203,13 @@ Training on Kaggle is described in `docs/ml/kaggle_runbook.md`.
 ## Data: what is used and what is not in this repo
 
 No videos, landmark files or model checkpoints are stored here. They stay on the team's
-machines and in private Kaggle datasets.
+machines and in private Kaggle datasets. For the team, a copy of the PSL point files and the
+100 dictionary videos is attached to the private release `data-v1` of this repository
+(release files, not part of the git history).
 
 | Data | Used for | Terms |
 |---|---|---|
-| PSL dictionary, psl.org.pk (FESF / Deaf Reach) | Training: the 100 words | Public website. Written permission from FESF is still to be obtained |
+| PSL dictionary, psl.org.pk (FESF / Deaf Reach) | Training: the 100 words | Public website. Used with permission |
 | HFAD dictionary (sign-language-translator) | Test signer | CC BY 4.0 |
 | HFAD dictionary replications, person205 (sign-language-datasets, release v0.0.4; points only) | Test signer | The repository's licence is CC BY 4.0 |
 | Hassan videos | Second test signer | Public videos |
