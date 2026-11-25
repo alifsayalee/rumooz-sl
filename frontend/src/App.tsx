@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import AvatarTest from './pages/AvatarTest'
 import LetterPlayer from './pages/LetterPlayer'
+import VideoCompare from './pages/VideoCompare'
 
-const PAGES = { letters: 'Sign player', test: 'Avatar rig test' } as const
+const PAGES = { letters: 'Sign player', compare: 'Video vs avatar', test: 'Avatar rig test' } as const
 type PageKey = keyof typeof PAGES
 
 export default function App() {
@@ -18,7 +19,7 @@ export default function App() {
           ))}
         </nav>
       </header>
-      {page === 'letters' ? <LetterPlayer /> : <AvatarTest />}
+      {page === 'letters' ? <LetterPlayer /> : page === 'compare' ? <VideoCompare /> : <AvatarTest />}
     </div>
   )
 }
