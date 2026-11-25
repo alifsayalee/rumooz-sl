@@ -1,11 +1,32 @@
 # large / generated data (re-create with the scraper + pipeline)
+# (includes data/clips, data/clips_v3, data/clips_v4, data/landmarks, data/landmarks_test)
 data/
 backend/pipeline/models/
+backend/scraper/psl_data/
+*.tmp
+*.tmp.npz
+# videos written by backend/tools/view_landmarks.py --save (images + CSV there stay tracked)
+Claude outputs/*.mp4
 # python
 __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
 # node
 frontend/node_modules/
 frontend/dist/
+frontend/*.local
+npm-debug.log*
+# secrets / local settings
+.env
+.env.*
+# editors / OS
+.vscode/
+.idea/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

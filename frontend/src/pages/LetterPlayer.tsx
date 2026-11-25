@@ -2,7 +2,25 @@ import { useEffect, useMemo, useState } from 'react'
 import { ClipLoader, buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
 import { useAvatarStage } from './useAvatarStage'
 
-const loader = new ClipLoader('/clips')
+// Which processed clips to play: the original pipeline (data/clips), v3 = hand fixes (data/clips_v3,
+// backend/pipeline/build_clips_v3.py), v4 = hand fixes + complete signs (data/clips_v4,
+// backend/pipeline/build_clips_v4.py). All use the same clip format.
+const PIPELINES = {
+  v1: { label: 'Original', loader: new ClipLoader('/clips') },
+  v3: { label: 'Improved (v3)', loader: new ClipLoader('/clips_v3') },
+  v4: { label: 'Complete signs (v4)', loader: new ClipLoader('/clips_v4') },
+} as const
+type PipelineKey = keyof typeof PIPELINES
+
+function initialPipeline(): PipelineKey {
+  const q = new URLSearchParams(location.search).get('pipeline')
+  if (q && q in PIPELINES) return q as PipelineKey
+  try {
+    const saved = localStorage.getItem('psl-pipeline')
+    if (saved && saved in PIPELINES) return saved as PipelineKey
+  } catch { /* storage not available */ }
+  return 'v1'
+}
 
 export default function LetterPlayer() {
   const { ref, seq, status, setStatus } = useAvatarStage()
@@ -13,8 +31,18 @@ export default function LetterPlayer() {
   const [now, setNow] = useState<Clip | null>(null)
   const [error, setError] = useState('')
   const [plan, setPlan] = useState<SignStep[]>([])
+  const [pipeline, setPipeline] = useState<PipelineKey>(initialPipeline)
+  const loader = PIPELINES[pipeline].loader
 
-  useEffect(() => { loader.index().then(setIndex).catch((e) => setError(e.message)) }, [])
+  useEffect(() => {
+    setIndex(null)
+    setPlan([])
+    setError('')
+    try { localStorage.setItem('psl-pipeline', pipeline) } catch { /* ignore */ }
+    loader.index().then(setIndex).catch((e) => setError(pipeline !== 'v1'
+      ? `No ${pipeline} clips yet - run: python backend/pipeline/build_clips_${pipeline}.py (${e.message})`
+      : e.message))
+  }, [pipeline, loader])
   useEffect(() => { if (seq) seq.speed = speed }, [seq, speed])
   useEffect(() => {
     if (!seq) return
@@ -31,7 +59,7 @@ export default function LetterPlayer() {
       setNow(c)
       seq.show(sampleClip(c, Number(q.get('frame') ?? c.active[0])))
     })
-  }, [seq])
+  }, [seq, loader])
 
   const words = useMemo(() => Object.keys(index ?? {}).sort(), [index])
   const lookup = useMemo(() => (index ? buildLookup(index) : null), [index])
@@ -69,7 +97,7 @@ export default function LetterPlayer() {
         {(status || now) && (
           <div className="overlay">
             {status || <>Signing: <b>{now?.english ?? now?.gloss}</b> {now?.urdu && <span dir="rtl"> · {now.urdu}</span>}
-              <span className="muted"> (variant {now?.variant})</span></>}
+              <span className="muted"> (variant {now?.variant}, {PIPELINES[pipeline].label.toLowerCase()} processing)</span></>}
           </div>
         )}
       </div>
@@ -95,6 +123,13 @@ export default function LetterPlayer() {
         </section>
         <section>
           <h3>Options</h3>
+          <div className="row" title="Which processed clips the avatar plays">
+            <span>Processing:</span>
+            {(Object.keys(PIPELINES) as PipelineKey[]).map((k) => (
+              <label key={k}><input type="radio" name="pipeline" checked={pipeline === k}
+                                    onChange={() => setPipeline(k)} /> {PIPELINES[k].label}</label>
+            ))}
+          </div>
           <div className="row">
             <label><input type="radio" checked={variant === 1} onChange={() => setVariant(1)} /> one-handed (v1)</label>
             <label><input type="radio" checked={variant === 2} onChange={() => setVariant(2)} /> two-handed (v2)</label>
