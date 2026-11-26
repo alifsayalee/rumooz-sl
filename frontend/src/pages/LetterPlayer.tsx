@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ClipLoader, buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
+import { buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
 import { useAvatarStage } from './useAvatarStage'
+import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
 
 // Which processed clips to play: the original pipeline (data/clips), v3 = hand fixes (data/clips_v3,
 // backend/pipeline/build_clips_v3.py), v4 = hand fixes + complete signs (data/clips_v4,
 // backend/pipeline/build_clips_v4.py). All use the same clip format.
+// The avatar picked in the header may have its own clips for a pipeline (see avatars.ts).
 const PIPELINES = {
-  v1: { label: 'Original', loader: new ClipLoader('/clips') },
-  v3: { label: 'Improved (v3)', loader: new ClipLoader('/clips_v3') },
-  v4: { label: 'Complete signs (v4)', loader: new ClipLoader('/clips_v4') },
+  v1: { label: 'Original', url: '/clips' },
+  v3: { label: 'Improved (v3)', url: '/clips_v3' },
+  v4: { label: 'Complete signs (v4)', url: '/clips_v4' },
 } as const
 type PipelineKey = keyof typeof PIPELINES
 
@@ -23,7 +25,7 @@ function initialPipeline(): PipelineKey {
 }
 
 export default function LetterPlayer() {
-  const { ref, seq, status, setStatus } = useAvatarStage()
+  const { ref, seq, status, setStatus, avatar } = useAvatarStage()
   const [index, setIndex] = useState<ClipIndex | null>(null)
   const [text, setText] = useState('ali')
   const [variant, setVariant] = useState(1)
@@ -32,17 +34,18 @@ export default function LetterPlayer() {
   const [error, setError] = useState('')
   const [plan, setPlan] = useState<SignStep[]>([])
   const [pipeline, setPipeline] = useState<PipelineKey>(initialPipeline)
-  const loader = PIPELINES[pipeline].loader
+  const [tuned, setTuned] = useState(true)
+  const loader = useMemo(() => clipLoaderFor(avatar, pipeline, PIPELINES[pipeline].url), [avatar, pipeline])
 
   useEffect(() => {
     setIndex(null)
     setPlan([])
     setError('')
     try { localStorage.setItem('psl-pipeline', pipeline) } catch { /* ignore */ }
-    loader.index().then(setIndex).catch((e) => setError(pipeline !== 'v1'
+    loader.index().then((ix) => { setIndex(ix); setTuned(isTuned(avatar, pipeline, loader)) }).catch((e) => setError(pipeline !== 'v1'
       ? `No ${pipeline} clips yet - run: python backend/pipeline/build_clips_${pipeline}.py (${e.message})`
       : e.message))
-  }, [pipeline, loader])
+  }, [pipeline, loader, avatar])
   useEffect(() => { if (seq) seq.speed = speed }, [seq, speed])
   useEffect(() => {
     if (!seq) return
@@ -130,6 +133,14 @@ export default function LetterPlayer() {
                                     onChange={() => setPipeline(k)} /> {PIPELINES[k].label}</label>
             ))}
           </div>
+          {!tuned && index && (
+            <p className="warn">These clips were made for Jensen's hands. {AVATARS[avatar].label}'s hands are bigger,
+              so two-handed signs may show hands overlapping.
+              {AVATARS[avatar].tuned.length > 0 && <> Clips made for {AVATARS[avatar].label}:
+                {' '}{AVATARS[avatar].tuned.map((p) => PIPELINES[p as PipelineKey]?.label ?? p).join(', ')}
+                {AVATARS[avatar].tuned.includes(pipeline) && ` (not built yet - run: python backend/pipeline/build_clips_${pipeline}_${avatar}.py)`}.</>}
+            </p>
+          )}
           <div className="row">
             <label><input type="radio" checked={variant === 1} onChange={() => setVariant(1)} /> one-handed (v1)</label>
             <label><input type="radio" checked={variant === 2} onChange={() => setVariant(2)} /> two-handed (v2)</label>

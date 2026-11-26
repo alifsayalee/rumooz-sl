@@ -1,5 +1,7 @@
 # large / generated data (re-create with the scraper + pipeline)
-# (includes data/clips, data/clips_v3, data/clips_v4, data/landmarks, data/landmarks_test)
+# (includes data/clips, data/clips_v3, data/clips_v4, data/clips_v4_miko, data/landmarks, data/landmarks_test)
+# avatars in frontend/public/avatar/ (jensen1.vrm, miko.vrm) stay tracked: the frontend needs them;
+# shared/rest_pose*.json stay tracked: the pipeline needs them
 data/
 backend/pipeline/models/
 backend/scraper/psl_data/
@@ -20,6 +22,8 @@ frontend/node_modules/
 frontend/dist/
 *.tsbuildinfo
 frontend/*.local
+frontend/.vite/
+frontend/vite.config.ts.timestamp-*
 npm-debug.log*
 # secrets / local settings
 .env

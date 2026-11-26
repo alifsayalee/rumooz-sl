@@ -1,6 +1,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { ClipLoader, idlePose, sampleClip, type Clip as BaseClip, type ClipIndex, type ClipIndexEntry } from '../player'
 import { useAvatarStage } from './useAvatarStage'
+import { clipLoaderFor, type AvatarKey } from '../avatars'
 import './videoCompare.css'
 
 /**
@@ -18,12 +19,15 @@ type Clip = BaseClip & {
 }
 
 const VERSIONS = {
-  v1: { label: 'Original (v1)', loader: new ClipLoader('/clips') },
-  v3: { label: 'Improved (v3)', loader: new ClipLoader('/clips_v3') },
-  v4: { label: 'Complete signs (v4)', loader: new ClipLoader('/clips_v4') },
+  v1: { label: 'Original (v1)', url: '/clips' },
+  v3: { label: 'Improved (v3)', url: '/clips_v3' },
+  v4: { label: 'Complete signs (v4)', url: '/clips_v4' },
 } as const
 type VersionKey = keyof typeof VERSIONS
 const VERSION_KEYS = Object.keys(VERSIONS) as VersionKey[]
+/** one clip loader per version, for the avatar picked in the header (its own clips where they exist) */
+const loadersFor = (avatar: AvatarKey) =>
+  Object.fromEntries(VERSION_KEYS.map((k) => [k, clipLoaderFor(avatar, k, VERSIONS[k].url)])) as Record<VersionKey, ClipLoader>
 const STEP = 1 / 30
 
 function pickVariant(entries: ClipIndexEntry[] | undefined, variant: number) {
@@ -31,7 +35,8 @@ function pickVariant(entries: ClipIndexEntry[] | undefined, variant: number) {
 }
 
 export default function VideoCompare() {
-  const { ref, seq, status } = useAvatarStage()
+  const { ref, seq, status, avatar } = useAvatarStage()
+  const loaders = useMemo(() => loadersFor(avatar), [avatar])
   const query = useMemo(() => new URLSearchParams(location.search), [])
   const [version, setVersion] = useState<VersionKey>(() => {
     const v = query.get('version')
@@ -59,7 +64,7 @@ export default function VideoCompare() {
   // ---- indexes of all versions (missing ones are shown as unavailable)
   useEffect(() => {
     for (const k of VERSION_KEYS) {
-      VERSIONS[k].loader.index()
+      loaders[k].index()
         .then((ix) => setIndexes((p) => ({ ...p, [k]: ix })))
         .catch(() => setIndexes((p) => ({ ...p, [k]: null })))
     }
@@ -91,7 +96,7 @@ export default function VideoCompare() {
     if (ix === null) { setClipError(`No ${version} clips found - build them first`); return }
     if (!entry) { setClipError(`"${gloss}" has no ${version} clip`); return }
     let cancelled = false
-    VERSIONS[version].loader.clip(entry.file)
+    loaders[version].clip(entry.file)
       .then((c) => { if (!cancelled) setClip(c as Clip) })
       .catch((e) => { if (!cancelled) setClipError(e.message) })
     return () => { cancelled = true }
@@ -104,7 +109,7 @@ export default function VideoCompare() {
     for (const k of VERSION_KEYS) {
       const e = pickVariant(indexes[k]?.[gloss], variant)
       if (!e) continue
-      VERSIONS[k].loader.clip(e.file).then((c) => {
+      loaders[k].clip(e.file).then((c) => {
         const r = (c as Clip).source_range_s
         if (!cancelled && r) setWindows((p) => ({ ...p, [k]: r }))
       }).catch(() => {})

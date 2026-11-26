@@ -10,6 +10,8 @@ const CLIPS_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_DIR ??
 const CLIPS_V3_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V3_DIR ?? '../data/clips_v3')
 // clips with complete signs (backend/pipeline/build_clips_v4.py), served at /clips_v4/
 const CLIPS_V4_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V4_DIR ?? '../data/clips_v4')
+// v4 clips built for the Miko avatar's bigger hands (backend/pipeline/build_clips_v4_miko.py), served at /clips_v4_miko/
+const CLIPS_V4_MIKO_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V4_MIKO_DIR ?? '../data/clips_v4_miko')
 // source videos (for the "Video vs avatar" page), served at /videos/<category>/<video>.mp4
 const VIDEOS_DIR = path.resolve(import.meta.dirname, process.env.PSL_VIDEOS_DIR ?? '../data/raw/psl_dictionary/videos')
 
@@ -70,6 +72,6 @@ function serveVideos(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR), serveVideos()],
+  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR), serveClips('/clips_v4_miko', CLIPS_V4_MIKO_DIR), serveVideos()],
   server: { host: true, port: 5173 },   // host: true -> open from your phone on the same Wi-Fi
 })

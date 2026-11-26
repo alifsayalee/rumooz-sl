@@ -27,3 +27,5 @@ input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid #cfd4da; b
 .chip { font-size: 13px; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
 .chip.word { background: #e6f4ef; border-color: #1f6f5c; color: #1f6f5c; }
 .chip.spell { background: #f3f4f6; border-color: #cfd4da; color: #1b1f24; }
+
+.avatar-pick { margin-left: auto; display: flex; align-items: center; gap: 6px; }
