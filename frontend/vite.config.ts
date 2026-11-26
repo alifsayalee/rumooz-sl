@@ -10,6 +10,8 @@ const CLIPS_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_DIR ??
 const CLIPS_V3_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V3_DIR ?? '../data/clips_v3')
 // clips with complete signs (backend/pipeline/build_clips_v4.py), served at /clips_v4/
 const CLIPS_V4_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V4_DIR ?? '../data/clips_v4')
+// source videos (for the "Video vs avatar" page), served at /videos/<category>/<video>.mp4
+const VIDEOS_DIR = path.resolve(import.meta.dirname, process.env.PSL_VIDEOS_DIR ?? '../data/raw/psl_dictionary/videos')
 
 function serveClips(route = '/clips', dir = CLIPS_DIR): Plugin {
   return {
@@ -27,7 +29,47 @@ function serveClips(route = '/clips', dir = CLIPS_DIR): Plugin {
   }
 }
 
+/** Serves the local .mp4 files, with byte-range support so the browser can seek. */
+function serveVideos(): Plugin {
+  return {
+    name: 'serve-source-videos',
+    configureServer(server) {
+      server.middlewares.use('/videos', (req, res, next) => {
+        const rel = decodeURIComponent((req.url ?? '/').split('?')[0])
+        const file = path.join(VIDEOS_DIR, rel)
+        if (!file.startsWith(VIDEOS_DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+          res.statusCode = 404
+          res.end('video not found')
+          return
+        }
+        const size = fs.statSync(file).size
+        res.setHeader('Content-Type', 'video/mp4')
+        res.setHeader('Accept-Ranges', 'bytes')
+        const m = req.headers.range && /bytes=(\d*)-(\d*)/.exec(req.headers.range)
+        if (m) {
+          const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]))
+          const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1
+          if (start >= size || start > end) {
+            res.statusCode = 416
+            res.setHeader('Content-Range', `bytes */${size}`)
+            res.end()
+            return
+          }
+          res.statusCode = 206
+          res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`)
+          res.setHeader('Content-Length', String(end - start + 1))
+          fs.createReadStream(file, { start, end }).pipe(res)
+        } else {
+          res.setHeader('Content-Length', String(size))
+          fs.createReadStream(file).pipe(res)
+        }
+        void next
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR)],
+  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR), serveVideos()],
   server: { host: true, port: 5173 },   // host: true -> open from your phone on the same Wi-Fi
 })

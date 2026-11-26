@@ -18,6 +18,7 @@ venv/
 # node
 frontend/node_modules/
 frontend/dist/
+*.tsbuildinfo
 frontend/*.local
 npm-debug.log*
 # secrets / local settings
