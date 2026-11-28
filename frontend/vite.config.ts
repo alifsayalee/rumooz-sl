@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
+import { hfadTrial } from './vite.hfad'   // HFAD-TRIAL
 
 // Clips are produced by the backend pipeline in ../data/clips.
 // Until the FastAPI backend exists, the dev server serves that folder at /clips/.
@@ -72,6 +73,8 @@ function serveVideos(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR), serveClips('/clips_v4_miko', CLIPS_V4_MIKO_DIR), serveVideos()],
+  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR), serveClips('/clips_v4_miko', CLIPS_V4_MIKO_DIR), serveVideos(),
+    ...hfadTrial(),   // HFAD-TRIAL
+  ],
   server: { host: true, port: 5173 },   // host: true -> open from your phone on the same Wi-Fi
 })

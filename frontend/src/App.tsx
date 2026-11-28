@@ -2,9 +2,13 @@ import { useState } from 'react'
 import AvatarTest from './pages/AvatarTest'
 import LetterPlayer from './pages/LetterPlayer'
 import VideoCompare from './pages/VideoCompare'
+import HfadTrial from './hfad_trial/HfadTrial'   // HFAD-TRIAL
 import { AVATARS, AVATAR_KEYS, AvatarContext, initialAvatar, saveAvatar, type AvatarKey } from './avatars'
 
-const PAGES = { letters: 'Sign player', compare: 'Video vs avatar', test: 'Avatar rig test' } as const
+const PAGES = {
+  letters: 'Sign player', compare: 'Video vs avatar', test: 'Avatar rig test',
+  hfad: 'HFAD trial',   // HFAD-TRIAL
+} as const
 type PageKey = keyof typeof PAGES
 
 export default function App() {
@@ -12,7 +16,9 @@ export default function App() {
   const [page, setPage] = useState<PageKey>(initial in PAGES ? initial : 'letters')
   const [avatar, setAvatar] = useState<AvatarKey>(initialAvatar)
   const pickAvatar = (k: AvatarKey) => { saveAvatar(k); setAvatar(k) }
-  const Page = page === 'letters' ? LetterPlayer : page === 'compare' ? VideoCompare : AvatarTest
+  const Page = page === 'letters' ? LetterPlayer : page === 'compare' ? VideoCompare
+    : page === 'hfad' ? HfadTrial   // HFAD-TRIAL
+    : AvatarTest
   return (
     <AvatarContext.Provider value={avatar}>
     <div className="app">
