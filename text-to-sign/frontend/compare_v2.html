@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PSL Avatar - v2 experiment comparison</title>
+    <!-- EXPERIMENT (v2). Delete this file and src/compare_v2.ts to remove the page. -->
+    <style>
+      :root { font-family: system-ui, sans-serif; color: #1b1f24; background: #f7f8fa; }
+      body { margin: 0; display: flex; flex-direction: column; height: 100vh; }
+      header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 8px 14px; background: #fff; border-bottom: 1px solid #e3e6ea; }
+      button, select { font: inherit; padding: 5px 10px; border: 1px solid #cfd4da; border-radius: 6px; background: #fff; cursor: pointer; }
+      button.primary { background: #1f6f5c; border-color: #1f6f5c; color: #fff; }
+      input[type=range] { width: 260px; }
+      .muted { color: #6b7480; font-size: 13px; }
+      main { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; }
+      .pane { position: relative; border-right: 1px solid #e3e6ea; min-height: 300px; overflow: hidden; }
+      .pane .host { position: absolute; inset: 0; }
+      .pane video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; background: #222; }
+      .label { position: absolute; left: 10px; top: 8px; z-index: 2; font-size: 13px; background: rgba(255,255,255,.88); padding: 3px 8px; border-radius: 6px; }
+      @media (max-width: 800px) { main { grid-template-columns: 1fr; grid-auto-rows: 45vh; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>v2 hand-fix experiment</strong>
+      <button id="play" class="primary">Play</button>
+      <label class="muted">speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option></select></label>
+      <input id="scrub" type="range" min="0" max="1000" value="0" />
+      <span id="time" class="muted"></span>
+      <label class="muted">v2 clip <select id="variant">
+        <option value="">same repetition as original</option>
+        <option value="_ownrep">repetition chosen by v2</option>
+        <option value="_v3">v3: + hidden hand held, hands don't pass through each other</option>
+      </select></label>
+      <label class="muted">view <select id="view"><option value="front">front</option><option value="side">side (signer's left)</option><option value="side2">side (signer's right)</option><option value="top">top</option></select></label>
+      <label class="muted">video <select id="videopick"><option value="">(this clip)</option></select></label>
+      <span id="status" class="muted"></span>
+    </header>
+    <main>
+      <div class="pane"><span class="label" id="videonote">Source video</span><video id="video" muted playsinline preload="auto"></video></div>
+      <div class="pane"><span class="label">Original pipeline</span><div class="host" id="orig"></div></div>
+      <div class="pane"><span class="label" id="v2label">v2 (fixes 1, 3, 4, 5)</span><div class="host" id="v2"></div></div>
+    </main>
+    <script type="module" src="/src/compare_v2.ts"></script>
+  </body>
+</html>

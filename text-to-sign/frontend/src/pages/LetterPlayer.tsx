@@ -1,0 +1,173 @@
+import { useEffect, useMemo, useState } from 'react'
+import { buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
+import { useAvatarStage } from './useAvatarStage'
+import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
+
+// Which processed clips to play: the original pipeline (data/clips), v3 = hand fixes (data/clips_v3,
+// backend/pipeline/build_clips_v3.py), v4 = hand fixes + complete signs (data/clips_v4,
+// backend/pipeline/build_clips_v4.py). All use the same clip format.
+// The avatar picked in the header may have its own clips for a pipeline (see avatars.ts).
+const PIPELINES = {
+  v1: { label: 'Original', url: '/clips' },
+  v3: { label: 'Improved (v3)', url: '/clips_v3' },
+  v4: { label: 'Complete signs (v4)', url: '/clips_v4' },
+} as const
+type PipelineKey = keyof typeof PIPELINES
+
+function initialPipeline(): PipelineKey {
+  const q = new URLSearchParams(location.search).get('pipeline')
+  if (q && q in PIPELINES) return q as PipelineKey
+  try {
+    const saved = localStorage.getItem('psl-pipeline')
+    if (saved && saved in PIPELINES) return saved as PipelineKey
+  } catch { /* storage not available */ }
+  return 'v1'
+}
+
+export default function LetterPlayer() {
+  const { ref, seq, status, setStatus, avatar } = useAvatarStage()
+  const [index, setIndex] = useState<ClipIndex | null>(null)
+  const [text, setText] = useState('ali')
+  const [variant, setVariant] = useState(1)
+  const [speed, setSpeed] = useState(1)
+  const [now, setNow] = useState<Clip | null>(null)
+  const [error, setError] = useState('')
+  const [plan, setPlan] = useState<SignStep[]>([])
+  const [pipeline, setPipeline] = useState<PipelineKey>(initialPipeline)
+  const [tuned, setTuned] = useState(true)
+  const loader = useMemo(() => clipLoaderFor(avatar, pipeline, PIPELINES[pipeline].url), [avatar, pipeline])
+
+  useEffect(() => {
+    setIndex(null)
+    setPlan([])
+    setError('')
+    try { localStorage.setItem('psl-pipeline', pipeline) } catch { /* ignore */ }
+    loader.index().then((ix) => { setIndex(ix); setTuned(isTuned(avatar, pipeline, loader)) }).catch((e) => setError(pipeline !== 'v1'
+      ? `No ${pipeline} clips yet - run: python backend/pipeline/build_clips_${pipeline}.py (${e.message})`
+      : e.message))
+  }, [pipeline, loader, avatar])
+  useEffect(() => { if (seq) seq.speed = speed }, [seq, speed])
+  useEffect(() => {
+    if (!seq) return
+    seq.onProgress = (_, clip) => setNow(clip)
+    seq.onEnd = () => setStatus('')
+  }, [seq, setStatus])
+
+  // debug / screenshot hook:  ?clip=101-english-alphabet/134-a_v1.json&frame=40
+  useEffect(() => {
+    const q = new URLSearchParams(location.search)
+    const file = q.get('clip')
+    if (!seq || !file) return
+    loader.clip(file).then((c) => {
+      setNow(c)
+      seq.show(sampleClip(c, Number(q.get('frame') ?? c.active[0])))
+    })
+  }, [seq, loader])
+
+  const words = useMemo(() => Object.keys(index ?? {}).sort(), [index])
+  const lookup = useMemo(() => (index ? buildLookup(index) : null), [index])
+
+  async function playFiles(files: string[]) {
+    if (!seq || !files.length) return
+    setStatus('loading clips…')
+    const clips = await Promise.all(files.map((f) => loader.clip(f)))
+    setStatus('')
+    seq.play(clips)
+  }
+
+  /** button click: one sign */
+  function play(gloss: string) {
+    if (!index?.[gloss]) return
+    setPlan([])
+    setError('')
+    playFiles([pickEntry(index[gloss], variant).file])
+  }
+
+  /** text box: whole-word signs where available, fingerspelling for the rest */
+  function signText() {
+    if (!index || !lookup) return
+    const steps = planSigns(text, index, lookup, variant)
+    setPlan(steps)
+    const missing = [...new Set(steps.flatMap((s) => (s.kind === 'spell' ? s.missing : [])))]
+    setError(missing.length ? `No sign or letter clip for: ${missing.join(' ')} (skipped)` : '')
+    playFiles(planFiles(steps))
+  }
+
+  return (
+    <div className="layout">
+      <div className="viewport">
+        <div className="canvas-host" ref={ref} />
+        {(status || now) && (
+          <div className="overlay">
+            {status || <>Signing: <b>{now?.english ?? now?.gloss}</b> {now?.urdu && <span dir="rtl"> · {now.urdu}</span>}
+              <span className="muted"> (variant {now?.variant}, {PIPELINES[pipeline].label.toLowerCase()} processing)</span></>}
+          </div>
+        )}
+      </div>
+      <div className="panel">
+        <section>
+          <h3>Text to sign</h3>
+          <div className="row">
+            <input type="text" value={text} onChange={(e) => setText(e.target.value)}
+                   onKeyDown={(e) => e.key === 'Enter' && signText()} placeholder="type words, e.g. ali able" />
+            <button className="primary" disabled={!seq || !index} onClick={signText}>Sign</button>
+          </div>
+          <p className="muted">Words with a dictionary sign are signed; other words are fingerspelled.</p>
+          {plan.length > 0 && (
+            <div className="plan">
+              {plan.map((s, i) => s.kind === 'word'
+                ? <span key={i} className="chip word" title="dictionary sign">{s.text}</span>
+                : <span key={i} className="chip spell" title="fingerspelled">
+                    {s.letters.map((l) => l.letter.toUpperCase()).join('-') || s.text}
+                    {s.missing.length > 0 && <s className="bad"> {s.missing.join('')}</s>}
+                  </span>)}
+            </div>
+          )}
+        </section>
+        <section>
+          <h3>Options</h3>
+          <div className="row" title="Which processed clips the avatar plays">
+            <span>Processing:</span>
+            {(Object.keys(PIPELINES) as PipelineKey[]).map((k) => (
+              <label key={k}><input type="radio" name="pipeline" checked={pipeline === k}
+                                    onChange={() => setPipeline(k)} /> {PIPELINES[k].label}</label>
+            ))}
+          </div>
+          {!tuned && index && (
+            <p className="warn">These clips were made for Jensen's hands. {AVATARS[avatar].label}'s hands are bigger,
+              so two-handed signs may show hands overlapping.
+              {AVATARS[avatar].tuned.length > 0 && <> Clips made for {AVATARS[avatar].label}:
+                {' '}{AVATARS[avatar].tuned.map((p) => PIPELINES[p as PipelineKey]?.label ?? p).join(', ')}
+                {AVATARS[avatar].tuned.includes(pipeline) && ` (not built yet - run: python backend/pipeline/build_clips_${pipeline}_${avatar}.py)`}.</>}
+            </p>
+          )}
+          <div className="row">
+            <label><input type="radio" checked={variant === 1} onChange={() => setVariant(1)} /> one-handed (v1)</label>
+            <label><input type="radio" checked={variant === 2} onChange={() => setVariant(2)} /> two-handed (v2)</label>
+          </div>
+          <div className="row">
+            <label htmlFor="spd">Speed {speed.toFixed(2)}×</label>
+            <input id="spd" type="range" min={0.25} max={1.5} step={0.05} value={speed}
+                   onChange={(e) => setSpeed(Number(e.target.value))} />
+          </div>
+        </section>
+        <section>
+          <h3>Available signs ({words.length})</h3>
+          <div className="grid">
+            {words.map((w) => (
+              <button key={w} disabled={!seq} onClick={() => play(w)}
+                      title={(index![w].map((c) => `v${c.variant}: hands ${Math.round((c.quality?.hand_coverage ?? 0) * 100)}%`)).join('\n')}>
+                {index![w][0].english ?? w}
+              </button>
+            ))}
+          </div>
+        </section>
+        {error && <p className="warn">{error}</p>}
+        {now?.quality && (
+          <p className="muted">Clip quality: {now.quality.reps_found} repetitions found in video,
+            hand tracked in {Math.round(now.quality.hand_coverage * 100)}% of frames.</p>
+        )}
+      </div>
+    </div>
+  )
+}

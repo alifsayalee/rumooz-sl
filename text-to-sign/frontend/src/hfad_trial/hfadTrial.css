@@ -1,0 +1,22 @@
+/* HFAD-TRIAL page (src/hfad_trial). Delete with the folder. */
+.ht { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+.ht-stage { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+.ht-pane { position: relative; min-height: 300px; overflow: hidden; }
+.ht-video { background: #111; }
+.ht-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ht-avatar { border-left: 1px solid #e3e6ea; }
+.ht-label { position: absolute; left: 10px; top: 8px; z-index: 2; font-size: 13px; background: rgba(255,255,255,.9); padding: 3px 8px; border-radius: 6px; }
+.ht-msg { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; font-size: 13px; background: rgba(255,255,255,.92); padding: 6px 8px; border-radius: 6px; }
+.ht-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #9aa3ad; font-size: 14px; text-align: center; padding: 20px; }
+.ht-banner { font-size: 13px; background: #fff7e6; border: 1px solid #f0d39b; color: #7a5200; padding: 6px 8px; border-radius: 6px; }
+.ht-words { max-height: 38vh; overflow: auto; }
+.ht-words button.flag { border-color: #e0b44c; }
+.ht-words button.active { background: #1f6f5c; border-color: #1f6f5c; color: #fff; }
+.chip.hfad { background: #fff4e0; border-color: #c27c0e; color: #8a5300; }
+.ht-check { display: flex; gap: 6px; align-items: center; margin: 4px 0 6px; font-size: 14px; }
+.ht-words button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ht-legend { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+@media (max-width: 900px) {
+  .ht { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .ht-stage { grid-template-columns: 1fr; grid-template-rows: 35vh 45vh; }
+}
