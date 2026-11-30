@@ -8,7 +8,7 @@ folder can live on another drive, e.g. on Windows:
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]            # texttoSign/
+ROOT = Path(__file__).resolve().parents[1]            # text-to-sign/
 DATA_DIR = Path(os.environ.get("PSL_DATA_DIR", ROOT / "data"))
 
 RAW_DIR = DATA_DIR / "raw" / "psl_dictionary"          # scraper output (videos + manifest)

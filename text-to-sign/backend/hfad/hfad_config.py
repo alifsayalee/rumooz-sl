@@ -18,7 +18,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]                       # texttoSign/
+ROOT = Path(__file__).resolve().parents[2]                       # text-to-sign/
 # reuse the main pipeline (MediaPipe extraction, retargeting, hand contact) without changing it
 for p in (ROOT / "backend", ROOT / "backend" / "pipeline", Path(__file__).resolve().parent):
     if str(p) not in sys.path:

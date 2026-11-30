@@ -6,7 +6,7 @@ Each word page is a Next.js server-rendered page that embeds a JSON payload with
   concept (English title, Urdu title, roman Urdu, gloss), category, and a list of
   "videos" (one per sign variant) with video_url, thumbnail, handshape, location, movement.
 
-Output (default texttoSign/data/raw/psl_dictionary):
+Output (default text-to-sign/data/raw/psl_dictionary):
   videos/<category-slug>/<concept-id>-<slug>[_v<n>].mp4
   manifest.jsonl   one JSON line per video (metadata + local path)
   manifest.csv     same, flat, for Excel
@@ -143,7 +143,7 @@ def title(d, key="title"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "data" / "raw" / "psl_dictionary"),
-                    help="output folder (default: texttoSign/data/raw/psl_dictionary)")
+                    help="output folder (default: text-to-sign/data/raw/psl_dictionary)")
     ap.add_argument("--delay", type=float, default=1.5, help="seconds between requests (be polite)")
     ap.add_argument("--categories", nargs="*", help="only these category slugs, e.g. 1-adjectives")
     ap.add_argument("--limit-words", type=int, default=0, help="max words per category (testing)")

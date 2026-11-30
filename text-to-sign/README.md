@@ -1,8 +1,13 @@
 # Rumooz — PSL text-to-sign avatar
 
 Part of **Rumooz – Two-way Pakistan Sign Language Communication and Learning Platform**
-(FYP, BSCS, SEECS NUST). This repository holds the **text → sign avatar** feature:
-it turns Pakistan Sign Language (PSL) dictionary videos into 3D avatar animation.
+(FYP, BSCS, SEECS NUST). This folder (`text-to-sign/` in the `rumooz-sl` repository) holds the **text → sign avatar**
+feature: it turns Pakistan Sign Language (PSL) dictionary videos into 3D avatar animation.
+The sign → text recogniser lives next door in `../sign-to-text/`.
+
+> **Moved on 30 Nov 2026** from `github.com/Waleed987/Rumooz` (history kept, file contents
+> unchanged). The old repository is no longer used. Run every command below from inside
+> `text-to-sign/`.
 
 ```
 PSL dictionary videos ─► backend pipeline (MediaPipe + retargeting) ─► data/clips/*.json ─► frontend player (three.js + VRM avatar)
@@ -27,11 +32,11 @@ Mac/Linux: use `python3` instead of `python` in the commands below.
 ## 2. Get the code
 
 ```bash
-git clone https://github.com/Waleed987/Rumooz.git
-cd Rumooz
+git clone https://github.com/alifsayalee/rumooz-sl.git
+cd rumooz-sl/text-to-sign
 ```
 
-The repository is private: ask Waleed to add you as a collaborator first.
+The repository is private: ask Ali to add you as a collaborator first.
 
 ## 3. One-time setup
 
@@ -69,8 +74,8 @@ The `data/` folder is **not** in the repository: the videos are large (the alpha
 team permission to use them. Choose one:
 
 **Option A — copy it from a teammate (fastest).** Ask for the shared `data/` folder
-(Google Drive / USB) and put it in the project root, so you have `Rumooz/data/raw/...` and
-`Rumooz/data/clips/...`. With `data/clips` present you can skip straight to step 6.
+(Google Drive / USB) and put it in this folder, so you have `text-to-sign/data/raw/...` and
+`text-to-sign/data/clips/...`. With `data/clips` present you can skip straight to step 6.
 
 **Option B — download and build it yourself.**
 
@@ -119,7 +124,7 @@ If the page says *"clips_index.json not found"*, you skipped step 4/5 — there 
 ## Project structure
 
 ```
-Rumooz/
+text-to-sign/
 ├── shared/                    contract between backend and frontend
 │   ├── clip_format.md         what a clip file contains (read this first)
 │   ├── clip.schema.json       same, machine-checkable
@@ -154,7 +159,8 @@ format, update `shared/clip_format.md`, `backend/pipeline/retarget.py` and
 
 * Pull before you start: `git pull`. Work on a branch for bigger changes:
   `git checkout -b feature/<name>`.
-* Never commit `data/`, `.venv/`, `node_modules/` or model files (`.gitignore` already blocks them).
+* Never commit `data/`, `.venv/`, `node_modules/` or model files (`text-to-sign/.gitignore` already blocks them).
+* Only change files inside `text-to-sign/`; `sign-to-text/` is Ali's part.
 * Agree who rebuilds the shared clips, so two people don't produce different versions.
 
 ## Changing the avatar
@@ -192,4 +198,5 @@ python backend\pipeline\build_clips.py --no-extract --force
 
 * PSL dictionary videos © Family Educational Services Foundation (FESF), psl.org.pk — used with
   their permission for this FYP. Do not redistribute the videos publicly.
+* HFAD clips (`backend/hfad/`) are CC BY 4.0: credit the Hamza Foundation Academy for the Deaf wherever they are shown.
 * The avatar's licence is set to personal / non-profit use. Keep this repository private.
