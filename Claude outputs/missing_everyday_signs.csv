@@ -1,0 +1,362 @@
+category,word,in_dictionary,matched_gloss,match_type,related_glosses_that_contain_it
+Pronouns & possessives,i,MISSING,,,f.i.r | i-am-sick | here-i-am | i-am-sorry
+Pronouns & possessives,me,MISSING,,,excuse-me | come-visit-me-sometime | my-brother-is-younger-than-me | math-is-a-difficult-subject-for-me
+Pronouns & possessives,my,yes,mine,alias,
+Pronouns & possessives,he,MISSING,,,is-he-eligible-for-zakat-or-donation-support
+Pronouns & possessives,him,MISSING,,,did-you-ask-him
+Pronouns & possessives,his,MISSING,,,
+Pronouns & possessives,she,MISSING,,,
+Pronouns & possessives,her,MISSING,,,
+Pronouns & possessives,it,MISSING,,,share-it | is-it-true | it-is-fine. | settings-it
+Pronouns & possessives,its,MISSING,,,
+Pronouns & possessives,they,MISSING,,,
+Pronouns & possessives,their,yes,theirs,alias,
+Pronouns & possessives,these,MISSING,,,
+Pronouns & possessives,those,MISSING,,,
+Pronouns & possessives,that,MISSING,,,is-that-enough-for-you | there-is-no-sign-for-that-you-have-to-fingerspell-it.
+Pronouns & possessives,myself,MISSING,,,
+Pronouns & possessives,yourself,MISSING,,,
+Pronouns & possessives,who,yes,who,,
+Pronouns & possessives,someone,MISSING,,,
+Pronouns & possessives,anyone,MISSING,,,does-anyone-in-your-family-have-diabetes
+Pronouns & possessives,everyone,MISSING,,,
+Pronouns & possessives,nobody,MISSING,,,
+Pronouns & possessives,other,MISSING,,,tests-are-expensive-in-other-laboratories | are-you-receiving-treatment-from-any-other-doctor-or-hospital
+Pronouns & possessives,another,MISSING,,,are-you-taking-consultation-from-another-doctor
+Negation & answers,not,MISSING,,,i-do-not-like-this | i-do-not-understand | i-do-not-believe-you | smoking-is-not-allowed
+Negation & answers,no,MISSING,,,no-ball | no-entry | no-u-turn | no-parking
+Negation & answers,none,MISSING,,,
+Negation & answers,okay,MISSING,,,
+Negation & answers,sure,yes,sure,,
+Negation & answers,true,yes,TRUE,,
+Negation & answers,false,yes,FALSE,,
+Negation & answers,right,yes,right,,
+Negation & answers,wrong,yes,wrong,,
+Question words,what,yes,what,,
+Question words,where,yes,where,,
+Question words,when,yes,when,,
+Question words,who,yes,who,,
+Question words,why,yes,why,,
+Question words,how,yes,how,,
+Question words,which,yes,which,,
+Question words,whose,yes,whose,,
+Question words,how many,yes,how-many,,
+Question words,how much,yes,how-much,,
+Linking & prepositions,and,MISSING,,,cut-and-paste | tilt-and-turn | hide-and-seek | benson-and-hedges
+Linking & prepositions,or,MISSING,,,hump-or-rough-road | did-you-pass-or-fail | are-you-muslim-or-non-muslim | is-blood-pressure-high-or-low
+Linking & prepositions,but,yes,but,,
+Linking & prepositions,if,MISSING,,,if-allah-wills
+Linking & prepositions,so,MISSING,,,so-accentuator | so-in-order-to | so-interjection
+Linking & prepositions,then,MISSING,,,
+Linking & prepositions,also,yes,also,,
+Linking & prepositions,because,yes,because,,
+Linking & prepositions,with,MISSING,,,with-whom | thank-you-for-dining-with-us. | next-time-bring-card-with-you | don-t-walk-with-bare-feet-on-grass
+Linking & prepositions,without,yes,without,,
+Linking & prepositions,for,yes,for,,
+Linking & prepositions,from,yes,from,,
+Linking & prepositions,to,MISSING,,,next-to | it-s-up-to-you | so-in-order-to | nice-to-meet-you
+Linking & prepositions,in,MISSING,,,in-laws | check-in | pain-in-eye | set-in-order
+Linking & prepositions,on,MISSING,,,flight-on-time | on-the-job-training | pterygium-grows-on-cornea | don-t-put-pressure-on-your-eye
+Linking & prepositions,at,MISSING,,,how-many-times-do-you-pass-urine-at-night
+Linking & prepositions,under,MISSING,,,under-pressure
+Linking & prepositions,over,yes,over,,
+Linking & prepositions,near,yes,near,,
+Linking & prepositions,far,MISSING,,,how-far | how-far-is-it | is-it-far-from-here
+Linking & prepositions,between,MISSING,,,
+Linking & prepositions,after,yes,after,,
+Linking & prepositions,before,yes,before,,
+Linking & prepositions,up,yes,up,,
+Linking & prepositions,down,yes,down,,
+Linking & prepositions,out,MISSING,,,go-out | dry-out | time-out | blow-out
+Linking & prepositions,off,MISSING,,,take-off
+Linking & prepositions,back,yes,back,,
+Linking & prepositions,next,MISSING,,,next-to | next-time-bring-card-with-you
+Linking & prepositions,behind,yes,behind,,
+Linking & prepositions,about,yes,about,,
+"Be/have/modal (often dropped, check)",can,yes,can,,
+"Be/have/modal (often dropped, check)",cannot,MISSING,,,
+"Be/have/modal (often dropped, check)",must,MISSING,,,
+"Be/have/modal (often dropped, check)",should,yes,should,,
+"Be/have/modal (often dropped, check)",finish,yes,finish,,
+"Be/have/modal (often dropped, check)",done,MISSING,,,well-done!
+"Be/have/modal (often dropped, check)",ready,yes,ready,,
+"Be/have/modal (often dropped, check)",need,yes,need,,
+"Be/have/modal (often dropped, check)",want,yes,want,,
+Core verbs,go,yes,go,,
+Core verbs,come,yes,come,,
+Core verbs,eat,yes,eat,,
+Core verbs,drink,yes,drink,,
+Core verbs,sleep,yes,sleep,,
+Core verbs,wake,MISSING,,,wake-up
+Core verbs,sit,yes,sit,,
+Core verbs,stand,yes,stand,,
+Core verbs,walk,yes,walk,,
+Core verbs,run,yes,run,,
+Core verbs,work,yes,work,,
+Core verbs,study,yes,study,,
+Core verbs,learn,yes,learn,,
+Core verbs,teach,MISSING,,,
+Core verbs,read,yes,read,,
+Core verbs,write,yes,write,,
+Core verbs,speak,yes,speak,,
+Core verbs,talk,yes,talk,,
+Core verbs,say,yes,say-talk,,
+Core verbs,tell,yes,tell,,
+Core verbs,ask,yes,ask,,
+Core verbs,answer,yes,answer,,
+Core verbs,know,yes,know,,
+Core verbs,think,yes,think,,
+Core verbs,understand,yes,understand,,
+Core verbs,believe,MISSING,,,i-do-not-believe-you
+Core verbs,remember,yes,remember,,
+Core verbs,forget,yes,forget,,
+Core verbs,see,yes,see,,
+Core verbs,look,MISSING,,,look-down
+Core verbs,watch,yes,watch,,
+Core verbs,hear,MISSING,,,
+Core verbs,listen,MISSING,,,
+Core verbs,give,yes,give,,
+Core verbs,take,yes,take,,
+Core verbs,bring,yes,bring,,
+Core verbs,send,yes,send,,
+Core verbs,buy,yes,buy,,
+Core verbs,sell,yes,sell,,
+Core verbs,pay,yes,pay-money,,
+Core verbs,make,yes,make,,
+Core verbs,do,yes,do,,
+Core verbs,help,yes,help,,
+Core verbs,call,yes,call,,
+Core verbs,meet,yes,meet,,
+Core verbs,wait,yes,wait,,
+Core verbs,stay,yes,stay,,
+Core verbs,live,yes,live,,
+Core verbs,die,yes,die,,
+Core verbs,love,yes,love,,
+Core verbs,like,yes,like,,
+Core verbs,hate,yes,hate,,
+Core verbs,want,yes,want,,
+Core verbs,need,yes,need,,
+Core verbs,try,yes,try,,
+Core verbs,start,yes,start,,
+Core verbs,stop,MISSING,,,bus-stop | full-stop | truck-stop | drill-stop
+Core verbs,open,MISSING,,,open-seam | open-source
+Core verbs,close,MISSING,,,close-the-door | close-the-window
+Core verbs,play,MISSING,,,play-game | google-play
+Core verbs,cook,yes,cook,,
+Core verbs,wash,MISSING,,,car-wash | wash-face | face-wash | hand-wash
+Core verbs,clean,MISSING,,,
+Core verbs,drive,MISSING,,,zip-drive | flash-drive | floppy-disk-drive | external-hard-drive
+Core verbs,travel,yes,travel,,
+Core verbs,use,yes,use,,
+Core verbs,find,yes,find,,
+Core verbs,lose,yes,lose,,
+Core verbs,win,yes,win,,
+Core verbs,keep,MISSING,,,keep-left | keep-right | keep-your-feet-moisturized
+Core verbs,change,yes,change,,
+Core verbs,carry,yes,carry,,
+Core verbs,put,MISSING,,,don-t-put-pressure-on-your-eye
+Core verbs,get,MISSING,,,get-up | get-breakfast | how-do-i-get-there | do-your-hands-feet-get-numb
+Core verbs,have,MISSING,,,have-you-eaten | have-a-nice-day! | i-have-a-question | do-you-have-a-pet
+Core verbs,feel,yes,feel,,
+Core verbs,laugh,yes,laugh,,
+Core verbs,cry,yes,cry,,
+Core verbs,smile,yes,smile,,
+Core verbs,visit,yes,visit,,
+Core verbs,marry,MISSING,,,
+Core verbs,born,yes,born,,
+People & family,person,MISSING,,,grow-person | third-person | first-person | second-person
+People & family,people,yes,people,,
+People & family,man,yes,man,,
+People & family,woman,yes,woman,,
+People & family,boy,yes,boy,,
+People & family,girl,yes,girl,,
+People & family,child,yes,child,,
+People & family,children,yes,child,alias,
+People & family,baby,yes,baby,,
+People & family,friend,MISSING,,,best-friend | friend-female
+People & family,family,MISSING,,,family-tree | paternal-family | maternal-family | family-medical-history
+People & family,mother,yes,mother,,
+People & family,father,yes,father,,
+People & family,parents,yes,parents,,
+People & family,brother,yes,brother,,
+People & family,sister,yes,sister,,
+People & family,son,yes,son,,
+People & family,daughter,yes,daughter,,
+People & family,husband,yes,husband,,
+People & family,wife,yes,wife,,
+People & family,grandfather,MISSING,,,grandfather-paternal | grandfather-maternal | great-grandfather-maternal | great-grandfather-paternal
+People & family,grandmother,MISSING,,,grandmother-maternal | grandmother-paternal | great-grandmother-paternal | great-grandmother-maternal
+People & family,uncle,MISSING,,,uncle-chacha | uncle-maamoo
+People & family,aunt,MISSING,,,aunt-khala | aunt-phuppi
+People & family,cousin,yes,cousin,,
+People & family,neighbour,MISSING,,,
+People & family,guest,MISSING,,,
+People & family,teacher,yes,teacher,,
+People & family,student,yes,student,,
+People & family,doctor,yes,doctor,,
+People & family,deaf,MISSING,,,are-you-deaf | i-was-born-deaf | i-want-to-visit-the-deaf-club
+People & family,hearing,yes,hearing,,
+Time,time,MISSING,,,time-out | long-time | part-time | noon_time
+Time,today,yes,today,,
+Time,tomorrow,yes,tomorrow,,
+Time,yesterday,yes,yesterday,,
+Time,now,yes,now,,
+Time,later,yes,later,,
+Time,soon,yes,soon,,
+Time,early,yes,early,,
+Time,late,yes,late,,
+Time,morning,yes,morning,,
+Time,afternoon,yes,afternoon,,
+Time,evening,yes,evening,,
+Time,night,yes,night,,
+Time,day,yes,day,,
+Time,week,yes,week,,
+Time,month,yes,month,,
+Time,year,yes,year,,
+Time,minute,yes,minute,,
+Time,hour,yes,hour,,
+Time,always,yes,always,,
+Time,never,yes,never,,
+Time,sometimes,yes,sometimes,,
+Time,often,yes,often,,
+Time,again,yes,again,,
+Time,already,yes,already,,
+Time,still,MISSING,,,still-life
+Time,first,yes,first,,
+Time,last,yes,last,,
+Quantity & numbers,many,MISSING,,,how-many | how-many-kids-do-you-have | how-many-children-do-you-have | how-many-times-do-you-pass-urine-at-night
+Quantity & numbers,much,MISSING,,,how-much | how-much-does-it-cost
+Quantity & numbers,very,MISSING,,,this-is-very-important.
+Quantity & numbers,more,yes,more,,
+Quantity & numbers,less,yes,less,,
+Quantity & numbers,few,yes,few,,
+Quantity & numbers,all,yes,all,,
+Quantity & numbers,some,yes,some,,
+Quantity & numbers,every,yes,every,,
+Quantity & numbers,each,yes,each,,
+Quantity & numbers,only,yes,only,,
+Quantity & numbers,both,yes,both,,
+Quantity & numbers,half,MISSING,,,half-hearted | use-simple-shoe-with-half-inch-sole
+Quantity & numbers,enough,MISSING,,,is-that-enough-for-you
+Quantity & numbers,too,yes,too,,
+Quantity & numbers,ten,yes,10,alias,
+Quantity & numbers,twenty,yes,20,alias,
+Quantity & numbers,hundred,yes,100,alias,
+Quantity & numbers,thousand,yes,one-thousand,alias,
+Quantity & numbers,number,yes,number,,
+Common adjectives,good,yes,good,,
+Common adjectives,bad,MISSING,,,
+Common adjectives,big,yes,big,,
+Common adjectives,small,MISSING,,,small-letter-lower-case
+Common adjectives,long,MISSING,,,how-long | long-time | long-hair | long-jump
+Common adjectives,short,MISSING,,,short-hair | short-time | short-term | short-tempered
+Common adjectives,tall,MISSING,,,
+Common adjectives,new,yes,new,,
+Common adjectives,old,yes,old,,
+Common adjectives,young,yes,young,,
+Common adjectives,hot,MISSING,,,hot-wax | hot-air-balloon
+Common adjectives,cold,MISSING,,,cold-wax | cold-drink | cold-cream | cold-blooded
+Common adjectives,warm,MISSING,,,warm-blooded | warm-weather
+Common adjectives,happy,yes,happy,,
+Common adjectives,sad,yes,sad,,
+Common adjectives,angry,MISSING,,,
+Common adjectives,tired,yes,tired,,
+Common adjectives,hungry,yes,hungry,,
+Common adjectives,thirsty,MISSING,,,
+Common adjectives,sick,yes,sick,,
+Common adjectives,well,MISSING,,,well-done!
+Common adjectives,fine,yes,fine,,
+Common adjectives,busy,yes,busy,,
+Common adjectives,free,yes,free,,
+Common adjectives,easy,yes,easy,,
+Common adjectives,difficult,yes,difficult,,
+Common adjectives,hard,yes,hard,,
+Common adjectives,same,yes,same,,
+Common adjectives,different,yes,different,,
+Common adjectives,beautiful,yes,beautiful,,
+Common adjectives,ugly,yes,ugly,,
+Common adjectives,clean,MISSING,,,
+Common adjectives,dirty,yes,dirty,,
+Common adjectives,fast,yes,fast,,
+Common adjectives,slow,yes,slow,,
+Common adjectives,full,MISSING,,,full-stop
+Common adjectives,empty,MISSING,,,
+Common adjectives,rich,MISSING,,,
+Common adjectives,poor,yes,poor,,
+Common adjectives,important,MISSING,,,this-is-very-important.
+Common adjectives,correct,yes,correct,,
+Common adjectives,wrong,yes,wrong,,
+Common adjectives,open,MISSING,,,open-seam | open-source
+Common adjectives,closed,MISSING,,,
+Common adjectives,sorry,yes,sorry,,
+Places,home,MISSING,,,funeral-home | home-address
+Places,house,yes,house,,
+Places,room,MISSING,,,hotel-room | audit-room | dining-room | drying-room
+Places,school,yes,school,,
+Places,college,yes,college,,
+Places,university,yes,university,,
+Places,office,yes,office,,
+Places,hospital,yes,hospital,,
+Places,market,yes,market,,
+Places,shop,yes,shop,,
+Places,bank,yes,bank,,
+Places,mosque,yes,mosque,,
+Places,city,yes,city,,
+Places,village,MISSING,,,
+Places,country,yes,country,,
+Places,road,MISSING,,,back-road | queens-road | gravel-road | one-way-road
+Places,street,yes,street,,
+Places,park,yes,park-place,,
+Places,restaurant,yes,restaurant,,
+Places,toilet,MISSING,,,desi-toilet | toilet-paper | indian-toilet | can-i-use-the-toilet
+Places,bathroom,yes,bathroom,,
+Places,kitchen,yes,kitchen,,
+Things,food,MISSING,,,fast-food | beat-food | food-chain | food-service
+Things,water,yes,water,,
+Things,tea,yes,tea,,
+Things,milk,yes,milk,,
+Things,bread,yes,bread,,
+Things,rice,yes,rice,,
+Things,money,yes,money,,
+Things,phone,MISSING,,,mobile-phone | sms-phone-banking
+Things,mobile,yes,mobile-phone,alias,
+Things,car,yes,car,,
+Things,bus,yes,bus,,
+Things,book,yes,book,,
+Things,pen,yes,pen,,
+Things,paper,yes,paper,,
+Things,bag,MISSING,,,poly-bag | paper-bag | camera-bag | garbage-bag
+Things,clothes,yes,clothes,,
+Things,door,yes,door,,
+Things,window,MISSING,,,round-window | close-the-window
+Things,table,MISSING,,,excel-table | table-tools | table-tennis | coffee-table
+Things,chair,MISSING,,,chair-lift | fixed-chair | rocking-chair
+Things,bed,yes,bed,,
+Things,computer,yes,computer,,
+Things,television,MISSING,,,tv-television
+Things,key,yes,key,,
+Things,medicine,yes,medicine,,
+Greetings & social,hello,yes,hello,,
+Greetings & social,hi,yes,hello,alias,
+Greetings & social,goodbye,yes,goodbye,,
+Greetings & social,bye,yes,goodbye,alias,
+Greetings & social,please,yes,please,,
+Greetings & social,thank you,yes,thank-you,,
+Greetings & social,sorry,yes,sorry,,
+Greetings & social,welcome,yes,welcome,,
+Greetings & social,excuse me,yes,excuse-me,,
+Greetings & social,congratulations,yes,congratulations!,,
+Body & health,head,yes,head,,
+Body & health,eye,yes,eye,,
+Body & health,ear,yes,ear,,
+Body & health,nose,yes,nose,,
+Body & health,mouth,yes,mouth,,
+Body & health,hand,yes,hand,,
+Body & health,foot,yes,foot-body,,
+Body & health,leg,yes,leg,,
+Body & health,pain,MISSING,,,pain-in-eye
+Body & health,fever,yes,fever,,
+Body & health,headache,yes,headache,,
+Body & health,sick,yes,sick,,
+Body & health,doctor,yes,doctor,,
+Body & health,medicine,yes,medicine,,
