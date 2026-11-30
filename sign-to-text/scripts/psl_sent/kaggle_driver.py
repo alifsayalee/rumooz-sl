@@ -12,8 +12,8 @@ import sys
 import time
 import zipfile
 
-STAGE = "timing"      # "timing" or "grid"
-N_STEPS = 0           # set from the timing run before the grid (freeze addendum 2)
+STAGE = "grid"        # "timing" or "grid"
+N_STEPS = 8863        # set from the timing run before the grid (freeze addendum 2)
 BATCH, MAX_LEN, WORKERS, MINUTES = 32, 600, 2, 20
 
 T0 = time.time()

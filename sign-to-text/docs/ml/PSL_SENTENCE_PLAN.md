@@ -327,3 +327,35 @@ timing run and is written into Addendum 2 before the grid starts.
   - `kaggle_upload/psl_sent/dataset/psl_sent_points_v1_manifest.csv` `037bd004ca7370e14a94458c4e895533da49151a3e9240e4561aa56f112ab3ce`
   - `kaggle_upload/psl_sent/dataset/psl_sentences_hfad_v0.jsonl` `922909884f7f98640a035e46de0f83e6eb6e7f2f69eaeff443847217dfd32ba4`
   - `data/manifests/psl_clip_index.csv` `aa4ffee25864be77b03317912da2fd49158d7a2066868ff6b3464c761ee418bd`
+
+## Addendum 2: N from the timing run; sources of the sentence generator (1 Dec 2026, about 04:05 PKT; before the grid, before any score)
+
+**Timing run (VERIFIED, Kaggle kernel `alifsayali/rumooz-psl-sent` version 1, private; log in
+`results/kaggle_alifsayali_rumooz-psl-sent_timing/`):** arm S, fold 1, seed 0, one Tesla T4 (the session had two
+T4 and 4 CPUs), batch 32, maximum length 600, 2 loader workers, no half-precision, torch 2.11.0. In 20.0
+GPU-minutes it completed **8,863 steps** (7.38 steps per second). It printed speed and training loss only (the
+training loss fell from 125.6 at step 50 to 0.43 at the end, which only says that the model can learn its
+training examples); it had no test loader and saved no model. 33 examples were drawn again because they were
+longer than 600 frames.
+
+**N = 8,863 steps** for every run of the grid (arm S+M: 8,863 + 8,863). Batch 32, maximum length 600, 2 loader
+workers per run, no half-precision. The grid runs two trainings at a time, one per GPU; the number of steps
+stays fixed, so a slower machine only makes the grid take longer.
+
+**Sources of the sentence generator.** Addendum 1 promised the helper's own list here. The helper is still
+working on the full-vocabulary file and has not sent its final report, so this is what Claude verified itself:
+- The header of `scripts/psl_sent/sentences_hfad.py` states its sources: general Urdu grammar as the writer (a
+  language model, not a native signer) knows it; the HFAD gloss list; the English and Urdu word lists of each
+  gloss in `pk-dictionary-mapping.json`. It states that the real HFAD sentences are used only as a ban list,
+  that Urdu noun genders were assigned by the writer and not checked by a native speaker, and that nothing in it
+  is a claim about how Deaf people sign PSL.
+- A search of all the helper's scripts shows that `pk-sentence-mapping.json` and
+  `pk-synthetic-sentence-mapping.json` are opened in one place only, the ban-list loader
+  (`scripts/psl_sent/sent_common.py`, class `BanList`).
+- The helper's own report will be added to the project log when it arrives. If it says that any template was
+  modelled on a real test sentence, the results of arms S and S+M will carry that note. The sentence file
+  itself is fixed by its hash in Addendum 1, whatever the report says.
+
+**Driver:** `scripts/psl_sent/kaggle_driver.py` is set to `STAGE = "grid"`, `N_STEPS = 8863`. It runs
+`run_grid.py` (13 runs) and then the frozen `score_runs.py`. The dataset `alifsayali/rumooz-psl-sent-v1` is
+unchanged since the timing run.
