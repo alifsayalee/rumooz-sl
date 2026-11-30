@@ -6,7 +6,7 @@ This repository is private.
 | Folder | What it is | Who |
 |---|---|---|
 | [`sign-to-text/`](sign-to-text/) | The recogniser: a signer signs, the app says which word it was. Code, plans, configs and results. Start with [`sign-to-text/README.md`](sign-to-text/README.md). | Ali |
-| `text-to-sign/` | The avatar: text goes in, signing comes out. | Waleed |
+| [`text-to-sign/`](text-to-sign/) | The avatar: text goes in, signing comes out. Code, pipeline, frontend player and results. Start with [`text-to-sign/README.md`](text-to-sign/README.md). | Waleed |
 
 Each part keeps its own code, environments and notes inside its own folder.
 
