@@ -1,39 +1,5 @@
-# environments and caches (all kept on D:, never in git)
+# Python environments kept at the top of the working copy (each part links to the one it uses)
 .venv*/
-.cache/
-.playwright/
 __pycache__/
 *.pyc
 .pytest_cache/
-
-# third-party code (cloned, not vendored)
-third_party/
-
-# data and models live outside git
-data/raw/
-data/landmarks/
-models/
-*.task
-*.ckpt
-*.npz
-*.mp4
-*.mov
-*.webm
-*.zip
-
-# QC images show identifiable signers (including a child): never push them.
-# qc_summary.json and other text QC outputs stay tracked.
-data/qc/**/*.png
-data/qc/**/*.jpg
-# papers: copyrighted PDFs stay local
-docs/**/*.pdf
-
-# small test fixtures are the exception to *.npz
-!tests/fixtures/*.npz
-
-# large external datasets (INCLUDE pose pickles etc.)
-data/external/
-data/logs/
-results/*.log
-/results/dry_small/
-data/m7/
