@@ -1,0 +1,6523 @@
+{
+ "fold": 1,
+ "fold_name": "fold 1 (hfad_m1, different framing)",
+ "test_signer": "hfad_m1",
+ "train_signers": [
+  "person205",
+  "person255"
+ ],
+ "test1": [
+  {
+   "id": "hfad_m1/pk-hfad-1_aap-ka-nam-kya(what)-hy",
+   "key": "hfad_m1/pk-hfad-1_aap-ka-nam-kya(what)-hy",
+   "signer": "hfad_m1",
+   "ref": [
+    "aap",
+    "ka",
+    "name",
+    "what",
+    "is"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_apna(zati)-kam-kro",
+   "key": "hfad_m1/pk-hfad-1_apna(zati)-kam-kro",
+   "signer": "hfad_m1",
+   "ref": [
+    "apna(zati)",
+    "work",
+    "kro"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hm(we)-aaein",
+   "key": "hfad_m1/pk-hfad-1_hm(we)-aaein",
+   "signer": "hfad_m1",
+   "ref": [
+    "we",
+    "aaein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hm(we)-jaein-gy",
+   "key": "hfad_m1/pk-hfad-1_hm(we)-jaein-gy",
+   "signer": "hfad_m1",
+   "ref": [
+    "we",
+    "jaein",
+    "gy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_main(i)-aaun",
+   "key": "hfad_m1/pk-hfad-1_main(i)-aaun",
+   "signer": "hfad_m1",
+   "ref": [
+    "i(me)",
+    "aaun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tm-aao",
+   "key": "hfad_m1/pk-hfad-1_tm-aao",
+   "signer": "hfad_m1",
+   "ref": [
+    "tm",
+    "aao"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wo-aaei(came)",
+   "key": "hfad_m1/pk-hfad-1_wo-aaei(came)",
+   "signer": "hfad_m1",
+   "ref": [
+    "that",
+    "aaei(came)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wo-aaey",
+   "key": "hfad_m1/pk-hfad-1_wo-aaey",
+   "signer": "hfad_m1",
+   "ref": [
+    "that",
+    "aaey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wo-aaia(came)",
+   "key": "hfad_m1/pk-hfad-1_wo-aaia(came)",
+   "signer": "hfad_m1",
+   "ref": [
+    "that",
+    "aaia(came)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wo-gia-tha",
+   "key": "hfad_m1/pk-hfad-1_wo-gia-tha",
+   "signer": "hfad_m1",
+   "ref": [
+    "that",
+    "gia",
+    "tha"
+   ]
+  }
+ ],
+ "test1_unscored": [
+  {
+   "id": "hfad_m1/pk-hfad-1_allah-hm(us)-pr-rehm-amen",
+   "key": "hfad_m1/pk-hfad-1_allah-hm(us)-pr-rehm-amen",
+   "signer": "hfad_m1",
+   "ref": null
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hmari-zban-ki-grh-khol",
+   "key": "hfad_m1/pk-hfad-1_hmari-zban-ki-grh-khol",
+   "signer": "hfad_m1",
+   "ref": null
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hmary-ilm-mein(in)-azafh-amen",
+   "key": "hfad_m1/pk-hfad-1_hmary-ilm-mein(in)-azafh-amen",
+   "signer": "hfad_m1",
+   "ref": null
+  }
+ ],
+ "test3": [
+  {
+   "id": "hfad_m1/pk-hfad-1_1",
+   "key": "hfad_m1/pk-hfad-1_1",
+   "signer": "hfad_m1",
+   "ref": [
+    "1"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_10",
+   "key": "hfad_m1/pk-hfad-1_10",
+   "signer": "hfad_m1",
+   "ref": [
+    "10"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_100",
+   "key": "hfad_m1/pk-hfad-1_100",
+   "signer": "hfad_m1",
+   "ref": [
+    "100"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_1000",
+   "key": "hfad_m1/pk-hfad-1_1000",
+   "signer": "hfad_m1",
+   "ref": [
+    "1000"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_10000",
+   "key": "hfad_m1/pk-hfad-1_10000",
+   "signer": "hfad_m1",
+   "ref": [
+    "10000"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_100000",
+   "key": "hfad_m1/pk-hfad-1_100000",
+   "signer": "hfad_m1",
+   "ref": [
+    "100000"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_10000000",
+   "key": "hfad_m1/pk-hfad-1_10000000",
+   "signer": "hfad_m1",
+   "ref": [
+    "10000000"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_4",
+   "key": "hfad_m1/pk-hfad-1_4",
+   "signer": "hfad_m1",
+   "ref": [
+    "4"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_5",
+   "key": "hfad_m1/pk-hfad-1_5",
+   "signer": "hfad_m1",
+   "ref": [
+    "5"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_500",
+   "key": "hfad_m1/pk-hfad-1_500",
+   "signer": "hfad_m1",
+   "ref": [
+    "500"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_6",
+   "key": "hfad_m1/pk-hfad-1_6",
+   "signer": "hfad_m1",
+   "ref": [
+    "6"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_7",
+   "key": "hfad_m1/pk-hfad-1_7",
+   "signer": "hfad_m1",
+   "ref": [
+    "7"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_8",
+   "key": "hfad_m1/pk-hfad-1_8",
+   "signer": "hfad_m1",
+   "ref": [
+    "8"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_9",
+   "key": "hfad_m1/pk-hfad-1_9",
+   "signer": "hfad_m1",
+   "ref": [
+    "9"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_a(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_a(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "a(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_a(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_a(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "a(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aaei(came)",
+   "key": "hfad_m1/pk-hfad-1_aaei(came)",
+   "signer": "hfad_m1",
+   "ref": [
+    "aaei(came)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aaein",
+   "key": "hfad_m1/pk-hfad-1_aaein",
+   "signer": "hfad_m1",
+   "ref": [
+    "aaein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aaey",
+   "key": "hfad_m1/pk-hfad-1_aaey",
+   "signer": "hfad_m1",
+   "ref": [
+    "aaey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aaia(came)",
+   "key": "hfad_m1/pk-hfad-1_aaia(came)",
+   "signer": "hfad_m1",
+   "ref": [
+    "aaia(came)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aao",
+   "key": "hfad_m1/pk-hfad-1_aao",
+   "signer": "hfad_m1",
+   "ref": [
+    "aao"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aap",
+   "key": "hfad_m1/pk-hfad-1_aap",
+   "signer": "hfad_m1",
+   "ref": [
+    "aap"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aaun",
+   "key": "hfad_m1/pk-hfad-1_aaun",
+   "signer": "hfad_m1",
+   "ref": [
+    "aaun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ab",
+   "key": "hfad_m1/pk-hfad-1_ab",
+   "signer": "hfad_m1",
+   "ref": [
+    "ab"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_accounting",
+   "key": "hfad_m1/pk-hfad-1_accounting",
+   "signer": "hfad_m1",
+   "ref": [
+    "accounting"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ache",
+   "key": "hfad_m1/pk-hfad-1_ache",
+   "signer": "hfad_m1",
+   "ref": [
+    "ache"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_achievement",
+   "key": "hfad_m1/pk-hfad-1_achievement",
+   "signer": "hfad_m1",
+   "ref": [
+    "achievement"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_act-upon",
+   "key": "hfad_m1/pk-hfad-1_act-upon",
+   "signer": "hfad_m1",
+   "ref": [
+    "act-upon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_address(noun)",
+   "key": "hfad_m1/pk-hfad-1_address(noun)",
+   "signer": "hfad_m1",
+   "ref": [
+    "address(noun)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_admire",
+   "key": "hfad_m1/pk-hfad-1_admire",
+   "signer": "hfad_m1",
+   "ref": [
+    "admire"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_advertisement",
+   "key": "hfad_m1/pk-hfad-1_advertisement",
+   "signer": "hfad_m1",
+   "ref": [
+    "advertisement"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_aein",
+   "key": "hfad_m1/pk-hfad-1_aein",
+   "signer": "hfad_m1",
+   "ref": [
+    "aein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_afghanistan",
+   "key": "hfad_m1/pk-hfad-1_afghanistan",
+   "signer": "hfad_m1",
+   "ref": [
+    "afghanistan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_again",
+   "key": "hfad_m1/pk-hfad-1_again",
+   "signer": "hfad_m1",
+   "ref": [
+    "again"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_age",
+   "key": "hfad_m1/pk-hfad-1_age",
+   "signer": "hfad_m1",
+   "ref": [
+    "age"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_air",
+   "key": "hfad_m1/pk-hfad-1_air",
+   "signer": "hfad_m1",
+   "ref": [
+    "air"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_airplane",
+   "key": "hfad_m1/pk-hfad-1_airplane",
+   "signer": "hfad_m1",
+   "ref": [
+    "airplane"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_airport",
+   "key": "hfad_m1/pk-hfad-1_airport",
+   "signer": "hfad_m1",
+   "ref": [
+    "airport"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_alarm(clock)",
+   "key": "hfad_m1/pk-hfad-1_alarm(clock)",
+   "signer": "hfad_m1",
+   "ref": [
+    "alarm(clock)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_alayhe-assallam",
+   "key": "hfad_m1/pk-hfad-1_alayhe-assallam",
+   "signer": "hfad_m1",
+   "ref": [
+    "alayhe-assallam"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_alhamra",
+   "key": "hfad_m1/pk-hfad-1_alhamra",
+   "signer": "hfad_m1",
+   "ref": [
+    "alhamra"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_alif-mad",
+   "key": "hfad_m1/pk-hfad-1_alif-mad",
+   "signer": "hfad_m1",
+   "ref": [
+    "alif-mad"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_all",
+   "key": "hfad_m1/pk-hfad-1_all",
+   "signer": "hfad_m1",
+   "ref": [
+    "all"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_allah",
+   "key": "hfad_m1/pk-hfad-1_allah",
+   "signer": "hfad_m1",
+   "ref": [
+    "allah"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_allama-iqbal",
+   "key": "hfad_m1/pk-hfad-1_allama-iqbal",
+   "signer": "hfad_m1",
+   "ref": [
+    "allama-iqbal"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_always",
+   "key": "hfad_m1/pk-hfad-1_always",
+   "signer": "hfad_m1",
+   "ref": [
+    "always"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_am",
+   "key": "hfad_m1/pk-hfad-1_am",
+   "signer": "hfad_m1",
+   "ref": [
+    "am"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ambulance",
+   "key": "hfad_m1/pk-hfad-1_ambulance",
+   "signer": "hfad_m1",
+   "ref": [
+    "ambulance"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_america(country)",
+   "key": "hfad_m1/pk-hfad-1_america(country)",
+   "signer": "hfad_m1",
+   "ref": [
+    "america(country)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_anarkali",
+   "key": "hfad_m1/pk-hfad-1_anarkali",
+   "signer": "hfad_m1",
+   "ref": [
+    "anarkali"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_and",
+   "key": "hfad_m1/pk-hfad-1_and",
+   "signer": "hfad_m1",
+   "ref": [
+    "and"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_angel",
+   "key": "hfad_m1/pk-hfad-1_angel",
+   "signer": "hfad_m1",
+   "ref": [
+    "angel"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_anger",
+   "key": "hfad_m1/pk-hfad-1_anger",
+   "signer": "hfad_m1",
+   "ref": [
+    "anger"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_angry(displeased)",
+   "key": "hfad_m1/pk-hfad-1_angry(displeased)",
+   "signer": "hfad_m1",
+   "ref": [
+    "angry(displeased)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_antonym",
+   "key": "hfad_m1/pk-hfad-1_antonym",
+   "signer": "hfad_m1",
+   "ref": [
+    "antonym"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_anxious",
+   "key": "hfad_m1/pk-hfad-1_anxious",
+   "signer": "hfad_m1",
+   "ref": [
+    "anxious"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_apna(zati)",
+   "key": "hfad_m1/pk-hfad-1_apna(zati)",
+   "signer": "hfad_m1",
+   "ref": [
+    "apna(zati)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_apni",
+   "key": "hfad_m1/pk-hfad-1_apni",
+   "signer": "hfad_m1",
+   "ref": [
+    "apni"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_apny",
+   "key": "hfad_m1/pk-hfad-1_apny",
+   "signer": "hfad_m1",
+   "ref": [
+    "apny"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_apostle",
+   "key": "hfad_m1/pk-hfad-1_apostle",
+   "signer": "hfad_m1",
+   "ref": [
+    "apostle"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_apple",
+   "key": "hfad_m1/pk-hfad-1_apple",
+   "signer": "hfad_m1",
+   "ref": [
+    "apple"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_application(request)",
+   "key": "hfad_m1/pk-hfad-1_application(request)",
+   "signer": "hfad_m1",
+   "ref": [
+    "application(request)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_approval",
+   "key": "hfad_m1/pk-hfad-1_approval",
+   "signer": "hfad_m1",
+   "ref": [
+    "approval"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_apricot",
+   "key": "hfad_m1/pk-hfad-1_apricot",
+   "signer": "hfad_m1",
+   "ref": [
+    "apricot"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_april(month)",
+   "key": "hfad_m1/pk-hfad-1_april(month)",
+   "signer": "hfad_m1",
+   "ref": [
+    "april(month)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_are",
+   "key": "hfad_m1/pk-hfad-1_are",
+   "signer": "hfad_m1",
+   "ref": [
+    "are"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_arrogance",
+   "key": "hfad_m1/pk-hfad-1_arrogance",
+   "signer": "hfad_m1",
+   "ref": [
+    "arrogance"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_art",
+   "key": "hfad_m1/pk-hfad-1_art",
+   "signer": "hfad_m1",
+   "ref": [
+    "art"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_asr",
+   "key": "hfad_m1/pk-hfad-1_asr",
+   "signer": "hfad_m1",
+   "ref": [
+    "asr"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_assembly(congregation)",
+   "key": "hfad_m1/pk-hfad-1_assembly(congregation)",
+   "signer": "hfad_m1",
+   "ref": [
+    "assembly(congregation)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_at",
+   "key": "hfad_m1/pk-hfad-1_at",
+   "signer": "hfad_m1",
+   "ref": [
+    "at"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_august(month)",
+   "key": "hfad_m1/pk-hfad-1_august(month)",
+   "signer": "hfad_m1",
+   "ref": [
+    "august(month)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_australia",
+   "key": "hfad_m1/pk-hfad-1_australia",
+   "signer": "hfad_m1",
+   "ref": [
+    "australia"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_autumn",
+   "key": "hfad_m1/pk-hfad-1_autumn",
+   "signer": "hfad_m1",
+   "ref": [
+    "autumn"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_b(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_b(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "b(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_b(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_b(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "b(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_backbiting",
+   "key": "hfad_m1/pk-hfad-1_backbiting",
+   "signer": "hfad_m1",
+   "ref": [
+    "backbiting"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_badshahi-mosque",
+   "key": "hfad_m1/pk-hfad-1_badshahi-mosque",
+   "signer": "hfad_m1",
+   "ref": [
+    "badshahi-mosque"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bag(noun)",
+   "key": "hfad_m1/pk-hfad-1_bag(noun)",
+   "signer": "hfad_m1",
+   "ref": [
+    "bag(noun)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ballpoint",
+   "key": "hfad_m1/pk-hfad-1_ballpoint",
+   "signer": "hfad_m1",
+   "ref": [
+    "ballpoint"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_balochistan",
+   "key": "hfad_m1/pk-hfad-1_balochistan",
+   "signer": "hfad_m1",
+   "ref": [
+    "balochistan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_banana",
+   "key": "hfad_m1/pk-hfad-1_banana",
+   "signer": "hfad_m1",
+   "ref": [
+    "banana"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bangladesh",
+   "key": "hfad_m1/pk-hfad-1_bangladesh",
+   "signer": "hfad_m1",
+   "ref": [
+    "bangladesh"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bank(institution)",
+   "key": "hfad_m1/pk-hfad-1_bank(institution)",
+   "signer": "hfad_m1",
+   "ref": [
+    "bank(institution)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_beautiful",
+   "key": "hfad_m1/pk-hfad-1_beautiful",
+   "signer": "hfad_m1",
+   "ref": [
+    "beautiful"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_before",
+   "key": "hfad_m1/pk-hfad-1_before",
+   "signer": "hfad_m1",
+   "ref": [
+    "before"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_beg",
+   "key": "hfad_m1/pk-hfad-1_beg",
+   "signer": "hfad_m1",
+   "ref": [
+    "beg"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_beggar",
+   "key": "hfad_m1/pk-hfad-1_beggar",
+   "signer": "hfad_m1",
+   "ref": [
+    "beggar"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bell",
+   "key": "hfad_m1/pk-hfad-1_bell",
+   "signer": "hfad_m1",
+   "ref": [
+    "bell"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_benefit",
+   "key": "hfad_m1/pk-hfad-1_benefit",
+   "signer": "hfad_m1",
+   "ref": [
+    "benefit"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_beverage",
+   "key": "hfad_m1/pk-hfad-1_beverage",
+   "signer": "hfad_m1",
+   "ref": [
+    "beverage"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_birthday",
+   "key": "hfad_m1/pk-hfad-1_birthday",
+   "signer": "hfad_m1",
+   "ref": [
+    "birthday"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_biscuit",
+   "key": "hfad_m1/pk-hfad-1_biscuit",
+   "signer": "hfad_m1",
+   "ref": [
+    "biscuit"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_black",
+   "key": "hfad_m1/pk-hfad-1_black",
+   "signer": "hfad_m1",
+   "ref": [
+    "black"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_blessing",
+   "key": "hfad_m1/pk-hfad-1_blessing",
+   "signer": "hfad_m1",
+   "ref": [
+    "blessing"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_blue",
+   "key": "hfad_m1/pk-hfad-1_blue",
+   "signer": "hfad_m1",
+   "ref": [
+    "blue"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_book",
+   "key": "hfad_m1/pk-hfad-1_book",
+   "signer": "hfad_m1",
+   "ref": [
+    "book"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bookshop",
+   "key": "hfad_m1/pk-hfad-1_bookshop",
+   "signer": "hfad_m1",
+   "ref": [
+    "bookshop"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bottle(noun)",
+   "key": "hfad_m1/pk-hfad-1_bottle(noun)",
+   "signer": "hfad_m1",
+   "ref": [
+    "bottle(noun)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_boy",
+   "key": "hfad_m1/pk-hfad-1_boy",
+   "signer": "hfad_m1",
+   "ref": [
+    "boy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bread",
+   "key": "hfad_m1/pk-hfad-1_bread",
+   "signer": "hfad_m1",
+   "ref": [
+    "bread"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_break(pause)",
+   "key": "hfad_m1/pk-hfad-1_break(pause)",
+   "signer": "hfad_m1",
+   "ref": [
+    "break(pause)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bribery",
+   "key": "hfad_m1/pk-hfad-1_bribery",
+   "signer": "hfad_m1",
+   "ref": [
+    "bribery"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_brother",
+   "key": "hfad_m1/pk-hfad-1_brother",
+   "signer": "hfad_m1",
+   "ref": [
+    "brother"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_brothers-daughter",
+   "key": "hfad_m1/pk-hfad-1_brothers-daughter",
+   "signer": "hfad_m1",
+   "ref": [
+    "brothers-daughter"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_brothers-son",
+   "key": "hfad_m1/pk-hfad-1_brothers-son",
+   "signer": "hfad_m1",
+   "ref": [
+    "brothers-son"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_brothers-wife",
+   "key": "hfad_m1/pk-hfad-1_brothers-wife",
+   "signer": "hfad_m1",
+   "ref": [
+    "brothers-wife"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_brown",
+   "key": "hfad_m1/pk-hfad-1_brown",
+   "signer": "hfad_m1",
+   "ref": [
+    "brown"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bunny",
+   "key": "hfad_m1/pk-hfad-1_bunny",
+   "signer": "hfad_m1",
+   "ref": [
+    "bunny"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_burger",
+   "key": "hfad_m1/pk-hfad-1_burger",
+   "signer": "hfad_m1",
+   "ref": [
+    "burger"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bus-stop",
+   "key": "hfad_m1/pk-hfad-1_bus-stop",
+   "signer": "hfad_m1",
+   "ref": [
+    "bus-stop"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_bus",
+   "key": "hfad_m1/pk-hfad-1_bus",
+   "signer": "hfad_m1",
+   "ref": [
+    "bus"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_busy",
+   "key": "hfad_m1/pk-hfad-1_busy",
+   "signer": "hfad_m1",
+   "ref": [
+    "busy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_butter",
+   "key": "hfad_m1/pk-hfad-1_butter",
+   "signer": "hfad_m1",
+   "ref": [
+    "butter"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_c(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_c(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "c(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_c(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_c(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "c(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cake",
+   "key": "hfad_m1/pk-hfad-1_cake",
+   "signer": "hfad_m1",
+   "ref": [
+    "cake"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_calculator",
+   "key": "hfad_m1/pk-hfad-1_calculator",
+   "signer": "hfad_m1",
+   "ref": [
+    "calculator"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_calendar",
+   "key": "hfad_m1/pk-hfad-1_calendar",
+   "signer": "hfad_m1",
+   "ref": [
+    "calendar"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_calm",
+   "key": "hfad_m1/pk-hfad-1_calm",
+   "signer": "hfad_m1",
+   "ref": [
+    "calm"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_came-and-went",
+   "key": "hfad_m1/pk-hfad-1_came-and-went",
+   "signer": "hfad_m1",
+   "ref": [
+    "came-and-went"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_camel",
+   "key": "hfad_m1/pk-hfad-1_camel",
+   "signer": "hfad_m1",
+   "ref": [
+    "camel"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_camera",
+   "key": "hfad_m1/pk-hfad-1_camera",
+   "signer": "hfad_m1",
+   "ref": [
+    "camera"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_canal",
+   "key": "hfad_m1/pk-hfad-1_canal",
+   "signer": "hfad_m1",
+   "ref": [
+    "canal"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_car",
+   "key": "hfad_m1/pk-hfad-1_car",
+   "signer": "hfad_m1",
+   "ref": [
+    "car"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_carrot",
+   "key": "hfad_m1/pk-hfad-1_carrot",
+   "signer": "hfad_m1",
+   "ref": [
+    "carrot"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cartoon",
+   "key": "hfad_m1/pk-hfad-1_cartoon",
+   "signer": "hfad_m1",
+   "ref": [
+    "cartoon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_castle",
+   "key": "hfad_m1/pk-hfad-1_castle",
+   "signer": "hfad_m1",
+   "ref": [
+    "castle"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cat",
+   "key": "hfad_m1/pk-hfad-1_cat",
+   "signer": "hfad_m1",
+   "ref": [
+    "cat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cauliflower",
+   "key": "hfad_m1/pk-hfad-1_cauliflower",
+   "signer": "hfad_m1",
+   "ref": [
+    "cauliflower"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_celebration",
+   "key": "hfad_m1/pk-hfad-1_celebration",
+   "signer": "hfad_m1",
+   "ref": [
+    "celebration"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cey",
+   "key": "hfad_m1/pk-hfad-1_cey",
+   "signer": "hfad_m1",
+   "ref": [
+    "cey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chair",
+   "key": "hfad_m1/pk-hfad-1_chair",
+   "signer": "hfad_m1",
+   "ref": [
+    "chair"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chairman",
+   "key": "hfad_m1/pk-hfad-1_chairman",
+   "signer": "hfad_m1",
+   "ref": [
+    "chairman"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chakwal",
+   "key": "hfad_m1/pk-hfad-1_chakwal",
+   "signer": "hfad_m1",
+   "ref": [
+    "chakwal"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chana-chaat",
+   "key": "hfad_m1/pk-hfad-1_chana-chaat",
+   "signer": "hfad_m1",
+   "ref": [
+    "chana-chaat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chauburji",
+   "key": "hfad_m1/pk-hfad-1_chauburji",
+   "signer": "hfad_m1",
+   "ref": [
+    "chauburji"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chaudhary",
+   "key": "hfad_m1/pk-hfad-1_chaudhary",
+   "signer": "hfad_m1",
+   "ref": [
+    "chaudhary"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chcha",
+   "key": "hfad_m1/pk-hfad-1_chcha",
+   "signer": "hfad_m1",
+   "ref": [
+    "chcha"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chchi",
+   "key": "hfad_m1/pk-hfad-1_chchi",
+   "signer": "hfad_m1",
+   "ref": [
+    "chchi"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cheif",
+   "key": "hfad_m1/pk-hfad-1_cheif",
+   "signer": "hfad_m1",
+   "ref": [
+    "cheif"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chey",
+   "key": "hfad_m1/pk-hfad-1_chey",
+   "signer": "hfad_m1",
+   "ref": [
+    "chey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chicken-meat",
+   "key": "hfad_m1/pk-hfad-1_chicken-meat",
+   "signer": "hfad_m1",
+   "ref": [
+    "chicken-meat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chicken",
+   "key": "hfad_m1/pk-hfad-1_chicken",
+   "signer": "hfad_m1",
+   "ref": [
+    "chicken"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_china-clay",
+   "key": "hfad_m1/pk-hfad-1_china-clay",
+   "signer": "hfad_m1",
+   "ref": [
+    "china-clay"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_china",
+   "key": "hfad_m1/pk-hfad-1_china",
+   "signer": "hfad_m1",
+   "ref": [
+    "china"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chips(fries)",
+   "key": "hfad_m1/pk-hfad-1_chips(fries)",
+   "signer": "hfad_m1",
+   "ref": [
+    "chips(fries)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_christian",
+   "key": "hfad_m1/pk-hfad-1_christian",
+   "signer": "hfad_m1",
+   "ref": [
+    "christian"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_chuky(have)",
+   "key": "hfad_m1/pk-hfad-1_chuky(have)",
+   "signer": "hfad_m1",
+   "ref": [
+    "chuky(have)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_city",
+   "key": "hfad_m1/pk-hfad-1_city",
+   "signer": "hfad_m1",
+   "ref": [
+    "city"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_classroom",
+   "key": "hfad_m1/pk-hfad-1_classroom",
+   "signer": "hfad_m1",
+   "ref": [
+    "classroom"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_clay",
+   "key": "hfad_m1/pk-hfad-1_clay",
+   "signer": "hfad_m1",
+   "ref": [
+    "clay"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_closet",
+   "key": "hfad_m1/pk-hfad-1_closet",
+   "signer": "hfad_m1",
+   "ref": [
+    "closet"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_coal",
+   "key": "hfad_m1/pk-hfad-1_coal",
+   "signer": "hfad_m1",
+   "ref": [
+    "coal"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_coconut",
+   "key": "hfad_m1/pk-hfad-1_coconut",
+   "signer": "hfad_m1",
+   "ref": [
+    "coconut"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_coffee",
+   "key": "hfad_m1/pk-hfad-1_coffee",
+   "signer": "hfad_m1",
+   "ref": [
+    "coffee"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cold",
+   "key": "hfad_m1/pk-hfad-1_cold",
+   "signer": "hfad_m1",
+   "ref": [
+    "cold"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_collection",
+   "key": "hfad_m1/pk-hfad-1_collection",
+   "signer": "hfad_m1",
+   "ref": [
+    "collection"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_college",
+   "key": "hfad_m1/pk-hfad-1_college",
+   "signer": "hfad_m1",
+   "ref": [
+    "college"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_color",
+   "key": "hfad_m1/pk-hfad-1_color",
+   "signer": "hfad_m1",
+   "ref": [
+    "color"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_company(corporation)",
+   "key": "hfad_m1/pk-hfad-1_company(corporation)",
+   "signer": "hfad_m1",
+   "ref": [
+    "company(corporation)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_competition",
+   "key": "hfad_m1/pk-hfad-1_competition",
+   "signer": "hfad_m1",
+   "ref": [
+    "competition"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_complaint",
+   "key": "hfad_m1/pk-hfad-1_complaint",
+   "signer": "hfad_m1",
+   "ref": [
+    "complaint"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_complete",
+   "key": "hfad_m1/pk-hfad-1_complete",
+   "signer": "hfad_m1",
+   "ref": [
+    "complete"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_continent",
+   "key": "hfad_m1/pk-hfad-1_continent",
+   "signer": "hfad_m1",
+   "ref": [
+    "continent"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_conversation",
+   "key": "hfad_m1/pk-hfad-1_conversation",
+   "signer": "hfad_m1",
+   "ref": [
+    "conversation"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_coriander",
+   "key": "hfad_m1/pk-hfad-1_coriander",
+   "signer": "hfad_m1",
+   "ref": [
+    "coriander"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_country(homeland)",
+   "key": "hfad_m1/pk-hfad-1_country(homeland)",
+   "signer": "hfad_m1",
+   "ref": [
+    "country(homeland)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cow-meat",
+   "key": "hfad_m1/pk-hfad-1_cow-meat",
+   "signer": "hfad_m1",
+   "ref": [
+    "cow-meat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cow",
+   "key": "hfad_m1/pk-hfad-1_cow",
+   "signer": "hfad_m1",
+   "ref": [
+    "cow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_crocodile",
+   "key": "hfad_m1/pk-hfad-1_crocodile",
+   "signer": "hfad_m1",
+   "ref": [
+    "crocodile"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_crow",
+   "key": "hfad_m1/pk-hfad-1_crow",
+   "signer": "hfad_m1",
+   "ref": [
+    "crow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_crowd",
+   "key": "hfad_m1/pk-hfad-1_crowd",
+   "signer": "hfad_m1",
+   "ref": [
+    "crowd"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cruelty",
+   "key": "hfad_m1/pk-hfad-1_cruelty",
+   "signer": "hfad_m1",
+   "ref": [
+    "cruelty"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cucumber",
+   "key": "hfad_m1/pk-hfad-1_cucumber",
+   "signer": "hfad_m1",
+   "ref": [
+    "cucumber"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_cunning",
+   "key": "hfad_m1/pk-hfad-1_cunning",
+   "signer": "hfad_m1",
+   "ref": [
+    "cunning"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_d(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_d(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "d(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_d(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_d(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "d(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dacoit",
+   "key": "hfad_m1/pk-hfad-1_dacoit",
+   "signer": "hfad_m1",
+   "ref": [
+    "dacoit"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dahi-bhally",
+   "key": "hfad_m1/pk-hfad-1_dahi-bhally",
+   "signer": "hfad_m1",
+   "ref": [
+    "dahi-bhally"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_damage",
+   "key": "hfad_m1/pk-hfad-1_damage",
+   "signer": "hfad_m1",
+   "ref": [
+    "damage"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_date(calendar)",
+   "key": "hfad_m1/pk-hfad-1_date(calendar)",
+   "signer": "hfad_m1",
+   "ref": [
+    "date(calendar)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_daughter",
+   "key": "hfad_m1/pk-hfad-1_daughter",
+   "signer": "hfad_m1",
+   "ref": [
+    "daughter"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_day-after-tomorrow",
+   "key": "hfad_m1/pk-hfad-1_day-after-tomorrow",
+   "signer": "hfad_m1",
+   "ref": [
+    "day-after-tomorrow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_day",
+   "key": "hfad_m1/pk-hfad-1_day",
+   "signer": "hfad_m1",
+   "ref": [
+    "day"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_december",
+   "key": "hfad_m1/pk-hfad-1_december",
+   "signer": "hfad_m1",
+   "ref": [
+    "december"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_decent",
+   "key": "hfad_m1/pk-hfad-1_decent",
+   "signer": "hfad_m1",
+   "ref": [
+    "decent"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_decorated",
+   "key": "hfad_m1/pk-hfad-1_decorated",
+   "signer": "hfad_m1",
+   "ref": [
+    "decorated"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_defamation",
+   "key": "hfad_m1/pk-hfad-1_defamation",
+   "signer": "hfad_m1",
+   "ref": [
+    "defamation"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dekhein",
+   "key": "hfad_m1/pk-hfad-1_dekhein",
+   "signer": "hfad_m1",
+   "ref": [
+    "dekhein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dekhi",
+   "key": "hfad_m1/pk-hfad-1_dekhi",
+   "signer": "hfad_m1",
+   "ref": [
+    "dekhi"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dekho",
+   "key": "hfad_m1/pk-hfad-1_dekho",
+   "signer": "hfad_m1",
+   "ref": [
+    "dekho"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dekhun",
+   "key": "hfad_m1/pk-hfad-1_dekhun",
+   "signer": "hfad_m1",
+   "ref": [
+    "dekhun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dekhy",
+   "key": "hfad_m1/pk-hfad-1_dekhy",
+   "signer": "hfad_m1",
+   "ref": [
+    "dekhy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_deserted",
+   "key": "hfad_m1/pk-hfad-1_deserted",
+   "signer": "hfad_m1",
+   "ref": [
+    "deserted"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_desire",
+   "key": "hfad_m1/pk-hfad-1_desire",
+   "signer": "hfad_m1",
+   "ref": [
+    "desire"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_desk",
+   "key": "hfad_m1/pk-hfad-1_desk",
+   "signer": "hfad_m1",
+   "ref": [
+    "desk"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_diary",
+   "key": "hfad_m1/pk-hfad-1_diary",
+   "signer": "hfad_m1",
+   "ref": [
+    "diary"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_difficult",
+   "key": "hfad_m1/pk-hfad-1_difficult",
+   "signer": "hfad_m1",
+   "ref": [
+    "difficult"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dikha",
+   "key": "hfad_m1/pk-hfad-1_dikha",
+   "signer": "hfad_m1",
+   "ref": [
+    "dikha"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_discipline",
+   "key": "hfad_m1/pk-hfad-1_discipline",
+   "signer": "hfad_m1",
+   "ref": [
+    "discipline"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_do-chashmi-heh",
+   "key": "hfad_m1/pk-hfad-1_do-chashmi-heh",
+   "signer": "hfad_m1",
+   "ref": [
+    "do-chashmi-heh"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_doctor(physician)",
+   "key": "hfad_m1/pk-hfad-1_doctor(physician)",
+   "signer": "hfad_m1",
+   "ref": [
+    "doctor(physician)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_does(krta)",
+   "key": "hfad_m1/pk-hfad-1_does(krta)",
+   "signer": "hfad_m1",
+   "ref": [
+    "does(krta)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_does(krti)",
+   "key": "hfad_m1/pk-hfad-1_does(krti)",
+   "signer": "hfad_m1",
+   "ref": [
+    "does(krti)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dog",
+   "key": "hfad_m1/pk-hfad-1_dog",
+   "signer": "hfad_m1",
+   "ref": [
+    "dog"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_donkey-cart",
+   "key": "hfad_m1/pk-hfad-1_donkey-cart",
+   "signer": "hfad_m1",
+   "ref": [
+    "donkey-cart"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_donkey",
+   "key": "hfad_m1/pk-hfad-1_donkey",
+   "signer": "hfad_m1",
+   "ref": [
+    "donkey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_drama",
+   "key": "hfad_m1/pk-hfad-1_drama",
+   "signer": "hfad_m1",
+   "ref": [
+    "drama"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dream",
+   "key": "hfad_m1/pk-hfad-1_dream",
+   "signer": "hfad_m1",
+   "ref": [
+    "dream"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_dubai",
+   "key": "hfad_m1/pk-hfad-1_dubai",
+   "signer": "hfad_m1",
+   "ref": [
+    "dubai"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_duck",
+   "key": "hfad_m1/pk-hfad-1_duck",
+   "signer": "hfad_m1",
+   "ref": [
+    "duck"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_duplicate",
+   "key": "hfad_m1/pk-hfad-1_duplicate",
+   "signer": "hfad_m1",
+   "ref": [
+    "duplicate"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_duty",
+   "key": "hfad_m1/pk-hfad-1_duty",
+   "signer": "hfad_m1",
+   "ref": [
+    "duty"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_e(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_e(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "e(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_e(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_e(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "e(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_easy",
+   "key": "hfad_m1/pk-hfad-1_easy",
+   "signer": "hfad_m1",
+   "ref": [
+    "easy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_egg",
+   "key": "hfad_m1/pk-hfad-1_egg",
+   "signer": "hfad_m1",
+   "ref": [
+    "egg"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_eggplant",
+   "key": "hfad_m1/pk-hfad-1_eggplant",
+   "signer": "hfad_m1",
+   "ref": [
+    "eggplant"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_election",
+   "key": "hfad_m1/pk-hfad-1_election",
+   "signer": "hfad_m1",
+   "ref": [
+    "election"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_elephant",
+   "key": "hfad_m1/pk-hfad-1_elephant",
+   "signer": "hfad_m1",
+   "ref": [
+    "elephant"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_embarrassed",
+   "key": "hfad_m1/pk-hfad-1_embarrassed",
+   "signer": "hfad_m1",
+   "ref": [
+    "embarrassed"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_emergency",
+   "key": "hfad_m1/pk-hfad-1_emergency",
+   "signer": "hfad_m1",
+   "ref": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_enemy",
+   "key": "hfad_m1/pk-hfad-1_enemy",
+   "signer": "hfad_m1",
+   "ref": [
+    "enemy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_england",
+   "key": "hfad_m1/pk-hfad-1_england",
+   "signer": "hfad_m1",
+   "ref": [
+    "england"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_english(language)",
+   "key": "hfad_m1/pk-hfad-1_english(language)",
+   "signer": "hfad_m1",
+   "ref": [
+    "english(language)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_eraser",
+   "key": "hfad_m1/pk-hfad-1_eraser",
+   "signer": "hfad_m1",
+   "ref": [
+    "eraser"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ethnicity",
+   "key": "hfad_m1/pk-hfad-1_ethnicity",
+   "signer": "hfad_m1",
+   "ref": [
+    "ethnicity"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_eve(first-woman)",
+   "key": "hfad_m1/pk-hfad-1_eve(first-woman)",
+   "signer": "hfad_m1",
+   "ref": [
+    "eve(first-woman)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_evening",
+   "key": "hfad_m1/pk-hfad-1_evening",
+   "signer": "hfad_m1",
+   "ref": [
+    "evening"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_examination",
+   "key": "hfad_m1/pk-hfad-1_examination",
+   "signer": "hfad_m1",
+   "ref": [
+    "examination"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_excuse(justification)",
+   "key": "hfad_m1/pk-hfad-1_excuse(justification)",
+   "signer": "hfad_m1",
+   "ref": [
+    "excuse(justification)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_exhibition",
+   "key": "hfad_m1/pk-hfad-1_exhibition",
+   "signer": "hfad_m1",
+   "ref": [
+    "exhibition"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_extravagant",
+   "key": "hfad_m1/pk-hfad-1_extravagant",
+   "signer": "hfad_m1",
+   "ref": [
+    "extravagant"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_f(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_f(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "f(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_f(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_f(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "f(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_factory",
+   "key": "hfad_m1/pk-hfad-1_factory",
+   "signer": "hfad_m1",
+   "ref": [
+    "factory"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fail",
+   "key": "hfad_m1/pk-hfad-1_fail",
+   "signer": "hfad_m1",
+   "ref": [
+    "fail"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_faisal-mosque",
+   "key": "hfad_m1/pk-hfad-1_faisal-mosque",
+   "signer": "hfad_m1",
+   "ref": [
+    "faisal-mosque"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_faisalabad",
+   "key": "hfad_m1/pk-hfad-1_faisalabad",
+   "signer": "hfad_m1",
+   "ref": [
+    "faisalabad"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_faith",
+   "key": "hfad_m1/pk-hfad-1_faith",
+   "signer": "hfad_m1",
+   "ref": [
+    "faith"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fajr",
+   "key": "hfad_m1/pk-hfad-1_fajr",
+   "signer": "hfad_m1",
+   "ref": [
+    "fajr"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_family",
+   "key": "hfad_m1/pk-hfad-1_family",
+   "signer": "hfad_m1",
+   "ref": [
+    "family"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_famous",
+   "key": "hfad_m1/pk-hfad-1_famous",
+   "signer": "hfad_m1",
+   "ref": [
+    "famous"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_far",
+   "key": "hfad_m1/pk-hfad-1_far",
+   "signer": "hfad_m1",
+   "ref": [
+    "far"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_farmer",
+   "key": "hfad_m1/pk-hfad-1_farmer",
+   "signer": "hfad_m1",
+   "ref": [
+    "farmer"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fashion",
+   "key": "hfad_m1/pk-hfad-1_fashion",
+   "signer": "hfad_m1",
+   "ref": [
+    "fashion"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fashionable",
+   "key": "hfad_m1/pk-hfad-1_fashionable",
+   "signer": "hfad_m1",
+   "ref": [
+    "fashionable"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fasting",
+   "key": "hfad_m1/pk-hfad-1_fasting",
+   "signer": "hfad_m1",
+   "ref": [
+    "fasting"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fate",
+   "key": "hfad_m1/pk-hfad-1_fate",
+   "signer": "hfad_m1",
+   "ref": [
+    "fate"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fearsome",
+   "key": "hfad_m1/pk-hfad-1_fearsome",
+   "signer": "hfad_m1",
+   "ref": [
+    "fearsome"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_feast",
+   "key": "hfad_m1/pk-hfad-1_feast",
+   "signer": "hfad_m1",
+   "ref": [
+    "feast"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_february",
+   "key": "hfad_m1/pk-hfad-1_february",
+   "signer": "hfad_m1",
+   "ref": [
+    "february"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_feminine",
+   "key": "hfad_m1/pk-hfad-1_feminine",
+   "signer": "hfad_m1",
+   "ref": [
+    "feminine"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_few",
+   "key": "hfad_m1/pk-hfad-1_few",
+   "signer": "hfad_m1",
+   "ref": [
+    "few"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fighter-jet",
+   "key": "hfad_m1/pk-hfad-1_fighter-jet",
+   "signer": "hfad_m1",
+   "ref": [
+    "fighter-jet"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_final",
+   "key": "hfad_m1/pk-hfad-1_final",
+   "signer": "hfad_m1",
+   "ref": [
+    "final"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_find",
+   "key": "hfad_m1/pk-hfad-1_find",
+   "signer": "hfad_m1",
+   "ref": [
+    "find"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_first",
+   "key": "hfad_m1/pk-hfad-1_first",
+   "signer": "hfad_m1",
+   "ref": [
+    "first"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fish",
+   "key": "hfad_m1/pk-hfad-1_fish",
+   "signer": "hfad_m1",
+   "ref": [
+    "fish"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fit",
+   "key": "hfad_m1/pk-hfad-1_fit",
+   "signer": "hfad_m1",
+   "ref": [
+    "fit"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_flour",
+   "key": "hfad_m1/pk-hfad-1_flour",
+   "signer": "hfad_m1",
+   "ref": [
+    "flour"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_flower",
+   "key": "hfad_m1/pk-hfad-1_flower",
+   "signer": "hfad_m1",
+   "ref": [
+    "flower"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_focus",
+   "key": "hfad_m1/pk-hfad-1_focus",
+   "signer": "hfad_m1",
+   "ref": [
+    "focus"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fool",
+   "key": "hfad_m1/pk-hfad-1_fool",
+   "signer": "hfad_m1",
+   "ref": [
+    "fool"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_forgive",
+   "key": "hfad_m1/pk-hfad-1_forgive",
+   "signer": "hfad_m1",
+   "ref": [
+    "forgive"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_foundation",
+   "key": "hfad_m1/pk-hfad-1_foundation",
+   "signer": "hfad_m1",
+   "ref": [
+    "foundation"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_founder",
+   "key": "hfad_m1/pk-hfad-1_founder",
+   "signer": "hfad_m1",
+   "ref": [
+    "founder"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fraud",
+   "key": "hfad_m1/pk-hfad-1_fraud",
+   "signer": "hfad_m1",
+   "ref": [
+    "fraud"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_free(at-liberty)",
+   "key": "hfad_m1/pk-hfad-1_free(at-liberty)",
+   "signer": "hfad_m1",
+   "ref": [
+    "free(at-liberty)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_freedom",
+   "key": "hfad_m1/pk-hfad-1_freedom",
+   "signer": "hfad_m1",
+   "ref": [
+    "freedom"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_friday",
+   "key": "hfad_m1/pk-hfad-1_friday",
+   "signer": "hfad_m1",
+   "ref": [
+    "friday"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_friend",
+   "key": "hfad_m1/pk-hfad-1_friend",
+   "signer": "hfad_m1",
+   "ref": [
+    "friend"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_frock",
+   "key": "hfad_m1/pk-hfad-1_frock",
+   "signer": "hfad_m1",
+   "ref": [
+    "frock"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_frog",
+   "key": "hfad_m1/pk-hfad-1_frog",
+   "signer": "hfad_m1",
+   "ref": [
+    "frog"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_from",
+   "key": "hfad_m1/pk-hfad-1_from",
+   "signer": "hfad_m1",
+   "ref": [
+    "from"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fruit",
+   "key": "hfad_m1/pk-hfad-1_fruit",
+   "signer": "hfad_m1",
+   "ref": [
+    "fruit"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_fun",
+   "key": "hfad_m1/pk-hfad-1_fun",
+   "signer": "hfad_m1",
+   "ref": [
+    "fun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_g(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_g(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "g(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_g(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_g(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "g(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ga(will)",
+   "key": "hfad_m1/pk-hfad-1_ga(will)",
+   "signer": "hfad_m1",
+   "ref": [
+    "ga(will)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gaein",
+   "key": "hfad_m1/pk-hfad-1_gaein",
+   "signer": "hfad_m1",
+   "ref": [
+    "gaein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gangster",
+   "key": "hfad_m1/pk-hfad-1_gangster",
+   "signer": "hfad_m1",
+   "ref": [
+    "gangster"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_garden",
+   "key": "hfad_m1/pk-hfad-1_garden",
+   "signer": "hfad_m1",
+   "ref": [
+    "garden"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_garlic",
+   "key": "hfad_m1/pk-hfad-1_garlic",
+   "signer": "hfad_m1",
+   "ref": [
+    "garlic"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gate(noun)",
+   "key": "hfad_m1/pk-hfad-1_gate(noun)",
+   "signer": "hfad_m1",
+   "ref": [
+    "gate(noun)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gei",
+   "key": "hfad_m1/pk-hfad-1_gei",
+   "signer": "hfad_m1",
+   "ref": [
+    "gei"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gey",
+   "key": "hfad_m1/pk-hfad-1_gey",
+   "signer": "hfad_m1",
+   "ref": [
+    "gey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gi",
+   "key": "hfad_m1/pk-hfad-1_gi",
+   "signer": "hfad_m1",
+   "ref": [
+    "gi"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gia",
+   "key": "hfad_m1/pk-hfad-1_gia",
+   "signer": "hfad_m1",
+   "ref": [
+    "gia"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ginger",
+   "key": "hfad_m1/pk-hfad-1_ginger",
+   "signer": "hfad_m1",
+   "ref": [
+    "ginger"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_giraffe",
+   "key": "hfad_m1/pk-hfad-1_giraffe",
+   "signer": "hfad_m1",
+   "ref": [
+    "giraffe"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_girl",
+   "key": "hfad_m1/pk-hfad-1_girl",
+   "signer": "hfad_m1",
+   "ref": [
+    "girl"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_give",
+   "key": "hfad_m1/pk-hfad-1_give",
+   "signer": "hfad_m1",
+   "ref": [
+    "give"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_goat-meat",
+   "key": "hfad_m1/pk-hfad-1_goat-meat",
+   "signer": "hfad_m1",
+   "ref": [
+    "goat-meat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_goat",
+   "key": "hfad_m1/pk-hfad-1_goat",
+   "signer": "hfad_m1",
+   "ref": [
+    "goat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gol-heh",
+   "key": "hfad_m1/pk-hfad-1_gol-heh",
+   "signer": "hfad_m1",
+   "ref": [
+    "gol-heh"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gold",
+   "key": "hfad_m1/pk-hfad-1_gold",
+   "signer": "hfad_m1",
+   "ref": [
+    "gold"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_good",
+   "key": "hfad_m1/pk-hfad-1_good",
+   "signer": "hfad_m1",
+   "ref": [
+    "good"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_government",
+   "key": "hfad_m1/pk-hfad-1_government",
+   "signer": "hfad_m1",
+   "ref": [
+    "government"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_grape",
+   "key": "hfad_m1/pk-hfad-1_grape",
+   "signer": "hfad_m1",
+   "ref": [
+    "grape"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_grave(burial)",
+   "key": "hfad_m1/pk-hfad-1_grave(burial)",
+   "signer": "hfad_m1",
+   "ref": [
+    "grave(burial)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_graveyard",
+   "key": "hfad_m1/pk-hfad-1_graveyard",
+   "signer": "hfad_m1",
+   "ref": [
+    "graveyard"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_greed",
+   "key": "hfad_m1/pk-hfad-1_greed",
+   "signer": "hfad_m1",
+   "ref": [
+    "greed"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_green-chilli",
+   "key": "hfad_m1/pk-hfad-1_green-chilli",
+   "signer": "hfad_m1",
+   "ref": [
+    "green-chilli"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_grey",
+   "key": "hfad_m1/pk-hfad-1_grey",
+   "signer": "hfad_m1",
+   "ref": [
+    "grey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ground(land)",
+   "key": "hfad_m1/pk-hfad-1_ground(land)",
+   "signer": "hfad_m1",
+   "ref": [
+    "ground(land)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_guardianship",
+   "key": "hfad_m1/pk-hfad-1_guardianship",
+   "signer": "hfad_m1",
+   "ref": [
+    "guardianship"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_guava",
+   "key": "hfad_m1/pk-hfad-1_guava",
+   "signer": "hfad_m1",
+   "ref": [
+    "guava"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gujarat",
+   "key": "hfad_m1/pk-hfad-1_gujarat",
+   "signer": "hfad_m1",
+   "ref": [
+    "gujarat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gujranwala",
+   "key": "hfad_m1/pk-hfad-1_gujranwala",
+   "signer": "hfad_m1",
+   "ref": [
+    "gujranwala"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_gy",
+   "key": "hfad_m1/pk-hfad-1_gy",
+   "signer": "hfad_m1",
+   "ref": [
+    "gy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_h(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_h(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "h(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_h(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_h(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "h(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_habit",
+   "key": "hfad_m1/pk-hfad-1_habit",
+   "signer": "hfad_m1",
+   "ref": [
+    "habit"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hadith",
+   "key": "hfad_m1/pk-hfad-1_hadith",
+   "signer": "hfad_m1",
+   "ref": [
+    "hadith"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hailstorm",
+   "key": "hfad_m1/pk-hfad-1_hailstorm",
+   "signer": "hfad_m1",
+   "ref": [
+    "hailstorm"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hajj",
+   "key": "hfad_m1/pk-hfad-1_hajj",
+   "signer": "hfad_m1",
+   "ref": [
+    "hajj"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_half-an-hour",
+   "key": "hfad_m1/pk-hfad-1_half-an-hour",
+   "signer": "hfad_m1",
+   "ref": [
+    "half-an-hour"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_happiness",
+   "key": "hfad_m1/pk-hfad-1_happiness",
+   "signer": "hfad_m1",
+   "ref": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_happy-talk",
+   "key": "hfad_m1/pk-hfad-1_happy-talk",
+   "signer": "hfad_m1",
+   "ref": [
+    "happy-talk"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hard-work",
+   "key": "hfad_m1/pk-hfad-1_hard-work",
+   "signer": "hfad_m1",
+   "ref": [
+    "hard-work"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_has(chuka)",
+   "key": "hfad_m1/pk-hfad-1_has(chuka)",
+   "signer": "hfad_m1",
+   "ref": [
+    "has(chuka)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_has(chuki)",
+   "key": "hfad_m1/pk-hfad-1_has(chuki)",
+   "signer": "hfad_m1",
+   "ref": [
+    "has(chuki)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hate",
+   "key": "hfad_m1/pk-hfad-1_hate",
+   "signer": "hfad_m1",
+   "ref": [
+    "hate"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hazrat-abu-bakr",
+   "key": "hfad_m1/pk-hfad-1_hazrat-abu-bakr",
+   "signer": "hfad_m1",
+   "ref": [
+    "hazrat-abu-bakr"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hazrat-adam",
+   "key": "hfad_m1/pk-hfad-1_hazrat-adam",
+   "signer": "hfad_m1",
+   "ref": [
+    "hazrat-adam"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hazrat-ali",
+   "key": "hfad_m1/pk-hfad-1_hazrat-ali",
+   "signer": "hfad_m1",
+   "ref": [
+    "hazrat-ali"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hazrat-muhammad",
+   "key": "hfad_m1/pk-hfad-1_hazrat-muhammad",
+   "signer": "hfad_m1",
+   "ref": [
+    "hazrat-muhammad"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hazrat-omar",
+   "key": "hfad_m1/pk-hfad-1_hazrat-omar",
+   "signer": "hfad_m1",
+   "ref": [
+    "hazrat-omar"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hazrat-osman",
+   "key": "hfad_m1/pk-hfad-1_hazrat-osman",
+   "signer": "hfad_m1",
+   "ref": [
+    "hazrat-osman"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_heart-broken",
+   "key": "hfad_m1/pk-hfad-1_heart-broken",
+   "signer": "hfad_m1",
+   "ref": [
+    "heart-broken"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_heat(noun)",
+   "key": "hfad_m1/pk-hfad-1_heat(noun)",
+   "signer": "hfad_m1",
+   "ref": [
+    "heat(noun)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_heaven",
+   "key": "hfad_m1/pk-hfad-1_heaven",
+   "signer": "hfad_m1",
+   "ref": [
+    "heaven"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hell",
+   "key": "hfad_m1/pk-hfad-1_hell",
+   "signer": "hfad_m1",
+   "ref": [
+    "hell"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_help",
+   "key": "hfad_m1/pk-hfad-1_help",
+   "signer": "hfad_m1",
+   "ref": [
+    "help"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_here",
+   "key": "hfad_m1/pk-hfad-1_here",
+   "signer": "hfad_m1",
+   "ref": [
+    "here"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hindu",
+   "key": "hfad_m1/pk-hfad-1_hindu",
+   "signer": "hfad_m1",
+   "ref": [
+    "hindu"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hmara",
+   "key": "hfad_m1/pk-hfad-1_hmara",
+   "signer": "hfad_m1",
+   "ref": [
+    "hmara"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hmari",
+   "key": "hfad_m1/pk-hfad-1_hmari",
+   "signer": "hfad_m1",
+   "ref": [
+    "hmari"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hmary",
+   "key": "hfad_m1/pk-hfad-1_hmary",
+   "signer": "hfad_m1",
+   "ref": [
+    "hmary"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_holiday",
+   "key": "hfad_m1/pk-hfad-1_holiday",
+   "signer": "hfad_m1",
+   "ref": [
+    "holiday"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_horse",
+   "key": "hfad_m1/pk-hfad-1_horse",
+   "signer": "hfad_m1",
+   "ref": [
+    "horse"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hospital",
+   "key": "hfad_m1/pk-hfad-1_hospital",
+   "signer": "hfad_m1",
+   "ref": [
+    "hospital"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hostel",
+   "key": "hfad_m1/pk-hfad-1_hostel",
+   "signer": "hfad_m1",
+   "ref": [
+    "hostel"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hot",
+   "key": "hfad_m1/pk-hfad-1_hot",
+   "signer": "hfad_m1",
+   "ref": [
+    "hot"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hotel",
+   "key": "hfad_m1/pk-hfad-1_hotel",
+   "signer": "hfad_m1",
+   "ref": [
+    "hotel"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_house",
+   "key": "hfad_m1/pk-hfad-1_house",
+   "signer": "hfad_m1",
+   "ref": [
+    "house"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_hurry",
+   "key": "hfad_m1/pk-hfad-1_hurry",
+   "signer": "hfad_m1",
+   "ref": [
+    "hurry"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_husband",
+   "key": "hfad_m1/pk-hfad-1_husband",
+   "signer": "hfad_m1",
+   "ref": [
+    "husband"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_i(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_i(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "i(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_i(me)",
+   "key": "hfad_m1/pk-hfad-1_i(me)",
+   "signer": "hfad_m1",
+   "ref": [
+    "i(me)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_i(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_i(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "i(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_icecream",
+   "key": "hfad_m1/pk-hfad-1_icecream",
+   "signer": "hfad_m1",
+   "ref": [
+    "icecream"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_identity-card",
+   "key": "hfad_m1/pk-hfad-1_identity-card",
+   "signer": "hfad_m1",
+   "ref": [
+    "identity-card"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ignore",
+   "key": "hfad_m1/pk-hfad-1_ignore",
+   "signer": "hfad_m1",
+   "ref": [
+    "ignore"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ill",
+   "key": "hfad_m1/pk-hfad-1_ill",
+   "signer": "hfad_m1",
+   "ref": [
+    "ill"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_illiterate",
+   "key": "hfad_m1/pk-hfad-1_illiterate",
+   "signer": "hfad_m1",
+   "ref": [
+    "illiterate"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_imam",
+   "key": "hfad_m1/pk-hfad-1_imam",
+   "signer": "hfad_m1",
+   "ref": [
+    "imam"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_in",
+   "key": "hfad_m1/pk-hfad-1_in",
+   "signer": "hfad_m1",
+   "ref": [
+    "in"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_include",
+   "key": "hfad_m1/pk-hfad-1_include",
+   "signer": "hfad_m1",
+   "ref": [
+    "include"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_indeed",
+   "key": "hfad_m1/pk-hfad-1_indeed",
+   "signer": "hfad_m1",
+   "ref": [
+    "indeed"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_india",
+   "key": "hfad_m1/pk-hfad-1_india",
+   "signer": "hfad_m1",
+   "ref": [
+    "india"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_infidel",
+   "key": "hfad_m1/pk-hfad-1_infidel",
+   "signer": "hfad_m1",
+   "ref": [
+    "infidel"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_inflation(economic)",
+   "key": "hfad_m1/pk-hfad-1_inflation(economic)",
+   "signer": "hfad_m1",
+   "ref": [
+    "inflation(economic)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_information",
+   "key": "hfad_m1/pk-hfad-1_information",
+   "signer": "hfad_m1",
+   "ref": [
+    "information"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ink",
+   "key": "hfad_m1/pk-hfad-1_ink",
+   "signer": "hfad_m1",
+   "ref": [
+    "ink"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_interesting",
+   "key": "hfad_m1/pk-hfad-1_interesting",
+   "signer": "hfad_m1",
+   "ref": [
+    "interesting"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_iran",
+   "key": "hfad_m1/pk-hfad-1_iran",
+   "signer": "hfad_m1",
+   "ref": [
+    "iran"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_iraq",
+   "key": "hfad_m1/pk-hfad-1_iraq",
+   "signer": "hfad_m1",
+   "ref": [
+    "iraq"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_iron(metal)",
+   "key": "hfad_m1/pk-hfad-1_iron(metal)",
+   "signer": "hfad_m1",
+   "ref": [
+    "iron(metal)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_irrigation",
+   "key": "hfad_m1/pk-hfad-1_irrigation",
+   "signer": "hfad_m1",
+   "ref": [
+    "irrigation"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_is",
+   "key": "hfad_m1/pk-hfad-1_is",
+   "signer": "hfad_m1",
+   "ref": [
+    "is"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_isha",
+   "key": "hfad_m1/pk-hfad-1_isha",
+   "signer": "hfad_m1",
+   "ref": [
+    "isha"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_islamabad",
+   "key": "hfad_m1/pk-hfad-1_islamabad",
+   "signer": "hfad_m1",
+   "ref": [
+    "islamabad"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_islamiat",
+   "key": "hfad_m1/pk-hfad-1_islamiat",
+   "signer": "hfad_m1",
+   "ref": [
+    "islamiat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_it",
+   "key": "hfad_m1/pk-hfad-1_it",
+   "signer": "hfad_m1",
+   "ref": [
+    "it"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_j(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_j(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "j(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_j(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_j(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "j(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jaein",
+   "key": "hfad_m1/pk-hfad-1_jaein",
+   "signer": "hfad_m1",
+   "ref": [
+    "jaein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jaey",
+   "key": "hfad_m1/pk-hfad-1_jaey",
+   "signer": "hfad_m1",
+   "ref": [
+    "jaey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jamun",
+   "key": "hfad_m1/pk-hfad-1_jamun",
+   "signer": "hfad_m1",
+   "ref": [
+    "jamun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_january",
+   "key": "hfad_m1/pk-hfad-1_january",
+   "signer": "hfad_m1",
+   "ref": [
+    "january"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jao",
+   "key": "hfad_m1/pk-hfad-1_jao",
+   "signer": "hfad_m1",
+   "ref": [
+    "jao"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_japan",
+   "key": "hfad_m1/pk-hfad-1_japan",
+   "signer": "hfad_m1",
+   "ref": [
+    "japan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jaun",
+   "key": "hfad_m1/pk-hfad-1_jaun",
+   "signer": "hfad_m1",
+   "ref": [
+    "jaun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jeans-pants",
+   "key": "hfad_m1/pk-hfad-1_jeans-pants",
+   "signer": "hfad_m1",
+   "ref": [
+    "jeans-pants"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jeem",
+   "key": "hfad_m1/pk-hfad-1_jeem",
+   "signer": "hfad_m1",
+   "ref": [
+    "jeem"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jhelum",
+   "key": "hfad_m1/pk-hfad-1_jhelum",
+   "signer": "hfad_m1",
+   "ref": [
+    "jhelum"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jihad",
+   "key": "hfad_m1/pk-hfad-1_jihad",
+   "signer": "hfad_m1",
+   "ref": [
+    "jihad"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_joke",
+   "key": "hfad_m1/pk-hfad-1_joke",
+   "signer": "hfad_m1",
+   "ref": [
+    "joke"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_judge(noun)",
+   "key": "hfad_m1/pk-hfad-1_judge(noun)",
+   "signer": "hfad_m1",
+   "ref": [
+    "judge(noun)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_juice",
+   "key": "hfad_m1/pk-hfad-1_juice",
+   "signer": "hfad_m1",
+   "ref": [
+    "juice"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_july",
+   "key": "hfad_m1/pk-hfad-1_july",
+   "signer": "hfad_m1",
+   "ref": [
+    "july"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_june",
+   "key": "hfad_m1/pk-hfad-1_june",
+   "signer": "hfad_m1",
+   "ref": [
+    "june"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_jungle",
+   "key": "hfad_m1/pk-hfad-1_jungle",
+   "signer": "hfad_m1",
+   "ref": [
+    "jungle"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_k(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_k(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "k(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_k(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_k(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "k(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ka",
+   "key": "hfad_m1/pk-hfad-1_ka",
+   "signer": "hfad_m1",
+   "ref": [
+    "ka"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kalma-chowk",
+   "key": "hfad_m1/pk-hfad-1_kalma-chowk",
+   "signer": "hfad_m1",
+   "ref": [
+    "kalma-chowk"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kalmah",
+   "key": "hfad_m1/pk-hfad-1_kalmah",
+   "signer": "hfad_m1",
+   "ref": [
+    "kalmah"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kameez",
+   "key": "hfad_m1/pk-hfad-1_kameez",
+   "signer": "hfad_m1",
+   "ref": [
+    "kameez"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kebab",
+   "key": "hfad_m1/pk-hfad-1_kebab",
+   "signer": "hfad_m1",
+   "ref": [
+    "kebab"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kesa",
+   "key": "hfad_m1/pk-hfad-1_kesa",
+   "signer": "hfad_m1",
+   "ref": [
+    "kesa"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kesi",
+   "key": "hfad_m1/pk-hfad-1_kesi",
+   "signer": "hfad_m1",
+   "ref": [
+    "kesi"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kesy",
+   "key": "hfad_m1/pk-hfad-1_kesy",
+   "signer": "hfad_m1",
+   "ref": [
+    "kesy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_khalh",
+   "key": "hfad_m1/pk-hfad-1_khalh",
+   "signer": "hfad_m1",
+   "ref": [
+    "khalh"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_khalu",
+   "key": "hfad_m1/pk-hfad-1_khalu",
+   "signer": "hfad_m1",
+   "ref": [
+    "khalu"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_khhey",
+   "key": "hfad_m1/pk-hfad-1_khhey",
+   "signer": "hfad_m1",
+   "ref": [
+    "khhey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_khyber-pakhtunkhwa",
+   "key": "hfad_m1/pk-hfad-1_khyber-pakhtunkhwa",
+   "signer": "hfad_m1",
+   "ref": [
+    "khyber-pakhtunkhwa"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_krein",
+   "key": "hfad_m1/pk-hfad-1_krein",
+   "signer": "hfad_m1",
+   "ref": [
+    "krein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kro",
+   "key": "hfad_m1/pk-hfad-1_kro",
+   "signer": "hfad_m1",
+   "ref": [
+    "kro"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_krty(do)",
+   "key": "hfad_m1/pk-hfad-1_krty(do)",
+   "signer": "hfad_m1",
+   "ref": [
+    "krty(do)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_krun",
+   "key": "hfad_m1/pk-hfad-1_krun",
+   "signer": "hfad_m1",
+   "ref": [
+    "krun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kry",
+   "key": "hfad_m1/pk-hfad-1_kry",
+   "signer": "hfad_m1",
+   "ref": [
+    "kry"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_kuwait",
+   "key": "hfad_m1/pk-hfad-1_kuwait",
+   "signer": "hfad_m1",
+   "ref": [
+    "kuwait"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_l(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_l(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "l(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_laborer",
+   "key": "hfad_m1/pk-hfad-1_laborer",
+   "signer": "hfad_m1",
+   "ref": [
+    "laborer"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_lahore",
+   "key": "hfad_m1/pk-hfad-1_lahore",
+   "signer": "hfad_m1",
+   "ref": [
+    "lahore"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_law",
+   "key": "hfad_m1/pk-hfad-1_law",
+   "signer": "hfad_m1",
+   "ref": [
+    "law"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_lawyer",
+   "key": "hfad_m1/pk-hfad-1_lawyer",
+   "signer": "hfad_m1",
+   "ref": [
+    "lawyer"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_lazy",
+   "key": "hfad_m1/pk-hfad-1_lazy",
+   "signer": "hfad_m1",
+   "ref": [
+    "lazy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_lemon",
+   "key": "hfad_m1/pk-hfad-1_lemon",
+   "signer": "hfad_m1",
+   "ref": [
+    "lemon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_lentil",
+   "key": "hfad_m1/pk-hfad-1_lentil",
+   "signer": "hfad_m1",
+   "ref": [
+    "lentil"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_liberty(place)",
+   "key": "hfad_m1/pk-hfad-1_liberty(place)",
+   "signer": "hfad_m1",
+   "ref": [
+    "liberty(place)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_library",
+   "key": "hfad_m1/pk-hfad-1_library",
+   "signer": "hfad_m1",
+   "ref": [
+    "library"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_limestone",
+   "key": "hfad_m1/pk-hfad-1_limestone",
+   "signer": "hfad_m1",
+   "ref": [
+    "limestone"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_lion",
+   "key": "hfad_m1/pk-hfad-1_lion",
+   "signer": "hfad_m1",
+   "ref": [
+    "lion"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_liy(for)",
+   "key": "hfad_m1/pk-hfad-1_liy(for)",
+   "signer": "hfad_m1",
+   "ref": [
+    "liy(for)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_loan",
+   "key": "hfad_m1/pk-hfad-1_loan",
+   "signer": "hfad_m1",
+   "ref": [
+    "loan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_m(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_m(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "m(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_m(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_m(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "m(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_maghrib",
+   "key": "hfad_m1/pk-hfad-1_maghrib",
+   "signer": "hfad_m1",
+   "ref": [
+    "maghrib"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_make",
+   "key": "hfad_m1/pk-hfad-1_make",
+   "signer": "hfad_m1",
+   "ref": [
+    "make"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_male",
+   "key": "hfad_m1/pk-hfad-1_male",
+   "signer": "hfad_m1",
+   "ref": [
+    "male"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mamon",
+   "key": "hfad_m1/pk-hfad-1_mamon",
+   "signer": "hfad_m1",
+   "ref": [
+    "mamon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mango",
+   "key": "hfad_m1/pk-hfad-1_mango",
+   "signer": "hfad_m1",
+   "ref": [
+    "mango"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_march(month)",
+   "key": "hfad_m1/pk-hfad-1_march(month)",
+   "signer": "hfad_m1",
+   "ref": [
+    "march(month)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_market",
+   "key": "hfad_m1/pk-hfad-1_market",
+   "signer": "hfad_m1",
+   "ref": [
+    "market"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_masculine",
+   "key": "hfad_m1/pk-hfad-1_masculine",
+   "signer": "hfad_m1",
+   "ref": [
+    "masculine"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_maternal-grandfather",
+   "key": "hfad_m1/pk-hfad-1_maternal-grandfather",
+   "signer": "hfad_m1",
+   "ref": [
+    "maternal-grandfather"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_maternal-grandmother",
+   "key": "hfad_m1/pk-hfad-1_maternal-grandmother",
+   "signer": "hfad_m1",
+   "ref": [
+    "maternal-grandmother"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_may(month)",
+   "key": "hfad_m1/pk-hfad-1_may(month)",
+   "signer": "hfad_m1",
+   "ref": [
+    "may(month)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_me",
+   "key": "hfad_m1/pk-hfad-1_me",
+   "signer": "hfad_m1",
+   "ref": [
+    "me"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_medication",
+   "key": "hfad_m1/pk-hfad-1_medication",
+   "signer": "hfad_m1",
+   "ref": [
+    "medication"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_meeting(noun)",
+   "key": "hfad_m1/pk-hfad-1_meeting(noun)",
+   "signer": "hfad_m1",
+   "ref": [
+    "meeting(noun)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_melon",
+   "key": "hfad_m1/pk-hfad-1_melon",
+   "signer": "hfad_m1",
+   "ref": [
+    "melon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mera",
+   "key": "hfad_m1/pk-hfad-1_mera",
+   "signer": "hfad_m1",
+   "ref": [
+    "mera"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mercy",
+   "key": "hfad_m1/pk-hfad-1_mercy",
+   "signer": "hfad_m1",
+   "ref": [
+    "mercy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_meri",
+   "key": "hfad_m1/pk-hfad-1_meri",
+   "signer": "hfad_m1",
+   "ref": [
+    "meri"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mery",
+   "key": "hfad_m1/pk-hfad-1_mery",
+   "signer": "hfad_m1",
+   "ref": [
+    "mery"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_meter-rod",
+   "key": "hfad_m1/pk-hfad-1_meter-rod",
+   "signer": "hfad_m1",
+   "ref": [
+    "meter-rod"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_middle",
+   "key": "hfad_m1/pk-hfad-1_middle",
+   "signer": "hfad_m1",
+   "ref": [
+    "middle"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_milk",
+   "key": "hfad_m1/pk-hfad-1_milk",
+   "signer": "hfad_m1",
+   "ref": [
+    "milk"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_minar-e-pakistan",
+   "key": "hfad_m1/pk-hfad-1_minar-e-pakistan",
+   "signer": "hfad_m1",
+   "ref": [
+    "minar-e-pakistan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_minute(unit-of-time)",
+   "key": "hfad_m1/pk-hfad-1_minute(unit-of-time)",
+   "signer": "hfad_m1",
+   "ref": [
+    "minute(unit-of-time)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_miser",
+   "key": "hfad_m1/pk-hfad-1_miser",
+   "signer": "hfad_m1",
+   "ref": [
+    "miser"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mmani",
+   "key": "hfad_m1/pk-hfad-1_mmani",
+   "signer": "hfad_m1",
+   "ref": [
+    "mmani"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_monitor(prefect)",
+   "key": "hfad_m1/pk-hfad-1_monitor(prefect)",
+   "signer": "hfad_m1",
+   "ref": [
+    "monitor(prefect)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_monkey",
+   "key": "hfad_m1/pk-hfad-1_monkey",
+   "signer": "hfad_m1",
+   "ref": [
+    "monkey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_monotheism",
+   "key": "hfad_m1/pk-hfad-1_monotheism",
+   "signer": "hfad_m1",
+   "ref": [
+    "monotheism"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_month",
+   "key": "hfad_m1/pk-hfad-1_month",
+   "signer": "hfad_m1",
+   "ref": [
+    "month"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_moon",
+   "key": "hfad_m1/pk-hfad-1_moon",
+   "signer": "hfad_m1",
+   "ref": [
+    "moon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_morning",
+   "key": "hfad_m1/pk-hfad-1_morning",
+   "signer": "hfad_m1",
+   "ref": [
+    "morning"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mosque",
+   "key": "hfad_m1/pk-hfad-1_mosque",
+   "signer": "hfad_m1",
+   "ref": [
+    "mosque"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mother",
+   "key": "hfad_m1/pk-hfad-1_mother",
+   "signer": "hfad_m1",
+   "ref": [
+    "mother"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_motorcycle",
+   "key": "hfad_m1/pk-hfad-1_motorcycle",
+   "signer": "hfad_m1",
+   "ref": [
+    "motorcycle"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_mountain",
+   "key": "hfad_m1/pk-hfad-1_mountain",
+   "signer": "hfad_m1",
+   "ref": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_movie",
+   "key": "hfad_m1/pk-hfad-1_movie",
+   "signer": "hfad_m1",
+   "ref": [
+    "movie"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_multan",
+   "key": "hfad_m1/pk-hfad-1_multan",
+   "signer": "hfad_m1",
+   "ref": [
+    "multan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_murree",
+   "key": "hfad_m1/pk-hfad-1_murree",
+   "signer": "hfad_m1",
+   "ref": [
+    "murree"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_museum",
+   "key": "hfad_m1/pk-hfad-1_museum",
+   "signer": "hfad_m1",
+   "ref": [
+    "museum"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_muslim",
+   "key": "hfad_m1/pk-hfad-1_muslim",
+   "signer": "hfad_m1",
+   "ref": [
+    "muslim"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_n(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_n(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "n(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_n(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_n(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "n(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_naan",
+   "key": "hfad_m1/pk-hfad-1_naan",
+   "signer": "hfad_m1",
+   "ref": [
+    "naan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_name",
+   "key": "hfad_m1/pk-hfad-1_name",
+   "signer": "hfad_m1",
+   "ref": [
+    "name"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_nawab",
+   "key": "hfad_m1/pk-hfad-1_nawab",
+   "signer": "hfad_m1",
+   "ref": [
+    "nawab"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_near",
+   "key": "hfad_m1/pk-hfad-1_near",
+   "signer": "hfad_m1",
+   "ref": [
+    "near"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_necessary",
+   "key": "hfad_m1/pk-hfad-1_necessary",
+   "signer": "hfad_m1",
+   "ref": [
+    "necessary"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_neighbors",
+   "key": "hfad_m1/pk-hfad-1_neighbors",
+   "signer": "hfad_m1",
+   "ref": [
+    "neighbors"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_new",
+   "key": "hfad_m1/pk-hfad-1_new",
+   "signer": "hfad_m1",
+   "ref": [
+    "new"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_newspaper",
+   "key": "hfad_m1/pk-hfad-1_newspaper",
+   "signer": "hfad_m1",
+   "ref": [
+    "newspaper"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_next",
+   "key": "hfad_m1/pk-hfad-1_next",
+   "signer": "hfad_m1",
+   "ref": [
+    "next"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_night",
+   "key": "hfad_m1/pk-hfad-1_night",
+   "signer": "hfad_m1",
+   "ref": [
+    "night"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_noise",
+   "key": "hfad_m1/pk-hfad-1_noise",
+   "signer": "hfad_m1",
+   "ref": [
+    "noise"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_nonsense",
+   "key": "hfad_m1/pk-hfad-1_nonsense",
+   "signer": "hfad_m1",
+   "ref": [
+    "nonsense"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_noodles",
+   "key": "hfad_m1/pk-hfad-1_noodles",
+   "signer": "hfad_m1",
+   "ref": [
+    "noodles"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_noon-guna",
+   "key": "hfad_m1/pk-hfad-1_noon-guna",
+   "signer": "hfad_m1",
+   "ref": [
+    "noon-guna"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_noon",
+   "key": "hfad_m1/pk-hfad-1_noon",
+   "signer": "hfad_m1",
+   "ref": [
+    "noon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_not",
+   "key": "hfad_m1/pk-hfad-1_not",
+   "signer": "hfad_m1",
+   "ref": [
+    "not"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_notebook",
+   "key": "hfad_m1/pk-hfad-1_notebook",
+   "signer": "hfad_m1",
+   "ref": [
+    "notebook"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ny",
+   "key": "hfad_m1/pk-hfad-1_ny",
+   "signer": "hfad_m1",
+   "ref": [
+    "ny"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_o(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_o(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "o(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_obedience",
+   "key": "hfad_m1/pk-hfad-1_obedience",
+   "signer": "hfad_m1",
+   "ref": [
+    "obedience"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_of(ki)",
+   "key": "hfad_m1/pk-hfad-1_of(ki)",
+   "signer": "hfad_m1",
+   "ref": [
+    "of(ki)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_of(ky)",
+   "key": "hfad_m1/pk-hfad-1_of(ky)",
+   "signer": "hfad_m1",
+   "ref": [
+    "of(ky)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_office",
+   "key": "hfad_m1/pk-hfad-1_office",
+   "signer": "hfad_m1",
+   "ref": [
+    "office"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_okra",
+   "key": "hfad_m1/pk-hfad-1_okra",
+   "signer": "hfad_m1",
+   "ref": [
+    "okra"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_old-man",
+   "key": "hfad_m1/pk-hfad-1_old-man",
+   "signer": "hfad_m1",
+   "ref": [
+    "old-man"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_old-woman",
+   "key": "hfad_m1/pk-hfad-1_old-woman",
+   "signer": "hfad_m1",
+   "ref": [
+    "old-woman"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_onion",
+   "key": "hfad_m1/pk-hfad-1_onion",
+   "signer": "hfad_m1",
+   "ref": [
+    "onion"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_orange(color)",
+   "key": "hfad_m1/pk-hfad-1_orange(color)",
+   "signer": "hfad_m1",
+   "ref": [
+    "orange(color)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_orange(fruit)",
+   "key": "hfad_m1/pk-hfad-1_orange(fruit)",
+   "signer": "hfad_m1",
+   "ref": [
+    "orange(fruit)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_owl",
+   "key": "hfad_m1/pk-hfad-1_owl",
+   "signer": "hfad_m1",
+   "ref": [
+    "owl"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_owner",
+   "key": "hfad_m1/pk-hfad-1_owner",
+   "signer": "hfad_m1",
+   "ref": [
+    "owner"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_p(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_p(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "p(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_p(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_p(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "p(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pakistan-studies",
+   "key": "hfad_m1/pk-hfad-1_pakistan-studies",
+   "signer": "hfad_m1",
+   "ref": [
+    "pakistan-studies"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_papa",
+   "key": "hfad_m1/pk-hfad-1_papa",
+   "signer": "hfad_m1",
+   "ref": [
+    "papa"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_parrot",
+   "key": "hfad_m1/pk-hfad-1_parrot",
+   "signer": "hfad_m1",
+   "ref": [
+    "parrot"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pass(succeed)",
+   "key": "hfad_m1/pk-hfad-1_pass(succeed)",
+   "signer": "hfad_m1",
+   "ref": [
+    "pass(succeed)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_paternal-grandfather",
+   "key": "hfad_m1/pk-hfad-1_paternal-grandfather",
+   "signer": "hfad_m1",
+   "ref": [
+    "paternal-grandfather"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_paternal-grandmother",
+   "key": "hfad_m1/pk-hfad-1_paternal-grandmother",
+   "signer": "hfad_m1",
+   "ref": [
+    "paternal-grandmother"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_patient(sick)",
+   "key": "hfad_m1/pk-hfad-1_patient(sick)",
+   "signer": "hfad_m1",
+   "ref": [
+    "patient(sick)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_peacock",
+   "key": "hfad_m1/pk-hfad-1_peacock",
+   "signer": "hfad_m1",
+   "ref": [
+    "peacock"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pen",
+   "key": "hfad_m1/pk-hfad-1_pen",
+   "signer": "hfad_m1",
+   "ref": [
+    "pen"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_penalty",
+   "key": "hfad_m1/pk-hfad-1_penalty",
+   "signer": "hfad_m1",
+   "ref": [
+    "penalty"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pencil",
+   "key": "hfad_m1/pk-hfad-1_pencil",
+   "signer": "hfad_m1",
+   "ref": [
+    "pencil"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_people",
+   "key": "hfad_m1/pk-hfad-1_people",
+   "signer": "hfad_m1",
+   "ref": [
+    "people"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_perhaps",
+   "key": "hfad_m1/pk-hfad-1_perhaps",
+   "signer": "hfad_m1",
+   "ref": [
+    "perhaps"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_peshawar",
+   "key": "hfad_m1/pk-hfad-1_peshawar",
+   "signer": "hfad_m1",
+   "ref": [
+    "peshawar"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_photo",
+   "key": "hfad_m1/pk-hfad-1_photo",
+   "signer": "hfad_m1",
+   "ref": [
+    "photo"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_phupha",
+   "key": "hfad_m1/pk-hfad-1_phupha",
+   "signer": "hfad_m1",
+   "ref": [
+    "phupha"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_phuphi",
+   "key": "hfad_m1/pk-hfad-1_phuphi",
+   "signer": "hfad_m1",
+   "ref": [
+    "phuphi"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pigeon",
+   "key": "hfad_m1/pk-hfad-1_pigeon",
+   "signer": "hfad_m1",
+   "ref": [
+    "pigeon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pineapple",
+   "key": "hfad_m1/pk-hfad-1_pineapple",
+   "signer": "hfad_m1",
+   "ref": [
+    "pineapple"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pink",
+   "key": "hfad_m1/pk-hfad-1_pink",
+   "signer": "hfad_m1",
+   "ref": [
+    "pink"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_place",
+   "key": "hfad_m1/pk-hfad-1_place",
+   "signer": "hfad_m1",
+   "ref": [
+    "place"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_plants",
+   "key": "hfad_m1/pk-hfad-1_plants",
+   "signer": "hfad_m1",
+   "ref": [
+    "plants"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_play(sports)",
+   "key": "hfad_m1/pk-hfad-1_play(sports)",
+   "signer": "hfad_m1",
+   "ref": [
+    "play(sports)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pleasant",
+   "key": "hfad_m1/pk-hfad-1_pleasant",
+   "signer": "hfad_m1",
+   "ref": [
+    "pleasant"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_plural",
+   "key": "hfad_m1/pk-hfad-1_plural",
+   "signer": "hfad_m1",
+   "ref": [
+    "plural"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_poet",
+   "key": "hfad_m1/pk-hfad-1_poet",
+   "signer": "hfad_m1",
+   "ref": [
+    "poet"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_police-officer",
+   "key": "hfad_m1/pk-hfad-1_police-officer",
+   "signer": "hfad_m1",
+   "ref": [
+    "police-officer"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_pomegranate",
+   "key": "hfad_m1/pk-hfad-1_pomegranate",
+   "signer": "hfad_m1",
+   "ref": [
+    "pomegranate"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_population",
+   "key": "hfad_m1/pk-hfad-1_population",
+   "signer": "hfad_m1",
+   "ref": [
+    "population"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_post-office",
+   "key": "hfad_m1/pk-hfad-1_post-office",
+   "signer": "hfad_m1",
+   "ref": [
+    "post-office"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_potato",
+   "key": "hfad_m1/pk-hfad-1_potato",
+   "signer": "hfad_m1",
+   "ref": [
+    "potato"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_poverty",
+   "key": "hfad_m1/pk-hfad-1_poverty",
+   "signer": "hfad_m1",
+   "ref": [
+    "poverty"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_preach",
+   "key": "hfad_m1/pk-hfad-1_preach",
+   "signer": "hfad_m1",
+   "ref": [
+    "preach"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_prime-minister",
+   "key": "hfad_m1/pk-hfad-1_prime-minister",
+   "signer": "hfad_m1",
+   "ref": [
+    "prime-minister"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_principal",
+   "key": "hfad_m1/pk-hfad-1_principal",
+   "signer": "hfad_m1",
+   "ref": [
+    "principal"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_principle",
+   "key": "hfad_m1/pk-hfad-1_principle",
+   "signer": "hfad_m1",
+   "ref": [
+    "principle"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_procession",
+   "key": "hfad_m1/pk-hfad-1_procession",
+   "signer": "hfad_m1",
+   "ref": [
+    "procession"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_program",
+   "key": "hfad_m1/pk-hfad-1_program",
+   "signer": "hfad_m1",
+   "ref": [
+    "program"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_promise",
+   "key": "hfad_m1/pk-hfad-1_promise",
+   "signer": "hfad_m1",
+   "ref": [
+    "promise"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_prophet",
+   "key": "hfad_m1/pk-hfad-1_prophet",
+   "signer": "hfad_m1",
+   "ref": [
+    "prophet"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_proud",
+   "key": "hfad_m1/pk-hfad-1_proud",
+   "signer": "hfad_m1",
+   "ref": [
+    "proud"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_province",
+   "key": "hfad_m1/pk-hfad-1_province",
+   "signer": "hfad_m1",
+   "ref": [
+    "province"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_punctuality",
+   "key": "hfad_m1/pk-hfad-1_punctuality",
+   "signer": "hfad_m1",
+   "ref": [
+    "punctuality"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_punish",
+   "key": "hfad_m1/pk-hfad-1_punish",
+   "signer": "hfad_m1",
+   "ref": [
+    "punish"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_punjab",
+   "key": "hfad_m1/pk-hfad-1_punjab",
+   "signer": "hfad_m1",
+   "ref": [
+    "punjab"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_purple",
+   "key": "hfad_m1/pk-hfad-1_purple",
+   "signer": "hfad_m1",
+   "ref": [
+    "purple"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_purpose",
+   "key": "hfad_m1/pk-hfad-1_purpose",
+   "signer": "hfad_m1",
+   "ref": [
+    "purpose"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_q(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_q(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "q(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_q(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_q(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "q(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_quaid-e-azam",
+   "key": "hfad_m1/pk-hfad-1_quaid-e-azam",
+   "signer": "hfad_m1",
+   "ref": [
+    "quaid-e-azam"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_quick",
+   "key": "hfad_m1/pk-hfad-1_quick",
+   "signer": "hfad_m1",
+   "ref": [
+    "quick"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_quran",
+   "key": "hfad_m1/pk-hfad-1_quran",
+   "signer": "hfad_m1",
+   "ref": [
+    "quran"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_r(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_r(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "r(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_r(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_r(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "r(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_radish",
+   "key": "hfad_m1/pk-hfad-1_radish",
+   "signer": "hfad_m1",
+   "ref": [
+    "radish"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_railway-station",
+   "key": "hfad_m1/pk-hfad-1_railway-station",
+   "signer": "hfad_m1",
+   "ref": [
+    "railway-station"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rain",
+   "key": "hfad_m1/pk-hfad-1_rain",
+   "signer": "hfad_m1",
+   "ref": [
+    "rain"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rainbow",
+   "key": "hfad_m1/pk-hfad-1_rainbow",
+   "signer": "hfad_m1",
+   "ref": [
+    "rainbow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rat",
+   "key": "hfad_m1/pk-hfad-1_rat",
+   "signer": "hfad_m1",
+   "ref": [
+    "rat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rawalpindi",
+   "key": "hfad_m1/pk-hfad-1_rawalpindi",
+   "signer": "hfad_m1",
+   "ref": [
+    "rawalpindi"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rebellion",
+   "key": "hfad_m1/pk-hfad-1_rebellion",
+   "signer": "hfad_m1",
+   "ref": [
+    "rebellion"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_reconcile",
+   "key": "hfad_m1/pk-hfad-1_reconcile",
+   "signer": "hfad_m1",
+   "ref": [
+    "reconcile"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_red-chilli",
+   "key": "hfad_m1/pk-hfad-1_red-chilli",
+   "signer": "hfad_m1",
+   "ref": [
+    "red-chilli"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_red",
+   "key": "hfad_m1/pk-hfad-1_red",
+   "signer": "hfad_m1",
+   "ref": [
+    "red"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_relative(family)",
+   "key": "hfad_m1/pk-hfad-1_relative(family)",
+   "signer": "hfad_m1",
+   "ref": [
+    "relative(family)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_relax",
+   "key": "hfad_m1/pk-hfad-1_relax",
+   "signer": "hfad_m1",
+   "ref": [
+    "relax"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_respect",
+   "key": "hfad_m1/pk-hfad-1_respect",
+   "signer": "hfad_m1",
+   "ref": [
+    "respect"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_responsible",
+   "key": "hfad_m1/pk-hfad-1_responsible",
+   "signer": "hfad_m1",
+   "ref": [
+    "responsible"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_restaurant",
+   "key": "hfad_m1/pk-hfad-1_restaurant",
+   "signer": "hfad_m1",
+   "ref": [
+    "restaurant"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_result",
+   "key": "hfad_m1/pk-hfad-1_result",
+   "signer": "hfad_m1",
+   "ref": [
+    "result"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_reward(spiritual)",
+   "key": "hfad_m1/pk-hfad-1_reward(spiritual)",
+   "signer": "hfad_m1",
+   "ref": [
+    "reward(spiritual)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rha(-ing-auxiliary-verb)",
+   "key": "hfad_m1/pk-hfad-1_rha(-ing-auxiliary-verb)",
+   "signer": "hfad_m1",
+   "ref": [
+    "rha(-ing-auxiliary-verb)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rhi(-ing-auxiliary-verb)",
+   "key": "hfad_m1/pk-hfad-1_rhi(-ing-auxiliary-verb)",
+   "signer": "hfad_m1",
+   "ref": [
+    "rhi(-ing-auxiliary-verb)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rhin(-ing-auxiliary-verb)",
+   "key": "hfad_m1/pk-hfad-1_rhin(-ing-auxiliary-verb)",
+   "signer": "hfad_m1",
+   "ref": [
+    "rhin(-ing-auxiliary-verb)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rho(-ing-auxiliary-verb)",
+   "key": "hfad_m1/pk-hfad-1_rho(-ing-auxiliary-verb)",
+   "signer": "hfad_m1",
+   "ref": [
+    "rho(-ing-auxiliary-verb)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rhy(-ing-auxiliary-verb)",
+   "key": "hfad_m1/pk-hfad-1_rhy(-ing-auxiliary-verb)",
+   "signer": "hfad_m1",
+   "ref": [
+    "rhy(-ing-auxiliary-verb)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rice",
+   "key": "hfad_m1/pk-hfad-1_rice",
+   "signer": "hfad_m1",
+   "ref": [
+    "rice"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rickshaw",
+   "key": "hfad_m1/pk-hfad-1_rickshaw",
+   "signer": "hfad_m1",
+   "ref": [
+    "rickshaw"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_right(entitlement)",
+   "key": "hfad_m1/pk-hfad-1_right(entitlement)",
+   "signer": "hfad_m1",
+   "ref": [
+    "right(entitlement)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_right-now",
+   "key": "hfad_m1/pk-hfad-1_right-now",
+   "signer": "hfad_m1",
+   "ref": [
+    "right-now"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_river",
+   "key": "hfad_m1/pk-hfad-1_river",
+   "signer": "hfad_m1",
+   "ref": [
+    "river"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_road",
+   "key": "hfad_m1/pk-hfad-1_road",
+   "signer": "hfad_m1",
+   "ref": [
+    "road"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_roti",
+   "key": "hfad_m1/pk-hfad-1_roti",
+   "signer": "hfad_m1",
+   "ref": [
+    "roti"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rrey",
+   "key": "hfad_m1/pk-hfad-1_rrey",
+   "signer": "hfad_m1",
+   "ref": [
+    "rrey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_rumor",
+   "key": "hfad_m1/pk-hfad-1_rumor",
+   "signer": "hfad_m1",
+   "ref": [
+    "rumor"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_s(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_s(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "s(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_s(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_s(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "s(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_safe",
+   "key": "hfad_m1/pk-hfad-1_safe",
+   "signer": "hfad_m1",
+   "ref": [
+    "safe"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sahiwal",
+   "key": "hfad_m1/pk-hfad-1_sahiwal",
+   "signer": "hfad_m1",
+   "ref": [
+    "sahiwal"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_salat",
+   "key": "hfad_m1/pk-hfad-1_salat",
+   "signer": "hfad_m1",
+   "ref": [
+    "salat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_salt",
+   "key": "hfad_m1/pk-hfad-1_salt",
+   "signer": "hfad_m1",
+   "ref": [
+    "salt"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_samosa",
+   "key": "hfad_m1/pk-hfad-1_samosa",
+   "signer": "hfad_m1",
+   "ref": [
+    "samosa"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sargodha",
+   "key": "hfad_m1/pk-hfad-1_sargodha",
+   "signer": "hfad_m1",
+   "ref": [
+    "sargodha"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_satan",
+   "key": "hfad_m1/pk-hfad-1_satan",
+   "signer": "hfad_m1",
+   "ref": [
+    "satan"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_saturday",
+   "key": "hfad_m1/pk-hfad-1_saturday",
+   "signer": "hfad_m1",
+   "ref": [
+    "saturday"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_saudi-arabia",
+   "key": "hfad_m1/pk-hfad-1_saudi-arabia",
+   "signer": "hfad_m1",
+   "ref": [
+    "saudi-arabia"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_scarf",
+   "key": "hfad_m1/pk-hfad-1_scarf",
+   "signer": "hfad_m1",
+   "ref": [
+    "scarf"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_school-canteen",
+   "key": "hfad_m1/pk-hfad-1_school-canteen",
+   "signer": "hfad_m1",
+   "ref": [
+    "school-canteen"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_school",
+   "key": "hfad_m1/pk-hfad-1_school",
+   "signer": "hfad_m1",
+   "ref": [
+    "school"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_science",
+   "key": "hfad_m1/pk-hfad-1_science",
+   "signer": "hfad_m1",
+   "ref": [
+    "science"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sea",
+   "key": "hfad_m1/pk-hfad-1_sea",
+   "signer": "hfad_m1",
+   "ref": [
+    "sea"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_search",
+   "key": "hfad_m1/pk-hfad-1_search",
+   "signer": "hfad_m1",
+   "ref": [
+    "search"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_second(unit-of-time)",
+   "key": "hfad_m1/pk-hfad-1_second(unit-of-time)",
+   "signer": "hfad_m1",
+   "ref": [
+    "second(unit-of-time)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_security-guard",
+   "key": "hfad_m1/pk-hfad-1_security-guard",
+   "signer": "hfad_m1",
+   "ref": [
+    "security-guard"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_selfishness",
+   "key": "hfad_m1/pk-hfad-1_selfishness",
+   "signer": "hfad_m1",
+   "ref": [
+    "selfishness"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_servant",
+   "key": "hfad_m1/pk-hfad-1_servant",
+   "signer": "hfad_m1",
+   "ref": [
+    "servant"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_shadow",
+   "key": "hfad_m1/pk-hfad-1_shadow",
+   "signer": "hfad_m1",
+   "ref": [
+    "shadow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_shame",
+   "key": "hfad_m1/pk-hfad-1_shame",
+   "signer": "hfad_m1",
+   "ref": [
+    "shame"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sharpener",
+   "key": "hfad_m1/pk-hfad-1_sharpener",
+   "signer": "hfad_m1",
+   "ref": [
+    "sharpener"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sheen",
+   "key": "hfad_m1/pk-hfad-1_sheen",
+   "signer": "hfad_m1",
+   "ref": [
+    "sheen"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sheikhupura",
+   "key": "hfad_m1/pk-hfad-1_sheikhupura",
+   "signer": "hfad_m1",
+   "ref": [
+    "sheikhupura"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_ship(boat)",
+   "key": "hfad_m1/pk-hfad-1_ship(boat)",
+   "signer": "hfad_m1",
+   "ref": [
+    "ship(boat)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_shirt",
+   "key": "hfad_m1/pk-hfad-1_shirt",
+   "signer": "hfad_m1",
+   "ref": [
+    "shirt"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_shop",
+   "key": "hfad_m1/pk-hfad-1_shop",
+   "signer": "hfad_m1",
+   "ref": [
+    "shop"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_shut",
+   "key": "hfad_m1/pk-hfad-1_shut",
+   "signer": "hfad_m1",
+   "ref": [
+    "shut"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sialkot",
+   "key": "hfad_m1/pk-hfad-1_sialkot",
+   "signer": "hfad_m1",
+   "ref": [
+    "sialkot"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_silver",
+   "key": "hfad_m1/pk-hfad-1_silver",
+   "signer": "hfad_m1",
+   "ref": [
+    "silver"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sin",
+   "key": "hfad_m1/pk-hfad-1_sin",
+   "signer": "hfad_m1",
+   "ref": [
+    "sin"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sindh",
+   "key": "hfad_m1/pk-hfad-1_sindh",
+   "signer": "hfad_m1",
+   "ref": [
+    "sindh"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_singular",
+   "key": "hfad_m1/pk-hfad-1_singular",
+   "signer": "hfad_m1",
+   "ref": [
+    "singular"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sister",
+   "key": "hfad_m1/pk-hfad-1_sister",
+   "signer": "hfad_m1",
+   "ref": [
+    "sister"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sisters-daughter",
+   "key": "hfad_m1/pk-hfad-1_sisters-daughter",
+   "signer": "hfad_m1",
+   "ref": [
+    "sisters-daughter"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sisters-son",
+   "key": "hfad_m1/pk-hfad-1_sisters-son",
+   "signer": "hfad_m1",
+   "ref": [
+    "sisters-son"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sky",
+   "key": "hfad_m1/pk-hfad-1_sky",
+   "signer": "hfad_m1",
+   "ref": [
+    "sky"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_slippers",
+   "key": "hfad_m1/pk-hfad-1_slippers",
+   "signer": "hfad_m1",
+   "ref": [
+    "slippers"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_snatch",
+   "key": "hfad_m1/pk-hfad-1_snatch",
+   "signer": "hfad_m1",
+   "ref": [
+    "snatch"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_society",
+   "key": "hfad_m1/pk-hfad-1_society",
+   "signer": "hfad_m1",
+   "ref": [
+    "society"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_solider",
+   "key": "hfad_m1/pk-hfad-1_solider",
+   "signer": "hfad_m1",
+   "ref": [
+    "solider"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_son",
+   "key": "hfad_m1/pk-hfad-1_son",
+   "signer": "hfad_m1",
+   "ref": [
+    "son"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_soup",
+   "key": "hfad_m1/pk-hfad-1_soup",
+   "signer": "hfad_m1",
+   "ref": [
+    "soup"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sparrow",
+   "key": "hfad_m1/pk-hfad-1_sparrow",
+   "signer": "hfad_m1",
+   "ref": [
+    "sparrow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_spectacle",
+   "key": "hfad_m1/pk-hfad-1_spectacle",
+   "signer": "hfad_m1",
+   "ref": [
+    "spectacle"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_spinach",
+   "key": "hfad_m1/pk-hfad-1_spinach",
+   "signer": "hfad_m1",
+   "ref": [
+    "spinach"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_spoiled",
+   "key": "hfad_m1/pk-hfad-1_spoiled",
+   "signer": "hfad_m1",
+   "ref": [
+    "spoiled"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sports",
+   "key": "hfad_m1/pk-hfad-1_sports",
+   "signer": "hfad_m1",
+   "ref": [
+    "sports"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_spring(season)",
+   "key": "hfad_m1/pk-hfad-1_spring(season)",
+   "signer": "hfad_m1",
+   "ref": [
+    "spring(season)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_spring(water-basin)",
+   "key": "hfad_m1/pk-hfad-1_spring(water-basin)",
+   "signer": "hfad_m1",
+   "ref": [
+    "spring(water-basin)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_spy",
+   "key": "hfad_m1/pk-hfad-1_spy",
+   "signer": "hfad_m1",
+   "ref": [
+    "spy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_stadium",
+   "key": "hfad_m1/pk-hfad-1_stadium",
+   "signer": "hfad_m1",
+   "ref": [
+    "stadium"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_staffroom",
+   "key": "hfad_m1/pk-hfad-1_staffroom",
+   "signer": "hfad_m1",
+   "ref": [
+    "staffroom"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_stapler",
+   "key": "hfad_m1/pk-hfad-1_stapler",
+   "signer": "hfad_m1",
+   "ref": [
+    "stapler"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_stars",
+   "key": "hfad_m1/pk-hfad-1_stars",
+   "signer": "hfad_m1",
+   "ref": [
+    "stars"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_start",
+   "key": "hfad_m1/pk-hfad-1_start",
+   "signer": "hfad_m1",
+   "ref": [
+    "start"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_storm",
+   "key": "hfad_m1/pk-hfad-1_storm",
+   "signer": "hfad_m1",
+   "ref": [
+    "storm"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_story",
+   "key": "hfad_m1/pk-hfad-1_story",
+   "signer": "hfad_m1",
+   "ref": [
+    "story"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_strawberry",
+   "key": "hfad_m1/pk-hfad-1_strawberry",
+   "signer": "hfad_m1",
+   "ref": [
+    "strawberry"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_streets",
+   "key": "hfad_m1/pk-hfad-1_streets",
+   "signer": "hfad_m1",
+   "ref": [
+    "streets"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_stroll",
+   "key": "hfad_m1/pk-hfad-1_stroll",
+   "signer": "hfad_m1",
+   "ref": [
+    "stroll"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_stubbornness",
+   "key": "hfad_m1/pk-hfad-1_stubbornness",
+   "signer": "hfad_m1",
+   "ref": [
+    "stubbornness"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_student",
+   "key": "hfad_m1/pk-hfad-1_student",
+   "signer": "hfad_m1",
+   "ref": [
+    "student"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_suaad",
+   "key": "hfad_m1/pk-hfad-1_suaad",
+   "signer": "hfad_m1",
+   "ref": [
+    "suaad"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sudden",
+   "key": "hfad_m1/pk-hfad-1_sudden",
+   "signer": "hfad_m1",
+   "ref": [
+    "sudden"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sugar",
+   "key": "hfad_m1/pk-hfad-1_sugar",
+   "signer": "hfad_m1",
+   "ref": [
+    "sugar"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sugarcane",
+   "key": "hfad_m1/pk-hfad-1_sugarcane",
+   "signer": "hfad_m1",
+   "ref": [
+    "sugarcane"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_suggestion",
+   "key": "hfad_m1/pk-hfad-1_suggestion",
+   "signer": "hfad_m1",
+   "ref": [
+    "suggestion"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sun",
+   "key": "hfad_m1/pk-hfad-1_sun",
+   "signer": "hfad_m1",
+   "ref": [
+    "sun"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sunday",
+   "key": "hfad_m1/pk-hfad-1_sunday",
+   "signer": "hfad_m1",
+   "ref": [
+    "sunday"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_sweets",
+   "key": "hfad_m1/pk-hfad-1_sweets",
+   "signer": "hfad_m1",
+   "ref": [
+    "sweets"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_system",
+   "key": "hfad_m1/pk-hfad-1_system",
+   "signer": "hfad_m1",
+   "ref": [
+    "system"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_t(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_t(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "t(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_t(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_t(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "t(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tax",
+   "key": "hfad_m1/pk-hfad-1_tax",
+   "signer": "hfad_m1",
+   "ref": [
+    "tax"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tea",
+   "key": "hfad_m1/pk-hfad-1_tea",
+   "signer": "hfad_m1",
+   "ref": [
+    "tea"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_teacher",
+   "key": "hfad_m1/pk-hfad-1_teacher",
+   "signer": "hfad_m1",
+   "ref": [
+    "teacher"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tey",
+   "key": "hfad_m1/pk-hfad-1_tey",
+   "signer": "hfad_m1",
+   "ref": [
+    "tey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tha",
+   "key": "hfad_m1/pk-hfad-1_tha",
+   "signer": "hfad_m1",
+   "ref": [
+    "tha"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_that",
+   "key": "hfad_m1/pk-hfad-1_that",
+   "signer": "hfad_m1",
+   "ref": [
+    "that"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_there",
+   "key": "hfad_m1/pk-hfad-1_there",
+   "signer": "hfad_m1",
+   "ref": [
+    "there"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_thi",
+   "key": "hfad_m1/pk-hfad-1_thi",
+   "signer": "hfad_m1",
+   "ref": [
+    "thi"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_thief",
+   "key": "hfad_m1/pk-hfad-1_thief",
+   "signer": "hfad_m1",
+   "ref": [
+    "thief"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_thirst",
+   "key": "hfad_m1/pk-hfad-1_thirst",
+   "signer": "hfad_m1",
+   "ref": [
+    "thirst"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_thursday",
+   "key": "hfad_m1/pk-hfad-1_thursday",
+   "signer": "hfad_m1",
+   "ref": [
+    "thursday"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_thy",
+   "key": "hfad_m1/pk-hfad-1_thy",
+   "signer": "hfad_m1",
+   "ref": [
+    "thy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_time",
+   "key": "hfad_m1/pk-hfad-1_time",
+   "signer": "hfad_m1",
+   "ref": [
+    "time"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_timetable",
+   "key": "hfad_m1/pk-hfad-1_timetable",
+   "signer": "hfad_m1",
+   "ref": [
+    "timetable"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tm",
+   "key": "hfad_m1/pk-hfad-1_tm",
+   "signer": "hfad_m1",
+   "ref": [
+    "tm"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tmhara",
+   "key": "hfad_m1/pk-hfad-1_tmhara",
+   "signer": "hfad_m1",
+   "ref": [
+    "tmhara"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tmhari",
+   "key": "hfad_m1/pk-hfad-1_tmhari",
+   "signer": "hfad_m1",
+   "ref": [
+    "tmhari"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tmhary",
+   "key": "hfad_m1/pk-hfad-1_tmhary",
+   "signer": "hfad_m1",
+   "ref": [
+    "tmhary"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tmhein",
+   "key": "hfad_m1/pk-hfad-1_tmhein",
+   "signer": "hfad_m1",
+   "ref": [
+    "tmhein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_to",
+   "key": "hfad_m1/pk-hfad-1_to",
+   "signer": "hfad_m1",
+   "ref": [
+    "to"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_today",
+   "key": "hfad_m1/pk-hfad-1_today",
+   "signer": "hfad_m1",
+   "ref": [
+    "today"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_toey",
+   "key": "hfad_m1/pk-hfad-1_toey",
+   "signer": "hfad_m1",
+   "ref": [
+    "toey"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_toffee",
+   "key": "hfad_m1/pk-hfad-1_toffee",
+   "signer": "hfad_m1",
+   "ref": [
+    "toffee"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tomato",
+   "key": "hfad_m1/pk-hfad-1_tomato",
+   "signer": "hfad_m1",
+   "ref": [
+    "tomato"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tomb",
+   "key": "hfad_m1/pk-hfad-1_tomb",
+   "signer": "hfad_m1",
+   "ref": [
+    "tomb"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tomorrow",
+   "key": "hfad_m1/pk-hfad-1_tomorrow",
+   "signer": "hfad_m1",
+   "ref": [
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tools",
+   "key": "hfad_m1/pk-hfad-1_tools",
+   "signer": "hfad_m1",
+   "ref": [
+    "tools"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tortoise",
+   "key": "hfad_m1/pk-hfad-1_tortoise",
+   "signer": "hfad_m1",
+   "ref": [
+    "tortoise"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tractor",
+   "key": "hfad_m1/pk-hfad-1_tractor",
+   "signer": "hfad_m1",
+   "ref": [
+    "tractor"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_train(vehicle)",
+   "key": "hfad_m1/pk-hfad-1_train(vehicle)",
+   "signer": "hfad_m1",
+   "ref": [
+    "train(vehicle)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_transform",
+   "key": "hfad_m1/pk-hfad-1_transform",
+   "signer": "hfad_m1",
+   "ref": [
+    "transform"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tree",
+   "key": "hfad_m1/pk-hfad-1_tree",
+   "signer": "hfad_m1",
+   "ref": [
+    "tree"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_trouble",
+   "key": "hfad_m1/pk-hfad-1_trouble",
+   "signer": "hfad_m1",
+   "ref": [
+    "trouble"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_trousers",
+   "key": "hfad_m1/pk-hfad-1_trousers",
+   "signer": "hfad_m1",
+   "ref": [
+    "trousers"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_true",
+   "key": "hfad_m1/pk-hfad-1_true",
+   "signer": "hfad_m1",
+   "ref": [
+    "true"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_try",
+   "key": "hfad_m1/pk-hfad-1_try",
+   "signer": "hfad_m1",
+   "ref": [
+    "try"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_turkey(country)",
+   "key": "hfad_m1/pk-hfad-1_turkey(country)",
+   "signer": "hfad_m1",
+   "ref": [
+    "turkey(country)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_tv",
+   "key": "hfad_m1/pk-hfad-1_tv",
+   "signer": "hfad_m1",
+   "ref": [
+    "tv"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_u(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_u(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "u(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_u(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_u(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "u(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_unhappy",
+   "key": "hfad_m1/pk-hfad-1_unhappy",
+   "signer": "hfad_m1",
+   "ref": [
+    "unhappy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_uniform(costume)",
+   "key": "hfad_m1/pk-hfad-1_uniform(costume)",
+   "signer": "hfad_m1",
+   "ref": [
+    "uniform(costume)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_university",
+   "key": "hfad_m1/pk-hfad-1_university",
+   "signer": "hfad_m1",
+   "ref": [
+    "university"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_unnecessary",
+   "key": "hfad_m1/pk-hfad-1_unnecessary",
+   "signer": "hfad_m1",
+   "ref": [
+    "unnecessary"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_unoccupied",
+   "key": "hfad_m1/pk-hfad-1_unoccupied",
+   "signer": "hfad_m1",
+   "ref": [
+    "unoccupied"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_until",
+   "key": "hfad_m1/pk-hfad-1_until",
+   "signer": "hfad_m1",
+   "ref": [
+    "until"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_untruth",
+   "key": "hfad_m1/pk-hfad-1_untruth",
+   "signer": "hfad_m1",
+   "ref": [
+    "untruth"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_unwell",
+   "key": "hfad_m1/pk-hfad-1_unwell",
+   "signer": "hfad_m1",
+   "ref": [
+    "unwell"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_upset",
+   "key": "hfad_m1/pk-hfad-1_upset",
+   "signer": "hfad_m1",
+   "ref": [
+    "upset"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_urdu",
+   "key": "hfad_m1/pk-hfad-1_urdu",
+   "signer": "hfad_m1",
+   "ref": [
+    "urdu"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_us(we)",
+   "key": "hfad_m1/pk-hfad-1_us(we)",
+   "signer": "hfad_m1",
+   "ref": [
+    "us(we)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_use",
+   "key": "hfad_m1/pk-hfad-1_use",
+   "signer": "hfad_m1",
+   "ref": [
+    "use"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_v(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_v(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "v(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_v(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_v(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "v(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_van",
+   "key": "hfad_m1/pk-hfad-1_van",
+   "signer": "hfad_m1",
+   "ref": [
+    "van"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_various",
+   "key": "hfad_m1/pk-hfad-1_various",
+   "signer": "hfad_m1",
+   "ref": [
+    "various"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_vegetables",
+   "key": "hfad_m1/pk-hfad-1_vegetables",
+   "signer": "hfad_m1",
+   "ref": [
+    "vegetables"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_verse(quran)",
+   "key": "hfad_m1/pk-hfad-1_verse(quran)",
+   "signer": "hfad_m1",
+   "ref": [
+    "verse(quran)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_very",
+   "key": "hfad_m1/pk-hfad-1_very",
+   "signer": "hfad_m1",
+   "ref": [
+    "very"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_village",
+   "key": "hfad_m1/pk-hfad-1_village",
+   "signer": "hfad_m1",
+   "ref": [
+    "village"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_volcano",
+   "key": "hfad_m1/pk-hfad-1_volcano",
+   "signer": "hfad_m1",
+   "ref": [
+    "volcano"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_w(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_w(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "w(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_w(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_w(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "w(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wait",
+   "key": "hfad_m1/pk-hfad-1_wait",
+   "signer": "hfad_m1",
+   "ref": [
+    "wait"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wake",
+   "key": "hfad_m1/pk-hfad-1_wake",
+   "signer": "hfad_m1",
+   "ref": [
+    "wake"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_walk",
+   "key": "hfad_m1/pk-hfad-1_walk",
+   "signer": "hfad_m1",
+   "ref": [
+    "walk"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_washroom",
+   "key": "hfad_m1/pk-hfad-1_washroom",
+   "signer": "hfad_m1",
+   "ref": [
+    "washroom"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_watermelon",
+   "key": "hfad_m1/pk-hfad-1_watermelon",
+   "signer": "hfad_m1",
+   "ref": [
+    "watermelon"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_we",
+   "key": "hfad_m1/pk-hfad-1_we",
+   "signer": "hfad_m1",
+   "ref": [
+    "we"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_weak",
+   "key": "hfad_m1/pk-hfad-1_weak",
+   "signer": "hfad_m1",
+   "ref": [
+    "weak"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wealth",
+   "key": "hfad_m1/pk-hfad-1_wealth",
+   "signer": "hfad_m1",
+   "ref": [
+    "wealth"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_weather",
+   "key": "hfad_m1/pk-hfad-1_weather",
+   "signer": "hfad_m1",
+   "ref": [
+    "weather"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wedding",
+   "key": "hfad_m1/pk-hfad-1_wedding",
+   "signer": "hfad_m1",
+   "ref": [
+    "wedding"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_week",
+   "key": "hfad_m1/pk-hfad-1_week",
+   "signer": "hfad_m1",
+   "ref": [
+    "week"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_welcome(reception)",
+   "key": "hfad_m1/pk-hfad-1_welcome(reception)",
+   "signer": "hfad_m1",
+   "ref": [
+    "welcome(reception)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_what",
+   "key": "hfad_m1/pk-hfad-1_what",
+   "signer": "hfad_m1",
+   "ref": [
+    "what"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_when",
+   "key": "hfad_m1/pk-hfad-1_when",
+   "signer": "hfad_m1",
+   "ref": [
+    "when"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_white",
+   "key": "hfad_m1/pk-hfad-1_white",
+   "signer": "hfad_m1",
+   "ref": [
+    "white"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_who",
+   "key": "hfad_m1/pk-hfad-1_who",
+   "signer": "hfad_m1",
+   "ref": [
+    "who"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_whom",
+   "key": "hfad_m1/pk-hfad-1_whom",
+   "signer": "hfad_m1",
+   "ref": [
+    "whom"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wife",
+   "key": "hfad_m1/pk-hfad-1_wife",
+   "signer": "hfad_m1",
+   "ref": [
+    "wife"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wise",
+   "key": "hfad_m1/pk-hfad-1_wise",
+   "signer": "hfad_m1",
+   "ref": [
+    "wise"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_with",
+   "key": "hfad_m1/pk-hfad-1_with",
+   "signer": "hfad_m1",
+   "ref": [
+    "with"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_woman",
+   "key": "hfad_m1/pk-hfad-1_woman",
+   "signer": "hfad_m1",
+   "ref": [
+    "woman"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_word",
+   "key": "hfad_m1/pk-hfad-1_word",
+   "signer": "hfad_m1",
+   "ref": [
+    "word"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_work",
+   "key": "hfad_m1/pk-hfad-1_work",
+   "signer": "hfad_m1",
+   "ref": [
+    "work"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_workout",
+   "key": "hfad_m1/pk-hfad-1_workout",
+   "signer": "hfad_m1",
+   "ref": [
+    "workout"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_workshy",
+   "key": "hfad_m1/pk-hfad-1_workshy",
+   "signer": "hfad_m1",
+   "ref": [
+    "workshy"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_world",
+   "key": "hfad_m1/pk-hfad-1_world",
+   "signer": "hfad_m1",
+   "ref": [
+    "world"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_worry",
+   "key": "hfad_m1/pk-hfad-1_worry",
+   "signer": "hfad_m1",
+   "ref": [
+    "worry"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_wrong",
+   "key": "hfad_m1/pk-hfad-1_wrong",
+   "signer": "hfad_m1",
+   "ref": [
+    "wrong"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_x(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_x(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "x(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_x(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_x(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "x(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_y(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_y(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "y(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_y(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_y(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "y(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_year",
+   "key": "hfad_m1/pk-hfad-1_year",
+   "signer": "hfad_m1",
+   "ref": [
+    "year"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_yellow",
+   "key": "hfad_m1/pk-hfad-1_yellow",
+   "signer": "hfad_m1",
+   "ref": [
+    "yellow"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_yogurt",
+   "key": "hfad_m1/pk-hfad-1_yogurt",
+   "signer": "hfad_m1",
+   "ref": [
+    "yogurt"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_z(double-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_z(double-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "z(double-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_z(single-handed-letter)",
+   "key": "hfad_m1/pk-hfad-1_z(single-handed-letter)",
+   "signer": "hfad_m1",
+   "ref": [
+    "z(single-handed-letter)"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_zaal",
+   "key": "hfad_m1/pk-hfad-1_zaal",
+   "signer": "hfad_m1",
+   "ref": [
+    "zaal"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_zakat",
+   "key": "hfad_m1/pk-hfad-1_zakat",
+   "signer": "hfad_m1",
+   "ref": [
+    "zakat"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_zoein",
+   "key": "hfad_m1/pk-hfad-1_zoein",
+   "signer": "hfad_m1",
+   "ref": [
+    "zoein"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_zoo",
+   "key": "hfad_m1/pk-hfad-1_zoo",
+   "signer": "hfad_m1",
+   "ref": [
+    "zoo"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_zuaad",
+   "key": "hfad_m1/pk-hfad-1_zuaad",
+   "signer": "hfad_m1",
+   "ref": [
+    "zuaad"
+   ]
+  },
+  {
+   "id": "hfad_m1/pk-hfad-1_zuhr",
+   "key": "hfad_m1/pk-hfad-1_zuhr",
+   "signer": "hfad_m1",
+   "ref": [
+    "zuhr"
+   ]
+  }
+ ],
+ "test4": [
+  {
+   "id": "person205/pk-hfad-1_aap-ka-nam-kya(what)-hy",
+   "key": "person205/pk-hfad-1_aap-ka-nam-kya(what)-hy",
+   "signer": "person205",
+   "ref": [
+    "aap",
+    "ka",
+    "name",
+    "what",
+    "is"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_apna(zati)-kam-kro",
+   "key": "person205/pk-hfad-1_apna(zati)-kam-kro",
+   "signer": "person205",
+   "ref": [
+    "apna(zati)",
+    "work",
+    "kro"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_hm(we)-aaein",
+   "key": "person205/pk-hfad-1_hm(we)-aaein",
+   "signer": "person205",
+   "ref": [
+    "we",
+    "aaein"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_hm(we)-jaein-gy",
+   "key": "person205/pk-hfad-1_hm(we)-jaein-gy",
+   "signer": "person205",
+   "ref": [
+    "we",
+    "jaein",
+    "gy"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_main(i)-aaun",
+   "key": "person205/pk-hfad-1_main(i)-aaun",
+   "signer": "person205",
+   "ref": [
+    "i(me)",
+    "aaun"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_tm-aao",
+   "key": "person205/pk-hfad-1_tm-aao",
+   "signer": "person205",
+   "ref": [
+    "tm",
+    "aao"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_wo-aaei(came)",
+   "key": "person205/pk-hfad-1_wo-aaei(came)",
+   "signer": "person205",
+   "ref": [
+    "that",
+    "aaei(came)"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_wo-aaey",
+   "key": "person205/pk-hfad-1_wo-aaey",
+   "signer": "person205",
+   "ref": [
+    "that",
+    "aaey"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_wo-aaia(came)",
+   "key": "person205/pk-hfad-1_wo-aaia(came)",
+   "signer": "person205",
+   "ref": [
+    "that",
+    "aaia(came)"
+   ]
+  },
+  {
+   "id": "person205/pk-hfad-1_wo-gia-tha",
+   "key": "person205/pk-hfad-1_wo-gia-tha",
+   "signer": "person205",
+   "ref": [
+    "that",
+    "gia",
+    "tha"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_aap-ka-nam-kya(what)-hy",
+   "key": "person255/pk-hfad-1_aap-ka-nam-kya(what)-hy",
+   "signer": "person255",
+   "ref": [
+    "aap",
+    "ka",
+    "name",
+    "what",
+    "is"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_apna(zati)-kam-kro",
+   "key": "person255/pk-hfad-1_apna(zati)-kam-kro",
+   "signer": "person255",
+   "ref": [
+    "apna(zati)",
+    "work",
+    "kro"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_hm(we)-aaein",
+   "key": "person255/pk-hfad-1_hm(we)-aaein",
+   "signer": "person255",
+   "ref": [
+    "we",
+    "aaein"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_hm(we)-jaein-gy",
+   "key": "person255/pk-hfad-1_hm(we)-jaein-gy",
+   "signer": "person255",
+   "ref": [
+    "we",
+    "jaein",
+    "gy"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_main(i)-aaun",
+   "key": "person255/pk-hfad-1_main(i)-aaun",
+   "signer": "person255",
+   "ref": [
+    "i(me)",
+    "aaun"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_tm-aao",
+   "key": "person255/pk-hfad-1_tm-aao",
+   "signer": "person255",
+   "ref": [
+    "tm",
+    "aao"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_wo-aaei(came)",
+   "key": "person255/pk-hfad-1_wo-aaei(came)",
+   "signer": "person255",
+   "ref": [
+    "that",
+    "aaei(came)"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_wo-aaey",
+   "key": "person255/pk-hfad-1_wo-aaey",
+   "signer": "person255",
+   "ref": [
+    "that",
+    "aaey"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_wo-aaia(came)",
+   "key": "person255/pk-hfad-1_wo-aaia(came)",
+   "signer": "person255",
+   "ref": [
+    "that",
+    "aaia(came)"
+   ]
+  },
+  {
+   "id": "person255/pk-hfad-1_wo-gia-tha",
+   "key": "person255/pk-hfad-1_wo-gia-tha",
+   "signer": "person255",
+   "ref": [
+    "that",
+    "gia",
+    "tha"
+   ]
+  }
+ ]
+}

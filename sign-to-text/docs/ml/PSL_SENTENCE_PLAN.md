@@ -1,0 +1,329 @@
+# PSL sentence model from stitched signs (v2, 1 Dec 2026; frozen by Addendum 1)
+
+Written before any model of this kind has been trained and before any score. Ali reported Dr. Aimal's direction on
+30 Nov 2026 (Ali's words, not checked with Dr. Aimal by Claude): we have fine-tuned Indian and American models in
+many ways; now build our own Pakistan Sign Language model. Take the points of all the single signs we have, write a
+very large number of understandable sentences, join the word points into sentence points, train on them, test.
+Where a needed word has no sign, mask it. On 1 Dec Ali said: use all words at once, one extractor for all data, and
+"start"; he is offline while this runs. So this plan is reviewed blind (Opus 5.5 high), frozen in an addendum, and
+only then run. v1 was reviewed on 1 Dec: "run with fixes"; all must-fix points are taken into v2 (review log at the
+end). Nothing below has been run except where it says VERIFIED.
+
+Words used below. **WER** (word error rate): the share of signs that are wrong, missing or extra, counted against
+the true sign sequence; it can be above 100%. **CTC**: a standard way to train a model that reads a sequence
+without being told where each sign starts.
+
+## 1. What exists (VERIFIED 30 Nov / 1 Dec unless marked)
+
+- **One extractor for everything:** MediaPipe Tasks HolisticLandmarker 1.2.3 with the settings of the HFAD
+  maintainer (`scripts/tasks_reextract.py`). His files are the only ones we cannot re-make, so his set-up is the
+  common one. Google's documentation describes the same model for Android and the web (read, not run on a phone).
+- **HFAD (Lahore dictionary), 788 entries, three people each:**
+  - `hfad_m1`, the original signer. His 788 videos are BEING re-extracted with the common extractor on 1 Dec
+    (`data/landmarks/tasks_full/hfad_full/`). **Freeze gate:** 788 valid files there, hashed in the addendum.
+  - `person205` and `person255`, the maintainer's landmarks (`data/landmarks/hfad_rep_fixed/`). Earlier plans
+    found person205 to be a different person from `hfad_m1` (`HFAD_REP_PLAN.md` §1) and person255 a different
+    person from every signer we hold (`HFAD_REP12_PLAN.md`); read from those plans, not re-checked. Leaving one
+    person out depends on this.
+  - **The three are filmed differently (reviewer's measurement, 1 Dec):** `hfad_m1` is 640x480 at 25 fps, cut off
+    at the waist: hips are below the picture, the resting left hand is found in a median of 7.6% of frames and the
+    right hand drops out of the picture at rest. person205 and person255 are 1080x1920 upright at about 30 fps
+    with hips and both hands visible nearly always. All three sign with the right hand.
+  - 13 of the 788 entries are real signed SENTENCES. For 10 of them the open file `pk-sentence-mapping.json` gives
+    the exact sign sequence: six sentences of 2 signs, three of 3, one of 5 = 26 signs, 22 different. Every one of
+    those signs is also a single-sign entry. So we hold 10 real sentences x 3 people = 30 real sentence clips with
+    a known answer. The other 3 sentences have no sign list and cannot be scored.
+  - So 775 entries are single signs (this includes letters and numbers) with three people each.
+  - Many HFAD signs are forms of one word (aaun / aao / aaein "come", jaun / jao / jaein "go", mera / meri /
+    mery ...). 6 of the 26 test signs are forms of "come". The reviewer measured that these forms look almost
+    alike in the points (rough measure, two people).
+- **psl.org.pk dictionary, 6,516 entries, one person each.** 225 are whole sentences (English text only, no sign
+  sequence). Points in the common extractor exist for 100 words today. The other videos are with Waleed; his own
+  points come from a different MediaPipe set-up (separate pose and hand models) and are not yet compared to ours.
+- **447 dictionary words are the same word as one of 422 HFAD signs** (`configs/match_table_psl_hfad_signspeak.csv`).
+- **Earlier finding (from the log, not re-checked):** a helper judged by eye that person205 signs 77 of 100 words
+  the same way as `hfad_m1`. A model can be wrong on a word because the person uses another sign for it.
+- **Code that exists:** `rumooz_ml/stitch.py` (raw joins; frozen by an earlier plan, not edited here),
+  `rumooz_ml/metrics.py` (`corpus_wer`), `rumooz_ml/augment.py`.
+
+## 2. Questions
+
+- **Q1 (main).** Trained only on stitched sentences of single signs, how well does a PSL model read REAL signed
+  sentences from a person it has never seen? Measure: WER on the 30 real HFAD sentence clips.
+- **Q2.** Does the professor's recipe help? Compare, on the same test:
+  - **W** words only: every training example is one whole single-sign clip;
+  - **R** random stitching: 1 to 6 whole clips in random order, raw cuts (the recipe in `stitch.py`);
+  - **S** written sentences: understandable sentences in sign order, signs cut to the signing part, smooth joins;
+  - **S+M** the same after fill-in-the-blank pre-training on the points (parts of the input are hidden and the
+    model must rebuild them): our reading of "masking, like language models". **S+M gets twice the training time
+    of S**, so "S+M beats S" means "masking plus more training", not masking alone.
+  - S against R tests the whole recipe (cutting, joins, word order, length), not which part of it helps.
+- **Q3 (stage B).** What changes when the whole dictionary is added (about 6,000 more words with one person each)?
+
+## 3. Stages
+
+**Stage A: runs with the points we hold today.** Vocabulary = the 775 single HFAD signs.
+- Three folds, leave one person out: train on the single-sign clips of two people, test on the third.
+- Training never sees: any clip of the test person; any of the 39 real sentence clips (also not those of the two
+  training people); any written sentence whose sign sequence equals one of the 10 real test sentences.
+- Tests per fold:
+  1. **real sentences of the held-out person** (10 clips, 26 signs, whole clips, never cut): WER. This is the
+     number for Q1 and Q2;
+  2. **stitched sentences** from the held-out person's single signs: 1,000 written-order and 1,000 random-order,
+     fixed lists, cut and joined as in arm S, no augmentation: WER, reported separately for the two kinds;
+  3. **single signs** of the held-out person (775 whole clips): share with the right sign as the only output;
+  4. **real sentences of the two training people** (20 clips, never trained on): WER. Separates "new person" from
+     "real flowing signing".
+- The 3 real sentences with no sign list: the model's output is listed, not scored.
+- Four arms x three folds = 12 training runs with seed 0, plus one more run of arm S on fold 1 with seed 1.
+- **person205 in training.** An earlier frozen plan says person205 "stays a TEST signer". Ali decided on 1 Dec
+  2026 (asked in chat, his answer: "Yes, train on him"): the new sentence model may train on person205. The
+  results of earlier plans that used person205 as an unseen signer stay valid for the models of those plans
+  only. A model of this plan is never scored on the earlier person205 test as if he were unseen, and it is not
+  scored on PakSign (that would need its own addendum).
+
+**Stage B: when the dictionary points exist in the common extractor.** Add every dictionary word (not the 225
+sentences, not single letters, brand names or famous people) to the vocabulary and to the sentences. Same three
+folds for the HFAD people; the dictionary signer's clips are in training in every fold. Same tests, plus the
+single-sign test split by "word has four people / three people".
+- **For a word that only one person signs there is no test by a person the model has never seen.** (Some
+  dictionary videos hold two repetitions by the same person; that is a same-person test at best.) Stage B can
+  show that adding 6,000 words does not hurt the words we can test, not that the 6,000 words are recognised.
+  The honest test for them is new recordings: the team's recording list (section 7) is both training data and
+  the only test for those words. One whole teammate is held out as a test for all words, never trained on.
+  Teammates learn the signs from the dictionary videos, so they copy the training form; that result will look
+  better than a deaf signer's would.
+- Stage B gets its own addendum before it runs (vocabulary size, step budget, which points). Stage A's rules stay.
+
+## 4. Data handling
+
+- **Points used:** 7 body points (nose, both shoulders, elbows, wrists) and 21 points per hand = 49 points, x and
+  y only. No hips, no face points.
+- **Missing:** a body point counts as missing when it is outside the picture (x or y below 0 or above 1) or its
+  visibility is below 0.5. A missing point or hand is 0 with a "found / not found" flag (one per hand and one per
+  body point, per frame).
+- **Geometry:** x and y are first turned into picture-shaped units (x times width / height, so a centimetre is
+  the same length sideways and up-down), then moved so that the middle of the shoulders is at zero and scaled so
+  that the clip's median shoulder width is 1. Each hand is given a second time relative to its own wrist and
+  scaled by its own size (hand shape without arm position). No other scaling: no mean or spread computed over
+  the data set.
+- **Time:** every clip is brought to 25 frames per second by its time stamps. Points are interpolated only
+  between two frames where they are found; flags take the nearer frame and are never averaged.
+- **Cutting (arms S, S+M, test 2):** each single-sign clip is cut to the part where the person signs (rule and
+  check plots by the data helper, `data/manifests/psl_clip_index.csv`; the rule looks at one clip at a time).
+  Clips the rule cannot decide are used whole. In a sentence the first clip keeps its start and the last clip
+  keeps its end, so the hands rest at the edges as in real clips. Real sentence clips are never cut.
+  Arms W and R and test 3 use whole clips.
+- **Joining (arms S, S+M, test 2):** between two signs, 2 to 8 in-between frames (more when the hands are far
+  apart) that move every found point in a straight line. A hand that is missing at either end stays missing in
+  the in-between frames. Arm R uses raw cuts.
+- **Who signs a sentence:** half of the training sentences use one person for all signs, half pick per sign.
+- **Augmentation, new for every training example, the same for all arms:** speed 0.7 to 1.4 per sign; size 0.85
+  to 1.15; rotation up to 10 degrees; shift; small jitter; a hand hidden for a stretch of frames; mirror for one
+  example in ten; rarely, the tracker faults the maintainer described (shoulders collapsing to a line for 1 to 8
+  frames, the two hands swapped for a few frames); and, for one example in two, a **virtual bottom crop**: a
+  lower picture edge is placed 0.8 to 2.5 shoulder widths below the shoulder line and every point below it
+  becomes missing. The crop makes the fully visible people look like the waist-cut one. Its range is fixed here
+  and is not tuned on any fold.
+- **Sentences (arms S, S+M):** from the sentence helper's generator (`scripts/psl_sent/`), HFAD-only file for
+  stage A. The generator's templates come from general Urdu-like grammar (verb last), not from the real test
+  sentences; it opens the test file only to build the ban list. Its sources are listed in the freeze addendum,
+  and for each real test sentence we report how many training sentences contain it as a run of signs (reported,
+  not acted on). A sentence is used many times; each use picks clips and augmentation anew. One in five training
+  examples is a single sign and one in five a random-order sequence, so every sign is seen often even if few
+  sentences contain it. Sentence length 1 to 8 signs.
+- **A word with no sign:** the sentence is dropped, and the word is counted for the recording list. (A "blank
+  marker" with an extra output "unknown sign" is a later option, not part of this plan.)
+
+## 5. Model and training
+
+- **Model:** a small Transformer encoder (the input layer halves the number of time steps, then 6 layers, width
+  256, 4 heads, dropout 0.1), then one output per time step over the vocabulary plus "nothing" (CTC). Decoding:
+  best output per step, repeats and "nothing" removed. No language model on top. About 5 to 6 million numbers.
+  The reviewer checked clip lengths: the shortest real sentence still gives about 29 output steps for 2 signs.
+- **Training (arms W, R, S):** CTC loss, AdamW, learning rate 3e-4 with a short ramp-up and then a smooth decay
+  to zero, a FIXED number of steps N, no early stopping (there is no validation data that is not a test).
+- **N is set by time, before any score:** N = the number of steps arm S completes in 20 GPU-minutes on fold 1 in a
+  timing run. The timing-run code has no test loader, prints speed and training loss only, and its model is
+  deleted. N, the batch size and the maximum length are written into the freeze addendum.
+- **Arm S+M:** N steps of rebuilding hidden input (30% of the frames in stretches of 5 to 15, and whole hands for
+  stretches) on arm S's training sequences, then N steps of arm S's training starting from that encoder.
+- **Technical failure** = a crash, a not-a-number loss or an out-of-memory error; such a run is repeated with the
+  same settings. A model that outputs nothing, or always the same thing, is a RESULT and is reported.
+- **Where:** Kaggle GPU, private kernel and private dataset on `alifsayali`. Only the 49 points leave the laptop.
+  All of them are already public under CC BY 4.0 in the maintainer's releases, or made from his public videos.
+
+## 6. How the result is read (written before any run)
+
+- Per arm: WER on real sentences of the held-out person, pooled over the three folds (78 signs) and per fold; the
+  same for the other tests. The `hfad_m1` fold is named "different framing" wherever it is shown.
+- **Two ways of counting.** Strict WER (main): a wrong form of the right word is a full error. Lenient WER: forms
+  of one word count as the same sign, by the table `configs/psl_sent/sign_families.csv`, written on 1 Dec from
+  the spellings only, before any model output existed. If strict and lenient lead to different conclusions, both
+  are stated.
+- **Reference lines, printed next to every result** (computed by the reviewer with `corpus_wer`): a model that
+  always answers `that aaia(came)` scores 80.8%; always `that` 84.6%; a silent model 100%. Below 80.8% means the
+  model reads signs and does not just guess.
+- **The real test is tiny** (one wrong sign = 1.3 points pooled; the three folds share the same ten sentences and
+  two thirds of their training data, so they are not independent repeats). So:
+  - **"Arm X beats arm Y" is said only if** X's strict WER on real sentences is lower in all three folds (a tie
+    is "not lower"), AND the pooled difference is at least 10 points, AND a paired bootstrap over the 30 clips
+    (whole clips resampled, 10,000 times) gives a 95% range that excludes 0. Otherwise: "cannot tell with 30
+    clips".
+  - **Seed check:** if the two seeds of arm S on fold 1 differ by 10 points or more on that fold's real
+    sentences, every comparison between arms is "cannot tell".
+  - If S does not beat W by this rule, stitching has not been shown to matter here.
+  - **Q1 is reported as a number with its range** over the folds, not as pass or fail.
+- **Expectation, stated in advance:** with 775 signs and two training clips per sign, all arms may land near the
+  80% to 100% reference lines, and the most likely answer to Q2 is "cannot tell". That would still tell us what
+  is missing (more people per sign).
+- Insertions, deletions and substitutions are reported separately, and the ten sentences are listed with what
+  the model said, for every fold and arm.
+- Nothing is tuned on these tests. A change of settings needs a dated addendum that says why, before the re-run.
+
+## 7. Recording list
+
+- From the sentence helper (`results/psl_sent/recording_list_v0`): (a) words with no sign that would unlock the
+  most sentences; (b) the most frequent words that only one person signs.
+- Final list of 50 to 100 words after stage B's sentence set is fixed. Each word is recorded by at least one
+  teammate, by all three where possible, on a phone, extracted with the common extractor.
+
+## 8. What this cannot tell
+
+- Ten sentences from one school in Lahore, mostly two or three signs long, are not "PSL in a classroom".
+- All three HFAD people perform the same dictionary. A phone in a classroom is a different picture.
+- Whether the written sentences follow real PSL grammar: nobody on the team is fluent; the word order is a
+  general Urdu-like order (verb last). A fluent signer should review a sample.
+- Some vocabulary entries may hold more than one sign (for example `came-and-went`, `day-after-tomorrow`).
+- Words with one signer (most of the dictionary): see stage B.
+- PakSign is not used anywhere in this plan (no scored use, no addendum needed).
+
+## 9. Guards and freeze
+
+- The list of test clips per fold is written to a file first; the training code refuses to load any file on it.
+- The 10 real sign sequences are written to a file; the sentence code refuses to emit them.
+- Tests in `tests/` for: geometry, missing rule, cutting, joining, bottom crop, the leak guards, CTC decoding,
+  strict and lenient WER on known examples, the reference lines (80.8%, 84.6%, 100%).
+- The scorer is written and frozen before the run; it reads only the saved outputs of the runs.
+- Freeze addendum: hashes of the plan, code, sentence file, clip index, family table and fold lists; the 788
+  `hfad_m1` files; N, batch size, maximum length; the generator's sources.
+
+## Review log (v1 -> v2, 1 Dec 2026)
+
+Blind review by Opus 5.5 (high): "run with fixes". Taken into v2:
+1. `hfad_m1` points were marked as existing; they were still being made -> reworded, freeze gate added.
+2. `hfad_m1` is filmed differently (waist crop, hands out of picture) -> hips dropped (49 points), out-of-picture
+   and low-visibility points count as missing, virtual bottom crop for all arms, fold named "different framing".
+3. Test words are near-identical forms of one verb -> lenient WER with a family table written from spellings.
+4. Decision rule -> sentence-length count corrected (six of two signs), reference lines, paired bootstrap, one
+   extra seed, tie rule, expectation stated.
+5. Conflict with person205's test role in `HFAD_REP12_PLAN.md` -> put to Ali, who decided on 1 Dec that the new
+   model may train on person205 (section 3).
+6. The generator could learn from the test sentences -> templates from general grammar only, sources logged,
+   contained-run counts reported.
+7. Step budget and "technical failure" were back doors -> N by GPU time on a loader-free timing run; failure defined.
+8. S+M has twice the training -> stated in the arm's name and in Q2.
+9. Missing rules -> cutting only on single-sign clips, sentence edges keep rest, no data-set scaling, in-between
+   frames skip missing hands, flags never averaged, W and R use whole clips.
+10. Stage B wording -> "no test by an unseen person"; whole-teammate hold-out and its limit.
+Also taken: test 4 (training people's real sentences), unscored listing of the 3 sentences without sign lists,
+mirror 1 in 10, speed 0.7 to 1.4, "S vs R tests the whole recipe", test 2 split by kind, 447 -> 422 signs,
+multi-sign entries noted, terms explained. Reviewer's disclosed slip: an early folder listing may have shown
+names under `data/landmarks/paksign`; no PakSign file was opened.
+
+## Addendum 1: freeze (1 Dec 2026, about 03:45 PKT; before the timing run, before any training, before any score)
+
+**Decisions by Ali on 1 Dec (asked in chat, his answers):** one extractor for all recogniser data = the HFAD
+maintainer's; Urdu-like word order (verb last) for the written sentences, as an assumption for a fluent signer
+to check; the new model may train on person205; "start".
+
+**What was done before this freeze (all VERIFIED on 1 Dec unless marked):**
+- **Freeze gate passed.** `data/landmarks/tasks_full/hfad_full/` holds 788 valid files (report: 788 "ok", frame
+  count equal to the legacy file in all 788). For the 100 entries we already had, the new points are identical
+  to the earlier files. A skeleton sheet of four clips was checked by eye.
+- **Clip index** (`data/manifests/psl_clip_index.csv`, data helper, Fable 5.2 high): 2,505 point files; 39 real
+  sentence clips marked test-only; cut points for every clip. The cut rule looks at one clip at a time. Claude
+  looked at four of its check plots; the helper looked at 32.
+- **Sentence file** (`psl_sentences_hfad_v0.jsonl`, sentence helper, Fable 5.2 high): 50,000 different sentences
+  that use only HFAD signs; all 775 signs appear; lengths 2 to 8 (12.5% / 15.5% / 16% / 16% / 15% / 13.5% /
+  11.5%); statements 32,964, questions 6,815, commands 5,324, negatives 4,897. None equals a real test sentence.
+  Claude read 45 random lines of the first version and 14 short ones of this version: understandable. Two
+  corrections were made before this version: letter signs were being used as the numbers two and three
+  (removed), and almost no sentence had 2 or 3 signs (the share was raised; Claude knew at that time that the
+  real test sentences are 2 to 5 signs long, so this choice is not blind to the test's lengths; it was made
+  before any training and any score).
+  - Training sentences that contain a real test sentence as a run of signs (reported, not acted on):
+    `we aaein` 3, `that aaey` 3, `i(me) aaun` 1, `tm aao` 1, the other six 0.
+  - **Not yet in hand:** the helper's list of the sources of its grammar rules and templates. It goes into
+    Addendum 2, before the grid runs. The file itself is fixed by its hash below.
+- **Code** (code helper, Opus 5.5 high) with a blind code review (Opus 5.5 high): "fix, then freeze". All 14
+  findings fixed. Tests: `tests/test_psl_sent_core.py` 30 passed, `tests/test_psl_sent_torch.py` 9 passed
+  (helper's run, laptop CPU). Claude ran the real script once on the real pack, sentence file and fold lists
+  with the tiny test model (arm S+M, fold 1, 6 + 6 steps, CPU): it trained, decoded 2,808 test items and wrote
+  its outputs; those outputs were deleted and nothing was scored (the scorer refuses test-model runs).
+- **Fixed test lists** (`configs/psl_sent/folds/`): per fold 10 real sentences (test 1), 3 unscored, 2,000
+  stitched sentences (test 2), 775 single signs (test 3), 20 real sentences of the training people (test 4);
+  814 forbidden files per fold.
+- **Pack** `psl_sent_points_v1.npz`: 2,364 clips, 170,349 frames, 20.7 MB; only the 49 points (all other
+  positions are blanked).
+
+**Choices the code makes where the plan was open (from `docs/ml/psl_sent_code_notes.md`):**
+- Fold 1 holds out `hfad_m1` ("different framing"), fold 2 person205, fold 3 person255. The timing run and the
+  seed check therefore use the `hfad_m1` fold.
+- In-between frames: 2 + round(3 x the wrist's travel in shoulder widths), kept within 2 to 8.
+- Hand size for the hand-relative copy = the largest wrist-to-point distance in that frame.
+- Shift 0.2 shoulder widths; jitter 0.01; hidden hand: 3 examples in 10, for 5 to 25 frames; shoulder collapse
+  and hand swap: 1 example in 20 each.
+- Bottom crop: a whole hand is hidden when its wrist is below the edge (reading of "every point below it").
+- Ramp-up over the first 5% of the steps; weight decay 0.01; gradient clipping 1.0.
+- Test 3: a clip is right only when the output is exactly that one sign.
+- No model file is saved. So a stage A model cannot be tested on anything later.
+
+**Kept out of stage A:** the 226 real sentence videos of psl.org.pk (downloaded on 1 Dec, with permission;
+being extracted). They have English, Urdu and Roman Urdu text but no sign sequence. They are reserved for
+stage B, as a word-spotting test (does the output contain the words of the sentence), under stage B's addendum.
+
+**Batch size 32, maximum length 600 frames, 2 loader workers per run, no half-precision.** N comes from the
+timing run and is written into Addendum 2 before the grid starts.
+
+**Frozen files (SHA-256).** The plan text is frozen by the git commit that contains this addendum.
+- **Code:**
+  - `rumooz_ml/psl_sent/__init__.py` `756e3857ba84306744238506fc21331457acb9cce3f6ad35f4fbb6f1b2a11479`
+  - `rumooz_ml/psl_sent/compose.py` `40097bfeb0e2acc4de92296f25e2a959bc5bca290f6a6a077ecc7741e20fd137`
+  - `rumooz_ml/psl_sent/ctc.py` `13f68cb18d8d11a120d2cdb473552ef19dba2c4a222bba886a1c1ae8d6c8bed3`
+  - `rumooz_ml/psl_sent/features.py` `cd509c5387f655f4244d1c3835a3fcccf918986bf209b4c36d41bacdc120d57e`
+  - `rumooz_ml/psl_sent/folds.py` `ba9deb0fcd70e97572ab10c55524b913bde983f73bfb0e09decf187381f7a30e`
+  - `rumooz_ml/psl_sent/model.py` `28653a09ae7e81bd6adda18bf1d1dfac3478b6ffe07b7160609d65085383bfd7`
+  - `rumooz_ml/psl_sent/pack.py` `de7d298d03131025e5570c20f27799789ff719c04904ec8c21c270de262b5bef`
+  - `rumooz_ml/psl_sent/schema.py` `dce091646f9c1bd6dcdd3b09980fbb9c0698cdd3cac483261ba50787fc87a959`
+  - `rumooz_ml/psl_sent/scoring.py` `4eed8ac96afa7155a7f848888ae95963ce13fb07e01460dddb87169c60014d59`
+  - `rumooz_ml/metrics.py` `fc92dbbb06c3d74e47625f91b79fb95223a4a5cf7ff7c10a03b259dd7ed6505d`
+  - `scripts/psl_sent/pack_points.py` `ea2e77fd0532426eb22b225519a45362d3c6ad49df1c197c46e485c5d236b7d5`
+  - `scripts/psl_sent/make_test_lists.py` `edfc99eb5ef54a66d6ccd299956777ceec47c7b92739151aa9e91f1aa0d9f142`
+  - `scripts/psl_sent/train_run.py` `4e46acd8674e61debe3281d73929ff26b327347432b9e4adb30a9579e357a804`
+  - `scripts/psl_sent/run_grid.py` `60c9effd9c6fbb065d891f8fc22d745fab114debb1ee78cd2146e3748da402a1`
+  - `scripts/psl_sent/score_runs.py` `733fffeb2d9ef41928c0f7c4af2be77a0366bc2c35b44708e3549d9482e91f4d`
+- **Tests:**
+  - `tests/test_psl_sent_core.py` `c9acf43fb2da876feebfdcca13a2acc36b975eda9ef2cd75d835944de9ba48d2`
+  - `tests/test_psl_sent_torch.py` `1d8a1b4fada14d2a58a617a45575d6074b2fe9efdf8839b42068505e7d9e031b`
+- **Lists and tables:**
+  - `configs/psl_sent/sign_families.csv` `08a02fc1c8f006aa2a5e1988b72a687517e72a641112d8262647ee0e040002ae`
+  - `configs/psl_sent/folds/banned_sequences.json` `6f5c6231cba1f297b1c105d72a5184b46ee73385c7036666435bc8fef4d06d1e`
+  - `configs/psl_sent/folds/contained_runs.json` `3204082a6fe78145ed7231cd04fbe84d9e46134905080884f6e7880b1ade71b2`
+  - `configs/psl_sent/folds/fold1_forbidden.txt` `11582625d779ebe85a5ad09f30ea634078e0beb4330f45e01751c3b1acb86afb`
+  - `configs/psl_sent/folds/fold1_test2.jsonl` `fa8d1214bb45b7d3ccf76db4a838e4f2ce4925416687ac94c7eca779964f167f`
+  - `configs/psl_sent/folds/fold1_tests.json` `da22fcfc389c4a4255c919f69d1ba7b9626928559946027154bee41d8a2f8e8c`
+  - `configs/psl_sent/folds/fold2_forbidden.txt` `ad69d5aaf74f3c892fa58118514ff47a2eb84f77ee359e28a1d06eb4345a0f01`
+  - `configs/psl_sent/folds/fold2_test2.jsonl` `615d8647bddd16f7661818c204a74ab18e2fd0b57529ef722395fe9da6aa4c2c`
+  - `configs/psl_sent/folds/fold2_tests.json` `06b8073febac649565cb4691bcdd279ce5df8e1bb71cc756cdc006569e11c15b`
+  - `configs/psl_sent/folds/fold3_forbidden.txt` `1ecc6da1a874150afb0ff593b58ad547e56a406d4dc21e7a2d65239d65332b07`
+  - `configs/psl_sent/folds/fold3_test2.jsonl` `17dc106674be8cabec41dda7ef65a442320563da96b26716337423a3a77a7186`
+  - `configs/psl_sent/folds/fold3_tests.json` `c8214242db4ffe3e3b83a32dff21e26240e2a81005a7dbfb2b02fa98424484ed`
+  - `configs/psl_sent/folds/lists_manifest.json` `876026dce5a417aac4cf630f85c83aa935242badfd643c6b5a7361f8f11091de`
+  - `configs/psl_sent/folds/real_sentences.json` `440624d73ce176bbde5444168139183ca88f9c56d54712130e6fc401271cf3b5`
+  - `configs/psl_sent/folds/vocab.json` `83bcca479dac5d842cbea4bf31d6f1113efee12ee6909a66970a64258dea4fa6`
+- **Data:**
+  - `kaggle_upload/psl_sent/dataset/psl_sent_points_v1.npz` `c250ea0cf191dcac9f4eb020e8452c0b25e7f8c9ef438a5f751dc6196abb7654`
+  - `kaggle_upload/psl_sent/dataset/psl_sent_points_v1_manifest.csv` `037bd004ca7370e14a94458c4e895533da49151a3e9240e4561aa56f112ab3ce`
+  - `kaggle_upload/psl_sent/dataset/psl_sentences_hfad_v0.jsonl` `922909884f7f98640a035e46de0f83e6eb6e7f2f69eaeff443847217dfd32ba4`
+  - `data/manifests/psl_clip_index.csv` `aa4ffee25864be77b03317912da2fd49158d7a2066868ff6b3464c761ee418bd`

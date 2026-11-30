@@ -1,0 +1,51 @@
+{
+ "sequences": [
+  [
+   "aap",
+   "ka",
+   "name",
+   "what",
+   "is"
+  ],
+  [
+   "apna(zati)",
+   "work",
+   "kro"
+  ],
+  [
+   "we",
+   "aaein"
+  ],
+  [
+   "we",
+   "jaein",
+   "gy"
+  ],
+  [
+   "i(me)",
+   "aaun"
+  ],
+  [
+   "tm",
+   "aao"
+  ],
+  [
+   "that",
+   "aaei(came)"
+  ],
+  [
+   "that",
+   "aaey"
+  ],
+  [
+   "that",
+   "aaia(came)"
+  ],
+  [
+   "that",
+   "gia",
+   "tha"
+  ]
+ ],
+ "note": "the 10 real HFAD sign sequences: training never emits them"
+}

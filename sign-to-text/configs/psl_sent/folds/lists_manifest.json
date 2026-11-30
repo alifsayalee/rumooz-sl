@@ -1,0 +1,32 @@
+{
+ "inputs": {
+  "data/manifests/hfad_index.csv": "8361386e754fa4ad82756ecb1f69b7710efaf29beab8f7a7a1938750ce0a4e9b",
+  "data/raw/slt_parallel_texts/pk-sentence-mapping.json": "d68965b173236d04efc1de268f32b119a90bad572435b086f97976b4494229b5",
+  "D:\\rumooz\\sign-to-text\\data\\sentences\\psl_sentences_hfad_v0.jsonl": "922909884f7f98640a035e46de0f83e6eb6e7f2f69eaeff443847217dfd32ba4"
+ },
+ "outputs": {
+  "vocab.json": "83bcca479dac5d842cbea4bf31d6f1113efee12ee6909a66970a64258dea4fa6",
+  "banned_sequences.json": "6f5c6231cba1f297b1c105d72a5184b46ee73385c7036666435bc8fef4d06d1e",
+  "real_sentences.json": "440624d73ce176bbde5444168139183ca88f9c56d54712130e6fc401271cf3b5",
+  "fold1_forbidden.txt": "11582625d779ebe85a5ad09f30ea634078e0beb4330f45e01751c3b1acb86afb",
+  "fold2_forbidden.txt": "ad69d5aaf74f3c892fa58118514ff47a2eb84f77ee359e28a1d06eb4345a0f01",
+  "fold3_forbidden.txt": "1ecc6da1a874150afb0ff593b58ad547e56a406d4dc21e7a2d65239d65332b07",
+  "fold1_tests.json": "da22fcfc389c4a4255c919f69d1ba7b9626928559946027154bee41d8a2f8e8c",
+  "fold2_tests.json": "06b8073febac649565cb4691bcdd279ce5df8e1bb71cc756cdc006569e11c15b",
+  "fold3_tests.json": "c8214242db4ffe3e3b83a32dff21e26240e2a81005a7dbfb2b02fa98424484ed",
+  "fold1_test2.jsonl": "fa8d1214bb45b7d3ccf76db4a838e4f2ce4925416687ac94c7eca779964f167f",
+  "fold2_test2.jsonl": "615d8647bddd16f7661818c204a74ab18e2fd0b57529ef722395fe9da6aa4c2c",
+  "fold3_test2.jsonl": "17dc106674be8cabec41dda7ef65a442320563da96b26716337423a3a77a7186",
+  "contained_runs.json": "3204082a6fe78145ed7231cd04fbe84d9e46134905080884f6e7880b1ade71b2"
+ },
+ "test2_seed": 20261201,
+ "test2_n_per_kind": 1000,
+ "sentence_counts": {
+  "lines": 50000,
+  "no_sign": 0,
+  "bad_length": 0,
+  "banned": 0,
+  "kept": 50000,
+  "no_sign_words": {}
+ }
+}

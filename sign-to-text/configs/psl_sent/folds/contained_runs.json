@@ -1,0 +1,15 @@
+{
+ "note": "training sentences (after filtering, duplicates counted) that contain each real test sentence as a run of signs; reported, not acted on",
+ "counts": {
+  "aap ka name what is": 0,
+  "apna(zati) work kro": 0,
+  "we aaein": 3,
+  "we jaein gy": 0,
+  "i(me) aaun": 1,
+  "tm aao": 1,
+  "that aaei(came)": 0,
+  "that aaey": 3,
+  "that aaia(came)": 0,
+  "that gia tha": 0
+ }
+}
