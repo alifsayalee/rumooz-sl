@@ -359,3 +359,34 @@ working on the full-vocabulary file and has not sent its final report, so this i
 **Driver:** `scripts/psl_sent/kaggle_driver.py` is set to `STAGE = "grid"`, `N_STEPS = 8863`. It runs
 `run_grid.py` (13 runs) and then the frozen `score_runs.py`. The dataset `alifsayali/rumooz-psl-sent-v1` is
 unchanged since the timing run.
+
+## Addendum 3: the sentence helper's report on its sources; a correction (1 Dec 2026, about 04:40 PKT; the grid is running, no score has been seen)
+
+Nothing in the frozen files changes. This is the note that Addendum 2 said would be added.
+
+**The helper's own statement (`results/psl_sent/sentences_report.md`, section 7), in short:**
+- Its first brief told it to read the real HFAD sentences and take the word order from them, and it read all 14
+  before the stricter rule ("templates must not come from those sentences") arrived. No template had been
+  written at that time. What it had concluded from them (function words such as ka, is, gy, tha are signed;
+  possessive and number stand before the noun; verb last) is the same as general Urdu grammar, and the
+  templates were then written from Urdu grammar and the gloss list.
+- Some templates still produce the same SHAPE as a real test sentence, because the shape is plain Urdu: subject +
+  a come / go form (+ gy / tha); noun + do-command; recipient + thing + give; owner + noun + what + is.
+- Steps it took: the exact real sequences are banned; bare two-sign "pronoun + come form" sentences are not
+  written by the short templates; `name` is not used in the "what is your X" patterns; `apna + work` is not
+  used; "me + number + thing + give" is not written.
+- **So the results of arms S and S+M carry this note:** the writer of the training sentences had seen the test
+  sentences once. The exact sequences are excluded, and the counts of training sentences that contain a test
+  sentence as a run of signs are in Addendum 1 (8 sentences of 50,000). Arms W and R do not use the sentence
+  file at all.
+
+**Correction to Addendum 1.** It says letter signs "were being used as the numbers two and three" and treats
+that as an invention. That was wrong: the maintainer's own file `pk-dictionary-mapping.json` lists "2, two"
+under `v(single-handed-letter)` and "3, three" under `w(single-handed-letter)` (VERIFIED by Claude), and
+Monday, Karachi and Pakistan under other letter signs. The helper had taken it from there. Removing those
+sentences was more careful than needed; the frozen sentence file stays as it is (letters appear only as
+letters). For stage B the mapping file's readings can be used.
+
+**Seen in the frozen sentence file after the freeze (not changed):** 0 of the 50,000 sentences put a
+religious word into a like / compare pattern (for example liking one thing "more than" a religious text). Such
+sentences were removed from the full-vocabulary file (919 of 1,000,000) and will be kept out of every later file.

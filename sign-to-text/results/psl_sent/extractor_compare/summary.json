@@ -1,0 +1,63 @@
+{
+ "videos_compared": 100,
+ "videos_missing_a_file": 0,
+ "sets": {
+  "separate_vs_tasks": {
+   "body_px_median": 13.471302032470703,
+   "body_px_p90": 42.199424743652344,
+   "body_shoulder_widths_median": 0.04810778796672821,
+   "hand_px_median": 2.31622314453125,
+   "hand_px_p90": 26.121910095214844,
+   "hand_shoulder_widths_median": 0.008445311337709427,
+   "frames": 24969,
+   "left_found_first": 0.15731507068765269,
+   "left_found_second": 0.1529496575753935,
+   "left_found_only_first": 0.017742000080099324,
+   "left_found_only_second": 0.013376586967840122,
+   "left_on_other_side_share": 0.0850837543206594,
+   "right_found_first": 0.4608915054667788,
+   "right_found_second": 0.4477952661300012,
+   "right_found_only_first": 0.040930754135127555,
+   "right_found_only_second": 0.027834514798349953,
+   "right_on_other_side_share": 0.03916497321263625
+  },
+  "separate_vs_legacy": {
+   "body_px_median": 11.036698818206787,
+   "body_px_p90": 30.031489372253418,
+   "body_shoulder_widths_median": 0.03934108093380928,
+   "hand_px_median": 2.157613754272461,
+   "hand_px_p90": 25.411079025268556,
+   "hand_shoulder_widths_median": 0.00780628202483058,
+   "frames": 24969,
+   "left_found_first": 0.15731507068765269,
+   "left_found_second": 0.14481957627458047,
+   "left_found_only_first": 0.022187512515519245,
+   "left_found_only_second": 0.009692018102447034,
+   "left_on_other_side_share": 0.11651254953764861,
+   "right_found_first": 0.4608915054667788,
+   "right_found_second": 0.45352236773599264,
+   "right_found_only_first": 0.034642957267011096,
+   "right_found_only_second": 0.02727381953622492,
+   "right_on_other_side_share": 0.020540340488527018
+  },
+  "tasks_vs_legacy": {
+   "body_px_median": 12.5,
+   "body_px_p90": 37.83591842651367,
+   "body_shoulder_widths_median": 0.04451978579163551,
+   "hand_px_median": 1.1256599426269531,
+   "hand_px_p90": 10.501922607421877,
+   "hand_shoulder_widths_median": 0.004188201855868101,
+   "frames": 24969,
+   "left_found_first": 0.1529496575753935,
+   "left_found_second": 0.14481957627458047,
+   "left_found_only_first": 0.017782049741679684,
+   "left_found_only_second": 0.009651968440866675,
+   "left_on_other_side_share": 0.1213254943880278,
+   "right_found_first": 0.4477952661300012,
+   "right_found_second": 0.45352236773599264,
+   "right_found_only_first": 0.018302695342224357,
+   "right_found_only_second": 0.024029796948215786,
+   "right_on_other_side_share": 0.010929974064468322
+  }
+ }
+}

@@ -1,0 +1,226 @@
+word_id,english,content_lemmas,n_content_lemmas,hfad_lemmas,n_with_hfad_sign,all_have_hfad_sign,no_sign_words,ambiguous_words,method
+4266,are you hungry?,you; hungry,2,you,1,0,,,automatic_guess_not_a_transcription
+4271,can I help you?,i (me); help; you,3,i (me); help; you,3,1,,,automatic_guess_not_a_transcription
+4272,can I take your order?,i (me); take; you; order,4,i (me); you,2,0,,,automatic_guess_not_a_transcription
+4278,Congratulations!,congratulations,1,,0,0,,,automatic_guess_not_a_transcription
+4279,Did you ask him?,you; ask; that,3,you; that,2,0,,,automatic_guess_not_a_transcription
+4281,Did you pass or fail?,you; pass; fail,3,you; pass; fail,3,1,,,automatic_guess_not_a_transcription
+4283,Do you allow animals?,you; allow,2,you,1,0,animals,,automatic_guess_not_a_transcription
+4292,Do you use a hearing aid?,you; use; hearing; aid,4,you; use,2,0,,,automatic_guess_not_a_transcription
+4299,Excuse me,excuse; me,2,excuse; me,2,1,,,automatic_guess_not_a_transcription
+4300,Go away!,go; away,2,go,1,0,,,automatic_guess_not_a_transcription
+4301,good afternoon,good; afternoon,2,good,1,0,,,automatic_guess_not_a_transcription
+4302,good evening,good; evening,2,good; evening,2,1,,,automatic_guess_not_a_transcription
+4303,good morning,good; morning,2,good; morning,2,1,,,automatic_guess_not_a_transcription
+4304,good night,good; night,2,good; night,2,1,,,automatic_guess_not_a_transcription
+4305,goodbye,goodbye,1,,0,0,,,automatic_guess_not_a_transcription
+4306,Happy New Year!,happy; new; year,3,new; year,2,0,,,automatic_guess_not_a_transcription
+4308,Have you eaten?,you; eat,2,you,1,0,,,automatic_guess_not_a_transcription
+4311,How can I help you?,how [sentences] #4324; i (me); help; you,4,how [sentences] #4324; i (me); help; you,4,1,,,automatic_guess_not_a_transcription
+4312,How do I get there?,how [sentences] #4324; i (me),2,how [sentences] #4324; i (me),2,1,get,,automatic_guess_not_a_transcription
+4321,how much?,how [sentences] #4324,1,how [sentences] #4324,1,1,much,,automatic_guess_not_a_transcription
+4324,how?,how [sentences] #4324,1,how [sentences] #4324,1,1,,,automatic_guess_not_a_transcription
+4325,I am a student,i (me); student,2,i (me); student,2,1,,,automatic_guess_not_a_transcription
+4326,I am learning sign language,i (me); learn; sign (language),3,i (me),1,0,,,automatic_guess_not_a_transcription
+4327,I am studying to be an interpreter,i (me); study; interpreter,3,i (me),1,0,,,automatic_guess_not_a_transcription
+4335,I need to go to the bank,i (me); need; go; bank,4,i (me); go; bank,3,0,,,automatic_guess_not_a_transcription
+4336,I need to wash my shirt,i (me); need; mine [pronouns]; shirt,4,i (me); mine [pronouns]; shirt,3,0,wash,,automatic_guess_not_a_transcription
+4340,I want to visit the deaf club,i (me); want; visit; club,4,i (me),1,0,deaf,,automatic_guess_not_a_transcription
+4345,I'll see you later,i (me); see; you; later,4,i (me); see; you,3,0,,,automatic_guess_not_a_transcription
+4352,Let's go to a restaurant,go; restaurant,2,go; restaurant,2,1,,,automatic_guess_not_a_transcription
+4353,Math is a difficult subject for me,math; difficult; me,3,difficult; me,2,0,subject,,automatic_guess_not_a_transcription
+4354,May I have your business card?,i (me); you; business card,3,i (me); you,2,0,have,,automatic_guess_not_a_transcription
+4359,my name is..,mine [pronouns]; name,2,mine [pronouns]; name,2,1,,,automatic_guess_not_a_transcription
+4360,My sign language has already improved,mine [pronouns]; sign (language); improve,3,mine [pronouns],1,0,,,automatic_guess_not_a_transcription
+4363,No talking during the test,no; talk,2,no,1,0,test,,automatic_guess_not_a_transcription
+4364,please,,0,,0,0,,,automatic_guess_not_a_transcription
+4365,See you later!,see; you; later,3,see; you,2,0,,,automatic_guess_not_a_transcription
+4366,"Sign slowly, please",slow,1,,0,0,sign,,automatic_guess_not_a_transcription
+4367,Sixty thousand people live in my city,60; one thousand; people; live; mine [pronouns]; city,6,one thousand; people; mine [pronouns]; city,4,0,,,automatic_guess_not_a_transcription
+4368,Smoking is not allowed,smoking; no; allow,3,no,1,0,,,automatic_guess_not_a_transcription
+4369,thank you,you,1,you,1,1,thank,,automatic_guess_not_a_transcription
+4371,The cake is in the oven.,cake; oven,2,cake,1,0,,,automatic_guess_not_a_transcription
+4378,This is very important.,this,1,,0,0,important,,automatic_guess_not_a_transcription
+4379,walaikum-as-salaam,,0,,0,0,walaikum; salaam,,automatic_guess_not_a_transcription
+4380,welcome,welcome,1,welcome,1,1,,,automatic_guess_not_a_transcription
+4385,what is your telephone number?,what; you; telephone number,3,what; you,2,0,,,automatic_guess_not_a_transcription
+4386,what?,what,1,what,1,1,,,automatic_guess_not_a_transcription
+4391,who?,who [sentences],1,who [sentences],1,1,,,automatic_guess_not_a_transcription
+4392,whose?,whose,1,,0,0,,,automatic_guess_not_a_transcription
+4394,with whom?,whom,1,whom,1,1,,,automatic_guess_not_a_transcription
+4396,yes,yes,1,,0,0,,,automatic_guess_not_a_transcription
+7104,Cut your nails after bath and don't cut corners,cut; you; nail; after; no; cut,6,you; no,2,0,bath; corners,,automatic_guess_not_a_transcription
+7105,Do you feel dizzy?,you; feel; dizzy,3,you,1,0,,,automatic_guess_not_a_transcription
+7113,Do your hands/feet get numb?,you; hand; foot; numb,4,you,1,0,get,,automatic_guess_not_a_transcription
+7114,Does anyone in your family have diabetes?,everybody; you; family; diabetes,4,you; family,2,0,have,,automatic_guess_not_a_transcription
+7119,"During studies, is your vision weak?",study; you; weak,3,you; weak,2,0,vision,,automatic_guess_not_a_transcription
+7120,eye is red,eye; red,2,red,1,0,,,automatic_guess_not_a_transcription
+7121,Family medical history,family; medical; history,3,family,1,0,,,automatic_guess_not_a_transcription
+7122,Feeling of hotness or coldness,feel,1,,0,0,hotness; coldness,,automatic_guess_not_a_transcription
+7127,How many kids do you have?,how [sentences] #4324; child; you,3,how [sentences] #4324; you,2,0,many; have,,automatic_guess_not_a_transcription
+7128,How many times do you pass urine at night?,how [sentences] #4324; time; you; pass; night,5,how [sentences] #4324; time; you; pass; night,5,1,many; urine,,automatic_guess_not_a_transcription
+7130,Is blood pressure high or low?,blood pressure; high; low,3,,0,0,,,automatic_guess_not_a_transcription
+7138,Keep your feet moisturized,you; foot,2,you,1,0,keep; moisturized,,automatic_guess_not_a_transcription
+7139,need cash payment,need,1,,0,0,cash; payment,,automatic_guess_not_a_transcription
+7140,"Next time, bring card with you",next; time; bring; card; you,5,next; time; you,3,0,,,automatic_guess_not_a_transcription
+7141,OPD Refraction Department,department,1,,0,0,opd; refraction,,automatic_guess_not_a_transcription
+7142,operation in young age,operation; young; age,3,age,1,0,,,automatic_guess_not_a_transcription
+7143,payment for blood test,blood test,1,,0,0,payment,,automatic_guess_not_a_transcription
+7144,Pediatric Department,department,1,,0,0,pediatric,,automatic_guess_not_a_transcription
+7147,Tests are cheap here,cheap,1,,0,0,tests,,automatic_guess_not_a_transcription
+7151,Use cotton socks,use; socks,2,use,1,0,cotton,,automatic_guess_not_a_transcription
+7158,Visit reference,visit; reference,2,,0,0,,,automatic_guess_not_a_transcription
+7159,We are bearing all your expenses,we; bearing; you,3,we; you,2,0,expenses,,automatic_guess_not_a_transcription
+7163,What are your expenses?,what; you,2,what; you,2,1,expenses,,automatic_guess_not_a_transcription
+7165,What is your father's name?,what; you; father's name,3,what; you,2,0,,,automatic_guess_not_a_transcription
+7170,When did you have surgery?,when; you; surgery,3,when; you,2,0,have,,automatic_guess_not_a_transcription
+7173,You have cataract disease,you; disease,2,you,1,0,have; cataract,,automatic_guess_not_a_transcription
+7176,Dry your feet properly after taking a bath,dry; you; foot; properly; after; take,6,you,1,0,bath,,automatic_guess_not_a_transcription
+7377,Eid,eid,1,,0,0,,,automatic_guess_not_a_transcription
+7493,how,how [sentences] #4324,1,how [sentences] #4324,1,1,,,automatic_guess_not_a_transcription
+7514,It is fine.,fine,1,,0,0,,,automatic_guess_not_a_transcription
+7515,It's up to you,you,1,you,1,1,,,automatic_guess_not_a_transcription
+7743,Stay here today,stay; today,2,today,1,0,,,automatic_guess_not_a_transcription
+7798,what is your e-mail address?,what; you; e mail; address,4,what; you; address,3,0,,,automatic_guess_not_a_transcription
+4265,are you deaf?,you,1,you,1,1,deaf,,automatic_guess_not_a_transcription
+4267,are you ready?,you; ready,2,you,1,0,,,automatic_guess_not_a_transcription
+4268,Assalam-o-Alaikum,,0,,0,0,assalam; alaikum,,automatic_guess_not_a_transcription
+4269,beware,beware,1,,0,0,,,automatic_guess_not_a_transcription
+4270,call the ambulance,call; ambulance,2,ambulance,1,0,,,automatic_guess_not_a_transcription
+4273,can I use the toilet?,i (me); use,2,i (me); use,2,1,toilet,,automatic_guess_not_a_transcription
+4274,Close the door,door,1,,0,0,close,,automatic_guess_not_a_transcription
+4275,Close the window,,0,,0,0,close; window,,automatic_guess_not_a_transcription
+4276,come here!,come,1,come,1,1,,,automatic_guess_not_a_transcription
+4277,come visit me sometime,come; visit; me,3,come; me,2,0,sometime,,automatic_guess_not_a_transcription
+4280,Did you eat?,you; eat,2,you,1,0,,,automatic_guess_not_a_transcription
+4282,Did you understand?,you; understand,2,you,1,0,,,automatic_guess_not_a_transcription
+4284,Do you feel all right?,you; feel; right,3,you; right,2,0,,,automatic_guess_not_a_transcription
+4285,Do you go to school?,you; go; school,3,you; go; school,3,1,,,automatic_guess_not_a_transcription
+4286,Do you have a pet?,you,1,you,1,1,have; pet,,automatic_guess_not_a_transcription
+4287,Do you have any aspirin?,you; aspirin,2,you,1,0,have,,automatic_guess_not_a_transcription
+4288,Do you have more of this?,you; more; this,3,you,1,0,have,,automatic_guess_not_a_transcription
+4289,Do you know where I can find a room here?,you; know; where; i (me); find,5,you; i (me); find,3,0,room,,automatic_guess_not_a_transcription
+4290,Do you like to watch TV?,you; like; watch,3,you,1,0,tv,,automatic_guess_not_a_transcription
+4291,Do you speak English?,you; speak; english,3,you; english,2,0,,,automatic_guess_not_a_transcription
+4293,Do you want a soft drink?,you; want; drink,3,you,1,0,soft,,automatic_guess_not_a_transcription
+4294,Do you want milk and sugar?,you; want; milk; sugar,4,you; milk; sugar,3,0,,,automatic_guess_not_a_transcription
+4295,Do you want to go to the movies?,you; want; go; movie,4,you; go; movie,3,0,,,automatic_guess_not_a_transcription
+4296,doesn't matter,no,1,no,1,1,matter,,automatic_guess_not_a_transcription
+4297,Don't touch,no; touch,2,no,1,0,,,automatic_guess_not_a_transcription
+4298,Eid Mubarak,eid,1,,0,0,mubarak,,automatic_guess_not_a_transcription
+4307,Have a nice day!,day,1,day,1,1,nice,,automatic_guess_not_a_transcription
+4309,hello,hello,1,,0,0,,,automatic_guess_not_a_transcription
+4310,how are you?,how [sentences] #4324; you,2,how [sentences] #4324; you,2,1,,,automatic_guess_not_a_transcription
+4313,How do you feel?,how [sentences] #4324; you; feel,3,how [sentences] #4324; you,2,0,,,automatic_guess_not_a_transcription
+4314,How far is it?,how [sentences] #4324; far,2,how [sentences] #4324; far,2,1,,,automatic_guess_not_a_transcription
+4315,how far?,how [sentences] #4324; far,2,how [sentences] #4324; far,2,1,,,automatic_guess_not_a_transcription
+4316,How long are you staying?,how [sentences] #4324; you; stay,3,how [sentences] #4324; you,2,0,long,,automatic_guess_not_a_transcription
+4317,how long?,how [sentences] #4324,1,how [sentences] #4324,1,1,long,,automatic_guess_not_a_transcription
+4318,How many children do you have?,how [sentences] #4324; children; you,3,how [sentences] #4324; you,2,0,many; have,,automatic_guess_not_a_transcription
+4319,how many?,how [sentences] #4324,1,how [sentences] #4324,1,1,many,,automatic_guess_not_a_transcription
+4320,How much does it cost?,how [sentences] #4324; cost,2,how [sentences] #4324,1,0,much,,automatic_guess_not_a_transcription
+4322,how often?,how [sentences] #4324; often,2,how [sentences] #4324,1,0,,,automatic_guess_not_a_transcription
+4323,how old are you?,how [sentences] #4324; old; you,3,how [sentences] #4324; you,2,0,,,automatic_guess_not_a_transcription
+4328,I do not believe you,i (me); no; you,3,i (me); no; you,3,1,believe,,automatic_guess_not_a_transcription
+4329,I do not like this,i (me); no; like; this,4,i (me); no,2,0,,,automatic_guess_not_a_transcription
+4330,I do not understand,i (me); no; understand,3,i (me); no,2,0,,,automatic_guess_not_a_transcription
+4331,I have a question,i (me); question,2,i (me),1,0,have,,automatic_guess_not_a_transcription
+4332,I have to buy some medicine,i (me); buy; medicine,3,i (me); medicine,2,0,,,automatic_guess_not_a_transcription
+4333,I have to go shopping,i (me); go; shopping,3,i (me); go,2,0,,,automatic_guess_not_a_transcription
+4334,I like to complete my work early,i (me); like; complete; mine [pronouns]; work; early,6,i (me); complete; mine [pronouns]; work,4,0,,,automatic_guess_not_a_transcription
+4337,I speak a little bit,i (me); speak; bit,3,i (me),1,0,little,,automatic_guess_not_a_transcription
+4338,I started a computer class today,i (me); start; computer; class; today,5,i (me); start; today,3,0,,,automatic_guess_not_a_transcription
+4339,I studied all night,i (me); study; night,3,i (me); night,2,0,,,automatic_guess_not_a_transcription
+4341,I was born deaf,i (me); born,2,i (me),1,0,deaf,,automatic_guess_not_a_transcription
+4342,I went to a school for hearing children,i (me); go; school; hearing; children,5,i (me); go; school,3,0,,,automatic_guess_not_a_transcription
+4343,I will be back soon,i (me); back; soon,3,i (me),1,0,,,automatic_guess_not_a_transcription
+4344,I would like to interview for this job,i (me); like; interview; this; job,5,i (me); job,2,0,,,automatic_guess_not_a_transcription
+4346,Is it broken?,broken,1,,0,0,,,automatic_guess_not_a_transcription
+4347,Is it far from here?,far,1,far,1,1,,,automatic_guess_not_a_transcription
+4348,Is it true?,true,1,true,1,1,,,automatic_guess_not_a_transcription
+4349,Is somebody meeting you?,meeting; you,2,meeting; you,2,1,somebody,,automatic_guess_not_a_transcription
+4350,Is that enough for you?,you,1,you,1,1,enough,,automatic_guess_not_a_transcription
+4351,It was cold this morning,this; morning,2,morning,1,0,cold,,automatic_guess_not_a_transcription
+4355,maybe,maybe,1,,0,0,,,automatic_guess_not_a_transcription
+4356,Maybe it will rain tomorrow,maybe; rain; tomorrow,3,rain; tomorrow,2,0,,,automatic_guess_not_a_transcription
+4357,My brother is younger than me,mine [pronouns]; brother; young; me,4,mine [pronouns]; brother; me,3,0,,,automatic_guess_not_a_transcription
+4358,My internet connection is slow,mine [pronouns]; internet; slow,3,mine [pronouns],1,0,connection,,automatic_guess_not_a_transcription
+4361,Nice to meet you,meet; you,2,you,1,0,nice,,automatic_guess_not_a_transcription
+4370,Thank you for dining with us.,you; eat,2,you,1,0,thank,,automatic_guess_not_a_transcription
+4372,The flight has been delayed an hour.,delay; hour,2,,0,0,flight,,automatic_guess_not_a_transcription
+4373,The garbage truck comes once a week.,truck; come; once; week,4,come; week,2,0,garbage,,automatic_guess_not_a_transcription
+4374,The police station is two blocks away.,police station; two; away,3,,0,0,blocks,,automatic_guess_not_a_transcription
+4375,The teacher asked me a lot of questions.,teacher; ask; me; question,4,teacher; me,2,0,lot,,automatic_guess_not_a_transcription
+4376,there has been an accident,,0,,0,0,accident,,automatic_guess_not_a_transcription
+4377,There is no sign for that; you have to fingerspell it.,no; you,2,no; you,2,1,sign; fingerspell,,automatic_guess_not_a_transcription
+4381,well done!,,0,,0,0,well; done,,automatic_guess_not_a_transcription
+4382,what for?,what,1,what,1,1,,,automatic_guess_not_a_transcription
+4383,what is your email address?,what; you; address,3,what; you; address,3,1,email,,automatic_guess_not_a_transcription
+4384,what is your name?,what; you; name,3,what; you; name,3,1,,,automatic_guess_not_a_transcription
+4387,when?,when,1,when,1,1,,,automatic_guess_not_a_transcription
+4388,Where do you live?,where; you; live,3,you,1,0,,,automatic_guess_not_a_transcription
+4389,where?,where,1,,0,0,,,automatic_guess_not_a_transcription
+4390,which?,which,1,,0,0,,,automatic_guess_not_a_transcription
+4393,why?,why,1,,0,0,,,automatic_guess_not_a_transcription
+4395,Wow!,wow [sentences],1,,0,0,,,automatic_guess_not_a_transcription
+7054,I am sick,i (me); sick,2,i (me),1,0,,,automatic_guess_not_a_transcription
+7055,I need to apply for leave.,i (me); need; apply,3,i (me),1,0,leave,,automatic_guess_not_a_transcription
+7056,I will be late,i (me); late,2,i (me),1,0,,,automatic_guess_not_a_transcription
+7083,"After 3 months, visit again",after; three; month; visit; again,5,month; again,2,0,,,automatic_guess_not_a_transcription
+7084,anesthesia of eye (numbness of eye),anesthesia; eye; eye,3,,0,0,numbness,,automatic_guess_not_a_transcription
+7085,Are you muslim or non-muslim?,you; muslim; muslim,3,you; muslim; muslim,3,1,non,,automatic_guess_not_a_transcription
+7088,Are you receiving treatment from any other doctor or hospital?,you; receive; treatment; doctor; hospital,5,you; doctor; hospital,3,0,other,,automatic_guess_not_a_transcription
+7097,Are you renting or do you own your house?,you; hire (rent); you; you; house,5,you; you; you; house,4,0,own,,automatic_guess_not_a_transcription
+7098,Are you taking consultation from another doctor?,you; take; doctor,3,you; doctor,2,0,consultation; another,,automatic_guess_not_a_transcription
+7099,Are you wearing glasses for the first time?,you; wear; glasses; first; time,5,you; first; time,3,0,,,automatic_guess_not_a_transcription
+7100,Check your feet daily,check; you; foot; daily,4,you,1,0,,,automatic_guess_not_a_transcription
+7101,Checkup of your eye sight,you; eye,2,you,1,0,checkup; sight,,automatic_guess_not_a_transcription
+7102,Chemical injury of eyes,eye,1,,0,0,chemical; injury,,automatic_guess_not_a_transcription
+7103,Come tomorrow for surgery,come; tomorrow; surgery,3,come; tomorrow,2,0,,,automatic_guess_not_a_transcription
+7106,Do you feel itching?,you; feel,2,you,1,0,itching,,automatic_guess_not_a_transcription
+7107,Do you have any debts?,you; debt,2,you,1,0,have,,automatic_guess_not_a_transcription
+7108,Do you have any assets?,you,1,you,1,1,have; assets,,automatic_guess_not_a_transcription
+7109,Do you have bruise or irritation in your feet?,you; bruise; you; foot,4,you; you,2,0,have; irritation,,automatic_guess_not_a_transcription
+7110,Do you have diabetes?,you; diabetes,2,you,1,0,have,,automatic_guess_not_a_transcription
+7111,Do you have gold/silver?,you; gold; silver,3,you; gold; silver,3,1,have,,automatic_guess_not_a_transcription
+7112,Do you have trade items?,you; trade,2,you,1,0,have; items,,automatic_guess_not_a_transcription
+7115,Does your eye feel itchy?,you; eye; feel,3,you,1,0,itchy,,automatic_guess_not_a_transcription
+7116,Don't be afraid,no,1,no,1,1,afraid,,automatic_guess_not_a_transcription
+7117,Don't put pressure on your eye,no; pressure; you; eye,4,no; you,2,0,put,,automatic_guess_not_a_transcription
+7118,Don't walk with bare feet on grass,no; walk; foot; grass,4,no; walk,2,0,bare,,automatic_guess_not_a_transcription
+7123,How long have you been diabetic?,how [sentences] #4324; you,2,how [sentences] #4324; you,2,1,long; diabetic,,automatic_guess_not_a_transcription
+7124,How long have you been facing this problem?,how [sentences] #4324; you; face; this,4,how [sentences] #4324; you,2,0,long; problem,,automatic_guess_not_a_transcription
+7125,How long have you been suffering with this disease?,how [sentences] #4324; you; suffer; this; disease,5,how [sentences] #4324; you,2,0,long,,automatic_guess_not_a_transcription
+7126,How long have you been wearing glasses?,how [sentences] #4324; you; wear; glasses,4,how [sentences] #4324; you,2,0,long,,automatic_guess_not_a_transcription
+7129,I forgot to bring my registration card.,i (me); forget; bring; mine [pronouns]; card,5,i (me); mine [pronouns],2,0,registration,,automatic_guess_not_a_transcription
+7131,Is he eligible for Zakat or donation support?,that; zakat; donation,3,that; zakat,2,0,eligible; support,,automatic_guess_not_a_transcription
+7132,Is the line straight or crooked?,line; straight; crooked,3,,0,0,,,automatic_guess_not_a_transcription
+7133,Is this your first visit?,this; you; first; visit,4,you; first,2,0,,,automatic_guess_not_a_transcription
+7134,Is this your follow up visit?,this; you; follow; visit,4,you,1,0,,,automatic_guess_not_a_transcription
+7137,Is your vision clear?,you,1,you,1,1,vision; clear,,automatic_guess_not_a_transcription
+7145,registration room,,0,,0,0,registration; room,,automatic_guess_not_a_transcription
+7146,regular checkup,,0,,0,0,regular; checkup,,automatic_guess_not_a_transcription
+7148,Tests are expensive in other laboratories,expensive; laboratory,2,,0,0,tests; other,,automatic_guess_not_a_transcription
+7149,The eye's membrane needs to be clear,eye; membrane; need,3,,0,0,clear,,automatic_guess_not_a_transcription
+7150,The retina is weak,retina; weak,2,weak,1,0,,,automatic_guess_not_a_transcription
+7152,Use cream before wearing socks,use; before; wear; socks,4,use; before,2,0,cream,,automatic_guess_not_a_transcription
+7153,Use food chart,use; chart,2,use,1,0,food,,automatic_guess_not_a_transcription
+7154,Use simple shoe with half inch sole,use; simple; shoe; inch,4,use,1,0,half; sole,,automatic_guess_not_a_transcription
+7155,Use SMBG (Self-Management Blood Glucose),use; blood; glucose,3,use,1,0,smbg; self; management,,automatic_guess_not_a_transcription
+7160,We are supporting you with some amount,we; help; you,3,we; help; you,3,1,amount,,automatic_guess_not_a_transcription
+7161,We can't operate,we; no,2,we; no,2,1,operate,,automatic_guess_not_a_transcription
+7162,welfare support amount,welfare,1,,0,0,support; amount,,automatic_guess_not_a_transcription
+7164,What is the condition of your current glasses?,what; condition; you; current [adjectives]; glasses,5,what; you,2,0,,current->current [adjectives],automatic_guess_not_a_transcription
+7166,What is your husband's name?,what; you; husband; name,4,what; you; husband; name,4,1,,,automatic_guess_not_a_transcription
+7167,What is your job?,what; you; job,3,what; you; job,3,1,,,automatic_guess_not_a_transcription
+7168,What is your monthly earning?,what; you; monthly; earn,4,what; you,2,0,,,automatic_guess_not_a_transcription
+7169,What is your monthly salary?,what; you; monthly; salary,4,what; you,2,0,,,automatic_guess_not_a_transcription
+7171,When do you need this report?,when; you; need; this; report,5,when; you,2,0,,,automatic_guess_not_a_transcription
+7172,Which medicine are you using?,which; medicine; you; use,4,medicine; you; use,3,0,,,automatic_guess_not_a_transcription
+7174,Your eye is larger than normal size,you; eye; big; size,4,you,1,0,normal,,automatic_guess_not_a_transcription
+7175,Your eye is smaller than normal size,you; eye; size,3,you,1,0,smaller; normal,,automatic_guess_not_a_transcription
+7816,your language,you; language,2,you,1,0,,,automatic_guess_not_a_transcription
+8105,"I am fine, thank you",i (me); fine; you,3,i (me); you,2,0,thank,,automatic_guess_not_a_transcription
+8106,I am sorry,i (me); sorry,2,i (me),1,0,,,automatic_guess_not_a_transcription
+8107,No,no,1,no,1,1,,,automatic_guess_not_a_transcription
+8108,Walaikum Assalaam,,0,,0,0,walaikum; assalaam,,automatic_guess_not_a_transcription
