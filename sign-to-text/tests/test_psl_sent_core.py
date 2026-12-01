@@ -507,6 +507,289 @@ def test_scorer_reads_outputs_only_and_applies_the_rules(tmp_path):
     assert "different framing" in md and "S beats W" in md
 
 
+# ------------------------------------------------------------------ stage A2 (Addendum 4)
+DIGESTS = Path(__file__).resolve().parent / "psl_sent_stageA_digests.json"
+REAL_PACK = Path(__file__).resolve().parents[1] / "kaggle_upload/psl_sent/dataset/psl_sent_points_v1.npz"
+REAL_SENTS = Path(__file__).resolve().parents[1] / "kaggle_upload/psl_sent/dataset/psl_sentences_hfad_v0.jsonl"
+
+
+def _dig(feats, glosses, mask=None):
+    import hashlib
+    h = hashlib.sha256()
+    h.update(np.ascontiguousarray(feats, dtype=np.float32).tobytes())
+    h.update(json.dumps(list(glosses)).encode())
+    if mask is not None:
+        h.update(np.packbits(mask).tobytes())
+    return h.hexdigest()
+
+
+def _digests(pool, ban, sents, seeds, n=20):
+    out = {}
+    for arm in ("W", "R", "S", "SM"):
+        for seed in seeds:
+            c = TrainComposer(arm, pool, ban, sents if arm in ("S", "SM") else None, 600, seed)
+            for ph in ((0, 1) if arm == "SM" else (0,)):
+                lst = []
+                for i in range(n):
+                    f, g = c.example(i, ph)
+                    m = pretrain_mask(len(f), np.random.default_rng([seed, ph, i, 7])) if ph == 1 else None
+                    lst.append(_dig(f, g, m))
+                out[f"{arm}_seed{seed}_phase{ph}"] = lst
+    return out
+
+
+def test_stage_a_arms_unchanged_synthetic(tmp_path):
+    """REGRESSION: W, R, S, SM compose exactly what the frozen stage-A code composed (digests recorded before
+    the stage-A2 edit, from compose.py 40097bfe...)."""
+    ref = json.loads(DIGESTS.read_text(encoding="utf-8"))
+    pack = make_pack(tmp_path)
+    write_guard_files(tmp_path / "folds", GLOSSES, REAL)
+    guard = FoldGuard.from_file(tmp_path / "folds" / S.f_forbidden(1), 1)
+    ban = BanList.from_file(tmp_path / "folds" / S.F_BANNED)
+    pool = TrainPool(PointsPack(pack, guard=guard), guard, 1, ["g0", "g1", "g2", "g3", "g4"])
+    sents = [("g2", "g3", "g4"), ("g1", "g0"), ("g4", "g2", "g3", "g1", "g0")]
+    assert _digests(pool, ban, sents, (0, 3)) == ref["synthetic"]
+    tp = PointsPack(pack)
+    clips = [prepare(tp.raw(S.clip_key("hfad_m1", g))) for g in ("g0", "g2", "g3")]
+    assert _dig(compose_test_sentence(clips), ["g0", "g2", "g3"]) == ref["synthetic_test2"]
+
+
+@pytest.mark.skipif(not (REAL_PACK.exists() and REAL_SENTS.exists()), reason="real pack not on this machine")
+def test_stage_a_arms_unchanged_real_pack():
+    import hashlib
+    ref = json.loads(DIGESTS.read_text(encoding="utf-8"))
+    assert hashlib.sha256(REAL_PACK.read_bytes()).hexdigest() == ref["real_pack_sha256"]
+    folds = Path(__file__).resolve().parents[1] / S.FOLDS_DIR
+    from rumooz_ml.psl_sent.folds import load_vocab
+    vocab = load_vocab(folds)
+    guard = FoldGuard.from_file(folds / S.f_forbidden(1), 1)
+    ban = BanList.from_file(folds / S.F_BANNED)
+    pool = TrainPool(PointsPack(REAL_PACK, guard=guard), guard, 1, vocab)
+    sents, _ = load_sentences(REAL_SENTS, vocab, ban)
+    assert _digests(pool, ban, sents, (0,)) == ref["real_fold1"]
+    tp = PointsPack(REAL_PACK)
+    keys = [json.loads(x)["keys"] for x in open(folds / S.f_test2(1), encoding="utf-8")][:5]
+    assert [_dig(compose_test_sentence([prepare(tp.raw(k)) for k in ks]), ks) for ks in keys] == \
+        ref["real_fold1_test2_first5"]
+
+
+from rumooz_ml.psl_sent.compose import cut_tight_for_position  # noqa: E402
+from rumooz_ml.psl_sent.tight import tight_cut, tight_cut_raw, tight_cuts_for_pool  # noqa: E402
+
+RIGHT_UP = {10: 0.68, 11: 0.56, 12: 0.44, 13: 0.32, **{f: 0.3 for f in range(14, 25)},
+            25: 0.32, 26: 0.44, 27: 0.56, 28: 0.68}                 # rest 0.8; up (y <= 0.5) = frames 12..26
+
+
+def rising_xy(t=40, left=None, right=RIGHT_UP, rest_r=0.8, rest_l=0.7):
+    """Pose wrists: right rises and falls (RIGHT_UP), left as given ({frame: y}) else at rest."""
+    xy = raw_xy75(t=t, wrist_y=rest_r)
+    xy[:, 15, 1] = rest_l
+    for f, y in (right or {}).items():
+        xy[f, 16, 1] = y
+    for f, y in (left or {}).items():
+        xy[f, 15, 1] = y
+    return xy
+
+
+def _tc(xy, a=5, b=34, ok=True):
+    return tight_cut(xy, np.ones((len(xy), 33), np.float32), 1080, 1920, a, b, ok)
+
+
+def test_tight_cut_rise_plateau_fall():
+    tc = _tc(rising_xy())
+    assert (tc.start, tc.end, tc.fallback, tc.hands) == (12, 26, False, (1,))
+    assert tc.rises[1] > 0 and tc.rises[0] == pytest.approx(0.0)
+
+
+def test_tight_cut_both_hands_earlier_start_later_end():
+    both = rising_xy(left={f: 0.42 for f in range(9, 21)})            # rise 0.28 >= half of 0.5
+    tc = _tc(both)
+    assert (tc.start, tc.end, tc.hands) == (9, 26, (0, 1))
+    weak = rising_xy(left={f: 0.6 for f in range(9, 21)})             # rise 0.1 < half: not counted
+    assert (_tc(weak).start, _tc(weak).end, _tc(weak).hands) == (12, 26, (1,))
+
+
+def test_tight_cut_fallbacks_and_clamping():
+    flat = rising_xy(right={})
+    tc = _tc(flat)
+    assert tc.fallback and tc.reason == "no_rise" and (tc.start, tc.end) == (5, 34)
+    tc = _tc(rising_xy(), a=14, b=24)                                 # clamped inside the existing cut
+    assert (tc.start, tc.end, tc.fallback) == (14, 24, False)
+    tc = _tc(rising_xy(), a=14, b=16)                                 # 3 frames: too short
+    assert tc.fallback and tc.reason == "too_short" and (tc.start, tc.end) == (14, 16)
+    tc = _tc(rising_xy(), ok=False)
+    assert tc.fallback and tc.reason == "segment_not_ok"
+
+
+def test_tight_cut_missing_wrist_counts_as_rest():
+    xy = rising_xy()
+    out = [f for f in range(40) if f not in RIGHT_UP]
+    xy[out, 16, 1] = 1.3                                               # resting wrist below the picture
+    tc = _tc(xy)
+    # decision of 1 Dec: such a frame is placed at the bottom edge (y = 1): rest = the bottom edge, rise grows,
+    # the threshold is y <= 1 - 0.6 * 0.7 = 0.58, so frames 11..27 are up; the filled frames are never up
+    assert (tc.start, tc.end, tc.fallback) == (11, 27, False)
+    low_vis = rising_xy()
+    vis = np.ones((40, 33), np.float32)
+    vis[out, 16] = 0.2                                                 # visibility < 0.5: also the bottom edge
+    tc = tight_cut(low_vis, vis, 1080, 1920, 5, 34, True)
+    assert (tc.start, tc.end) == (11, 27)
+    nan = rising_xy()
+    nan[out, 16] = np.nan                                              # not detected at all: no height
+    tc = _tc(nan)
+    # no height outside the cut -> rest = 10th percentile of the heights it has (higher than the true rest)
+    assert (tc.start, tc.end, tc.fallback) == (13, 25, False)
+    from rumooz_ml.psl_sent.tight import wrist_heights
+    h, has = wrist_heights(xy, np.ones((40, 33), np.float32), 1080, 1920)
+    assert has[:, 1].all() and np.allclose(h[out, 1], -(1.0 - 0.4) / (0.2 * 1080 / 1920))
+
+
+def _rising_clip(gloss="g", signer="person205", t=40, seg=(5, 34, True)):
+    rc = RawClip(S.clip_key(signer, gloss), signer, gloss, S.clip_relpath(signer, gloss), rising_xy(t),
+                 np.ones((t, 33), np.float32), np.arange(t) * 40.0, 25.0, 1080, 1920, seg[0], seg[1], seg[2])
+    return rc, prepare(rc)
+
+
+def test_tight_first_middle_last_and_single():
+    rc, c = _rising_clip()
+    tc = tight_cut_raw(rc)
+    tight = (c.prepared.to25(tc.start), c.prepared.to25(tc.end))
+    assert tight == (12, 26)
+    assert len(cut_tight_for_position(c, 0, 3, tight)) == 27           # first: clip start .. tight end
+    assert len(cut_tight_for_position(c, 1, 3, tight)) == 15           # middle: 12..26
+    assert len(cut_tight_for_position(c, 2, 3, tight)) == 28           # last: 12 .. clip end (39)
+    assert len(cut_tight_for_position(c, 0, 1, tight)) == 40           # single sign: whole, as in stage A
+    assert len(cut_tight_for_position(c, 1, 3, None)) == len(cut_for_position(c, 1, 3))   # fallback
+    rc0, c0 = _rising_clip(seg=(5, 34, False))
+    assert len(cut_tight_for_position(c0, 1, 3, tight)) == 40          # cut rule could not decide: whole
+
+
+def _rising_pool(tmp_path):
+    recs = []
+    for k, s in enumerate(S.SIGNERS):
+        for j, g in enumerate(GLOSSES):
+            xy = rising_xy(40 + j)
+            recs.append(RawClip(S.clip_key(s, g), s, g, S.clip_relpath(s, g), xy, np.ones((40 + j, 33), np.float32),
+                                np.arange(40 + j) * (1000 / 30 if s != "hfad_m1" else 40.0),
+                                30.0 if s != "hfad_m1" else 25.0, 1080, 1920, 5, 34, True))
+    p = tmp_path / "rpack.npz"
+    write_pack(p, recs, {})
+    write_guard_files(tmp_path / "folds", GLOSSES, REAL)
+    guard = FoldGuard.from_file(tmp_path / "folds" / S.f_forbidden(1), 1)
+    pack = PointsPack(p, guard=guard)
+    pool = TrainPool(pack, guard, 1, ["g0", "g1", "g2", "g3", "g4"])
+    return pool, pack, BanList.from_file(tmp_path / "folds" / S.F_BANNED)
+
+
+def test_s2_composer_single_signs_untouched_and_deterministic(tmp_path):
+    pool, pack, ban = _rising_pool(tmp_path)
+    tight, stats = tight_cuts_for_pool(pool, pack)
+    assert stats["clips"] == 10 and stats["fallback"] == 0 and stats["tight"] == 10
+    assert stats["median_tight_frames_own_fps"] == 15.0
+    sents = [("g2", "g3", "g4"), ("g1", "g0"), ("g4", "g2", "g3", "g1", "g0")]
+    s = TrainComposer("S", pool, ban, sents, 600, 5)
+    s2 = TrainComposer("S2", pool, ban, sents, 600, 5, tight=tight)
+    s2b = TrainComposer("S2", pool, ban, sents, 600, 5, tight=tight)
+    n_single = n_multi_shorter = 0
+    for i in range(80):
+        f1, g1 = s.example(i)
+        f2, g2 = s2.example(i)
+        assert g1 == g2                                                 # same sequences and choices
+        fb, gb = s2b.example(i)
+        assert gb == g2 and np.array_equal(fb, f2)                      # deterministic for a seed
+        if len(g1) == 1:
+            n_single += 1
+            assert np.array_equal(f1, f2)                               # single signs: unchanged
+        else:
+            n_multi_shorter += len(f2) < len(f1)
+    assert n_single > 5 and n_multi_shorter > 20
+    with pytest.raises(ValueError):
+        TrainComposer("S2", pool, ban, sents, 600, 5)                   # tight cuts are required
+    m = TrainComposer("S2M", pool, ban, sents, 600, 5, tight=tight)
+    assert np.array_equal(m.example(3, 1)[0], s2.example(3, 1)[0])      # S2M pre-trains on S2's sequences
+
+
+def _write_runs(root, specs, inputs, good):
+    real = read_real_sentences()
+    vocab = vocabulary(read_hfad_glosses(), real)
+    mtl = _load_script("make_test_lists")
+    for arm, fold, seed in specs:
+        t = mtl.test_lists(fold, vocab, real)
+        d = root / f"{arm}_fold{fold}_seed{seed}"
+        d.mkdir(parents=True)
+        (d / "settings.json").write_text(json.dumps({"arm": arm, "fold": fold, "seed": seed, "steps": 10}),
+                                         encoding="utf-8")
+        (d / "inputs.json").write_text(json.dumps(inputs(arm)), encoding="utf-8")
+        rows = []
+        for test in ("test1", "test1_unscored", "test4", "test3"):
+            for it in t[test]:
+                hyp = (it["ref"] or ["that"]) if good(arm, fold) else []
+                rows.append({"test": test, "id": it["id"], "signer": it["signer"], "ref": it["ref"], "hyp": hyp})
+        (d / "decoded.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        (d / "done.json").write_text("{}", encoding="utf-8")
+
+
+def test_scorer_also_reads_stage_a_next_to_a2(tmp_path):
+    a_specs = [(x, f, 0) for x in ("W", "R", "S", "SM") for f in (1, 2, 3)] + [("S", 1, 1)]
+    a2_specs = [(x, f, 0) for x in ("S2", "S2M") for f in (1, 2, 3)] + [("S2", 1, 1)]
+    def inp(code, extra=None, model="m"):
+        return lambda arm: {"points": {"sha256": "p"},
+                            "code": {"rumooz_ml/psl_sent/compose.py": code, "rumooz_ml/psl_sent/model.py": model,
+                                     **(extra or {})},
+                            "fold_files": {"vocab.json": "v"},
+                            **({"sentences": {"sha256": "s"}} if arm in ("S", "SM", "S2", "S2M") else {})}
+    new = inp("new", {"rumooz_ml/psl_sent/tight.py": "t"})
+    _write_runs(tmp_path / "A", a_specs, inp("old"), lambda arm, f: arm == "SM")
+    _write_runs(tmp_path / "A2", a2_specs, new, lambda arm, f: arm in ("S2", "S2M"))
+    sr = _load_script("score_runs")
+    assert sr.main(["--runs", str(tmp_path / "A2"), "--boot", "300"]) == 2       # A2 runs need --also
+    assert sr.main(["--runs", str(tmp_path / "A2"), "--also", str(tmp_path / "A"), "--boot", "300"]) == 0
+    res = json.loads((tmp_path / "A2" / "results.json").read_text(encoding="utf-8"))
+    assert res["stage"] == "A2" and res["runs_missing"] == []
+    assert res["seed_check"]["strict"]["passed"]                        # the two S2 seeds
+    assert set(res["seed_checks"]) == {"S", "S2"} and res["seed_checks"]["S"]["strict"]["passed"]
+    assert res["comparisons"]["S2>S"]["strict"]["verdict"] == "S2 beats S"
+    assert res["comparisons"]["S2M>SM"]["strict"]["verdict"].startswith("cannot tell")    # tie
+    q = res["stage_a2_questions"]
+    assert q["S2"]["test1"]["below_line"] and q["S2M"]["test4"]["below_line"]
+    assert res["test1_deletions_pooled"] == {"W": 78, "R": 78, "S": 78, "SM": 0, "S2": 0, "S2M": 0}
+    assert res["code_groups"] == {"same_code_stage_A": True, "same_code_stage_A2": True,
+                                  "differs_in": ["rumooz_ml/psl_sent/compose.py", "rumooz_ml/psl_sent/tight.py"]}
+    md = (tmp_path / "A2" / "RESULTS.md").read_text(encoding="utf-8")
+    assert "Seed check (arm S2" in md and "Seed check (arm S," in md and "Does S2 beat S" in md
+    assert "W | 78 | 78" in md and "differs between the groups only in: rumooz_ml/psl_sent/compose.py" in md
+    # the stage-A gate: S seeds that differ by >= 10 points make stage-A comparisons 'cannot tell', not A2 ones
+    p = tmp_path / "A" / "S_fold1_seed1" / "decoded.jsonl"
+    rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]
+    p.write_text("\n".join(json.dumps({**r, "hyp": r["ref"] or []}) for r in rows), encoding="utf-8")
+    assert sr.main(["--runs", str(tmp_path / "A2"), "--also", str(tmp_path / "A"), "--boot", "300"]) == 0
+    res = json.loads((tmp_path / "A2" / "results.json").read_text(encoding="utf-8"))
+    assert not res["seed_checks"]["S"]["strict"]["passed"]
+    assert res["comparisons"]["SM>W"]["strict"]["verdict"].startswith("cannot tell (seed check failed)")
+    assert res["comparisons"]["S2>S"]["strict"]["verdict"] == "S2 beats S"
+    p.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    # a code file outside the three allowed ones differs between the groups: refused
+    for d in (tmp_path / "A2").iterdir():
+        if d.is_dir():
+            arm = d.name.split("_")[0]
+            (d / "inputs.json").write_text(json.dumps(inp("new", {"rumooz_ml/psl_sent/tight.py": "t"}, "m2")(arm)),
+                                           encoding="utf-8")
+    assert sr.main(["--runs", str(tmp_path / "A2"), "--also", str(tmp_path / "A"), "--boot", "300"]) == 2
+    for d in (tmp_path / "A2").iterdir():
+        if d.is_dir():
+            (d / "inputs.json").write_text(json.dumps(new(d.name.split("_")[0])), encoding="utf-8")
+    # refusals: a different point pack in one group; a non-A2 run in the A2 folder
+    p = tmp_path / "A2" / "S2_fold2_seed0" / "inputs.json"
+    p.write_text(json.dumps({**json.loads(p.read_text(encoding="utf-8")), "points": {"sha256": "other"}}),
+                 encoding="utf-8")
+    assert sr.main(["--runs", str(tmp_path / "A2"), "--also", str(tmp_path / "A"), "--boot", "300"]) == 2
+    p.write_text(json.dumps(new("S2")), encoding="utf-8")
+    assert sr.main(["--runs", str(tmp_path / "A2"), "--also", str(tmp_path / "A"), "--boot", "300"]) == 0
+    import shutil
+    shutil.copytree(tmp_path / "A" / "W_fold1_seed0", tmp_path / "A2" / "W_fold1_seed0")
+    assert sr.main(["--runs", str(tmp_path / "A2"), "--also", str(tmp_path / "A"), "--boot", "300"]) == 2
+
+
 def test_seed_check():
     assert seed_check(EditCounts(0, 10, 0, 26), EditCounts(0, 12, 0, 26))["passed"]
     assert not seed_check(EditCounts(0, 10, 0, 26), EditCounts(0, 13, 0, 26))["passed"]   # 11.5 points

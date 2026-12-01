@@ -12,7 +12,7 @@ import sys
 import time
 import zipfile
 
-STAGE = "grid"        # "timing" or "grid"
+STAGE = "A2"          # "timing", "grid" or "A2"
 N_STEPS = 8863        # set from the timing run before the grid (freeze addendum 2)
 BATCH, MAX_LEN, WORKERS, MINUTES = 32, 600, 2, 20
 
@@ -41,7 +41,7 @@ for i in range(torch.cuda.device_count()):
 say(f"cpus {os.cpu_count()}")
 
 code = os.path.join(W, "code")
-z = find("psl_sent_code.zip")
+z = find("psl_sent_code*.zip")
 if z:
     zipfile.ZipFile(z).extractall(code)
 else:
@@ -85,6 +85,21 @@ if STAGE == "grid":
     say(f"scorer finished rc={rc2}")
     shutil.rmtree(code, ignore_errors=True)
     sys.exit(rc or rc2)
+
+if STAGE == "A2":
+    # Stage A2 (plan Addendum 4): the 7 runs S2 / S2M. Scoring needs the stage A outputs (--also), so it is done
+    # on the laptop with the same frozen scorer, not here.
+    if N_STEPS <= 0:
+        say("STOP: N_STEPS is not set")
+        sys.exit(3)
+    runs = os.path.join(W, "psl_sent_runs_a2")
+    cmd = [py, os.path.join(code, "scripts", "psl_sent", "run_grid.py"), "--stage", "A2", "--steps", str(N_STEPS),
+           "--workers-per-run", str(WORKERS), "--out", runs, *common]
+    say("RUN " + " ".join(cmd))
+    rc = subprocess.call(cmd, cwd=code)
+    say(f"A2 grid finished rc={rc} after {(time.time() - T0) / 3600:.2f} h")
+    shutil.rmtree(code, ignore_errors=True)
+    sys.exit(rc)
 
 say(f"STOP: unknown STAGE {STAGE!r}")
 sys.exit(3)

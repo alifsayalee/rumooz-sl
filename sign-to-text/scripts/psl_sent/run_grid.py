@@ -1,10 +1,11 @@
-r"""Stage A grid (PSL_SENTENCE_PLAN.md v2 section 3): the 13 runs, one train_run.py process per GPU, queued.
+r"""Stage A / A2 grid (PSL_SENTENCE_PLAN.md v2 section 3, Addendum 4): 13 or 7 runs, one train_run.py process per GPU, queued.
 
     python -I scripts/psl_sent/run_grid.py --steps N --batch 32 --max-len 600 \
         --points /kaggle/input/<data>/psl_sent_points_v1.npz --sentences /kaggle/input/<data>/psl_sentences_hfad_v0.jsonl \
         --folds-dir <code>/configs/psl_sent/folds --out /kaggle/working/psl_sent_runs
 
 Runs: arms W, R, S, SM x folds 1, 2, 3 with seed 0, plus arm S on fold 1 with seed 1. Longest first (SM).
+With --stage A2 (Addendum 4): S2M, S2 x folds 1, 2, 3 with seed 0, plus S2 on fold 1 with seed 1 (7 runs).
 Resumable: a run whose folder has done.json is skipped (copy an earlier output folder into --out first).
 A technical failure (train_run exit code 3) is repeated with the same settings, at most --retries times.
 A leak-guard stop (exit code 4) is never repeated. Each run's console goes to <out>/logs/<run>.log and the
@@ -28,7 +29,15 @@ ROOT = HERE.parents[1]
 ARMS_ORDER = ("SM", "W", "R", "S")
 
 
-def grid_runs() -> list[tuple[str, int, int]]:
+def grid_runs(stage: str = "A") -> list[tuple[str, int, int]]:
+    """Stage A: 13 runs (W, R, S, SM x 3 folds, seed 0; S fold 1 seed 1).
+    Stage A2 (Addendum 4): 7 runs (S2M, S2 x 3 folds, seed 0; S2 fold 1 seed 1). Longest first."""
+    if stage == "A2":
+        runs = [(arm, fold, 0) for arm in ("S2M", "S2") for fold in (1, 2, 3)]
+        runs.append(("S2", 1, 1))
+        return runs
+    if stage != "A":
+        raise ValueError(stage)
     runs = [(arm, fold, 0) for arm in ARMS_ORDER for fold in (1, 2, 3)]
     runs.append(("S", 1, 1))
     return runs
@@ -61,12 +70,14 @@ def main(argv=None) -> int:
     ap.add_argument("--workers-per-run", type=int, default=2)
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--amp", action="store_true")
-    ap.add_argument("--only", default="", help="comma-separated run names (default: all 13)")
+    ap.add_argument("--only", default="", help="comma-separated run names (default: all runs of the stage)")
+    ap.add_argument("--stage", choices=["A", "A2"], default="A",
+                    help="A = the 13 stage-A runs (default); A2 = the 7 runs of Addendum 4 (S2, S2M)")
     ap.add_argument("--python", default=sys.executable)
     a = ap.parse_args(argv)
     out = Path(a.out)
     (out / "logs").mkdir(parents=True, exist_ok=True)
-    runs = grid_runs()
+    runs = grid_runs(a.stage)
     if a.only:
         keep = {k.strip() for k in a.only.split(",") if k.strip()}
         unknown = keep - {run_name(*r) for r in runs}

@@ -205,3 +205,23 @@ def test_grid_has_13_runs():
     rg = _load("run_grid")
     runs = rg.grid_runs()
     assert len(runs) == 13 and len(set(runs)) == 13 and ("S", 1, 1) in runs
+    a2 = rg.grid_runs("A2")
+    assert sorted(a2) == sorted([(x, f, 0) for x in ("S2", "S2M") for f in (1, 2, 3)] + [("S2", 1, 1)])
+
+
+def test_tiny_stage_a2_runs(env):
+    pack, folds, sents, tmp = env
+    tr = _load("train_run")
+    runs = tmp / "runs_a2"
+    for arm in ("S2", "S2M"):
+        assert tr.main(_args(pack, folds, sents, runs / f"{arm}_fold1_seed0", arm=arm)) == 0
+        d = runs / f"{arm}_fold1_seed0"
+        st = json.loads((d / "settings.json").read_text(encoding="utf-8"))
+        tc = st["tight_cut"]
+        assert tc["clips"] == 10 and tc["tight"] + tc["fallback"] + tc["segment_not_ok"] == 10
+        assert (d / "done.json").exists() and (d / "decoded.jsonl").exists()
+    curve = (runs / "S2M_fold1_seed0" / "loss_curve.csv").read_text(encoding="utf-8")
+    assert "pretrain,3," in curve and "ctc,3," in curve
+    st = json.loads((runs / "S2_fold1_seed0" / "settings.json").read_text(encoding="utf-8"))
+    assert "sentences" in json.loads((runs / "S2_fold1_seed0" / "inputs.json").read_text(encoding="utf-8"))
+    assert st["sentence_counts"]["contained_runs"] == {"g0 g1": 0}

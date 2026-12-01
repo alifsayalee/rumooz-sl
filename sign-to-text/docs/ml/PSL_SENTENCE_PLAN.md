@@ -461,3 +461,49 @@ never plotted for cut design), kept for stage B.
   clearly. If it does not fall, the cause is something else (for example how short and reduced real signs are),
   and the next step is real continuous data, not more stitching tricks.
 - The code change gets tests and a blind review of the difference before a second freeze (Addendum 5).
+
+## Addendum 5: freeze of stage A2 (1 Dec 2026, about 07:25 PKT; before any A2 training and any A2 score)
+
+- **Built as Addendum 4 says** (code helper, Opus 5.5 high), then a blind review of the difference (Opus 5.5
+  high): "fix, then freeze". It found no fault in the training code and confirmed independently that arms W, R,
+  S and S+M are unchanged (the frozen `compose.py` of commit a8b7b16 and the new code give the same recorded
+  examples). All its findings are fixed: the scorer refuses S2 runs when the stage A outputs are not given; it
+  checks that the two groups of runs differ only in `compose.py`, `train_run.py` and `tight.py`; comparisons
+  between two stage A arms stay under stage A's own seed check, comparisons with S2 or S2+M use the S2 seeds;
+  the Kaggle driver runs only the 7 new runs. Tests: 39 + 10 pass.
+- **Details of the tight cut fixed here (not in Addendum 4's text):**
+  - A hand's rest level = the median wrist height over the frames outside the clip's existing cut when there
+    are at least 3 such frames, otherwise the lowest 10% of the clip. Top = the highest value inside the cut.
+    The hand that rises more is the signing hand; the other hand counts when its rise is at least half of
+    that. A clip falls back to its existing cut when nothing qualifies or fewer than 4 frames remain.
+  - **Decision before any A2 result:** a wrist that is outside the picture or has visibility under 0.5 is placed
+    at the bottom edge of the picture when the rest level and the height curve are computed. Without this,
+    `hfad_m1` (resting hand below the picture) got much tighter cuts than the other two people (median 0.54 of
+    the existing cut against 0.70; reviewer's measurement). With it: `hfad_m1` 0.67, person205 0.70, person255
+    0.69; median tight length 1.20 s, 1.17 s, 1.40 s; shortest 6, 9, 8 frames; no clip falls back (helper's
+    measurement on all 2,325 single-sign clips).
+  - The first clip of a sentence runs from the clip's start to its tight end, middle clips from tight start to
+    tight end, the last from its tight start to the clip's end.
+- **Seed checks, as now coded:** S2-against-S and S2+M-against-S+M are judged with the S2 seed check only (the
+  two S2 runs on fold 1), as Addendum 4 says.
+- **Run:** new private dataset `alifsayali/rumooz-psl-sent-a2-data` (same pack and same sentence file as stage A,
+  by hash; new code zip) and new private kernel `alifsayali/rumooz-psl-sent-a2`: `run_grid.py --stage A2`, 7
+  runs, N = 8,863, batch 32, maximum length 600, 2 workers per run. Scoring on the laptop with
+  `score_runs.py --runs <A2 runs> --also <stage A runs>`.
+- **Frozen files that changed or are new (SHA-256):**
+  - `rumooz_ml/psl_sent/tight.py` `afb85542df2d30041af98e597ac7c673d73b964c2631d7506fb3ee381339aa50`
+  - `rumooz_ml/psl_sent/compose.py` `3ede1a93fdf51b5d7ca8c5f69309226aefd31dc1347badc3978b83ebc432a1b3`
+  - `scripts/psl_sent/train_run.py` `11caa3fc065ff7e681606f3d8b94fdc91ef49221acb4b03a598848d794561e92`
+  - `scripts/psl_sent/run_grid.py` `989f4dcb0ed8a095347db004225794febc22a9ba924cb53dbc1478c90545f7e2`
+  - `scripts/psl_sent/score_runs.py` `e41ce9bb7809db645eaa169e11f70d3db21130691963898dbe8b9ea4cee40737`
+  - `tests/test_psl_sent_core.py` `42d74fdf93a8c5fbbf9e393ff853127274f9f8d6c1c8e9809c775c14a4de3749`
+  - `tests/test_psl_sent_torch.py` `11ef3768d3fe45ca9ff5ea79f7f4db7df9242248d42c0be11ea5f1bfc2cc544d`
+  - `tests/psl_sent_stageA_digests.json` `a5b455b72976b0a7596511a9fa421e91ac5ddd132802a26867c4fd7206abb49b`
+- **Unchanged since Addendum 1 (SHA-256, for the record):**
+  - `rumooz_ml/psl_sent/pack.py` `de7d298d03131025e5570c20f27799789ff719c04904ec8c21c270de262b5bef`
+  - `rumooz_ml/psl_sent/features.py` `cd509c5387f655f4244d1c3835a3fcccf918986bf209b4c36d41bacdc120d57e`
+  - `rumooz_ml/psl_sent/folds.py` `ba9deb0fcd70e97572ab10c55524b913bde983f73bfb0e09decf187381f7a30e`
+  - `rumooz_ml/psl_sent/schema.py` `dce091646f9c1bd6dcdd3b09980fbb9c0698cdd3cac483261ba50787fc87a959`
+  - `rumooz_ml/psl_sent/scoring.py` `4eed8ac96afa7155a7f848888ae95963ce13fb07e01460dddb87169c60014d59`
+  - `rumooz_ml/psl_sent/model.py` `28653a09ae7e81bd6adda18bf1d1dfac3478b6ffe07b7160609d65085383bfd7`
+  - `rumooz_ml/psl_sent/ctc.py` `13f68cb18d8d11a120d2cdb473552ef19dba2c4a222bba886a1c1ae8d6c8bed3`

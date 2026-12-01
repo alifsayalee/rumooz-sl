@@ -1,4 +1,7 @@
-r"""ONE stage-A run (PSL_SENTENCE_PLAN.md v2 section 5): arm (W, R, S, SM) x fold x seed.
+r"""ONE stage-A run (PSL_SENTENCE_PLAN.md v2 section 5): arm (W, R, S, SM; stage A2: S2, S2M) x fold x seed.
+
+Stage A2 (Addendum 4): S2 / S2M = S / SM with tight cuts at the inner boundaries of multi-sign examples
+(rumooz_ml/psl_sent/tight.py); settings.json then also holds "tight_cut" (fallback counts, median tight length).
 
     python -I scripts/psl_sent/train_run.py --arm S --fold 1 --seed 0 --steps N --batch 32 --max-len 600 \
         --points <pack.npz> --sentences <psl_sentences_hfad_v0.jsonl> --out <runs>/S_fold1_seed0
@@ -42,7 +45,9 @@ import torch  # noqa: E402
 from torch import nn  # noqa: E402
 
 from rumooz_ml.psl_sent import schema as S  # noqa: E402
-from rumooz_ml.psl_sent.compose import TrainComposer, contained_runs, load_sentences, pretrain_mask  # noqa: E402
+from rumooz_ml.psl_sent.compose import (SENTENCE_ARMS, TIGHT_ARMS, TrainComposer, contained_runs,  # noqa: E402
+                                        load_sentences, pretrain_mask)
+from rumooz_ml.psl_sent.tight import tight_cuts_for_pool  # noqa: E402
 from rumooz_ml.psl_sent.folds import (BanList, BannedSequenceError, FoldGuard, ForbiddenFileError,  # noqa: E402
                                       TrainPool, load_vocab)
 from rumooz_ml.psl_sent.model import SignCTC, greedy_decode, n_params  # noqa: E402
@@ -187,10 +192,15 @@ def build_training(a, fold, arm, seed):
     pack = PointsPack(a.points, guard=guard)
     pool = TrainPool(pack, guard, fold, vocab)
     sentences, counts = (None, None)
-    if arm in ("S", "SM"):
+    if arm in SENTENCE_ARMS:
         sentences, counts = load_sentences(a.sentences, vocab, ban)
         counts["contained_runs"] = {" ".join(b): contained_runs(sentences, b) for b in sorted(ban.seqs)}
-    comp = TrainComposer(arm, pool, ban, sentences, a.max_len, seed)
+    tight, tight_stats = (None, None)
+    if arm in TIGHT_ARMS:                 # stage A2: tight cuts from the raw packed points, cached in memory
+        tight, tight_stats = tight_cuts_for_pool(pool, pack)
+        print(f"tight cuts: {json.dumps(tight_stats)}", flush=True)
+    comp = TrainComposer(arm, pool, ban, sentences, a.max_len, seed, tight=tight)
+    comp.tight_stats = tight_stats
     del pack
     return vocab, comp, counts, pool
 
@@ -306,7 +316,8 @@ def run(a) -> int:
     model = new_model(a, len(vocab)).to(device)
     curve, stats = [], {}
     n_items = a.steps * a.batch
-    if a.arm == "SM":
+    tight_stats = comp.tight_stats
+    if a.arm in ("SM", "S2M"):            # S2M pre-trains on S2's sequences (same composer)
         loader = make_loader(ExampleSet(comp, n_items, 1, True), a.batch, a.workers)
         d = train_phase(model, loader, a.steps, "recon", device, a.amp, curve, "pretrain", a.log_every, stats=stats)
         if d != a.steps:
@@ -334,13 +345,15 @@ def run(a) -> int:
                 "vocab_size": len(vocab), "sentence_counts": counts, "redraw_counts": stats,
                 "train_seconds": round(t_train, 1),
                 "total_seconds": round(time.time() - t_start, 1), "n_decoded": len(rows)}
+    if a.arm in TIGHT_ARMS:
+        settings["tight_cut"] = tight_stats
     (out / "settings.json").write_text(json.dumps(settings, indent=1), encoding="utf-8")
     folds_dir = Path(a.folds_dir)
     inputs = {"points": {"path": str(a.points), "sha256": sha256(Path(a.points))}, "fold_files": {}, "code": code_hashes()}
     for name in (S.F_VOCAB, S.F_BANNED, S.f_forbidden(a.fold), S.f_tests(a.fold), S.f_test2(a.fold)):
         p = folds_dir / name
         inputs["fold_files"][name] = sha256(p) if p.exists() else None
-    if a.arm in ("S", "SM"):
+    if a.arm in SENTENCE_ARMS:
         inputs["sentences"] = {"path": str(a.sentences), "sha256": sha256(Path(a.sentences))}
     (out / "inputs.json").write_text(json.dumps(inputs, indent=1), encoding="utf-8")
     del model
@@ -352,7 +365,7 @@ def run(a) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["W", "R", "S", "SM"])
+    ap.add_argument("--arm", choices=["W", "R", "S", "SM", "S2", "S2M"])
     ap.add_argument("--fold", type=int, choices=[1, 2, 3])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, help="N (from the timing run, written in the freeze addendum)")

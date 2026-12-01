@@ -95,3 +95,44 @@ and every visibility outside the 7 body points is NaN. The sentence file's sign 
   HFAD glosses).
 - The pack is about 30 MB (estimate from a 30-file sample: 0.4 MB); the browser upload limit in the Kaggle runbook
   is 10 MB per file, so upload it with the Kaggle CLI or split it.
+
+## Stage A2 (Addendum 4 of the plan): arms S2 and S2M
+
+- **What changes:** only the inner boundaries of multi-sign examples of arms S2 / S2M. Each clip gets a TIGHT cut
+  (`rumooz_ml/psl_sent/tight.py`), computed from that clip alone on the raw packed points before augmentation:
+  pose-wrist height above the shoulder line in shoulder widths; a wrist that is detected but missing by the
+  missing rule of `features.found_mask` (outside the picture, or visibility < 0.5) is placed AT THE BOTTOM EDGE
+  of the picture (y = 1) for that frame (decision of 1 Dec, before any A2 result); a wrist not detected at all
+  has no height; rest = median of the frames with a height outside [sign_start, sign_end] when there are at
+  least 3, else the 10th percentile of the hand's heights; top = highest height inside the cut; the hand with the larger rise signs, the other counts when its rise is at least half of it; "up" =
+  height >= rest + 0.60 x rise; tight = first..last up frame, clamped inside [sign_start, sign_end]; fallback to
+  the existing cut (counted, with a reason) when the rise is not above 0, no frame is up, or fewer than 4 frames
+  remain (own frame rate). Tight cuts are mapped to 25 fps frames by the time stamps and cached in memory; the
+  pack file is unchanged.
+- **Where it applies** (`compose.cut_tight_for_position`, mode `tight_smooth`): examples with 2 or more signs
+  (written sentences and the random-order sequences of the mix): first clip [clip start, tight end], middle
+  [tight start, tight end], last [tight start, clip end]. One-sign examples and clips with segment_ok = 0 are as
+  in stage A. Everything else (choices, random numbers, in-between frames, augmentation, mix, model, schedule,
+  tests and lists) is shared with S / SM; S2M pre-trains on S2's sequences.
+- **Choice:** "the first sign keeps its start, the last keeps its end, as before" (Addendum 4) is read as in stage
+  A: the clip's first / last frame, not sign_start / sign_end.
+- **W, R, S, SM unchanged:** `tests/psl_sent_stageA_digests.json` holds digests of 20 examples per arm and seed
+  (synthetic pack, two seeds; real pack, fold 1) and of test-2 sentences, recorded with the frozen compose.py
+  (40097bfe...) before the edit; two tests assert that the current code reproduces them exactly.
+- **Outputs:** `settings.json` of S2 / S2M runs has `tight_cut` (clips, tight, fallback, segment_not_ok, reasons,
+  median tight length in own-rate and 25 fps frames).
+- **Grid:** `run_grid.py --stage A2` = S2M, S2 x folds 1-3 seed 0 + S2 fold 1 seed 1 (7 runs); default stays A.
+- **Scoring:** `score_runs.py --runs <A2 runs> --also <stage-A runs>`: W, R, S, SM read from the frozen stage-A
+  outputs next to S2 / S2M in every table and comparison. Refuses when the A2 folder holds other arms; when the
+  code differs within either group; when, across the two groups, any code file other than `compose.py`,
+  `train_run.py` and `tight.py` differs, or pack, vocab, banned list, fold files, sentence file, steps, batch,
+  max length, amp or vocabulary size differ. Without `--also` it refuses any S2 / S2M run. Two seed gates: a
+  comparison between two stage-A arms is gated by the S seeds (stage-A runs), one that involves S2 or S2M by
+  the S2 seeds; both are shown, and the "S does not beat W" sentence follows the stage-A gate. RESULTS.md adds
+  per group "same code in every run of this group", the files the code differs in, each A2 run's tight-cut
+  counts, the two questions of Addendum 4 and the pooled missing signs on test 1 for every arm.
+- **Real pack (no model), 3 x 775 single-sign clips, with the bottom-edge decision:** tight cut for all 2,325,
+  no fallback. Per signer, median existing / tight cut, median and 5th percentile of tight / existing, shortest
+  tight cut: hfad_m1 1.88 s / 1.20 s, 0.67, 0.32, 6 frames (0.24 s); person205 1.77 s / 1.17 s, 0.70, 0.35,
+  9 frames (0.30 s); person255 2.14 s / 1.40 s, 0.69, 0.32, 8 frames (0.27 s). (Before the decision hfad_m1 was
+  at 0.92 s with 2 fallbacks, because his resting wrist is below the picture in almost every clip.)

@@ -33,7 +33,9 @@ from .features import (BODY, BODY_MIRROR, FEAT_DIM, HAND_FEATURE_COLS, HAND_WRIS
                        RHAND, R_WR, PointSeq, resample, to_features)
 from .folds import BanList
 
-ARMS = ("W", "R", "S", "SM")
+ARMS = ("W", "R", "S", "SM", "S2", "S2M")
+SENTENCE_ARMS = ("S", "SM", "S2", "S2M")      # arms that use the sentence file and the S example mix
+TIGHT_ARMS = ("S2", "S2M")                     # stage A2: tight cuts at inner boundaries (Addendum 4)
 
 
 # ------------------------------------------------------------------ augmentation settings (fixed by the plan)
@@ -67,6 +69,20 @@ def cut_for_position(clip, pos: int, n: int) -> PointSeq:
         return seq.slice(0, last)
     a = 0 if pos == 0 else clip.cut_start
     b = last if pos == n - 1 else clip.cut_end
+    return seq.slice(a, b)
+
+
+def cut_tight_for_position(clip, pos: int, n: int, tight: tuple | None) -> PointSeq:
+    """Stage A2 (arms S2, S2M): as cut_for_position, but an INNER boundary uses the clip's tight cut
+    (`tight` = (start, end) in 25 fps frames, None when the clip fell back to its existing cut).
+    First clip: [clip start, tight end]; middle: [tight start, tight end]; last: [tight start, clip end].
+    A one-sign example and a clip the cut rule could not decide stay whole, as in stage A."""
+    if tight is None or not clip.cut_ok or n == 1:
+        return cut_for_position(clip, pos, n)
+    seq = clip.seq
+    last = len(seq) - 1
+    a = 0 if pos == 0 else tight[0]
+    b = last if pos == n - 1 else tight[1]
     return seq.slice(a, b)
 
 
@@ -290,13 +306,19 @@ def contained_runs(sentences: Sequence[Sequence[str]], target: Sequence[str]) ->
 
 
 # ------------------------------------------------------------------ composing
-def compose(clips: Sequence, mode: str, rng: np.random.Generator | None, cfg: AugConfig = AUG) -> PointSeq:
-    """Join prepared clips. mode 'whole_raw' (W, R) or 'cut_smooth' (S, SM, test 2). rng None = no augmentation."""
+def compose(clips: Sequence, mode: str, rng: np.random.Generator | None, cfg: AugConfig = AUG,
+            tight: dict | None = None) -> PointSeq:
+    """Join prepared clips. mode 'whole_raw' (W, R), 'cut_smooth' (S, SM, test 2) or 'tight_smooth' (S2, S2M:
+    `tight` maps clip key -> (start, end) 25 fps frames or None). rng None = no augmentation."""
     n = len(clips)
     if mode == "whole_raw":
         parts = [c.seq.slice(0, len(c.seq) - 1) for c in clips]
     elif mode == "cut_smooth":
         parts = [cut_for_position(c, k, n) for k, c in enumerate(clips)]
+    elif mode == "tight_smooth":
+        if tight is None:
+            raise ValueError("mode 'tight_smooth' needs the tight cuts")
+        parts = [cut_tight_for_position(c, k, n, tight[c.key]) for k, c in enumerate(clips)]
     else:
         raise ValueError(mode)
     if rng is not None:
@@ -319,11 +341,15 @@ class TrainComposer:
     MAX_TRIES = 200
 
     def __init__(self, arm: str, pool, ban: BanList, sentences: Sequence[Sequence[str]] | None,
-                 max_len: int, seed: int, cfg: AugConfig = AUG):
+                 max_len: int, seed: int, cfg: AugConfig = AUG, tight: dict | None = None):
         if arm not in ARMS:
             raise ValueError(arm)
-        if arm in ("S", "SM") and not sentences:
+        if arm in SENTENCE_ARMS and not sentences:
             raise ValueError("arm S needs written sentences")
+        if arm in TIGHT_ARMS and tight is None:
+            raise ValueError(f"arm {arm} needs the tight cuts (tight.tight_cuts_for_pool)")
+        self.tight = tight
+        self.mode = "whole_raw" if arm in ("W", "R") else ("tight_smooth" if arm in TIGHT_ARMS else "cut_smooth")
         self.arm, self.pool, self.ban = arm, pool, ban
         self.vocab = list(pool.vocab)
         self.gidx = {g: i + 1 for i, g in enumerate(self.vocab)}
@@ -373,8 +399,7 @@ class TrainComposer:
             self.ban.check(glosses)
             signers = self.choose_signers(rng, len(glosses))
             clips = [self.pool.get(g, s) for g, s in zip(glosses, signers)]
-            mode = "whole_raw" if self.arm in ("W", "R") else "cut_smooth"
-            seq = compose(clips, mode, rng, self.cfg)
+            seq = compose(clips, self.mode, rng, self.cfg, self.tight)
             if 2 <= len(seq) <= self.max_len:
                 return to_features(seq), glosses, k
         raise RuntimeError(f"could not make an example of at most {self.max_len} frames in {self.MAX_TRIES} tries")
