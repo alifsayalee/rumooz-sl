@@ -507,3 +507,44 @@ never plotted for cut design), kept for stage B.
   - `rumooz_ml/psl_sent/scoring.py` `4eed8ac96afa7155a7f848888ae95963ce13fb07e01460dddb87169c60014d59`
   - `rumooz_ml/psl_sent/model.py` `28653a09ae7e81bd6adda18bf1d1dfac3478b6ffe07b7160609d65085383bfd7`
   - `rumooz_ml/psl_sent/ctc.py` `13f68cb18d8d11a120d2cdb473552ef19dba2c4a222bba886a1c1ae8d6c8bed3`
+
+## Addendum 6: stage A2 results (1 Dec 2026, about 08:30 PKT)
+
+**Ran as frozen** (kernel `alifsayali/rumooz-psl-sent-a2` version 1, private; 7 of 7 runs done; every clip got a
+tight cut, no fallback). Scored on the laptop with the frozen scorer together with the stage A outputs:
+`results/psl_sent/stage_a2/RESULTS.md`. The scorer confirms: same pack in all 20 runs; the code of the two
+groups differs only in `compose.py`, `tight.py` and `train_run.py`. Claude re-counted one cell by hand (S2,
+fold 1: 20 errors of 26 = 76.9%): it matches. **Clock correction:** Addendum 4 was written at about 06:40 and
+Addendum 5 at about 06:55, not at the times printed in them.
+
+| Strict, pooled over the 3 folds | S | S2 | S+M | S2+M |
+|---|---|---|---|---|
+| Test 1, real sentences, unseen person: WER | 93.6% | 91.0% | 88.5% | 87.2% |
+| Test 1: missing signs, of 78 | 57 | 49 | 46 | 45 |
+| Test 4, real sentences, the two training people: WER | 78.2% | 65.4% | 79.5% | 69.9% |
+| Test 4: missing signs, of 156 | 85 | 71 | 89 | 66 |
+| Test 2, stitched (old joins), written order: WER | 64.1% | 59.8% | 63.3% | 62.0% |
+| Test 3, single signs, unseen person: right | 36.6% | 42.3% | 34.8% | 39.2% |
+
+Seed check for S2 (fold 1, two seeds): 3.8 points apart, so comparisons may be made.
+
+**The two questions asked in advance:**
+1. Below the 80.8% line? On test 1 (unseen person): **no** (S2 91.0%, S2+M 87.2%). On test 4 (training people):
+   **yes** (S2 65.4%, S2+M 69.9%; stage A's S and S+M were at 78.2% and 79.5%).
+2. Does S2 beat S, and S2+M beat S+M, by the rule of section 6? **Cannot tell with 30 clips**, for both, strict
+   and lenient.
+
+**What this says, within the limits of a development set:**
+- The expectation written in Addendum 4 was that missing signs on real sentences would "fall clearly" if the
+  rise-and-fall explanation was right. For the unseen person they did not (57 -> 49, 46 -> 45). So that
+  explanation is at most a part of the story for a new person.
+- For the people the model trained on, tight joins did help on real sentences (about 10 to 13 points, fewer
+  missing signs). No rule was written for test 4, so this is a description, not a verdict.
+- Single signs of an unseen person did not suffer; S2 has the highest share (42.3%; 65.7% on fold 1).
+- In every table the folds differ more than the arms do. Fold 1 (trained on the two full-length people, tested
+  on `hfad_m1`) is the best fold: S2+M reaches 69.2% WER on its real sentences and writes outputs such as
+  `aap ka is` for `aap ka name what is` and `we jaein gy walk` for `we jaein gy`.
+- **Conclusion kept from Addendum 4:** the stitching recipe is not what holds the unseen-person result back.
+  With two people per sign, the model does not carry over to a third person's real sentences. The next step is
+  more people per sign and real continuous signing, not more changes to the joins. No further run on the HFAD
+  real sentences is planned without Ali.
