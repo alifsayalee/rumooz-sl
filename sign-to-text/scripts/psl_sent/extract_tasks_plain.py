@@ -40,6 +40,9 @@ def main() -> None:
     ap.add_argument("--model", default=str(tr.DEFAULT_MODEL))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--signer", default="", help="written to meta as signer_id when given")
+    ap.add_argument("--shard", default="0/1", help="k/n: take every n-th video starting at k (parallel processes)")
+    ap.add_argument("--deadline", type=float, default=0.0,
+                    help="unix time; no new video is started after it (clean stop on a time-limited machine)")
     a = ap.parse_args()
 
     import cv2
@@ -49,18 +52,23 @@ def main() -> None:
     videos = sorted(p for p in vroot.rglob("*") if p.suffix.lower() in {".mp4", ".mov", ".webm", ".mkv", ".avi"})
     if a.limit:
         videos = videos[: a.limit]
+    shard_k, shard_n = (int(x) for x in a.shard.split("/"))
+    videos = videos[shard_k::shard_n]
     model = Path(a.model)
     sha = tr.sha256(model)
     options = tr.make_options(str(model))
     print(f"{len(videos)} videos; mediapipe {mp.__version__}, opencv {cv2.__version__}, model sha256 {sha}", flush=True)
     oroot.mkdir(parents=True, exist_ok=True)
-    report = oroot / "_tasks_plain_report.csv"
+    report = oroot / ("_tasks_plain_report.csv" if shard_n == 1 else f"_tasks_plain_report_{shard_k}of{shard_n}.csv")
     new = not report.exists() or report.stat().st_size == 0
     with open(report, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
         if new:
             w.writeheader()
         for k, v in enumerate(videos, 1):
+            if a.deadline and time.time() > a.deadline:
+                print(f"deadline reached before video {k} of {len(videos)}: stopping cleanly", flush=True)
+                break
             out = oroot / v.relative_to(vroot).with_suffix(".npz")
             row = {"video": str(v.relative_to(vroot)).replace("\\", "/"), "out": str(out.relative_to(oroot)).replace("\\", "/")}
             if out.exists() and validate_clip(out) is None:
