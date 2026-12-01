@@ -390,3 +390,74 @@ letters). For stage B the mapping file's readings can be used.
 **Seen in the frozen sentence file after the freeze (not changed):** 0 of the 50,000 sentences put a
 religious word into a like / compare pattern (for example liking one thing "more than" a religious text). Such
 sentences were removed from the full-vocabulary file (919 of 1,000,000) and will be kept out of every later file.
+
+## Addendum 4: stage A results, and stage A2 (one change) written before it is built or run (1 Dec 2026, about 06:50 PKT)
+
+**Stage A ran as frozen** (Kaggle kernel `alifsayali/rumooz-psl-sent` version 2, private; 13 of 13 runs, each
+finished on its first attempt; N = 8,863, batch 32; the scorer confirms the same pack and the same code in every
+run; outputs in `results/kaggle_alifsayali_rumooz-psl-sent_grid/psl_sent_runs/`, tables in `RESULTS.md` there).
+Claude re-counted two cells by hand from the listed sentences (arm S fold 1: 22 errors of 26 = 84.6%; arm S+M
+fold 1: 20 of 26 = 76.9%): they match the scorer.
+
+| | W | R | S | S+M |
+|---|---|---|---|---|
+| Test 1, real sentences, unseen person: strict WER pooled | 100.0% | 97.4% | 93.6% | 88.5% |
+| Test 4, real sentences, the two training people | 94.2% | 85.3% | 78.2% | 79.5% |
+| Test 2, stitched sentences in written order, unseen person | 98.6% | 77.5% | 64.1% | 63.3% |
+| Test 2, stitched sentences in random order, unseen person | 97.5% | 70.6% | 72.6% | 73.4% |
+| Test 3, single signs, unseen person: right | 35.8% | 40.2% | 36.6% | 34.8% |
+
+Reference lines for tests 1 and 4: always `that aaia(came)` 80.8%, silent 100%.
+
+**Read by the rules of section 6:**
+- **Q1.** No arm reads real sentences of an unseen person: every arm is above the 80.8% line (best: S+M 88.5%,
+  folds 76.9% to 96.2%). Lenient counting gives the same picture (S+M 88.5%, S 91.0%).
+- **Q2.** Seed check: the two seeds of arm S on fold 1 differ by 7.7 points, below 10, so comparisons may be
+  made. The only comparison that passes the rule is **S+M beats W** (lower in all three folds, 11.5 points
+  pooled, bootstrap range 5.1 to 18.8 points); S+M had twice the training time. Every other pair: cannot tell
+  with 30 clips. S does not beat W by the rule.
+- **What the other tests show.** Training on stitched sentences does teach the model to read stitched sentences
+  of a person it never saw (test 2: 63% to 78% WER against 98% for the words-only arm). On single signs the
+  arms recognise 35% to 40% of 775 signs from an unseen person after 20 minutes of training on two people
+  (chance is 0.13%). And the real sentences of the TRAINING people are read almost as badly as those of the
+  unseen person (test 4: 78% to 94%). So the main gap is not the new person; it is the difference between a
+  stitched sentence and real signing.
+- Fold 1 (hfad_m1 held out, "different framing") is the EASIEST fold in tests 2 and 3, not the hardest.
+- The note of Addendum 3 applies to arms S and S+M.
+
+**What the errors look like (from the listed sentences and the counts):** on real sentences the models mostly
+say too little: 46 to 57 of the 78 signs are simply missing, and the output is often one sign, often the last
+one of the sentence (`is` for `aap ka name what is`, `kro` for `apna(zati) work kro`).
+
+**A likely cause, seen in one plot of a real sentence of a training person**
+(`data/qc/psl_sent/segments/hard_person205_pk-hfad-1_aap-ka-nam-kya_what_-hy.png`): in the real five-sign
+sentence the hand comes up once, stays up for all five signs and goes down once. In our stitched sentences
+every sign brings its own "hand comes up" and "hand goes down", because the cut keeps them (the cut was made
+generous on purpose). The model has learnt "one up-and-down = one sign", so a real sentence looks like one sign.
+
+**From now on the 30 + 9 HFAD real sentence clips are a DEVELOPMENT set.** Their results and one of their plots
+have been looked at, and stage A2 is designed from them. Numbers on them after this point are too optimistic as
+a measure of a new sentence. The clean test that remains is the 226 psl.org.pk sentence videos (never scored,
+never plotted for cut design), kept for stage B.
+
+### Stage A2: tight joins (the only change)
+
+- **Arms S2 and S2+M** = arms S and S+M, with one change in how signs are joined INSIDE a sentence: at an inner
+  boundary a clip is cut where its signing hand is at least 60% of the way from its own rest level to its own
+  highest level (measured on that clip alone, from the wrist height relative to the shoulders; the hand that
+  rises more is the signing hand; if both rise, the earlier start and the later end are used). The first sign of
+  a sentence keeps its start and the last keeps its end, as before. The in-between frames, the people, the
+  augmentation (same ranges), the sentences, the example mix, the model, N = 8,863, batch 32 and all tests stay
+  exactly as in stage A. The 60% is chosen here once and is not tuned.
+- The single signs and the random-order sequences inside the arm S mix are unchanged (single signs stay whole
+  cuts; random-order sequences get the same tight inner cuts as written sentences).
+- **Runs:** S2 and S2+M on the three folds with seed 0, and S2 on fold 1 with seed 1: 7 runs. W, R, S and S+M
+  are not run again; their stage A outputs are used for the comparisons.
+- **Reading:** the same tests and the same rule. Asked in advance: (1) is S2 or S2+M below the 80.8% line on
+  test 1 pooled, and on test 4; (2) does S2 beat S, and S2+M beat S+M, by the rule of section 6 (the seed check
+  now uses the two S2 seeds). Test 2 keeps its stage A lists (joined the old way), so S2 may do worse there;
+  that is reported, not judged.
+- **Expectation:** if the cause above is right, the number of missing signs on real sentences should fall
+  clearly. If it does not fall, the cause is something else (for example how short and reduced real signs are),
+  and the next step is real continuous data, not more stitching tricks.
+- The code change gets tests and a blind review of the difference before a second freeze (Addendum 5).
