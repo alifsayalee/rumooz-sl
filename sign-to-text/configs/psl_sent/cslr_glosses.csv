@@ -1,0 +1,15 @@
+sentence_no,folder,english,readme_sign_order,lemmas,held_out_in,note
+1,Darwaza band karo,Close the door,Close door,door shut,R2,order taken from the Urdu line (door close); close = HFAD sign shut
+2,Kia tum nay khana kha liya hai,Did you eat the food?,Did you food complete,what you cslr:food complete,,
+3,Kiya ap soft drink peena chahtay hein,Do you want to drink a soft drink?,Do you soft drink drink want,what you cslr:soft-drink drink want,,Urdu line has no drink verb
+4,Kya ap tyar hein,Are you ready?,Are you ready,what you ready,R3,
+5,Kiya ap pass ya nikam huay hein,Did you pass or fail?,Did you pass or fail,what you pass cslr:or fail,,Urdu line has no or
+6,Kiya ap aala samaat istemaal krtay hein,Do you use a hearing aid?,Do you hearing aid use,what you cslr:hearing-aid use,,Urdu line has only the hearing aid
+7,Kiya ap TV dekhna chahtay hein,Do you want to watch the TV?,Do you TV watch want,what you tv see want,R1,watch = lemma see
+8,Kiya ap angrezi bolna jantay hein,Do you know how to speak English?,Do you English speak know,what you english speak know,R1,
+9,Kiya ap goongay behray hein,Are you deaf and mute?,Do you deaf mute,what you cslr:deaf cslr:mute,,
+10,mujhse milne ao,Come visit me,Me home come,i (me) house come,R2,home = house; me = i (me)
+12,kiya tum bhokay ho,Are you hungry?,Do you hungry,what you hungry,R1,
+13,kiya meh pani peny jaon,Can I go to drink water?,Do I water drink go,what i (me) water drink go,R3,the read-me's Urdu cells of this row are a copy of row 12
+14,kiya ap school jatay ho,Do you go to school?,Do you school go,what you school go,R3,DISPUTED: the Urdu line says read write
+15,tum smjhy ho,Did you understand?,You understand,you understand,R2,

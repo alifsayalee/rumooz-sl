@@ -548,3 +548,125 @@ Seed check for S2 (fold 1, two seeds): 3.8 points apart, so comparisons may be m
   With two people per sign, the model does not carry over to a third person's real sentences. The next step is
   more people per sign and real continuous signing, not more changes to the joins. No further run on the HFAD
   real sentences is planned without Ali.
+
+## Addendum 7: stage B, real sentences mixed with stitched ones (v2, 1 Dec 2026, about 14:00 PKT; NOT frozen)
+
+Written before any stage B training and any stage B score. It replaces the short stage B paragraph of section 3.
+v1 was reviewed blind (Opus 5.5 high): "run with fixes". All must-fix points are in v2 (review log at the end).
+
+**Why.** Stages A and A2 showed: the model reads people it has seen far better than a new person, and stitching
+alone does not teach it real flowing signing. Ali's instruction of 1 Dec: mix real and stitched sentences, make
+variations of the real videos and train on them too, so that the model learns that the hand coming up and going
+down in a stitched sentence is not a sign. He said he has the permission of the CSLRPSL2024 authors.
+
+### B.1 Data (everything from the common extractor)
+
+- **psl.org.pk dictionary, single signs:** all categories except "sentences", being downloaded and extracted on
+  Kaggle in 21 chunks (videos deleted after extraction). Each video shows the sign twice; each repetition becomes
+  one clip (a video that does not split cleanly stays one clip). One person per word.
+- **HFAD single signs:** 775 entries x 3 people (as in stage A).
+- **CSLRPSL2024 (real sentences, used with the authors' permission, Ali 1 Dec 2026):** 652 clips of 14 sentences
+  (20 to 62 clips each), many people; 652 of 652 valid.
+  - **Labels:** one label per sentence, from the read-me's English line "without grammar" (sign order), in
+    `configs/psl_sent/cslr_glosses.csv`. It is one line per sentence, not a transcription of each clip, and the
+    read-me's Urdu line disagrees with it in 6 of 14 rows (S1 word order, S3 no "drink", S5 no "or", S6 no
+    "use", S13 a copy of S12, S14 "read write" instead of "school go"). Choices made here, before any training:
+    S1 is labelled `door shut` (verb last, like every other row); "watch" is the lemma `see` (the word table's
+    `watch` is a wristwatch); "close" is the HFAD sign `shut`; "home" is `house`; "me" and "I" are `i (me)`;
+    "Do / Did / Are" at the start is one question sign, lemma `what` (not confirmed: in the one video Claude
+    looked at, the signer starts with an open-hand question gesture). **S14 is treated as disputed.**
+  - **People cannot be held out.** The clip numbers do not name people (Claude's check found no relation, but it
+    has no positive control, so it proves little). No "new person" result is claimed on this set. Each sentence
+    was also filmed mostly at one picture size, so a model could tell sentences apart by the camera set-up.
+- **psl.org.pk sentences:** 226 videos of 224 sentences, each signed twice, by the dictionary's own signers.
+  **Not used for training in stage B** (they have no sign sequence; the helper's keyword guesses are in English
+  word order and leave out function signs). All of them are a test. Ali allowed splitting them; that is kept
+  for a later stage with real labels. All 14 CSLRPSL2024 sentences have a twin among them.
+- **HFAD real sentences:** 39 clips (30 with a sign list): development test only, never trained on.
+
+### B.2 Labels and vocabulary
+
+- One output per **lemma** of the word table that has at least one single-sign clip (words, numbers, letters; no
+  brand names or famous people), plus the HFAD forms without a match, plus the label words of CSLRPSL2024 that
+  have no sign in either dictionary (`cslr:` tokens; they exist only in real sentences).
+- **Freeze gate:** every label lemma that is not a `cslr:` token has at least one valid single-sign clip.
+
+### B.3 Held-out sets and tests, fixed before any training
+
+- **Three held-out sets of three sentences** (a sentence held out = none of its clips in training):
+  - **R1 (main): 7 `what you tv see want` (62 clips), 8 `what you english speak know` (61), 12 `what you hungry`
+    (20).** New words, that is words in no real training sentence: tv, see, english, speak, know, hungry.
+  - **R2: 1 `door shut`, 10 `i (me) house come`, 15 `you understand`** (109 clips). None starts with `what you`.
+    New words: door, shut, house, come, understand.
+  - **R3: 4 `what you ready`, 13 `what i (me) water drink go`, 14 `what you school go`** (104 clips). New words:
+    ready, water, go, school. Sentence 14 is reported apart because its label is disputed.
+- **The sentence writer never emits any of the 14 labels**, with or without the leading `what`, neither as a
+  whole sentence nor as an unbroken run inside a longer one (the reviewer found `you hungry` inside 215 of the
+  one million written sentences and `you school go` inside 27). Word pairs such as `tv see` stay allowed, or
+  the sentence could not be put together at all; their counts are reported.
+- **Test 1, new sentences:** the three held-out sentences of the set. Measures, per sentence and as the plain
+  average of the three sentences (and pooled, for the record):
+  - **content WER (main):** WER on the part after the opening `what you` or `what`, with the same opening
+    removed from the output when it is there;
+  - **new-word recall:** how many of the set's new words appear in the output of their sentence;
+  - full WER, the share of clips read exactly right, and the **share of outputs that are exactly one of the
+    training labels** (a memorised answer).
+  - Reference lines printed next to it: a silent model (100%); the best answer built from the training labels;
+    the best fixed answer of all.
+- **Test 1b:** the psl.org.pk twins of the held-out sentences (other signers): what the model outputs, with word
+  spotting. Listed, no rule.
+- **Test 2, known sentences:** 20% of the clips of each training sentence, drawn once with a fixed seed, are
+  kept out. Arm B0 has never seen these sentences and B1 has, so B1 doing better here is expected and is not a
+  finding.
+- **Test 3, psl.org.pk sentences (all 226 videos):** word spotting against the guessed content words (recall
+  and precision). The 14 twins are reported apart. Rough: the guesses were never checked against the videos.
+- **Test 4, HFAD real sentences:** as before, labels mapped to lemmas; development number.
+- **Test 5, second repetition:** for 300 dictionary words drawn once (never a word of the CSLRPSL2024 labels),
+  the second repetition is kept out: share right. Same person; it only shows that the signs are learnt.
+
+### B.4 Arms and runs
+
+- **B0, stitched only:** written sentences from the full-vocabulary generator with tight joins as in stage A2,
+  single signs and random-order sequences in the mix (3 : 1 : 1). No real sentence. Because the writer never
+  emits any of the 14 labels, one B0 model serves all three held-out sets.
+- **B1, mixed (Ali's recipe):** 3 examples in 10 are real CSLRPSL2024 training clips of the set's 11 training
+  sentences (a sentence is drawn first, then one of its clips); the other 7 as B0.
+- Every example of both arms gets the stage A augmentation, with two changes: mirror for 1 example in 4 (83 of
+  the 652 real clips find the left hand more often than the right), and a real clip gets one speed change of
+  0.8 to 1.25 for the whole clip.
+- Same model and loss as stage A; the output layer is as wide as the vocabulary; points packed as the 49 points
+  at 25 frames per second. **Each run saves its model.**
+- **Runs (6):** B0 with seeds 0 and 1; B1 on R1 with seeds 0 and 1; B1 on R2 and on R3 with seed 0.
+  N = the steps arm B1 (R1) completes in 40 GPU-minutes in a timing run without any test loader.
+
+### B.5 How it is read
+
+- **"B1 beats B0 on new sentences" is said only if**, on R1, both B1 seeds are below both B0 seeds on content
+  WER in each of the three sentences, and the average difference is at least 10 points. Three sentences cannot
+  give a statistical range and none is claimed. R2 and R3 are reported the same way with one seed each, as a
+  check that R1 is not a lucky choice; R2 is the hardest reading of the idea, because nothing can be gained
+  from a memorised opening.
+- **Is it reading or reciting?** B1 sees each real training clip several hundred times, so it will learn the 11
+  training sentences by heart. Reading shows in the new-word recall and in a low share of memorised answers.
+- **Expectation, written in advance:** if B1 finds the new words of the held-out sentences clearly more often
+  than B0, the professor's idea works once real signing is in the mix. If B1 mostly answers with training
+  sentences, 11 real sentences are too few, and the next step is more different real sentences (the team's
+  own recordings).
+- **Not measured by any test here:** a person the model has never seen, signing in front of a phone. For the
+  defence one teammate, never used in training, should record the sentences on a phone; that recording is the
+  real demo test.
+- The code for stage B is a rewrite of the training and scoring scripts with its own tests and a blind review.
+
+### Review log (v1 -> v2)
+
+Taken from the blind review: (1) sentence 7 labelled with the wristwatch sign -> `see`; (2) the ban blocked
+nothing -> runs of all 14 labels banned; (3) all 14 sentences have psl.org.pk twins -> psl.org.pk sentences are
+test only, twins apart, test 1b; (4) sentence 14's label disputed -> moved out of the main set and reported
+apart; (5) the rule rewarded a memorised opening and its bootstrap treated 106 clips of 3 sentences as
+independent -> content WER, new-word recall, per-sentence rule, no bootstrap, three reference lines; (6)
+memorisation check and two more held-out sets sharing B0; (7) label fixes (`shut`, `i (me)`, S1 order) and the
+chosen line named, noisy rows listed; (8) arm B2 dropped (guessed labels are in English order); (9) splits by
+sentence id, test 5 never on label words, clip `SS629` to be fixed in the clip list; (10) the person check has
+no positive control -> claim weakened, camera set-up named as a limit; (11) models are saved. Also taken: the
+pack at 25 fps with 49 points, the freeze gate on label lemmas, vocabulary rule stated, the "B1 better on test 2"
+line marked as expected, the demo recording.
