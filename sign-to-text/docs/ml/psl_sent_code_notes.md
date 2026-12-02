@@ -136,3 +136,63 @@ and every visibility outside the 7 body points is NaN. The sentence file's sign 
   tight cut: hfad_m1 1.88 s / 1.20 s, 0.67, 0.32, 6 frames (0.24 s); person205 1.77 s / 1.17 s, 0.70, 0.35,
   9 frames (0.30 s); person255 2.14 s / 1.40 s, 0.69, 0.32, 8 frames (0.27 s). (Before the decision hfad_m1 was
   at 0.92 s with 2 fallbacks, because his resting wrist is below the picture in almost every clip.)
+
+## Stage B (Addendum 7 v2): files named b_*; stage A / A2 files untouched
+
+**Order of the scripts** (all re-runnable; run the chain again after every new dictionary chunk):
+1. `scripts/psl_sent/b_clip_index.py` -> `data/manifests/psl_b_clip_index.csv` (+ `_summary.json`): one row per
+   usable clip. Dictionary videos are read straight from the chunk zips
+   (`data/raw/kaggle_extract/chunks/*/out/psl_dict_points__*.zip`, `zip:<zip>!<member>`); a chunk copy wins over the
+   100 older files. Each video is split into its two repetitions (`b_reps.split_dictionary`, using the data
+   helper's `psl_data_common.segment_sign`, not edited); not exactly two clear raised stretches -> one row
+   `reps_unclear`. psl.org.pk sentence videos: two groups at the longest rest (`split_sentence`). Single signs only
+   of word-table kind word / number / letter.
+2. `b_vocab.py` -> `configs/psl_sent/b_vocab.json` (tokens sorted; output index = position + 1; per token the clips
+   per source; label tokens without a single-sign clip; the FREEZE GATE on the CSLR label lemmas).
+3. `b_pack.py` -> `kaggle_upload/psl_sent_b/psl_sent_b_points_v1.npz` + `_manifest.csv` (SHA-256 per source):
+   frame range applied, resampled to 25 fps at pack time (flags / visibility by the nearer frame), 49 points only,
+   float16, streamed (append to raw files, then .npy entries in a deterministic zip). Readable with `pack.PointsPack`.
+4. `b_crosscheck_reps.py` -> `data/manifests/psl_b_reps_crosscheck.json` (teammate's pslv4 split).
+5. `b_make_test_lists.py [--pair-sample 200000]` -> `configs/psl_sent/b_folds/` (`b_sets.json`, `b_test2.json`,
+   `b_test5.json`, `b_pairs.json`). Stops if the new words computed from the label file differ from the plan's.
+6. Kaggle: `b_train_run.py --timing --minutes 40` (arm B1, R1, no test loader) -> N; `b_run_grid.py --steps N`
+   (6 runs); then `b_score_runs.py --runs <dir>` (also writes `configs/psl_sent/fesf_cslr_twins.csv`).
+
+**Choices made where the plan was open:**
+- Repetitions: "clean" = exactly two raised stretches of similar length (shorter >= 0.5 x longer); the video is
+  cut in the middle of the rest between them and each half is cut again by the same rule. A clip's extent
+  includes its rest (from the video edge / the middle of the rest); `sign_start/sign_end` mark the signing part.
+  For a `reps_unclear` row the signing part runs from the first to the last raised stretch.
+- psl.org.pk sentences: two groups at the longest gap between raised stretches, clean when the groups last
+  similarly long; inside a group the signing part is first to last stretch (hands may drop between signs).
+- CSLR clips: whole file; the signing part from the rule (repeats = False); 160 clips have `no_rest_seen` and keep
+  the whole file. Folder -> sentence number from `cslr_glosses.csv` for every clip (handles `SS629`).
+- HFAD single signs: the stage-A clip index cut points; HFAD real sentences: label = the lemmas of their sign list.
+- Vocabulary: name-or-brand rows (brands, famous people, the Islamic name signs, 8 HFAD) are left out of the
+  index altogether; tokens sorted, so a new chunk can only add tokens.
+- Test 2: 20 % of each of the 14 sentences' clips, drawn once (seed 20261202, round, at least 1); a B1 run uses
+  the lists of its 11 training sentences. Test 5: one video per lemma (first by name) among cleanly split
+  dictionary videos whose lemma is in no CSLR label; 300 drawn (seed 20261203); its second repetition is held
+  out of EVERY run. Both lists change while chunks arrive: freeze them after the last chunk.
+- Written sentences: a pool of `--n-sentences` (default 100,000) drawn at the start of each run from
+  `sentences.iter_sentences("b-<seed>", vocabulary = the writer's vocabulary restricted to lemmas with a
+  training clip)`; an example draws one by its own random number (deterministic with loader workers; the pool is
+  the same in every process, checked). Dropped and counted: a banned run (the 14 labels and each without its
+  leading `what`), a lemma without a clip. B0 and B1 with the same seed share the pool.
+- Random-order sequences: 1 to 8 different lemmas, drawn again if they contain a banned run; single signs: a lemma
+  uniformly, the whole clip. Clip per sign: uniform among that lemma's training clips (any person, any
+  repetition). Stitched examples keep the stage-A per-sign speed 0.7 to 1.4; real clips get one 0.8 to 1.25.
+- Mix: B1 draws "real" with probability 0.3, otherwise the B0 mix 0.6 / 0.2 / 0.2 (so 0.42 / 0.14 / 0.14).
+- Scoring: content WER removes the label's own opening (`what you` or `what`) from the label and, when it starts
+  the output, from the output. New-word recall counts a new word as found anywhere in the output. "Best fixed
+  answer of all" is searched over the empty answer and every unbroken run inside the 14 labels. B.5 average
+  difference = mean over the B0 runs of their three-sentence average minus the same for the B1 runs. R3's
+  average leaves sentence 14 out (it is listed apart). Twins: English-word overlap (Jaccard, crude stemming);
+  a twin is used when it is the unique best match or a tie at >= 0.5; sentence 13 has no clear twin (flagged).
+- Test 3 word spotting: recall over guessed words that are output tokens; precision over all output words.
+- The model file `model.pt` holds the state dict, the token list, the settings and the model arguments, and loads
+  with `torch.load(weights_only=True)`.
+
+**Not tested / limits:** the GPU path and loader workers of the B scripts; `b_run_grid.py` only for its run list;
+the real sentence writer only through `b_make_test_lists.py` and the real-data trial (the torch tests use a fixed
+pool); B1 on real data cannot run until the freeze gate passes (nine label words wait for dictionary chunks).
