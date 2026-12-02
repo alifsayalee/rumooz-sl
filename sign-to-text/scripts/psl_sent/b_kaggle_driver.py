@@ -3,9 +3,13 @@
 STAGE "timing": arm B1 on set R1 for 40 GPU-minutes, no test loader; prints the TIMING line.
 STAGE "grid":   the 6 runs with the fixed step count N_STEPS. Models and raw outputs are kept; scoring is done
                 on the laptop with the frozen scorer.
+STAGE "both":   the timing run, then the 6 runs with N = the steps the timing run completed, in ONE session
+                (plan Addendum 9: on 2 Dec 2026 GPU sessions waited more than an hour in Kaggle's queue, so two
+                sessions would wait twice). N is taken by this script from timing.json; nobody chooses it.
 This file is only the driver: every rule lives in the frozen code of the attached dataset.
 """
 import glob
+import json
 import os
 import shutil
 import subprocess
@@ -13,8 +17,9 @@ import sys
 import time
 import zipfile
 
-STAGE = "timing"      # "timing" or "grid"
-N_STEPS = 0           # set from the timing run before the grid
+STAGE = "both"        # "timing", "grid" or "both"
+N_STEPS = 0           # "grid": set by hand from an earlier timing run; "both": set below from timing.json
+MIN_STEPS = 2000      # "both": a timing run with fewer steps than this means the GPU session is broken: stop
 BATCH, MAX_LEN, WORKERS, MINUTES = 32, 600, 2, 40
 
 T0 = time.time()
@@ -56,16 +61,25 @@ if not points or not os.path.isfile(os.path.join(code, "configs", "psl_sent", "b
 
 py = sys.executable
 common = ["--batch", str(BATCH), "--max-len", str(MAX_LEN), "--points", points]
-if STAGE == "timing":
+if STAGE in ("timing", "both"):
+    tdir = os.path.join(W, "psl_sent_b_timing")
     cmd = [py, os.path.join(code, "scripts", "psl_sent", "b_train_run.py"), "--timing", "--minutes", str(MINUTES),
-           "--workers", str(WORKERS), *common]
+           "--workers", str(WORKERS), "--out", tdir, *common]
     say("RUN " + " ".join(cmd))
     rc = subprocess.call(cmd, cwd=code)
     say(f"timing finished rc={rc} after {(time.time() - T0) / 60:.1f} min")
-    shutil.rmtree(code, ignore_errors=True)
-    sys.exit(rc)
+    if STAGE == "timing" or rc != 0:
+        shutil.rmtree(code, ignore_errors=True)
+        sys.exit(rc)
+    with open(os.path.join(tdir, "timing.json"), encoding="utf-8") as f:
+        N_STEPS = int(json.load(f)["steps_done"])
+    say(f"N = {N_STEPS} steps (from timing.json)")
+    if N_STEPS < MIN_STEPS:
+        say(f"STOP: the timing run completed only {N_STEPS} steps (fewer than {MIN_STEPS})")
+        shutil.rmtree(code, ignore_errors=True)
+        sys.exit(3)
 
-if STAGE == "grid":
+if STAGE in ("grid", "both"):
     if N_STEPS <= 0:
         say("STOP: N_STEPS is not set")
         sys.exit(3)

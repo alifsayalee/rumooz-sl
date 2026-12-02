@@ -793,3 +793,23 @@ Addendum 7 (v2) is the plan of stage B; from here on its text and the files belo
   - `kaggle_upload/psl_sent_b/psl_sent_b_points_v1_manifest.csv` `ae99fb76389ee790af17b1e106e71d97d1425537ce32606d80f198a7d111f060`
   - `data/manifests/psl_b_clip_index.csv` `75bf2c653a07df81fcc02e63d963e519cb54825beb5eb0fd33436ce12bab7494`
   - `data/manifests/psl_word_table.csv` `2f22f5b88a007ad0788b8fb18777e9d27a43d7423c25888dd745aaa5829d4b95`
+
+## Addendum 9: the timing run and the six runs in one Kaggle session (2 Dec 2026, about 23:05 PKT; before any stage B training and any stage B score)
+
+- **What happened.** The timing kernel (version 1, timing only) was pushed at 21:37 and was still waiting in
+  Kaggle's queue at 23:01 (84 minutes); it has not started, so nothing of stage B has run. Checked: the weekly
+  GPU allowance of the account is 4.28 h used of 30 h (`kaggle quota`); no other session of ours is running; a
+  tiny test kernel without GPU started within seconds (22:59); a tiny GPU test kernel pushed at 22:49 is still
+  queued as well. So Kaggle has no free GPU for the account at the moment. It is not our code or data.
+- **Change (procedure only).** Addendum 8 says N goes into an addendum before the six runs start. With two
+  sessions that means waiting in this queue twice, with the laptop awake in between. Instead the driver now
+  does both in one session (`STAGE = "both"`): the timing run as written (arm B1, set R1, 40 GPU-minutes, batch
+  32, maximum length 600, 2 workers, no test loader), then `b_run_grid.py` with **N = `steps_done` of
+  `timing.json`, read by the driver itself**. If the timing run completes fewer than 2,000 steps the driver
+  stops (a broken GPU session). Nobody sees a result or chooses anything between the two parts; N is recorded
+  in the results addendum.
+- **Not changed:** every frozen file of Addendum 8 except the driver. New SHA-256 of
+  `scripts/psl_sent/b_kaggle_driver.py`: `bd8843d89db8fe7cbe7884100a2df2575ed66ee17e5a53e717de4dec828d46b7`. Same dataset `alifsayali/rumooz-psl-sent-b-data`; kernel
+  `alifsayali/rumooz-psl-sent-b` version 2 (private).
+- **Expected after the queue:** about 45 minutes for the timing part, then about 2.5 hours for the six runs
+  (two GPUs, three rounds).
