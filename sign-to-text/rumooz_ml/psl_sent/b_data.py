@@ -34,6 +34,21 @@ PLAN_NEW_WORDS = {"R1": {"tv", "see", "english", "speak", "know", "hungry"},
 TEST2_SEED, TEST2_SHARE = 20261202, 0.20
 TEST5_SEED, TEST5_N = 20261203, 300
 SINGLE_SOURCES = ("dict", "hfad")
+# Addendum 7 v2: "me" and "I" are both i (me). The clip index gives the HFAD sign `me` the lemma i (me); the
+# sentence writer's lemmas are mapped the same way. The ban is expanded over SYNONYMS (also the letter `i`, so a
+# letter sign cannot stand in for i (me) inside a banned run).
+LEMMA_ALIASES = {"me": "i (me)"}
+SYNONYMS = {"i (me)": ("me", "i")}
+WHOLE_VIDEO_FLAGS = ("reps_unclear",)                      # a dictionary video that did not split: single signs only
+NOT_OK_FLAGS = ("segment_not_ok", "rep_cut_unsure", "reps_unclear")
+
+
+class RefusedError(RuntimeError):
+    """An input check at run start failed (exit code 2)."""
+
+
+def alias(lemma: str) -> str:
+    return LEMMA_ALIASES.get(lemma, lemma)
 
 
 class ForbiddenClipError(RuntimeError):
@@ -80,14 +95,41 @@ def new_words(cs: dict[int, CslrSentence], rset: str) -> dict[int, list[str]]:
             for n in held_out(cs, rset)}
 
 
-def banned_runs(cs: dict[int, CslrSentence]) -> set[tuple]:
-    """All 14 labels, and each label without its leading `what` (Addendum 7 v2, B.3)."""
+def expand_synonyms(run: tuple, synonyms: dict = SYNONYMS) -> set[tuple]:
+    """Every spelling of a run with each token replaced by any of its synonyms."""
+    out = {()}
+    for t in run:
+        alts = (t,) + tuple(synonyms.get(t, ()))
+        out = {o + (a,) for o in out for a in alts}
+    return out
+
+
+def banned_runs(cs: dict[int, CslrSentence], synonyms: dict = SYNONYMS) -> set[tuple]:
+    """All 14 labels, and each label without its leading `what` (Addendum 7 v2, B.3), each expanded over the
+    synonym table (`me house come`, `i house come` ... are banned with `i (me) house come`)."""
     runs = set()
     for s in cs.values():
-        runs.add(tuple(s.tokens))
+        base = [tuple(s.tokens)]
         if s.tokens and s.tokens[0] == "what" and len(s.tokens) > 1:
-            runs.add(tuple(s.tokens[1:]))
+            base.append(tuple(s.tokens[1:]))
+        for r in base:
+            runs |= expand_synonyms(r, synonyms)
     return runs
+
+
+def banned_exact_hfad(root: Path = S.REPO) -> set[tuple]:
+    """Lemma sequences of the 10 HFAD real sentences with a sign list: banned as WHOLE sequences only (as in
+    stage A), with the lemma aliases applied."""
+    from .folds import read_real_sentences
+    lem = {}
+    with open(Path(root) / "data/manifests/psl_word_table.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            lem[r["sign_id"]] = r["lemma"]
+    out = set()
+    for r in read_real_sentences(root):
+        if r.components:
+            out.add(tuple(alias(lem[f"hfad:{c}"]) for c in r.components))
+    return out
 
 
 def contains_run(seq: Sequence[str], runs: Iterable[tuple]) -> tuple | None:
@@ -102,14 +144,19 @@ def contains_run(seq: Sequence[str], runs: Iterable[tuple]) -> tuple | None:
 
 
 class BanRuns:
-    def __init__(self, runs: Iterable[tuple]):
+    """runs: banned as an unbroken run anywhere in a sequence; exact: banned as the whole sequence."""
+
+    def __init__(self, runs: Iterable[tuple], exact: Iterable[tuple] = ()):
         self.runs = {tuple(r) for r in runs}
+        self.exact = {tuple(r) for r in exact}
         self.by_first: dict[str, list[tuple]] = {}
         for r in self.runs:
             self.by_first.setdefault(r[0], []).append(r)
 
     def find(self, seq: Sequence[str]) -> tuple | None:
         seq = tuple(seq)
+        if seq in self.exact:
+            return seq
         for i, t in enumerate(seq):
             for r in self.by_first.get(t, ()):
                 if seq[i:i + len(r)] == r:
@@ -139,7 +186,8 @@ def pack_columns(path: str | Path) -> dict[str, np.ndarray]:
     """The per-clip string / number columns of a stage-B pack, without loading the points."""
     cols = {}
     with np.load(path, allow_pickle=False) as z:
-        for k in ("key", "signer", "gloss", "source", "label", "lemma", "group", "repetition", "flags", "offsets"):
+        for k in ("key", "signer", "gloss", "source", "label", "lemma", "group", "repetition", "flags", "offsets",
+                  "segment_ok"):
             cols[k] = z[k]
         cols["info"] = json.loads(str(z["info"]))
     return cols
@@ -158,10 +206,53 @@ def read_folds(folds_dir: str | Path) -> tuple[dict, dict, dict]:
     return sets, t2, t5
 
 
+def make_ban(root: Path = S.REPO) -> BanRuns:
+    """The stage-B ban: runs of the 14 CSLR labels (with synonyms) + the exact HFAD real sentences."""
+    return BanRuns(banned_runs(read_cslr(root)), banned_exact_hfad(root))
+
+
+def sha256_file(p: str | Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def check_run_inputs(points: str | Path, vocab_path: str | Path, cols: dict, sets: dict, test2: dict,
+                     test5: dict) -> list[str]:
+    """Reasons to refuse a run at its start (Addendum 7 v2 review): stale lists, stale vocabulary, gate."""
+    bad = []
+    if sets.get("pack_sha256") != sha256_file(points):
+        bad.append("b_sets.json was made from another pack (pack_sha256 differs): run b_make_test_lists.py again")
+    keys = {str(k) for k in cols["key"]}
+    miss2 = [k for ids in test2["clips"].values() for k in ids if k not in keys]
+    miss5 = [it["clip_id"] for it in test5["items"] if it["clip_id"] not in keys]
+    if miss2:
+        bad.append(f"{len(miss2)} test-2 clip ids are not in the pack (e.g. {miss2[0]})")
+    if miss5:
+        bad.append(f"{len(miss5)} test-5 clip ids are not in the pack (e.g. {miss5[0]})")
+    with open(vocab_path, encoding="utf-8") as f:
+        v = json.load(f)
+    if v.get("index_sha256") != cols["info"].get("index_sha256"):
+        bad.append("b_vocab.json and the pack were made from different clip indexes (index_sha256 differs)")
+    if not (v.get("freeze_gate") or {}).get("passed"):
+        bad.append("freeze gate not passed: some CSLR label lemma has no single-sign clip "
+                   f"{(v.get('freeze_gate') or {}).get('label_lemmas_without_single_sign_clip')}")
+    return bad
+
+
 def forbidden_for_run(cols: dict, arm: str, rset: str | None, sets: dict, test2: dict, test5: dict) -> dict[str, str]:
-    """clip key -> reason, for every clip a training run of (arm, rset) must never load."""
+    """clip key -> reason, for every clip a training run of (arm, rset) must never load. Raises RefusedError
+    when a listed held-out clip is not in the pack (a stale list must never let held-out clips into training)."""
     why: dict[str, str] = {}
     keys, src, grp = cols["key"], cols["source"], cols["group"]
+    have = {str(k) for k in keys}
+    listed = [k for ids in test2["clips"].values() for k in ids] + [it["clip_id"] for it in test5["items"]]
+    missing = [k for k in listed if k not in have]
+    if missing:
+        raise RefusedError(f"{len(missing)} held-out clip ids of the lists are not in the pack (e.g. {missing[0]})")
     held = set(sets["sets"][rset]["held_out"]) if rset else set()
     for k, s, g in zip(keys, src, grp):
         k, s, g = str(k), str(s), str(g)

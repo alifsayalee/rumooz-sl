@@ -187,6 +187,26 @@ def match_twins(cslr: dict, fesf_rows: list[dict]) -> list[dict]:
     return out
 
 
+TWIN_MIN = 0.5
+
+
+def mark_used(rows: list[dict]) -> list[dict]:
+    """A twin is used only when its score is at least TWIN_MIN and it is the ONLY best match of its sentence."""
+    per = {}
+    for t in rows:
+        per.setdefault(t["sentence_no"], []).append(t)
+    for ts in per.values():
+        for t in ts:
+            t["used"] = int(len(ts) == 1 and t["score"] >= TWIN_MIN)
+    return rows
+
+
+def read_twins(path: str | Path) -> dict[str, int]:
+    """'fesf:<word_id>' -> CSLR sentence number, for the twins marked used."""
+    with open(path, encoding="utf-8", newline="") as f:
+        return {f"fesf:{r['fesf_word_id']}": int(r["sentence_no"]) for r in csv.DictReader(f) if r.get("used") == "1"}
+
+
 def write_twins(path: str | Path, rows: list[dict]) -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["sentence_no", "cslr_english", "fesf_word_id", "fesf_english", "score",

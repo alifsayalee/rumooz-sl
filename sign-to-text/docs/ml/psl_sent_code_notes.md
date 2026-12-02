@@ -174,11 +174,11 @@ and every visibility outside the 7 body points is NaN. The sentence file's sign 
   the lists of its 11 training sentences. Test 5: one video per lemma (first by name) among cleanly split
   dictionary videos whose lemma is in no CSLR label; 300 drawn (seed 20261203); its second repetition is held
   out of EVERY run. Both lists change while chunks arrive: freeze them after the last chunk.
-- Written sentences: a pool of `--n-sentences` (default 100,000) drawn at the start of each run from
-  `sentences.iter_sentences("b-<seed>", vocabulary = the writer's vocabulary restricted to lemmas with a
-  training clip)`; an example draws one by its own random number (deterministic with loader workers; the pool is
-  the same in every process, checked). Dropped and counted: a banned run (the 14 labels and each without its
-  leading `what`), a lemma without a clip. B0 and B1 with the same seed share the pool.
+- Written sentences: a pool file per seed (100,000 sentences) made on the laptop from
+  `sentences.iter_sentences("b-<seed>", vocabulary = the writer's vocabulary restricted to lemmas with a clip
+  usable inside a sentence)` (see below); an example draws one by its own random number (deterministic with loader
+  workers). Dropped and counted: a banned run, an exact HFAD sentence, a lemma without such a clip. B0 and B1 with
+  the same seed share the pool.
 - Random-order sequences: 1 to 8 different lemmas, drawn again if they contain a banned run; single signs: a lemma
   uniformly, the whole clip. Clip per sign: uniform among that lemma's training clips (any person, any
   repetition). Stitched examples keep the stage-A per-sign speed 0.7 to 1.4; real clips get one 0.8 to 1.25.
@@ -188,11 +188,42 @@ and every visibility outside the 7 body points is NaN. The sentence file's sign 
   answer of all" is searched over the empty answer and every unbroken run inside the 14 labels. B.5 average
   difference = mean over the B0 runs of their three-sentence average minus the same for the B1 runs. R3's
   average leaves sentence 14 out (it is listed apart). Twins: English-word overlap (Jaccard, crude stemming);
-  a twin is used when it is the unique best match or a tie at >= 0.5; sentence 13 has no clear twin (flagged).
+  used only when the score is at least 0.5 and the match is the only best one.
 - Test 3 word spotting: recall over guessed words that are output tokens; precision over all output words.
 - The model file `model.pt` holds the state dict, the token list, the settings and the model arguments, and loads
   with `torch.load(weights_only=True)`.
 
-**Not tested / limits:** the GPU path and loader workers of the B scripts; `b_run_grid.py` only for its run list;
+**After the blind code review ("fix, then freeze", 2 Dec 2026):**
+- ONE command rebuilds every input: `scripts/psl_sent/b_rebuild_all.py` (clip index, vocabulary, pack, cross-check,
+  lists and twins, sentence pools; stops at the first failure; prints counts, the freeze gate and SHA-256 of every
+  output; exit 3 when the gate is not passed).
+- Run start (`b_train_run.py build()`, exit 2, nothing written): refuses when `b_sets.json` was made from another
+  pack, a test-2 / test-5 id is not in the pack, `b_vocab.json["index_sha256"]` differs from the pack's
+  `info["index_sha256"]`, the freeze gate is not passed (every arm), the sentence pool file was made for another
+  vocabulary or pack, a list is missing, a label token is outside the vocabulary, the output folder holds other
+  files, or `--amp` is given without `--force-amp` (also in the grid).
+- Lemmas: the HFAD sign `me` is `i (me)` (`b_data.LEMMA_ALIASES`, applied in the clip index and to the writer's
+  lemmas). The ban is expanded over `b_data.SYNONYMS` (`i (me)` = `me` = the letter `i`), so `me house come`,
+  `i house come`, `what me water drink go` ... are banned; the 10 HFAD real sentences (lemma sequences) are banned
+  as whole sequences only (as in stage A), in the writer pool and in random-order sequences.
+- Sentence pools: built ONCE per seed on the laptop (`b_sentence_pool.py`, seeds 0 and 1, 100,000 each; refuses
+  unless the writer's vocabulary mode is `word_table`) into `configs/psl_sent/b_pools/b_pool_seed<k>.json.gz` with
+  the SHA-256 of the vocabulary, pack and clip index; runs read the file (its SHA-256 is in `inputs.json`).
+  `b_pairs.json` holds the allowed-pair counts over the 200,000 sentences of both seeds.
+- Pack: the missing rule (`features.found_mask`) is applied on the source frames before the 25 fps resampling;
+  a test checks that features from the pack equal features from the source file (same flags, points within
+  0.05) for clips of all five sources. `segment_ok = 0` for rows flagged `segment_not_ok`, `rep_cut_unsure` or
+  `reps_unclear` (such clips are used whole at inner joins).
+- A dictionary video that did not split (one row holding both repetitions, `reps_unclear`) is used only as a
+  single-sign example, never inside a written or random-order sequence; the pool's lemmas are the lemmas with at
+  least one clip usable inside a sentence.
+- `model.pt` is saved straight after training, before decoding.
+- Twins: written by `b_make_test_lists.py` before training; a match is used only when its score is at least 0.5
+  and it is the only best match (so sentence 2 with two tied twins, 9 at 0.33 and 13 have no twin used).
+- The scorer prints the B.5 numbers also for R2 and R3 (one B1 seed, marked as a check) and the exact and
+  memorised shares as the plain per-sentence average next to the pooled share.
+
+**Not tested / limits:** the GPU path and loader workers of the B scripts (a workers-2 test exists; it runs only
+with `RUMOOZ_B_WORKERS_TEST=1`); `b_run_grid.py` only for its run list;
 the real sentence writer only through `b_make_test_lists.py` and the real-data trial (the torch tests use a fixed
 pool); B1 on real data cannot run until the freeze gate passes (nine label words wait for dictionary chunks).

@@ -1,6 +1,6 @@
 r"""Stage B fixed lists (PSL_SENTENCE_PLAN.md, Addendum 7 v2, B.3), written before any training.
 
-    .venv\Scripts\python -I scripts\psl_sent\b_make_test_lists.py [--pair-sample 200000]
+    .venv\Scripts\python -I scripts\psl_sent\b_make_test_lists.py
 
 Reads the stage-B pack's small columns (kaggle_upload/psl_sent_b/psl_sent_b_points_v1.npz), configs/psl_sent/
 cslr_glosses.csv and configs/psl_sent/b_vocab.json. Writes configs/psl_sent/b_folds/:
@@ -10,13 +10,15 @@ cslr_glosses.csv and configs/psl_sent/b_vocab.json. Writes configs/psl_sent/b_fo
                  uses the lists of its 11 training sentences
   b_test5.json   test 5: 300 dictionary words (seed 20261203) whose video split cleanly into two repetitions and
                  that are not a word of any CSLR label: their SECOND repetition is held out of every training run
-  b_pairs.json   (with --pair-sample N) in N written sentences of the writer (seed 0, the training vocabulary):
-                 how many were dropped by the ban, and the counts of the allowed word pairs of the 14 labels
+and configs/psl_sent/fesf_cslr_twins.csv: the psl.org.pk twin of each CSLR sentence, matched by English words; a
+match is used only when its score is at least 0.5 and it is the only best match (the table is printed for a check
+by eye). The allowed-pair counts are written by b_sentence_pool.py (b_pairs.json, 200,000 written sentences).
 The test-5 list depends on the dictionary clips in the pack: write it again (and freeze it) once every chunk is in.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import sys
@@ -30,9 +32,10 @@ sys.path.insert(0, str(HERE))
 
 import numpy as np  # noqa: E402
 
-from rumooz_ml.psl_sent.b_data import (B_FOLDS, F_SETS, F_TEST2, F_TEST5, PLAN_NEW_WORDS, SETS, TEST2_SEED,  # noqa: E402
-                                       TEST2_SHARE, TEST5_N, TEST5_SEED, BanRuns, banned_runs, held_out,
-                                       load_vocab_tokens, new_words, pack_columns, read_cslr, training_sentences)
+from rumooz_ml.psl_sent.b_data import (B_FOLDS, F_SETS, F_TEST2, F_TEST5, PLAN_NEW_WORDS, SETS, SYNONYMS,  # noqa: E402
+                                       TEST2_SEED, TEST2_SHARE, TEST5_N, TEST5_SEED, banned_runs, held_out,
+                                       new_words, pack_columns, read_cslr, training_sentences)
+from rumooz_ml.psl_sent.b_scoring import TWIN_MIN, mark_used, match_twins, write_twins  # noqa: E402
 
 PACK = "kaggle_upload/psl_sent_b/psl_sent_b_points_v1.npz"
 
@@ -50,7 +53,7 @@ def main(argv=None) -> int:
     ap.add_argument("--pack", default=str(ROOT / PACK))
     ap.add_argument("--out", default=str(ROOT / B_FOLDS))
     ap.add_argument("--vocab", default=str(ROOT / "configs/psl_sent/b_vocab.json"))
-    ap.add_argument("--pair-sample", type=int, default=0)
+    ap.add_argument("--twins", default=str(ROOT / "configs/psl_sent/fesf_cslr_twins.csv"))
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -82,7 +85,7 @@ def main(argv=None) -> int:
     (out / F_TEST2).write_text(json.dumps(t2, indent=1), encoding="utf-8")
     print("test 2:", {k: len(v) for k, v in t2["clips"].items()})
     # ---- test 5
-    label_words = {t for s in cs.values() for t in s.tokens}
+    label_words = {w for s in cs.values() for t in s.tokens for w in (t, *SYNONYMS.get(t, ()))}
     vids = defaultdict(dict)
     for k, s, lem, g, rep in zip(cols["key"], cols["source"], cols["lemma"], cols["group"], cols["repetition"]):
         if str(s) == "dict":
@@ -102,21 +105,16 @@ def main(argv=None) -> int:
     (out / F_TEST5).write_text(json.dumps(t5, indent=1), encoding="utf-8")
     print(f"test 5: {len(pick)} of {TEST5_N} wanted (candidates {len(cand)})"
           + ("" if len(pick) == TEST5_N else "  NOT ENOUGH DICTIONARY WORDS YET: write the lists again when all chunks are in"))
-    # ---- pair counts in written sentences
-    if a.pair_sample:
-        from b_sentence_pool import make_pool, pair_counts
-        toks = load_vocab_tokens(ROOT, a.vocab)
-        lemmas = {t for t in toks if not t.startswith("cslr:")}
-        sents, info = make_pool(0, lemmas, BanRuns(runs), a.pair_sample, log=print)
-        pairs = []
-        for s in cs.values():
-            for i in range(len(s.tokens) - 1):
-                p = tuple(s.tokens[i:i + 2])
-                if p not in runs and p not in pairs:
-                    pairs.append(p)
-        res = {"sample": len(sents), **info, "allowed_pair_counts": pair_counts(sents, pairs)}
-        (out / "b_pairs.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
-        print(json.dumps(res, indent=1))
+    # ---- twins: psl.org.pk sentences <-> CSLR sentences, fixed before any training
+    with open(ROOT / "data/manifests/psl_real_sentences_test.csv", encoding="utf-8", newline="") as f:
+        fe = [{"word_id": r["id"], "english": r["english"], "english_other": r.get("english_other", "")}
+              for r in csv.DictReader(f) if r["source"] == "psl.org.pk"]
+    twins = mark_used(match_twins(cs, fe))
+    write_twins(a.twins, twins)
+    print(f"twin table -> {a.twins} (a match is used only when its score is at least {TWIN_MIN} and unique):")
+    for t in twins:
+        print(f"  S{t['sentence_no']:>2} {t['cslr_english']:<40.40} | {t['fesf_word_id']} {t['fesf_english']:<34.34} "
+              f"| {t['score']:.2f} | {'USED' if t['used'] else 'not used'}".encode("ascii", "replace").decode())
     return 0
 
 

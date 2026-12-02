@@ -5,9 +5,9 @@ the label files.
 
 Reads <runs>/<run>/decoded.jsonl, settings.json, inputs.json, done.json; configs/psl_sent/cslr_glosses.csv (labels,
 held-out sets), data/manifests/fesf_sentence_keywords.csv (guessed content words), data/manifests/
-psl_real_sentences_test.csv (English of the psl.org.pk sentences, for the twins), configs/psl_sent/b_vocab.json.
-Writes configs/psl_sent/fesf_cslr_twins.csv (the twin table, to be checked by hand) and <out>/results.json,
-<out>/RESULTS.md. Refuses smoke-model runs and runs whose settings or input hashes differ.
+configs/psl_sent/fesf_cslr_twins.csv (the twin table fixed by b_make_test_lists.py before training; only the
+matches marked used), configs/psl_sent/b_vocab.json. Writes <out>/results.json and <out>/RESULTS.md. R1 gets the
+B.5 verdict; R2 and R3 get the same numbers with one B1 seed, marked as a check. Refuses smoke-model runs and runs whose settings or input hashes differ.
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ from rumooz_ml.metrics import EditCounts, edit_counts  # noqa: E402
 from rumooz_ml.psl_sent.b_data import (DISPUTED, PLAN_NEW_WORDS, SETS, held_out, new_words, read_cslr,  # noqa: E402
                                        training_sentences)
 from rumooz_ml.psl_sent.b_labels import parse_keyword_list  # noqa: E402
-from rumooz_ml.psl_sent.b_scoring import (b1_beats_b0, match_twins, per_sentence, reference_lines,  # noqa: E402
-                                          word_spotting, write_twins)
+from rumooz_ml.psl_sent.b_scoring import (b1_beats_b0, per_sentence, read_twins, reference_lines,  # noqa: E402
+                                          word_spotting)
 
 SAME = ("steps", "batch", "max_len", "amp", "n_tokens", "n_sentences")
 EXPECTED = ["B0_seed0", "B0_seed1", "B1_R1_seed0", "B1_R1_seed1", "B1_R2_seed0", "B1_R3_seed0"]
@@ -62,7 +62,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True)
     ap.add_argument("--out", default=None)
-    ap.add_argument("--twins-out", default=str(ROOT / "configs/psl_sent/fesf_cslr_twins.csv"))
+    ap.add_argument("--twins", default=str(ROOT / "configs/psl_sent/fesf_cslr_twins.csv"))
     ap.add_argument("--allow-smoke", action="store_true", help="LOCAL TESTS ONLY")
     a = ap.parse_args(argv)
     runs = load_runs(Path(a.runs))
@@ -81,18 +81,12 @@ def main(argv=None) -> int:
     vocab = set(json.loads((ROOT / "configs/psl_sent/b_vocab.json").read_text(encoding="utf-8"))["tokens"])
     with open(ROOT / "data/manifests/fesf_sentence_keywords.csv", encoding="utf-8", newline="") as f:
         guessed = {f"fesf:{r['word_id']}": parse_keyword_list(r["content_lemmas"]) for r in csv.DictReader(f)}
-    with open(ROOT / "data/manifests/psl_real_sentences_test.csv", encoding="utf-8", newline="") as f:
-        fesf_en = [{"word_id": r["id"], "english": r["english"], "english_other": r.get("english_other", "")}
-                   for r in csv.DictReader(f) if r["source"] == "psl.org.pk"]
-    twins = match_twins(cs, fesf_en)
-    best = {}
-    for t in twins:
-        best.setdefault(t["sentence_no"], []).append(t)
-    for no, ts in best.items():                      # used: a clear best (unique, or a tie at >= 0.5)
-        for t in ts:
-            t["used"] = int(len(ts) == 1 or t["score"] >= 0.5)
-    write_twins(a.twins_out, twins)
-    twin_groups = {f"fesf:{t['fesf_word_id']}": t["sentence_no"] for t in twins if t.get("used")}
+    if not Path(a.twins).exists():
+        print(f"REFUSED: twin table {a.twins} missing: it is written by b_make_test_lists.py before training")
+        return 2
+    twin_groups = read_twins(a.twins)                # fixed before training; only the matches marked used
+    with open(a.twins, encoding="utf-8", newline="") as f:
+        twins = list(csv.DictReader(f))
     res = {"runs": sorted(runs), "missing": [n for n in EXPECTED if n not in runs], "twins": twins}
     md = ["# PSL sentence model, stage B: results", "",
           "Plan: docs/ml/PSL_SENTENCE_PLAN.md, Addendum 7 v2. Written by scripts/psl_sent/b_score_runs.py from the "
@@ -137,32 +131,49 @@ def main(argv=None) -> int:
                                                             if main_s != held else ""), "",
                f"New words: {', '.join(f'{k}: {v}' for k, v in nw.items())}.", "",
                "| run | " + " | ".join(f"S{n} content WER / new-word recall" for n in held)
-               + " | average (content WER) | average new-word recall | full WER pooled | exact | memorised |",
+               + " | average content WER | average new-word recall | full WER pooled | exact: average / pooled "
+               "| memorised: average / pooled |",
                "|---|" + "---|" * (len(held) + 5)]
         for name, ps in tab.items():
             avg = ps.get("average_without_disputed", ps["average"])
             md.append(f"| {name} | " + " | ".join(f"{pct(ps[n]['content_wer'])} / {pct(ps[n]['new_word_recall'])}"
                                                   if n in ps else "n/a" for n in held)
                       + f" | {pct(avg['content_wer'])} | {pct(avg['new_word_recall'])} | {pct(ps['pooled']['full_wer'])} | "
-                      f"{pct(ps['pooled']['exact_share'])} | {pct(ps['pooled']['memorised_share'])} |")
+                      f"{pct(avg['exact_share'])} / {pct(ps['pooled']['exact_share'])} | "
+                      f"{pct(avg['memorised_share'])} / {pct(ps['pooled']['memorised_share'])} |")
         for k, v in refs.items():
             md.append(f"| reference: {k.replace('_', ' ')} ({' '.join(v['answer']) or 'nothing'}) | "
                       + " | ".join("" for _ in held) + f" | {pct(v['content_wer'])} | | | | |")
         md.append("")
-        if rset == "R1":
-            b1 = [tab[n] for n in ("B1_R1_seed0", "B1_R1_seed1") if n in tab]
-            b0 = [tab[n] for n in ("B0_seed0", "B0_seed1") if n in tab]
-            if len(b1) == 2 and len(b0) == 2:
-                rule = b1_beats_b0(b1, b0, held)
-                res["rule_R1"] = rule
-                md += [f"**B.5 rule on R1:** both B1 seeds below both B0 seeds on content WER in each sentence: "
-                       f"{rule['both_b1_below_both_b0_in_each_sentence']}; average difference "
-                       f"{rule['average_difference_points']:+.1f} points (needs at least +10). Verdict: "
-                       + ("**B1 beats B0 on new sentences.**" if rule["beats"] else
-                          "**B1 has not been shown to beat B0 on new sentences.**"), ""]
+        # the B.5 rule: on R1 with two seeds per arm (the verdict); on R2 / R3 the same numbers with ONE B1 seed
+        b1 = [tab[n] for n in tab if n.startswith(f"B1_{rset}_")]
+        b0 = [tab[n] for n in ("B0_seed0", "B0_seed1") if n in tab]
+        if b1 and b0:
+            if main_s != held:                        # R3: the rule on the two undisputed sentences
+                b1 = [dict(t, average=t["average_without_disputed"]) for t in b1]
+                b0 = [dict(t, average=t["average_without_disputed"]) for t in b0]
+            rule = b1_beats_b0(b1, b0, main_s)
+            per_s = {str(n): {"b1_max": max(float(t[n]["_content_frac"]) for t in b1),
+                              "b0_min": min(float(t[n]["_content_frac"]) for t in b0)} for n in main_s}
+            rule["per_sentence"] = per_s
+            key = "rule_R1" if rset == "R1" else f"rule_numbers_{rset}"
+            if rset == "R1" and not (len(b1) == 2 and len(b0) == 2):
+                res["rule_R1"] = {"available": False, "numbers": rule}
+                md += ["B.5 rule on R1: not available (it needs two B1 R1 seeds and two B0 seeds).", ""]
             else:
-                res["rule_R1"] = {"available": False}
-                md += ["B.5 rule on R1: not available (a B0 or B1 R1 run is missing).", ""]
+                res[key] = rule
+                head = ("**B.5 rule on R1:**" if rset == "R1" else
+                        f"**The rule's numbers on {rset} (one B1 seed: a check, not a verdict):**")
+                md += [f"{head} per sentence (highest B1 / lowest B0 content WER): "
+                       + "; ".join(f"S{n} {pct(v['b1_max'])} / {pct(v['b0_min'])}" for n, v in per_s.items())
+                       + f". B1 below B0 in each sentence: {rule['both_b1_below_both_b0_in_each_sentence']}; average "
+                       f"difference {rule['average_difference_points']:+.1f} points (needs at least +10)."
+                       + ((" Verdict: " + ("**B1 beats B0 on new sentences.**" if rule["beats"] else
+                                           "**B1 has not been shown to beat B0 on new sentences.**"))
+                          if rset == "R1" else ""), ""]
+        elif rset == "R1":
+            res["rule_R1"] = {"available": False}
+            md += ["B.5 rule on R1: not available (a B0 or B1 R1 run is missing).", ""]
     # ---------------------------------------------------------------- test 1b (twins of held-out sentences)
     md += ["## Test 1b: psl.org.pk twins of the held-out sentences (listed, no rule)", "",
            "| run | twin | sentence | repetition | output | word spotting (recall) |", "|---|---|---|---|---|---|"]
@@ -233,7 +244,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
     (out / "RESULTS.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"wrote {out / 'results.json'}, {out / 'RESULTS.md'} and {a.twins_out}")
+    print(f"wrote {out / 'results.json'} and {out / 'RESULTS.md'} (twins from {a.twins})")
     return 0
 
 

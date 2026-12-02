@@ -19,7 +19,7 @@ Sources (all from the common extractor; every point file opened with allow_pickl
   fesf           psl.org.pk sentence videos (data/landmarks/tasks_full/fesf_sentences/65-sentences), two rows when
                  they split cleanly (b_reps.split_sentence); label = the keyword GUESS of
                  data/manifests/fesf_sentence_keywords.csv (content_lemmas)
-Dictionary words are taken only when the word table (data/manifests/psl_word_table.csv) has the sign id with
+Lemmas go through b_data.alias (the HFAD sign `me` is i (me), Addendum 7 v2). Dictionary words are taken only when the word table (data/manifests/psl_word_table.csv) has the sign id with
 kind != sentence and test_only = 0; others are counted as skipped.
 
 Columns: clip_id, source, person (hfad_m1 / person205 / person255 / psl_dict / unknown), npz ('zip:<zip>!<member>'
@@ -50,6 +50,7 @@ import psl_data_common as C  # noqa: E402  (data helper's cut rule, not edited)
 from rumooz_ml.psl_sent import schema as S  # noqa: E402
 from rumooz_ml.psl_sent.b_io import SourceReader, list_zip_npz, zip_spec  # noqa: E402
 from rumooz_ml.psl_sent.b_labels import parse_keyword_list, parse_label_tokens  # noqa: E402
+from rumooz_ml.psl_sent.b_data import alias  # noqa: E402
 from rumooz_ml.psl_sent.b_reps import split_dictionary, split_sentence  # noqa: E402
 from rumooz_ml.psl_sent.folds import read_hfad_glosses, read_real_sentences  # noqa: E402
 
@@ -103,7 +104,7 @@ def hfad_rows(word: dict, summary: dict) -> list[dict]:
                           width=ci["width"], height=ci["height"], sign_id=f"hfad:{g}", group=f"hfad:{g}")
             if g in real:
                 comps = real[g].components
-                lab = [word[f"hfad:{c}"]["lemma"] for c in comps] if comps else []
+                lab = [alias(word[f"hfad:{c}"]["lemma"]) for c in comps] if comps else []
                 out.append(row(clip_id=key, source="hfad_sentence", sign_start=0, sign_end=t - 1,
                                label=json.dumps(lab) if lab else "", flags=[] if lab else ["no_sign_list"], **common))
                 continue
@@ -113,7 +114,7 @@ def hfad_rows(word: dict, summary: dict) -> list[dict]:
                 continue
             ok = int(ci[S.CI_OK])
             out.append(row(clip_id=key, source="hfad", sign_start=int(ci[S.CI_START]) if ok else 0,
-                           sign_end=int(ci[S.CI_END]) if ok else t - 1, lemma=w["lemma"] if w else "",
+                           sign_end=int(ci[S.CI_END]) if ok else t - 1, lemma=alias(w["lemma"]) if w else "",
                            flags=([] if ok else ["segment_not_ok:" + (ci.get("segment_reason") or "")])
                            + ([] if w else ["no_word_table_row"]), **common))
     summary["hfad_missing_files"] = missing
@@ -182,7 +183,7 @@ def dict_rows(word: dict, reader: SourceReader, summary: dict) -> list[dict]:
             out.append(row(clip_id=f"dict/{cat}/{stem}#r{p.repetition}", source="dict", person="psl_dict", npz=spec,
                            start=p.start, end=p.end, sign_start=p.sign_start, sign_end=p.sign_end,
                            n_frames_file=pts.n_frames, fps=round(fps, 4), width=wd, height=ht, sign_id=sid,
-                           lemma=w["lemma"], group=f"dict/{cat}/{stem}", repetition=p.repetition,
+                           lemma=alias(w["lemma"]), group=f"dict/{cat}/{stem}", repetition=p.repetition,
                            flags=p.flags + ([f"variant_v{m.group(3)}"] if m.group(3) else [])))
     summary["dict_skipped"] = dict(skipped)
     summary["dict_videos"] = videos
@@ -231,7 +232,7 @@ def fesf_rows(reader: SourceReader, summary: dict) -> list[dict]:
     for p in sorted((ROOT / FESF_DIR).glob("*.npz")):
         wid = p.name.split("-")[0]
         k = kw.get(wid)
-        lab = parse_keyword_list(k["content_lemmas"]) if k else []
+        lab = [alias(x) for x in parse_keyword_list(k["content_lemmas"])] if k else []
         pts = reader.load(p.relative_to(ROOT).as_posix())
         fps = meta_fps(pts)
         wd, ht = pts.meta.get("width") or 1, pts.meta.get("height") or 1

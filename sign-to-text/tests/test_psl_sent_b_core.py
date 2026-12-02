@@ -254,8 +254,13 @@ def test_b_pack_script_on_a_tiny_index(tmp_path):
     # 10 frames at 30 fps (t_ms 333..633 ms) -> 25 fps grid over 0.3 s: 8 frames; sign 12..17 -> 2..7 at 30 fps
     assert len(r2.xy75) == 8 and r2.fps == 25.0 and np.allclose(r2.t_ms, np.arange(8) * 40.0)
     assert (r2.sign_start, r2.sign_end) == (round(2 * 33.3 / 40), round(7 * 33.3 / 40))
-    src = np.load(io.BytesIO(datas[0]), allow_pickle=False)["lm"][10:20, :75, :2].astype(np.float32)
-    assert np.allclose(r2.xy75[0, IDX49], src[0, IDX49], atol=2e-3)          # first frame kept
+    z0 = np.load(io.BytesIO(datas[0]), allow_pickle=False)
+    src = z0["lm"][10:20, :75, :2].astype(np.float32)
+    from rumooz_ml.psl_sent.features import found_mask
+    f0 = found_mask(src[:, IDX49], z0["vis"][10:20].astype(np.float32))[0]  # the missing rule, on the source frame
+    got = r2.xy75[0, IDX49]
+    assert np.array_equal(np.isfinite(got).all(-1), f0)                       # missing points are NaN in the pack
+    assert np.allclose(got[f0], src[0, IDX49][f0], atol=2e-3)                 # first frame kept where found
     assert np.isnan(r2.xy75[:, np.setdiff1d(np.arange(75), IDX49)]).all()
     s1 = pk.raw("cslr/S1")                                                     # no time stamps: frame / fps
     assert len(s1.xy75) == 16 and s1.t_ms is not None and s1.fps == 25.0      # 20 frames at 30 fps = 0.633 s
@@ -274,7 +279,8 @@ from rumooz_ml.psl_sent.b_scoring import (b1_beats_b0, clip_stats, content, matc
                                           reference_lines, word_spotting)
 from rumooz_ml.psl_sent.pack import prepare  # noqa: E402
 
-EXTRA = ["mother", "father", "eat", "book", "pen"]
+EXTRA = ["mother", "father", "eat", "book", "pen", "me", "i"]     # me / i: synonyms of i (me), never in test 5
+TEST5_EXTRA = {"mother", "father", "eat", "book", "pen"}
 
 
 def synth_world(tmp: Path, n_cslr=5):
@@ -307,13 +313,32 @@ def synth_world(tmp: Path, n_cslr=5):
     for g in ("a", "b"):
         add(f"hfad_m1/pk-hfad-1_s{g}", "hfad_sentence", synth_video([(5, 40)], t=50), label=json.dumps(["you", "go"]),
             group=f"hfad:s{g}", person="hfad_m1")
-    w.close({"test": True})
+    w.close({"test": True, "index_sha256": "synthetic-index"})
     cslr_only = sorted({t for s in cs.values() for t in s.tokens if t.startswith("cslr:")})
     vocab = tmp / "b_vocab.json"
-    vocab.write_text(json.dumps({"tokens": lemmas + cslr_only}), encoding="utf-8")
+    vocab.write_text(json.dumps({"tokens": lemmas + cslr_only, "index_sha256": "synthetic-index",
+                                 "freeze_gate": {"passed": True}}), encoding="utf-8")
     mtl = _load(ROOT / "scripts/psl_sent/b_make_test_lists.py", "b_make_test_lists_for_tests")
-    assert mtl.main(["--pack", str(tmp / "bpack.npz"), "--out", str(tmp / "folds"), "--vocab", str(vocab)]) == 0
+    assert mtl.main(["--pack", str(tmp / "bpack.npz"), "--out", str(tmp / "folds"), "--vocab", str(vocab),
+                     "--twins", str(tmp / "twins.csv")]) == 0
+    write_pools(tmp / "pools", vocab, tmp / "bpack.npz")
     return tmp / "bpack.npz", vocab, tmp / "folds"
+
+
+POOL = [("mother", "eat"), ("father", "book", "pen"), ("you", "tv", "see"), ("i (me)", "house"), ("school", "go", "mother")]
+
+
+def write_pools(d: Path, vocab: Path, pack: Path, sentences=POOL):
+    """Pool files as b_sentence_pool.py writes them, for seeds 0 and 1 (a fixed list instead of the writer)."""
+    import gzip
+    from rumooz_ml.psl_sent.b_data import sha256_file
+    d.mkdir(parents=True, exist_ok=True)
+    for seed in (0, 1):
+        doc = {"vocab_sha256": sha256_file(vocab), "pack_sha256": sha256_file(pack), "seed": seed,
+               "n": len(sentences), "seconds": 0.0, "counts": {"kept": len(sentences)},
+               "sentences": [list(s) for s in sentences]}
+        with gzip.GzipFile(d / f"b_pool_seed{seed}.json.gz", "wb", mtime=0) as f:
+            f.write(json.dumps(doc).encode("utf-8"))
 
 
 def test_sets_new_words_and_banned_runs_from_the_label_file():
@@ -338,7 +363,7 @@ def test_lists_and_guards_on_a_synthetic_pack(tmp_path):
     sets, t2, t5 = read_folds(folds)
     assert sets["sets"]["R1"]["held_out"] == [7, 8, 12]
     assert all(len(v) == 1 for v in t2["clips"].values()) and len(t2["clips"]) == 14     # 20 % of 5 clips
-    assert {it["lemma"] for it in t5["items"]} == set(EXTRA)                            # never a label word
+    assert {it["lemma"] for it in t5["items"]} == TEST5_EXTRA                           # never a label word or synonym
     assert all(it["clip_id"].endswith("#r2") for it in t5["items"])
     cols = pack_columns(pack)
     why = forbidden_for_run(cols, "B1", "R1", sets, t2, t5)
@@ -353,6 +378,7 @@ def test_lists_and_guards_on_a_synthetic_pack(tmp_path):
     assert len(allowed_cslr) == 11 * 4
     why0 = forbidden_for_run(cols, "B0", None, sets, t2, t5)
     assert all(k in why0 for k in keys if k.startswith("cslr/"))
+    assert all(it["clip_id"] in why0 for it in t5["items"])                           # B0 holds out test 5 too
     pk = PointsPack(pack, guard=BGuard(why, why))
     with pytest.raises(ForbiddenClipError):
         pk.raw(held_keys[0])
@@ -363,8 +389,9 @@ def test_lists_and_guards_on_a_synthetic_pack(tmp_path):
     pk.raw(allowed_cslr[0])
 
 
-def _composer(tmp_path, arm, seed=0, sentences=None):
+def _composer(tmp_path, arm, seed=0, sentences=None, only_lemmas=None, whole_lemmas=()):
     from rumooz_ml.psl_sent.tight import tight_cut_raw
+    from rumooz_ml.psl_sent.b_data import make_ban
     pack, vocab, folds = synth_world(tmp_path)
     cs = read_cslr(ROOT)
     sets, t2, t5 = read_folds(folds)
@@ -377,7 +404,7 @@ def _composer(tmp_path, arm, seed=0, sentences=None):
         k, s, lem, g = str(k), str(s), str(lem), str(g)
         if k in why:
             continue
-        if s in ("dict", "hfad"):
+        if s in ("dict", "hfad") and (only_lemmas is None or lem in only_lemmas):
             raw = pk.raw(k)
             c = prepare(raw)
             tc = tight_cut_raw(raw)
@@ -386,8 +413,10 @@ def _composer(tmp_path, arm, seed=0, sentences=None):
         elif s == "cslr" and arm == "B1":
             real.setdefault(int(g.split(":")[1]), []).append(prepare(pk.raw(k)))
     sents = sentences or [("mother", "eat"), ("father", "book", "pen"), ("you", "tv", "see"), ("i (me)", "house")]
-    return BComposer(arm, clips, tight, sents, BanRuns(banned_runs(cs)), tokens, 600, seed,
-                     real_clips=real or None, real_labels={n: s.tokens for n, s in cs.items()} if arm == "B1" else None)
+    whole = {c.key for lem in whole_lemmas for c in clips.get(lem, [])}
+    return BComposer(arm, clips, tight, sents, make_ban(ROOT), tokens, 600, seed,
+                     real_clips=real or None, real_labels={n: s.tokens for n, s in cs.items()} if arm == "B1" else None,
+                     whole_video_keys=whole)
 
 
 def test_composer_mix_mirror_real_speed_and_determinism(tmp_path, monkeypatch):
@@ -398,9 +427,23 @@ def test_composer_mix_mirror_real_speed_and_determinism(tmp_path, monkeypatch):
     real_mirror = cp.aug_mirror
     monkeypatch.setattr(cp, "aug_mirror", lambda s: (mirrors.__setitem__(0, mirrors[0] + 1), real_mirror(s))[1])
     real_speed = bc.aug_speed
-    monkeypatch.setattr(bc, "aug_speed", lambda s, f: (speeds.append(f), real_speed(s, f))[1])
+    src_lens = {len(c.seq) for v in comp.real.values() for c in v}
+
+    def spy(s, f):
+        out = real_speed(s, f)
+        speeds.append((f, len(s), len(out)))
+        return out
+    monkeypatch.setattr(bc, "aug_speed", spy)
     n = 600
-    kinds = [comp.example(i)[2] for i in range(n)]
+    kinds, real_lens = [], []
+    for i in range(n):
+        f, toks, kind = comp.example(i)
+        kinds.append(kind)
+        if kind == "real":
+            assert len(s := speeds[-1]) == 3 and s[1] in src_lens        # the WHOLE source clip went in
+            real_lens.append((len(f), s[2]))
+    assert all(a_ == b_ for a_, b_ in real_lens)                             # frames = source after the speed change only
+    speeds = [s[0] for s in speeds]
     share = {k: kinds.count(k) / n for k in ("real", "written", "single", "random")}
     assert 0.25 < share["real"] < 0.35                                      # 3 in 10
     assert 0.37 < share["written"] < 0.47 and 0.10 < share["single"] < 0.18 and 0.10 < share["random"] < 0.18
@@ -491,3 +534,130 @@ def test_word_spotting_and_twins():
     for pair in ((12, "4266"), (14, "4285"), (7, "4290"), (1, "4274"), (2, "4280"), (2, "4308"), (3, "4293"),
                  (4, "4267"), (5, "4281"), (6, "4292"), (8, "4291"), (9, "4265"), (10, "4277"), (15, "4282")):
         assert pair in tw
+    from rumooz_ml.psl_sent.b_scoring import mark_used
+    used = {(t["sentence_no"], t["fesf_word_id"]) for t in mark_used(match_twins(cs, fe)) if t["used"]}
+    assert (12, "4266") in used and (2, "4280") not in used                    # a tie is not used
+    assert not any(n == 13 for n, _ in used) and not any(n == 9 for n, _ in used)   # below 0.5: not used
+
+
+# ------------------------------------------------------------------ review items (fix, then freeze)
+def test_synonym_ban_and_exact_hfad_sentences():
+    from rumooz_ml.psl_sent.b_data import banned_exact_hfad, make_ban
+    runs = banned_runs(read_cslr(ROOT))
+    for r in (("me", "house", "come"), ("i", "house", "come"), ("me", "water", "drink", "go"),
+              ("what", "me", "water", "drink", "go"), ("what", "i", "water", "drink", "go")):
+        assert r in runs
+    ban = make_ban(ROOT)
+    assert ban.find(["tomorrow", "me", "house", "come"]) == ("me", "house", "come")
+    exact = banned_exact_hfad(ROOT)
+    assert len(exact) == 10 and all("me" not in s for s in exact)
+    s = sorted(exact)[0]
+    assert ban.find(list(s)) == tuple(s) and ban.find(list(s) + ["mother"]) is None     # whole sequence only
+
+
+def test_pool_drops_banned_and_synonym_runs(monkeypatch):
+    import itertools
+    bsp = _load(ROOT / "scripts/psl_sent/b_sentence_pool.py", "b_sentence_pool_for_tests")
+    from rumooz_ml.psl_sent.b_data import make_ban
+    recs = [["me", "house", "come"], ["what", "me", "water", "drink", "go"], ["mother", "eat"],
+            ["i", "house", "come"], ["you", "tv", "see"], ["you", "hungry"], ["father", "book"]]
+    monkeypatch.setattr(bsp.st, "iter_sentences", lambda seed, vocabulary: itertools.cycle({"lemmas": r} for r in recs))
+    monkeypatch.setattr(bsp, "restricted_vocab", lambda lemmas: [])
+    lem = {"me", "i", "i (me)", "house", "come", "what", "water", "drink", "go", "mother", "eat", "you", "tv", "see",
+           "hungry", "father", "book"}
+    sents, info = bsp.make_pool(0, lem, make_ban(ROOT), 6, log=None)
+    assert set(sents) == {("mother", "eat"), ("you", "tv", "see"), ("father", "book")}
+    assert info["counts"]["dropped_banned"] >= 4
+    assert bsp.alias("me") == "i (me)"
+
+
+def test_random_order_never_emits_a_synonym_run(tmp_path):
+    from rumooz_ml.psl_sent.b_data import make_ban
+    only = {"me", "i", "i (me)", "house", "come", "what", "water", "drink", "go"}
+    comp = _composer(tmp_path, "B0", only_lemmas=only, sentences=[("house", "come", "water")])
+    ban = make_ban(ROOT)
+    seen = [comp.example(i)[1] for i in range(400)]
+    assert not any(ban.find(s) for s in seen)
+    assert any(len(s) >= 3 for s in seen)
+
+
+def test_whole_video_clips_are_single_sign_only(tmp_path):
+    comp = _composer(tmp_path, "B0", whole_lemmas=["pen"], sentences=[("mother", "eat"), ("father", "book")])
+    for i in range(300):
+        f, toks, kind = comp.example(i)
+        if len(toks) > 1:
+            assert "pen" not in toks
+    assert any(comp.example(i)[1] == ["pen"] for i in range(2000))
+    (tmp_path / "y").mkdir()
+    with pytest.raises(ValueError):
+        _composer(tmp_path / "y", "B0", whole_lemmas=["pen"], sentences=[("father", "book", "pen")])
+
+
+def test_run_start_checks_refuse_stale_inputs(tmp_path):
+    from rumooz_ml.psl_sent.b_data import RefusedError, check_run_inputs
+    pack, vocab, folds = synth_world(tmp_path)
+    cols = pack_columns(pack)
+    sets, t2, t5 = read_folds(folds)
+    assert check_run_inputs(pack, vocab, cols, sets, t2, t5) == []
+    bad_sets = dict(sets, pack_sha256="0" * 64)
+    assert "another pack" in check_run_inputs(pack, vocab, cols, bad_sets, t2, t5)[0]
+    t2b = {"clips": dict(t2["clips"], **{"1": ["cslr/nope"]})}
+    assert "test-2" in check_run_inputs(pack, vocab, cols, sets, t2b, t5)[0]
+    t5b = {"items": t5["items"] + [{"clip_id": "dict/x#r2", "lemma": "x"}]}
+    assert "test-5" in check_run_inputs(pack, vocab, cols, sets, t2, t5b)[0]
+    with pytest.raises(RefusedError):
+        forbidden_for_run(cols, "B1", "R1", sets, t2, t5b)
+    v = json.loads(vocab.read_text(encoding="utf-8"))
+    vocab.write_text(json.dumps(dict(v, index_sha256="other")), encoding="utf-8")
+    assert "clip indexes" in check_run_inputs(pack, vocab, cols, sets, t2, t5)[0]
+    vocab.write_text(json.dumps(dict(v, freeze_gate={"passed": False, "label_lemmas_without_single_sign_clip": {"x": []}})),
+                     encoding="utf-8")
+    assert "freeze gate" in check_run_inputs(pack, vocab, cols, sets, t2, t5)[0]
+
+
+REAL_INDEX = ROOT / "data/manifests/psl_b_clip_index.csv"
+
+
+@pytest.mark.skipif(not REAL_INDEX.exists(), reason="stage-B clip index not on this machine")
+def test_pack_features_equal_source_features_for_every_source(tmp_path):
+    """Features of a packed clip (25 fps at pack time) = features made from its source file by the stage-A
+    pipeline (features.prepare_clip): same length, same flags, points within float16 / median rounding."""
+    from rumooz_ml.psl_sent.features import prepare_clip, to_features
+    rows = list(csv.DictReader(open(REAL_INDEX, encoding="utf-8", newline="")))
+    pick = []
+    for src in ("hfad", "hfad_sentence", "dict", "cslr", "fesf"):
+        pick += [r for r in rows if r["source"] == src][:4]
+    idx = tmp_path / "idx.csv"
+    with open(idx, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(pick)
+    bp = _load(ROOT / "scripts/psl_sent/b_pack.py", "b_pack_for_features_test")
+    assert bp.main(["--index", str(idx), "--out", str(tmp_path / "p.npz")]) == 0
+    pk = PointsPack(tmp_path / "p.npz")
+    with SourceReader(ROOT) as rd:
+        for r in pick:
+            p = rd.load(r["npz"])
+            a0, a1 = int(r["start"]), int(r["end"])
+            src = prepare_clip(p.xy75[a0:a1 + 1].astype(np.float16).astype(np.float32),
+                               None if p.vis is None else p.vis[a0:a1 + 1].astype(np.float16).astype(np.float32),
+                               None if p.t_ms is None else p.t_ms[a0:a1 + 1], float(r["fps"]),
+                               float(r["width"]), float(r["height"]))
+            fa = to_features(src.seq)
+            fb = to_features(prepare(pk.raw(r["clip_id"])).seq)
+            assert fa.shape == fb.shape, r["clip_id"]
+            assert np.array_equal(fa[:, 182:], fb[:, 182:]), r["clip_id"]          # every flag the same
+            assert np.abs(fa[:, :182] - fb[:, :182]).max() < 0.05, r["clip_id"]
+
+
+def test_composer_is_deterministic_across_processes(tmp_path):
+    import subprocess
+    probe = ROOT / "tests" / "psl_sent_b_probe.py"
+    outs = []
+    for k in range(2):                       # one after the other (never two at once)
+        d = tmp_path / f"p{k}"
+        d.mkdir()
+        res = subprocess.run([sys.executable, "-I", str(probe), str(d)], capture_output=True, text=True, timeout=600)
+        assert res.returncode == 0, res.stderr[-2000:]
+        outs.append(res.stdout.strip().splitlines()[-1])
+    assert outs[0] == outs[1] and len(outs[0]) == 64

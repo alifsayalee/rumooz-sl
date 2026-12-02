@@ -23,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .features import BODY_POSE_IDX, DT, IDX49, frame_times, grid_25, resample
+from .features import BODY_POSE_IDX, DT, IDX49, found_mask, frame_times, grid_25, resample
 
 B_PACK_VERSION = 2
 _BODY_VIS = list(BODY_POSE_IDX)
@@ -52,12 +52,16 @@ def _nearer(src_t: np.ndarray, dst_t: np.ndarray) -> np.ndarray:
 
 def resample_raw_25(xy75: np.ndarray, vis33: np.ndarray | None, t_ms: np.ndarray | None, fps: float):
     """Raw points of one clip -> (xy75 at 25 fps, NaN = missing, only the 49 points; vis at 25 fps or None;
-    t_ms of the 25 fps grid; the source times in seconds, for mapping frame numbers)."""
+    t_ms of the 25 fps grid; the source times in seconds, for mapping frame numbers).
+
+    The plan's missing rule (features.found_mask: NaN, outside the picture, visibility < 0.5, hands whole) is
+    applied on the SOURCE frames first, so a point is interpolated only between two frames where it is found and
+    its flag comes from the nearer frame, exactly as features.prepare_clip does it."""
     t = int(xy75.shape[0])
     src_t = frame_times(t, t_ms, fps)
     dst_t = grid_25(src_t)
     pts = np.asarray(xy75[:, IDX49, :2], dtype=np.float32)
-    found = np.isfinite(pts).all(-1)
+    found = found_mask(pts, None if vis33 is None else np.asarray(vis33, np.float32))
     rxy, rf = resample(np.where(found[..., None], pts, 0.0), found, src_t, dst_t)
     out = np.full((len(dst_t), 75, 2), np.nan, np.float32)
     out[:, IDX49] = np.where(rf[..., None], rxy, np.nan)

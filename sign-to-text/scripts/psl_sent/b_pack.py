@@ -8,7 +8,7 @@ Writes kaggle_upload/psl_sent_b/psl_sent_b_points_v1.npz and next to it <name>_m
 FILE (or zip member) with its SHA-256, the rows and frames taken from it. The pack's `info` holds the SHA-256 of
 the clip index it was made from. Sources are read one at a time (a source with two repetitions is read once).
 Per clip: key = clip_id, signer = person, gloss = lemma (single signs) or '', sign_start / sign_end relative to the
-stored clip, segment_ok = 1, extra columns source, label, lemma, group, repetition, flags, file_start, file_end.
+stored clip, segment_ok = 0 when the row is flagged segment_not_ok / rep_cut_unsure / reps_unclear, extra columns source, label, lemma, group, repetition, flags, file_start, file_end.
 """
 from __future__ import annotations
 
@@ -22,10 +22,18 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
+from rumooz_ml.psl_sent.b_data import NOT_OK_FLAGS  # noqa: E402
 from rumooz_ml.psl_sent.b_io import SourceReader  # noqa: E402
 from rumooz_ml.psl_sent.b_packing import StreamingPackWriter, resample_raw_25, to25  # noqa: E402
 
 OUT = "kaggle_upload/psl_sent_b/psl_sent_b_points_v1.npz"
+
+
+def segment_ok_of(flags: str) -> bool:
+    """False when the row's cut is not trusted (segment_not_ok, rep_cut_unsure, reps_unclear): such a clip is
+    then used whole at inner joins, as stage A2 does with segment_ok = 0."""
+    names = {f.split(":")[0] for f in str(flags).split(";") if f}
+    return not (names & set(NOT_OK_FLAGS))
 
 
 def sha256_file(p: Path) -> str:
@@ -75,7 +83,7 @@ def main(argv=None) -> int:
             w.add(xy, vis, t25,
                   key=r["clip_id"], signer=r["person"], gloss=r["lemma"], src_path=spec, fps=25.0,
                   width=int(float(r["width"])), height=int(float(r["height"])),
-                  sign_start=s25, sign_end=max(s25, e25), segment_ok=True,
+                  sign_start=s25, sign_end=max(s25, e25), segment_ok=segment_ok_of(r["flags"]),
                   source=r["source"], label=r["label"], lemma=r["lemma"], group=r["group"],
                   repetition=int(r["repetition"] or 0), flags=r["flags"], file_start=a0, file_end=a1,
                   src_sha256=pts.sha256)

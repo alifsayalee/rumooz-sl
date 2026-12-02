@@ -52,10 +52,15 @@ def main(argv=None) -> int:
     ap.add_argument("--gpus", default="auto")
     ap.add_argument("--workers-per-run", type=int, default=2)
     ap.add_argument("--retries", type=int, default=2)
-    ap.add_argument("--amp", action="store_true")
+    ap.add_argument("--amp", action="store_true", help="refused unless --force-amp (the plan runs in float32)")
+    ap.add_argument("--force-amp", action="store_true")
+    ap.add_argument("--pool-dir", default=str(ROOT / "configs/psl_sent/b_pools"))
     ap.add_argument("--only", default="", help="comma-separated run names (default: all 6)")
     ap.add_argument("--python", default=sys.executable)
     a = ap.parse_args(argv)
+    if a.amp and not a.force_amp:
+        print("REFUSED: --amp (the plan runs in float32; add --force-amp to override)", flush=True)
+        return 2
     out = Path(a.out)
     (out / "logs").mkdir(parents=True, exist_ok=True)
     runs = list(RUNS)
@@ -101,11 +106,12 @@ def main(argv=None) -> int:
             cmd = [a.python, "-I", "-u", str(HERE / "b_train_run.py"), "--arm", arm, "--seed", str(seed),
                    "--steps", str(a.steps), "--batch", str(a.batch), "--max-len", str(a.max_len), "--device", device,
                    "--workers", str(a.workers_per_run), "--points", a.points, "--vocab", a.vocab,
-                   "--folds-dir", a.folds_dir, "--n-sentences", str(a.n_sentences), "--out", str(rdir)]
+                   "--folds-dir", a.folds_dir, "--pool-dir", a.pool_dir, "--n-sentences", str(a.n_sentences),
+                   "--out", str(rdir)]
             if rset:
                 cmd += ["--set", rset]
             if a.amp:
-                cmd.append("--amp")
+                cmd += ["--amp", "--force-amp"]
             attempts = []
             for k in range(1 + a.retries):
                 t0 = time.time()

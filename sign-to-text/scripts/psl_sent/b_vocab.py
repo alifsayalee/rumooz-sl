@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
+from rumooz_ml.psl_sent.b_data import sha256_file  # noqa: E402
 from rumooz_ml.psl_sent.b_labels import is_cslr_only, parse_label_tokens  # noqa: E402
 from rumooz_ml.psl_sent.b_vocabulary import build_vocab  # noqa: E402
 
@@ -40,6 +41,7 @@ def main(argv=None) -> int:
     v["tokens_by_word_table_kind"] = dict(Counter(
         ("cslr_only" if t in v["cslr_only_tokens"] else "/".join(sorted(kinds.get(t, {"?"})))) for t in v["tokens"]))
     v["index_file"] = Path(a.index).name
+    v["index_sha256"] = sha256_file(a.index)          # compared with the pack's info["index_sha256"] at run start
     # freeze gate (Addendum 7 v2, B.2): every CSLR label lemma that is not a cslr: token has a single-sign clip
     gate = {}
     with open(ROOT / "configs/psl_sent/cslr_glosses.csv", encoding="utf-8", newline="") as f:

@@ -25,24 +25,20 @@ def _load(path, name):
 
 
 CORE = _load(ROOT / "tests/test_psl_sent_b_core.py", "b_core_for_torch_tests")
-POOL = [("mother", "eat"), ("father", "book", "pen"), ("you", "tv", "see"), ("i (me)", "house"), ("school", "go", "mother")]
 
 
 @pytest.fixture
-def world(tmp_path, monkeypatch):
-    pack, vocab, folds = CORE.synth_world(tmp_path)
+def world(tmp_path):
+    pack, vocab, folds = CORE.synth_world(tmp_path)          # also writes pool files (fixed sentences) to tmp/pools
     tr = _load(ROOT / "scripts/psl_sent/b_train_run.py", "b_train_run_for_tests")
-    import b_sentence_pool
-    monkeypatch.setattr(b_sentence_pool, "make_pool",
-                        lambda seed, lemmas, ban, n, **kw: ([s for s in POOL if set(s) <= lemmas],
-                                                            {"counts": {"kept": len(POOL)}, "fixed_pool_for_tests": True}))
     return tr, pack, vocab, folds, tmp_path
 
 
-def _args(pack, vocab, folds, out, arm, rset=None, seed=0):
-    a = ["--arm", arm, "--seed", str(seed), "--steps", "3", "--batch", "4", "--max-len", "400", "--workers", "0",
+def _args(pack, vocab, folds, out, arm, rset=None, seed=0, workers=0):
+    a = ["--arm", arm, "--seed", str(seed), "--steps", "3", "--batch", "4", "--max-len", "400", "--workers", str(workers),
          "--device", "cpu", "--threads", "2", "--smoke-model", "--points", str(pack), "--vocab", str(vocab),
-         "--folds-dir", str(folds), "--out", str(out), "--log-every", "1", "--n-sentences", "50"]
+         "--folds-dir", str(folds), "--pool-dir", str(Path(folds).parent / "pools"), "--out", str(out),
+         "--log-every", "1", "--n-sentences", "50"]
     return a + (["--set", rset] if rset else [])
 
 
@@ -72,15 +68,69 @@ def test_tiny_b0_b1_runs_model_file_and_scorer(world):
     st1 = json.loads((runs / "B1_R1_seed0" / "settings.json").read_text(encoding="utf-8"))
     assert set(st1["data"]["real_training_clips"]) == {str(n) for n in (1, 2, 3, 4, 5, 6, 9, 10, 13, 14, 15)}
     assert all(v == 4 for v in st1["data"]["real_training_clips"].values())      # 5 clips minus 1 test-2 clip
+    inp = json.loads((runs / "B1_R1_seed0" / "inputs.json").read_text(encoding="utf-8"))
+    assert inp["sentence_pool"]["file"] == "b_pool_seed0.json.gz" and len(inp["sentence_pool"]["sha256"]) == 64
     sr = _load(ROOT / "scripts/psl_sent/b_score_runs.py", "b_score_runs_for_tests")
-    twins = tmp / "twins.csv"
-    assert sr.main(["--runs", str(runs), "--twins-out", str(twins)]) == 2         # smoke-model runs refused
-    assert sr.main(["--runs", str(runs), "--twins-out", str(twins), "--allow-smoke"]) == 0
+    twins = tmp / "twins.csv"                                                   # written by b_make_test_lists
+    assert sr.main(["--runs", str(runs), "--twins", str(twins)]) == 2             # smoke-model runs refused
+    assert sr.main(["--runs", str(runs), "--twins", str(twins), "--allow-smoke"]) == 0
     res = json.loads((runs / "results.json").read_text(encoding="utf-8"))
     assert set(res["test1"]["R1"]["runs"]) == {"B0_seed0", "B1_R1_seed0"}
     assert res["test1"]["R1"]["reference_lines"]["silent"]["content_wer"] == 1.0
-    assert res["rule_R1"] == {"available": False}
-    assert twins.exists() and "B1_R1_seed0" in res["test5"]
+    assert res["rule_R1"]["available"] is False
+    assert "B1_R1_seed0" in res["test5"]
+
+
+def test_model_is_saved_before_decoding(world, monkeypatch):
+    tr, pack, vocab, folds, tmp = world
+    out = tmp / "runs" / "B1_R1_seed0"
+
+    def boom(*a, **k):
+        assert (out / "model.pt").exists()                                       # saved before decoding starts
+        raise RuntimeError("decoding failed")
+    monkeypatch.setattr(tr, "decode", boom)
+    assert tr.main(_args(pack, vocab, folds, out, "B1", "R1")) == 3
+    assert (out / "model.pt").exists() and not (out / "done.json").exists()
+
+
+def test_run_start_refusals_exit_2(world):
+    tr, pack, vocab, folds, tmp = world
+    v = json.loads(vocab.read_text(encoding="utf-8"))
+    out = tmp / "runs" / "B0_seed0"
+    vocab.write_text(json.dumps(dict(v, freeze_gate={"passed": False})), encoding="utf-8")
+    assert tr.main(_args(pack, vocab, folds, out, "B0")) == 2                       # freeze gate, every arm
+    vocab.write_text(json.dumps(v), encoding="utf-8")
+    # the pool was made for the old vocabulary file: after any change of the vocabulary it is refused
+    vocab.write_text(json.dumps(dict(v, note="changed")), encoding="utf-8")
+    assert tr.main(_args(pack, vocab, folds, out, "B0")) == 2
+    vocab.write_text(json.dumps(v), encoding="utf-8")
+    CORE.write_pools(tmp / "pools", vocab, pack)
+    s = json.loads((folds / "b_sets.json").read_text(encoding="utf-8"))
+    (folds / "b_sets.json").write_text(json.dumps(dict(s, pack_sha256="0" * 64)), encoding="utf-8")
+    assert tr.main(_args(pack, vocab, folds, out, "B0")) == 2                       # lists made from another pack
+    (folds / "b_sets.json").write_text(json.dumps(s), encoding="utf-8")
+    assert tr.main(_args(pack, vocab, folds, out, "B0") + ["--amp"]) == 2           # AMP refused unless forced
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "notes.txt").write_text("x", encoding="utf-8")
+    assert tr.main(_args(pack, vocab, folds, out, "B0")) == 2                       # will not clear a foreign folder
+
+
+@pytest.mark.skipif(not __import__("os").environ.get("RUMOOZ_B_WORKERS_TEST"),
+                    reason="set RUMOOZ_B_WORKERS_TEST=1 to run (two loader worker processes need memory)")
+def test_loader_workers_give_the_same_batches(world):
+    _, pack, vocab, folds, tmp = world
+    import argparse
+    sys.path.insert(0, str(ROOT / "scripts" / "psl_sent"))
+    import b_train_run as tr          # by its real name: Windows loader workers re-import the dataset class
+    a = argparse.Namespace(points=str(pack), vocab=str(vocab), folds_dir=str(folds), max_len=400,
+                           pool_dir=str(tmp / "pools"), n_sentences=50)
+    comp, tokens, info = tr.build(a, "B1", "R1", 0)
+    def batches(workers):
+        dl = torch.utils.data.DataLoader(tr.ExampleSet(comp, 8), batch_size=4, num_workers=workers,
+                                         collate_fn=tr.collate, shuffle=False)
+        return [(b[0].clone(), b[2].clone(), b[4]) for b in dl]
+    b0, b2 = batches(0), batches(2)
+    assert all(torch.equal(x[0], y[0]) and torch.equal(x[1], y[1]) and x[2] == y[2] for x, y in zip(b0, b2))
 
 
 def test_b1_run_refuses_without_lists_and_timing_needs_gpu(world):
@@ -89,15 +139,16 @@ def test_b1_run_refuses_without_lists_and_timing_needs_gpu(world):
     assert tr.main(_args(pack, vocab, folds, tmp / "runs" / "B1_R1_seed0", "B1", "R1")) == 2
     assert tr.main(["--timing", "--minutes", "0.01", "--device", "cpu", "--points", str(pack), "--vocab", str(vocab),
                     "--folds-dir", str(folds), "--workers", "0"]) == 2
+    assert tr.main(["--timing", "--minutes", "0.01", "--device", "cpu", "--smoke-model", "--points", str(pack),
+                    "--vocab", str(vocab), "--folds-dir", str(folds), "--workers", "0",
+                    "--pool-dir", str(tmp / "nopools")]) == 2                         # timing refusals map to 2 too
 
 
 def test_timing_mode_smoke(world, capsys):
     tr, pack, vocab, folds, tmp = world
-    for n in ("b_test2.json",):                                       # timing opens no test list of its own
-        pass
     rc = tr.main(["--timing", "--minutes", "0.03", "--device", "cpu", "--smoke-model", "--batch", "4", "--max-len", "400",
                   "--points", str(pack), "--vocab", str(vocab), "--folds-dir", str(folds), "--workers", "0",
-                  "--threads", "2", "--log-every", "1", "--n-sentences", "50"])
+                  "--threads", "2", "--log-every", "1", "--n-sentences", "50", "--pool-dir", str(tmp / "pools")])
     assert rc == 0
     line = [x for x in capsys.readouterr().out.splitlines() if x.startswith("TIMING ")][0]
     msg = json.loads(line[len("TIMING "):])
