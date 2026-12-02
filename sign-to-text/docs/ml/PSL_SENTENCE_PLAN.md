@@ -813,3 +813,59 @@ Addendum 7 (v2) is the plan of stage B; from here on its text and the files belo
   `alifsayali/rumooz-psl-sent-b` version 2 (private).
 - **Expected after the queue:** about 45 minutes for the timing part, then about 2.5 hours for the six runs
   (two GPUs, three rounds).
+
+## Addendum 10: first GPU session stopped at once; real clips varied strongly (3 Dec 2026, about 00:35 PKT; before any stage B training step and any stage B score)
+
+- **The first GPU session did nothing.** The combined kernel of Addendum 9 (pushed 2 Dec 23:03) got a GPU on
+  3 Dec at 00:12 PKT, after 68 minutes in the queue, and stopped after 30 seconds: `REFUSED: sentence pool
+  .../b_pool_seed0.json.gz missing`. Cause: Kaggle unpacks an uploaded `.zip` and also the `.gz` files inside
+  it, so the two pools arrived as `b_pool_seed0.json` and `b_pool_seed1.json`. No training step ran and no
+  result exists. The laptop trial could not see this: it ran from a copy of the zip that the laptop unpacked.
+  - **Fix:** the code archive is uploaded as `psl_sent_b_code.bin` (the same zip under a name Kaggle leaves
+    alone); the driver unpacks it itself and checks that the pools, lists, labels and scripts are there
+    before it starts anything.
+  - **Rehearsal:** the driver has a stage `cpu_rehearsal` (no GPU; sessions without GPU start within seconds):
+    the same path on Kaggle with the 2-layer test model for 1 minute, then two runs of 20 steps with the real
+    model. It only proves that the session, files and scripts work; its outputs are never scored.
+- **Kaggle's queue.** Kaggle's Product Feedback forum has nine reports from the last six days of GPU T4 x2 batch
+  sessions staying "Queued" for hours or days on some accounts, with unused allowance and working CPU sessions
+  (for example discussion 762965); no answer from Kaggle staff was seen. With Ali's OK ("test wanias") a tiny
+  GPU test kernel without data was pushed on the teammate account `wania1` at 00:02; it was still queued at
+  00:12. So both accounts wait; the session of `alifsayali` did start after 68 minutes.
+- **Change of the training recipe of arm B1, on Ali's instruction (3 Dec, about 00:00: "augment it alot
+  too"), made before any stage B training:** a real training example is varied much more strongly, so that the
+  about 400 real clips of a run do not come back in the same form a few hundred times.
+  - **Time warp:** the clip is cut into 1 to 4 stretches (at most one per 8 frames), each played at its own
+    speed 0.7 to 1.45 (before: one speed 0.8 to 1.25 for the whole clip).
+  - **1 in 2** real examples is that clip alone.
+  - **1 in 4** is **two real clips of two different training sentences**, joined like stitched signs; the label
+    is the two labels one after the other.
+  - **1 in 4** is the real clip with **1 or 2 stitched single signs before or after it**; the label is extended
+    by those signs.
+  - Then width and height are each stretched by up to 12 %, and the whole-example augmentation runs with wider
+    settings: size 0.75 to 1.25 (was 0.85 to 1.15), rotation up to 15 degrees (10), shift up to 0.3 shoulder
+    widths (0.2), jitter 0.015 (0.01), a hand hidden in 4 of 10 examples (3 of 10); mirror stays 1 in 4, the
+    lower-edge crop 1 in 2.
+  - **A joined example never contains the label of a held-out sentence** as a run, with or without its leading
+    `what`, over the synonyms; such a draw falls back to the clip alone (code and test).
+  - Stitched examples (written, single, random order) and arm B0 are unchanged. The share of real examples
+    stays 3 in 10. Lists, pack, vocabulary, sentence pools, the rule for N and section B.5 are unchanged.
+- **What this does to the reading.** The recipe of Addendum 7 (one speed change) never ran and is dropped, so
+  no "light against strong" comparison exists; B1 against B0 is read as in B.5. Joined examples make the model
+  see the training sentences inside longer sequences; if it still only recites, the share of memorised answers
+  and the new-word recall show it as before.
+- **Checks.** On the real data (set R1, seed 0, first 4,000 example numbers): 1,176 real examples = 542 alone,
+  336 pairs, 298 with extra signs; lengths 27 to 349 frames, none over the 600-frame limit. Skeleton sheet of 8
+  of them looked at by Claude (`data/qc/psl_dict/b_real_variations.png`, not in git): bodies and hands in
+  plausible places, different sizes and tilts, pairs show both sentences. Tests: 83 pass, 1 skipped (the
+  composer test was rewritten for the new recipe). Trial from the unpacked archive (test model, CPU): timing
+  mode and B1 on R2 finish; example kinds in the timing trial: written 891, single 325, random 284, real 294,
+  real pair 176, real with extra signs 158.
+- **Not reviewed blind.** These changes were written and checked by Claude alone in the night, while the GPU
+  queue was the bottleneck. A blind review of `b_compose.py` should follow before the result is used in a
+  report.
+- **Changed frozen files (SHA-256):**
+  - `rumooz_ml/psl_sent/b_compose.py` `e7c8248ac4282aa791202016cabba2851d3e9f25879e177888313347d0e37887`
+  - `tests/test_psl_sent_b_core.py` `d34bb0746739ebe708f93e3cc91738e0dbcdfeff5717ac6164b59213f16e7d32`
+  - `scripts/psl_sent/b_kaggle_driver.py` `555d737c0a4bfbea778f9306a0019d227eb89c184ce8e36e364eb59a62cb3d41` (as pushed for the GPU
+    run, `STAGE = "both"`; the rehearsal kernel differs only in `STAGE = "cpu_rehearsal"`)

@@ -419,7 +419,9 @@ def _composer(tmp_path, arm, seed=0, sentences=None, only_lemmas=None, whole_lem
                      whole_video_keys=whole)
 
 
-def test_composer_mix_mirror_real_speed_and_determinism(tmp_path, monkeypatch):
+def test_composer_mix_mirror_real_variations_and_determinism(tmp_path, monkeypatch):
+    """Addendum 10: a real example is time-warped (1 to 4 stretches, speed 0.7 to 1.45 each) and is the clip alone
+    (1 in 2), two real clips joined (1 in 4) or the clip with 1 or 2 stitched signs before or after it (1 in 4)."""
     import rumooz_ml.psl_sent.b_compose as bc
     import rumooz_ml.psl_sent.compose as cp
     comp = _composer(tmp_path, "B1")
@@ -427,35 +429,53 @@ def test_composer_mix_mirror_real_speed_and_determinism(tmp_path, monkeypatch):
     real_mirror = cp.aug_mirror
     monkeypatch.setattr(cp, "aug_mirror", lambda s: (mirrors.__setitem__(0, mirrors[0] + 1), real_mirror(s))[1])
     real_speed = bc.aug_speed
-    src_lens = {len(c.seq) for v in comp.real.values() for c in v}
 
     def spy(s, f):
-        out = real_speed(s, f)
-        speeds.append((f, len(s), len(out)))
-        return out
+        speeds.append(float(f))
+        return real_speed(s, f)
     monkeypatch.setattr(bc, "aug_speed", spy)
-    n = 600
-    kinds, real_lens = [], []
+    train = {tuple(comp.real_labels[k]) for k in comp.real_sents}
+    held = {("what", "you", "tv", "see", "want"), ("what", "you", "english", "speak", "know"), ("what", "you", "hungry")}
+    assert {tuple(v) for k, v in comp.real_labels.items() if k not in comp.real} == held
+    # the ban for joined real examples: the held-out labels (also without `what`), never a training label
+    assert comp.held_ban.find(("mother", "you", "hungry")) is not None
+    assert comp.held_ban.find(("what", "you", "tv", "see", "want", "eat")) is not None
+    assert all(comp.held_ban.find(t) is None for t in train)
+    n = 1500
+    kinds = []
     for i in range(n):
+        k0 = len(speeds)
         f, toks, kind = comp.example(i)
         kinds.append(kind)
+        t, used = tuple(toks), speeds[k0:]
+        assert t not in held
+        if not kind.startswith("real"):
+            assert used == []                                   # stitched examples use compose()'s own speed step
+            continue
+        assert comp.held_ban.find(t) is None
+        assert all(0.7 <= s <= 1.45 for s in used)
         if kind == "real":
-            assert len(s := speeds[-1]) == 3 and s[1] in src_lens        # the WHOLE source clip went in
-            real_lens.append((len(f), s[2]))
-    assert all(a_ == b_ for a_, b_ in real_lens)                             # frames = source after the speed change only
-    speeds = [s[0] for s in speeds]
-    share = {k: kinds.count(k) / n for k in ("real", "written", "single", "random")}
-    assert 0.25 < share["real"] < 0.35                                      # 3 in 10
+            assert t in train and 1 <= len(used) <= 4          # one speed per stretch of the time warp
+        elif kind == "real_pair":
+            assert any(t[:len(a)] == a and t[len(a):] in train and t[len(a):] != a for a in train)
+            assert 2 <= len(used) <= 8
+        else:
+            assert kind == "real_plus"
+            assert any((t[:len(a)] == a or t[len(t) - len(a):] == a) and 1 <= len(t) - len(a) <= 2 for a in train)
+            assert 2 <= len(used) <= 6
+    n_real = sum(k.startswith("real") for k in kinds)
+    share = {k: kinds.count(k) / n for k in ("written", "single", "random")}
+    assert 0.26 < n_real / n < 0.34                                         # 3 in 10
+    assert 0.42 < kinds.count("real") / n_real < 0.58                       # 1 in 2 of the real examples
+    assert 0.18 < kinds.count("real_pair") / n_real < 0.32 and 0.18 < kinds.count("real_plus") / n_real < 0.32
     assert 0.37 < share["written"] < 0.47 and 0.10 < share["single"] < 0.18 and 0.10 < share["random"] < 0.18
-    assert 0.20 < mirrors[0] / n < 0.30                                     # mirror 1 in 4
-    assert len(speeds) == kinds.count("real") and all(0.8 <= f <= 1.25 for f in speeds)   # ONE factor per real clip
-    for i in (0, 7, 31):
+    assert 0.20 < mirrors[0] / n < 0.30                                     # mirror 1 in 4, real examples too
+    for i in (0, 7, 31, 64, 200):
         f1, t1, k1 = comp.example(i)
         f2, t2, k2 = comp.example(i)
         assert t1 == t2 and k1 == k2 and np.array_equal(f1, f2)
-    held = {("what", "you", "tv", "see", "want"), ("what", "you", "english", "speak", "know"), ("what", "you", "hungry")}
-    assert not any(tuple(comp.example(i)[1]) in held for i in range(200))
-    assert B_AUG.p_mirror == 0.25
+    assert B_AUG.p_mirror == 0.25 and bc.REAL_AUG.p_mirror == 0.25
+    assert bc.REAL_AUG.size == (0.75, 1.25) and bc.REAL_SPEED == (0.7, 1.45) and bc.REAL_KINDS == (0.5, 0.25, 0.25)
 
 
 def test_composer_b0_never_real_and_never_a_banned_run(tmp_path):
