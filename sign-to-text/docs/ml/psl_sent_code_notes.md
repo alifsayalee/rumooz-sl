@@ -237,7 +237,19 @@ and every visibility outside the 7 body points is NaN. The sentence file's sign 
   B1 R1 has 407 real training clips (509 clips of the 11 training sentences minus 102 of test 2) and draws real
   examples 3 times in 10.
 
-**Not tested / limits:** the GPU path and loader workers of the B scripts (a workers-2 test exists; it runs only
-with `RUMOOZ_B_WORKERS_TEST=1`); `b_run_grid.py` only for its run list;
-the real sentence writer only through `b_make_test_lists.py` and the real-data trial (the torch tests use a fixed
-pool).
+**3 Dec 2026 (Claude; plan Addenda 10 and 11):**
+- `b_compose.py`: real examples are varied strongly (time warp, pairs of real clips, a real clip plus stitched
+  signs, wider whole-example settings); `held_ban` keeps held-out labels out of joined examples. Reviewed blind
+  after the fact: sound. `test_real_examples_frames_follow_the_label` ties frame order to label order.
+- Kaggle: an uploaded `.zip` is unpacked, and so are the `.gz` files inside it. The code archive is therefore
+  uploaded as `psl_sent_b_code.bin` and unpacked by the driver, which checks its inputs first. The driver's
+  stage `cpu_rehearsal` runs the whole path without GPU in a few minutes; `both` runs the timing run and the six
+  runs in one session. The GPU path and the loader workers (2 per run, two runs at a time) worked.
+- **`b_predict.py`: point files -> what a trained model says** (same steps as a test clip). Checked: for 7
+  held-out CSLRPSL2024 clips it prints exactly the outputs the Kaggle run saved; and from 3 of those videos,
+  extracted again with `extract_tasks_plain.py` (about 3 s per video), it prints the same sentences. So a new
+  recording can be tried with two commands (extract, then predict).
+
+**Not tested / limits:** `b_run_grid.py` beyond the six runs; the real sentence writer only through
+`b_make_test_lists.py` and the trials (the torch tests use a fixed pool); `b_predict.py` only on CSLRPSL2024
+clips (not on a phone recording).
