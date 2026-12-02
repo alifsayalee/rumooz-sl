@@ -1,0 +1,164 @@
+{
+ "seed": 20261202,
+ "share": 0.2,
+ "clips": {
+  "1": [
+   "cslr/S104",
+   "cslr/S106",
+   "cslr/S108",
+   "cslr/S109",
+   "cslr/S117",
+   "cslr/S120",
+   "cslr/S125",
+   "cslr/S133",
+   "cslr/S141",
+   "cslr/S143",
+   "cslr/S148"
+  ],
+  "2": [
+   "cslr/S202",
+   "cslr/S203",
+   "cslr/S206",
+   "cslr/S215",
+   "cslr/S219",
+   "cslr/S222",
+   "cslr/S232",
+   "cslr/S234",
+   "cslr/S239",
+   "cslr/S249",
+   "cslr/S250",
+   "cslr/S256"
+  ],
+  "3": [
+   "cslr/S301",
+   "cslr/S303",
+   "cslr/S306",
+   "cslr/S307",
+   "cslr/S310",
+   "cslr/S315",
+   "cslr/S316",
+   "cslr/S320",
+   "cslr/S321",
+   "cslr/S334",
+   "cslr/S336"
+  ],
+  "4": [
+   "cslr/S406",
+   "cslr/S408",
+   "cslr/S410",
+   "cslr/S416",
+   "cslr/S418",
+   "cslr/S421",
+   "cslr/S423",
+   "cslr/S425",
+   "cslr/S430",
+   "cslr/S440",
+   "cslr/S441",
+   "cslr/S458"
+  ],
+  "5": [
+   "cslr/S502",
+   "cslr/S508",
+   "cslr/S509",
+   "cslr/S514",
+   "cslr/S516",
+   "cslr/S526",
+   "cslr/S528",
+   "cslr/S535",
+   "cslr/S542",
+   "cslr/S545",
+   "cslr/S550",
+   "cslr/S555"
+  ],
+  "6": [
+   "cslr/S602",
+   "cslr/S608",
+   "cslr/S610",
+   "cslr/S611",
+   "cslr/S614",
+   "cslr/S630",
+   "cslr/S637",
+   "cslr/S647",
+   "cslr/S652",
+   "cslr/S656",
+   "cslr/S657",
+   "cslr/S658"
+  ],
+  "7": [
+   "cslr/S708",
+   "cslr/S719",
+   "cslr/S720",
+   "cslr/S724",
+   "cslr/S725",
+   "cslr/S727",
+   "cslr/S730",
+   "cslr/S736",
+   "cslr/S737",
+   "cslr/S739",
+   "cslr/S751",
+   "cslr/S755"
+  ],
+  "8": [
+   "cslr/S807",
+   "cslr/S810",
+   "cslr/S816",
+   "cslr/S818",
+   "cslr/S826",
+   "cslr/S829",
+   "cslr/S834",
+   "cslr/S835",
+   "cslr/S839",
+   "cslr/S841",
+   "cslr/S843",
+   "cslr/S854"
+  ],
+  "9": [
+   "cslr/S903",
+   "cslr/S912",
+   "cslr/S919",
+   "cslr/S922",
+   "cslr/S927",
+   "cslr/S937",
+   "cslr/S940",
+   "cslr/S944",
+   "cslr/S947",
+   "cslr/S949",
+   "cslr/S953",
+   "cslr/S959"
+  ],
+  "10": [
+   "cslr/S1008",
+   "cslr/S1014",
+   "cslr/S1016",
+   "cslr/S1019"
+  ],
+  "12": [
+   "cslr/S1201",
+   "cslr/S1203",
+   "cslr/S1205",
+   "cslr/S1208"
+  ],
+  "13": [
+   "cslr/S1301",
+   "cslr/S1304",
+   "cslr/S1310",
+   "cslr/S1311"
+  ],
+  "14": [
+   "cslr/S1403",
+   "cslr/S1404",
+   "cslr/S1409",
+   "cslr/S1422",
+   "cslr/S1424"
+  ],
+  "15": [
+   "cslr/S1501",
+   "cslr/S1504",
+   "cslr/S1508",
+   "cslr/S1510",
+   "cslr/S1514",
+   "cslr/S1524",
+   "cslr/S1536"
+  ]
+ }
+}

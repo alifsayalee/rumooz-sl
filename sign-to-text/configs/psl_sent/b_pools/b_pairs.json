@@ -1,0 +1,26 @@
+{
+ "sentences": 200000,
+ "seeds": [
+  0,
+  1
+ ],
+ "allowed_pair_counts": {
+  "what you": 990,
+  "drink want": 83,
+  "you pass": 0,
+  "you tv": 13,
+  "tv see": 111,
+  "see want": 848,
+  "you english": 36,
+  "english speak": 142,
+  "speak know": 0,
+  "i (me) house": 227,
+  "house come": 703,
+  "what i (me)": 0,
+  "i (me) water": 132,
+  "water drink": 178,
+  "drink go": 0,
+  "you school": 176,
+  "school go": 702
+ }
+}

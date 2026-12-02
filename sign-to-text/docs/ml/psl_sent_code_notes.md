@@ -223,7 +223,21 @@ and every visibility outside the 7 body points is NaN. The sentence file's sign 
 - The scorer prints the B.5 numbers also for R2 and R3 (one B1 seed, marked as a check) and the exact and
   memorised shares as the plain per-sentence average next to the pooled share.
 
+**After the last chunk (2 Dec 2026, before the freeze; Claude, not the code helper):**
+- `b_clip_index.py dict_sources()`: an older file is dropped when a chunk holds its word id in the same category.
+  Six older files (`first`, `student`, `teacher`, `do`, `wait`, `walk`) were bit for bit the chunk's `_v1` file
+  under another name, so the same video was in the index twice; `teacher` was in test 5 with its twin in training.
+- `b_identical_videos.py` (record only) -> `configs/psl_sent/b_identical_videos.csv`: 28 groups of dictionary
+  videos with identical points although the site gives them different video addresses (7 with the same lemma, 21
+  with two lemmas, mostly one place name written two ways). Nothing is removed; see Addendum 8 of the plan.
+- The Kaggle bundle (code zip) also needs `data/manifests/psl_word_table.csv`, `psl_clip_index.csv`,
+  `hfad_index.csv` and `data/raw/slt_parallel_texts/pk-sentence-mapping.json` (found by running the trial from an
+  unpacked copy of the zip, outside the repository).
+- Real-data trials from the unpacked bundle (2-layer test model, CPU): timing mode, B1 on R1 and B0 all finish;
+  B1 R1 has 407 real training clips (509 clips of the 11 training sentences minus 102 of test 2) and draws real
+  examples 3 times in 10.
+
 **Not tested / limits:** the GPU path and loader workers of the B scripts (a workers-2 test exists; it runs only
 with `RUMOOZ_B_WORKERS_TEST=1`); `b_run_grid.py` only for its run list;
 the real sentence writer only through `b_make_test_lists.py` and the real-data trial (the torch tests use a fixed
-pool); B1 on real data cannot run until the freeze gate passes (nine label words wait for dictionary chunks).
+pool).

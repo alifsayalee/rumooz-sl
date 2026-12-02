@@ -1,0 +1,18 @@
+sentence_no,cslr_english,fesf_word_id,fesf_english,score,runner_up,check,used
+1,Close the door,4274,Close the door,1.0,4275 Close the window (0.33),,1
+2,Did you eat the food?,4280,Did you eat?,0.5,7153 Use food chart (0.25),,0
+2,Did you eat the food?,4308,Have you eaten?,0.5,7153 Use food chart (0.25),,0
+3,Do you want to drink a soft drink?,4293,Do you want a soft drink?,1.0,4295 Do you want to go to the movies? (0.20),,1
+4,Are you ready?,4267,are you ready?,1.0,4265 are you deaf? (0.00),,1
+5,Did you pass or fail?,4281,Did you pass or fail?,1.0,7085 Are you muslim or non-muslim? (0.20),,1
+6,Do you use a hearing aid?,4292,Do you use a hearing aid?,1.0,4273 can I use the toilet? (0.25),,1
+7,Do you want to watch the TV?,4290,Do you like to watch TV?,0.5,4293 Do you want a soft drink? (0.20),,1
+8,Do you know how to speak English?,4291,Do you speak English?,0.5,4310 how are you? (0.25),,1
+9,Are you deaf and mute?,4265,are you deaf?,0.333,4341 I was born deaf (0.20),weak,0
+10,Come visit me,4277,come visit me sometime,1.0,4276 come here! (0.33),,1
+12,Are you hungry?,4266,are you hungry?,1.0,4265 are you deaf? (0.00),,1
+13,Can I go to drink water?,4285,Do you go to school?,0.25,4293 Do you want a soft drink? (0.20),weak,0
+13,Can I go to drink water?,4300,Go away!,0.25,4293 Do you want a soft drink? (0.20),weak,0
+13,Can I go to drink water?,4333,I have to go shopping,0.25,4293 Do you want a soft drink? (0.20),weak,0
+14,Do you go to school?,4285,Do you go to school?,1.0,4300 Go away! (0.33),,1
+15,Did you understand?,4282,Did you understand?,1.0,4330 I do not understand (0.50),,1

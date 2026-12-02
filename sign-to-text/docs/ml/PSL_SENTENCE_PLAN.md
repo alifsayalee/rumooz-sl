@@ -670,3 +670,126 @@ sentence id, test 5 never on label words, clip `SS629` to be fixed in the clip l
 no positive control -> claim weakened, camera set-up named as a limit; (11) models are saved. Also taken: the
 pack at 25 fps with 49 points, the freeze gate on label lemmas, vocabulary rule stated, the "B1 better on test 2"
 line marked as expected, the demo recording.
+
+## Addendum 8: freeze of stage B (2 Dec 2026, about 21:40 PKT; before the timing run, before any stage B training and any stage B score)
+
+Addendum 7 (v2) is the plan of stage B; from here on its text and the files below are frozen.
+
+- **Built as Addendum 7 says** (code helper, Opus 5.5 high), then a blind code review (Opus 5.5 high; started
+  1 Dec, cut off by the usage limit, done again from the start on 2 Dec): "fix, then freeze". All its findings
+  are fixed: a run refuses to start when the lists, the vocabulary or the sentence pool were made for another
+  pack, or when the freeze gate is not passed; the HFAD sign `me` is the lemma `i (me)` and the ban covers the
+  synonyms (`me house come`, `i house come` ...); the model is saved before decoding; the missing-point rule is
+  applied before the 25 fps resampling; a dictionary video that did not split into two repetitions is used only
+  as a single sign; one command rebuilds every input (`scripts/psl_sent/b_rebuild_all.py`). Details:
+  `docs/ml/psl_sent_code_notes.md`. Tests: 83 pass, 1 skipped (stage A and A2 tests included, unchanged).
+- **Two changes by Claude after the review, before any run (not reviewed blind; each checked by its output):**
+  - Six older dictionary point files (`first`, `student`, `teacher`, `do`, `wait`, `walk`) were bit for bit the
+    same as the chunk's `_v1` file of the same word, under another file name, so those six videos were in the
+    clip list twice; `teacher` was a test-5 word with its twin in training. `b_clip_index.py` now drops an older
+    file when a chunk holds its word id in the same category (6 dropped; 6,230 -> 6,224 videos). Side result:
+    the extraction on Kaggle and the earlier one on the laptop give identical points for these six.
+  - `b_identical_videos.py` (a record, it changes nothing): **28 groups of dictionary videos have identical
+    points although the site gives each its own video address** (`configs/psl_sent/b_identical_videos.csv`).
+    7 are the two "variants" of one word (the same file twice); 21 carry two different words, mostly one place
+    written two ways (`gulberg` / `gulberg (lahore)`), and a few that look like mistakes of the site (`beach` /
+    `fishing`, `carve` / `catch`, `coriander` / `coriander powder`, `noon` / `noon ghunna`). **Decision, before any
+    run:** nothing is removed. The model cannot tell the two words of such a pair apart; none of them is a
+    label word of CSLRPSL2024, so tests 1, 1b and 2 are not touched. Two test-5 items have such a twin in
+    training under the other word (`gulshan e iqbal`, `phuleli`): **test 5 is reported on all 300 items and on
+    the 298 without these two.**
+- **Data as rebuilt on 2 Dec, 21:18 to 21:28 PKT, after the last chunk (counts from the rebuild's own output):**
+  - psl.org.pk dictionary: 6,397 videos of 77 categories extracted on Kaggle in 21 chunks, every chunk checked
+    on the laptop (zip test, counts): no gaps. The site refused 17 videos (403) and 2 entries have no video.
+    Left out: 173 videos of names or brands. **6,224 videos used; 6,118 split cleanly into two repetitions;
+    12,342 clips.** The 106 that did not split are single-sign examples only. Cross-check with Waleed's own cut
+    (his first zip only): of 3,050 videos that both cut into two, 3,043 agree on where the signs are.
+  - HFAD single signs 2,301 clips; CSLRPSL2024 652 clips; psl.org.pk sentences 452 clips (226 videos, each
+    cut into its two repetitions, 226 of 226 cleanly); HFAD real sentences 39 clips.
+  - **Pack:** 15,786 clips, 1,906,730 frames at 25 frames per second, 162.4 MB.
+  - **Vocabulary: 6,406 outputs** (5,679 only in the dictionary, 302 only in HFAD, 419 in both, 6 `cslr:`
+    tokens that exist only in real sentences). **Freeze gate passed:** every label word that is not a `cslr:`
+    token has a single-sign clip (the last two, `door` and `water`, came with chunks 20 and 21).
+  - **Lists:** R1, R2, R3 and their new words exactly as in Addendum 7. Test 2: 130 clips (102 for a run on R1).
+    Test 5: 300 words drawn from 5,997.
+  - **Written sentences:** 100,000 per seed (seeds 0 and 1); the ban dropped 77 and 84. A check outside the
+    code found no label, with or without its leading `what`, as a run inside any of the 200,000 sentences.
+    Pairs of label words that stay allowed, counted in the 200,000: `what you` 990, `see want` 848, `house
+    come` 703, `school go` 702, `i (me) house` 227, `water drink` 178, `you school` 176, `english speak` 142,
+    `i (me) water` 132, `tv see` 111, `drink want` 83, `you english` 36, `you tv` 13; never: `you pass`,
+    `speak know`, `what i (me)`, `drink go`.
+- **Correction to Addendum 7:** it says all 14 CSLRPSL2024 sentences have a twin among the psl.org.pk
+  sentences. By the rule now coded (a twin is used only when it is the single best match and at least half of
+  the words agree) **11 have a usable twin**: sentence 2 has two equally good candidates, 9 and 13 only weak
+  ones. Of the held-out sentences only 13 (set R3) has no twin for test 1b. The twins of 7 and 8 are looser
+  ("Do you like to watch TV?", "Do you speak English?"). psl.org.pk sentences stay a test only, as written.
+- **A trial with real data on the laptop** (2-layer test model, CPU, run from an unpacked copy of the Kaggle
+  code zip outside the repository): timing mode, B1 on R1 and B0 all finish. B1 on R1 trains on 407 real clips
+  (the 509 clips of its 11 sentences minus 102 of test 2) and draws a real clip 3 times in 10 (371 of 1,256
+  examples in the timing trial); 1,036 clips are locked away from it (143 held out, 102 test 2, 452 psl.org.pk
+  sentences, 39 HFAD sentences, 300 test 5); B0 has all 652 real clips locked away. No score was looked at.
+- **Run:** private dataset `alifsayali/rumooz-psl-sent-b-data` (the pack and a zip of the code, lists, pools
+  and this plan) and private kernel `alifsayali/rumooz-psl-sent-b` (`scripts/psl_sent/b_kaggle_driver.py`).
+  First the timing run (arm B1, set R1, 40 GPU-minutes, batch 32, maximum length 600, 2 workers, no mixed
+  precision, no test loader): N goes into the next addendum before the six runs start. Then `b_run_grid.py`
+  with N. Scoring on the laptop with `b_score_runs.py`.
+- **Not tested before the run:** the GPU path and the loader workers of the stage B scripts. The timing run is
+  their first test; if it fails for a technical reason it is fixed and run again, and that is recorded.
+- **Frozen files (SHA-256):**
+- **Stage B code:**
+  - `rumooz_ml/psl_sent/b_compose.py` `1cdcc6c8273f79fc002dd207269dfdde4c614dbcacb69b8bcd044d2e03825c53`
+  - `rumooz_ml/psl_sent/b_data.py` `76a83b4fea4de49892c3ffa65245b9dbd786841d1285df5ca759667304c5c766`
+  - `rumooz_ml/psl_sent/b_io.py` `b3f439d14aec5f416c30b0100cf4eec3f192a07c9c304108d451956df2f93553`
+  - `rumooz_ml/psl_sent/b_labels.py` `7a867714359adbdd8829c5fe1842e0953668a9759c99cb834d62e1670a2ad0a7`
+  - `rumooz_ml/psl_sent/b_packing.py` `6b1b6030be36abc19007bdc700047544f869b1caef834860e9cf5c1b34191965`
+  - `rumooz_ml/psl_sent/b_reps.py` `d4cad6c328eb5a39362ee107e7989b8685c1097cfb6323923f8a6dd90aacba62`
+  - `rumooz_ml/psl_sent/b_scoring.py` `d83ee00bec04c01baf178e09ca3f04f581bfdbebac67ae85706730b097d46155`
+  - `rumooz_ml/psl_sent/b_vocabulary.py` `425251950cb79e81537c2bb3d1805208054e8715781572c71cd2466adbd5f7c7`
+  - `scripts/psl_sent/b_clip_index.py` `6f22e2b33401a75a736b78f0d9c3c8603b3718fffc2db1d136ba8a012142ebfa`
+  - `scripts/psl_sent/b_crosscheck_reps.py` `77cefe79a8430e2611eb85de34c02e30a44407ee6816a4cb0cc8934e52e39c0f`
+  - `scripts/psl_sent/b_identical_videos.py` `86b00a904f070a98a23aed68a2c8556fd72deddda7ec05e555e58e938dee10f8`
+  - `scripts/psl_sent/b_kaggle_driver.py` `43a0d59a147a0f0422d09539afbd41c840cebb7639a10277d28b2d7cd90ec76e`
+  - `scripts/psl_sent/b_make_test_lists.py` `9edc2048f9f15611cd1e9d62ada01286927df81ac277a50e04bdcb0c219aacdc`
+  - `scripts/psl_sent/b_pack.py` `f01d55b809ab6fc9f0525c3fc373541fa013205a37cbc57353245d9e553f7b5a`
+  - `scripts/psl_sent/b_rebuild_all.py` `0ee15ad03ad330d6abd6950f428e669b82fd062434c2223bdbbc926d7176364b`
+  - `scripts/psl_sent/b_run_grid.py` `8bc7085d8df0f049f4076eccef33b6c6b3e83c9e91b7dafad6d9a5672198b845`
+  - `scripts/psl_sent/b_score_runs.py` `e4265d1f6504988ebd3793291d8c8e8bb1bd66b9e6a68bddbf51812b3ebd1675`
+  - `scripts/psl_sent/b_sentence_pool.py` `2ea4491d56feead0a4435a680122cbe6bd4bb35718276f57723830d430bb8675`
+  - `scripts/psl_sent/b_train_run.py` `b371cffe9982d5ca72e2db8b029c9a5fbc4cd79700535a8bc1415eb766495b8f`
+  - `scripts/psl_sent/b_vocab.py` `fbc8a3264d7711b546c76c9098ce6054f5c50809a0786af04b4d2446c175b138`
+- **Stage A / A2 code used unchanged:**
+  - `rumooz_ml/psl_sent/features.py` `cd509c5387f655f4244d1c3835a3fcccf918986bf209b4c36d41bacdc120d57e`
+  - `rumooz_ml/psl_sent/model.py` `28653a09ae7e81bd6adda18bf1d1dfac3478b6ffe07b7160609d65085383bfd7`
+  - `rumooz_ml/psl_sent/pack.py` `de7d298d03131025e5570c20f27799789ff719c04904ec8c21c270de262b5bef`
+  - `rumooz_ml/psl_sent/tight.py` `afb85542df2d30041af98e597ac7c673d73b964c2631d7506fb3ee381339aa50`
+  - `rumooz_ml/psl_sent/schema.py` `dce091646f9c1bd6dcdd3b09980fbb9c0698cdd3cac483261ba50787fc87a959`
+  - `rumooz_ml/psl_sent/ctc.py` `13f68cb18d8d11a120d2cdb473552ef19dba2c4a222bba886a1c1ae8d6c8bed3`
+  - `rumooz_ml/psl_sent/compose.py` `3ede1a93fdf51b5d7ca8c5f69309226aefd31dc1347badc3978b83ebc432a1b3`
+  - `rumooz_ml/psl_sent/scoring.py` `4eed8ac96afa7155a7f848888ae95963ce13fb07e01460dddb87169c60014d59`
+  - `rumooz_ml/psl_sent/folds.py` `ba9deb0fcd70e97572ab10c55524b913bde983f73bfb0e09decf187381f7a30e`
+  - `rumooz_ml/metrics.py` `fc92dbbb06c3d74e47625f91b79fb95223a4a5cf7ff7c10a03b259dd7ed6505d`
+- **Sentence writer:**
+  - `scripts/psl_sent/sentences.py` `c3ee6b4c731730557fc0af2536945ed0aead22a4b5702ff3946ed40f0ab8013e`
+  - `scripts/psl_sent/sent_common.py` `61a09a07a803ceae62b1c67f378ebae39ed1afe5b3372ae14217ba8e8a0072b2`
+  - `scripts/psl_sent/sent_lexicon.py` `71dd778511722f3c999c2d667a62d58a07daeb87d2f6d8adda5d6fbf8254887f`
+  - `scripts/psl_sent/sent_vocab.py` `53e068cb32a2f6f05d7990d8569fa9c85d20fb8d92d235bfe945920a65487a05`
+- **Tests:**
+  - `tests/test_psl_sent_b_core.py` `1783a8d03b35f6a9debce2ac12b89d5f5d0f353233e1c9e1c32d99d4ff0f73ce`
+  - `tests/test_psl_sent_b_torch.py` `f31daa93571de4ec7586d6bd1e317613091b4886aae83474d8af44310d217435`
+  - `tests/psl_sent_b_probe.py` `1106e029dc873170acdca0c4e484d5e9e80e95079cdbaa7f475ba7f7f4d60408`
+- **Labels, vocabulary, lists, pools:**
+  - `configs/psl_sent/cslr_glosses.csv` `277000da3938bfd7b2e11396b829e3de8adb6307b44f173cc802240f35a79f5a`
+  - `configs/psl_sent/b_vocab.json` `11842f803bc7030afd1afdcefecdec3ffddcdff274e230900f16ec2640143c0b`
+  - `configs/psl_sent/fesf_cslr_twins.csv` `1250398126a482d186dd3a0557e499f0ef052ec9913db89fac25e11b68376bd9`
+  - `configs/psl_sent/b_identical_videos.csv` `9c7ca08d83ba1b3c22a9afb898fdc1f59f6b7c17b3a5f59dfa705788a68b36a7`
+  - `configs/psl_sent/b_folds/b_sets.json` `5fa34d48610bcc93e57ea8bba1075c3292916f4f8f5ad774d6e3abf4fafe8ed4`
+  - `configs/psl_sent/b_folds/b_test2.json` `863f2a65ed1b4ee4e016af8e5f94eb476de55680d9232baf91a7041f0c27a93d`
+  - `configs/psl_sent/b_folds/b_test5.json` `41cb71b661efd3623f49443a0fa75b9ebefcfdc4ef6570b936b673523ec1a6ef`
+  - `configs/psl_sent/b_pools/b_pairs.json` `6ad73c5d51f2968009578e19082bbed117251d94f8171ff8552e095660434c88`
+  - `configs/psl_sent/b_pools/b_pool_seed0.json.gz` `101dc67dd22065e58ad813c4be15744b12cbbae879f6b6ba42177e93f5231eb0`
+  - `configs/psl_sent/b_pools/b_pool_seed1.json.gz` `98304a43e2bde1868352f29f5e966c6f1e364ab72825eff926ad415e5da884b3`
+- **Data:**
+  - `kaggle_upload/psl_sent_b/psl_sent_b_points_v1.npz` `3f8f5db0c21f35c4e98c5f506aa24e19db0bd5cbeedeea78407c36b1e3955ed5`
+  - `kaggle_upload/psl_sent_b/psl_sent_b_points_v1_manifest.csv` `ae99fb76389ee790af17b1e106e71d97d1425537ce32606d80f198a7d111f060`
+  - `data/manifests/psl_b_clip_index.csv` `75bf2c653a07df81fcc02e63d963e519cb54825beb5eb0fd33436ce12bab7494`
+  - `data/manifests/psl_word_table.csv` `2f22f5b88a007ad0788b8fb18777e9d27a43d7423c25888dd745aaa5829d4b95`

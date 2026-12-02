@@ -1,0 +1,243 @@
+{
+ "labels": {
+  "1": [
+   "door",
+   "shut"
+  ],
+  "2": [
+   "what",
+   "you",
+   "cslr:food",
+   "complete"
+  ],
+  "3": [
+   "what",
+   "you",
+   "cslr:soft-drink",
+   "drink",
+   "want"
+  ],
+  "4": [
+   "what",
+   "you",
+   "ready"
+  ],
+  "5": [
+   "what",
+   "you",
+   "pass",
+   "cslr:or",
+   "fail"
+  ],
+  "6": [
+   "what",
+   "you",
+   "cslr:hearing-aid",
+   "use"
+  ],
+  "7": [
+   "what",
+   "you",
+   "tv",
+   "see",
+   "want"
+  ],
+  "8": [
+   "what",
+   "you",
+   "english",
+   "speak",
+   "know"
+  ],
+  "9": [
+   "what",
+   "you",
+   "cslr:deaf",
+   "cslr:mute"
+  ],
+  "10": [
+   "i (me)",
+   "house",
+   "come"
+  ],
+  "12": [
+   "what",
+   "you",
+   "hungry"
+  ],
+  "13": [
+   "what",
+   "i (me)",
+   "water",
+   "drink",
+   "go"
+  ],
+  "14": [
+   "what",
+   "you",
+   "school",
+   "go"
+  ],
+  "15": [
+   "you",
+   "understand"
+  ]
+ },
+ "banned_runs": [
+  "door shut",
+  "i (me) house come",
+  "i (me) water drink go",
+  "i house come",
+  "i water drink go",
+  "me house come",
+  "me water drink go",
+  "what i (me) water drink go",
+  "what i water drink go",
+  "what me water drink go",
+  "what you cslr:deaf cslr:mute",
+  "what you cslr:food complete",
+  "what you cslr:hearing-aid use",
+  "what you cslr:soft-drink drink want",
+  "what you english speak know",
+  "what you hungry",
+  "what you pass cslr:or fail",
+  "what you ready",
+  "what you school go",
+  "what you tv see want",
+  "you cslr:deaf cslr:mute",
+  "you cslr:food complete",
+  "you cslr:hearing-aid use",
+  "you cslr:soft-drink drink want",
+  "you english speak know",
+  "you hungry",
+  "you pass cslr:or fail",
+  "you ready",
+  "you school go",
+  "you tv see want",
+  "you understand"
+ ],
+ "sets": {
+  "R1": {
+   "held_out": [
+    7,
+    8,
+    12
+   ],
+   "training": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    15
+   ],
+   "new_words": [
+    "english",
+    "hungry",
+    "know",
+    "see",
+    "speak",
+    "tv"
+   ],
+   "new_words_per_sentence": {
+    "7": [
+     "see",
+     "tv"
+    ],
+    "8": [
+     "english",
+     "know",
+     "speak"
+    ],
+    "12": [
+     "hungry"
+    ]
+   }
+  },
+  "R2": {
+   "held_out": [
+    1,
+    10,
+    15
+   ],
+   "training": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    13,
+    14
+   ],
+   "new_words": [
+    "come",
+    "door",
+    "house",
+    "shut",
+    "understand"
+   ],
+   "new_words_per_sentence": {
+    "1": [
+     "door",
+     "shut"
+    ],
+    "10": [
+     "come",
+     "house"
+    ],
+    "15": [
+     "understand"
+    ]
+   }
+  },
+  "R3": {
+   "held_out": [
+    4,
+    13,
+    14
+   ],
+   "training": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    15
+   ],
+   "new_words": [
+    "go",
+    "ready",
+    "school",
+    "water"
+   ],
+   "new_words_per_sentence": {
+    "4": [
+     "ready"
+    ],
+    "13": [
+     "go",
+     "water"
+    ],
+    "14": [
+     "go",
+     "school"
+    ]
+   }
+  }
+ },
+ "pack_sha256": "3f8f5db0c21f35c4e98c5f506aa24e19db0bd5cbeedeea78407c36b1e3955ed5"
+}

@@ -1,0 +1,1808 @@
+{
+ "seed": 20261203,
+ "n_wanted": 300,
+ "n": 300,
+ "candidates": 5997,
+ "items": [
+  {
+   "lemma": "60",
+   "group": "dict/58-numbers/3707-60",
+   "clip_id": "dict/58-numbers/3707-60#r2",
+   "kept_in_training": "dict/58-numbers/3707-60#r1"
+  },
+  {
+   "lemma": "acrylic paint",
+   "group": "dict/11-arts/426-acrylic-paint",
+   "clip_id": "dict/11-arts/426-acrylic-paint#r2",
+   "kept_in_training": "dict/11-arts/426-acrylic-paint#r1"
+  },
+  {
+   "lemma": "adoptive mother",
+   "group": "dict/32-family-marriage/1592-adoptive-mother",
+   "clip_id": "dict/32-family-marriage/1592-adoptive-mother#r2",
+   "kept_in_training": "dict/32-family-marriage/1592-adoptive-mother#r1"
+  },
+  {
+   "lemma": "agreement",
+   "group": "dict/59-office/3734-agreement",
+   "clip_id": "dict/59-office/3734-agreement#r2",
+   "kept_in_training": "dict/59-office/3734-agreement#r1"
+  },
+  {
+   "lemma": "air force",
+   "group": "dict/55-military/3070-air-force",
+   "clip_id": "dict/55-military/3070-air-force#r2",
+   "kept_in_training": "dict/55-military/3070-air-force#r1"
+  },
+  {
+   "lemma": "alert",
+   "group": "dict/1-adjectives/5427-alert",
+   "clip_id": "dict/1-adjectives/5427-alert#r2",
+   "kept_in_training": "dict/1-adjectives/5427-alert#r1"
+  },
+  {
+   "lemma": "alms gift",
+   "group": "dict/83-islamic-signs/7824-alms-gift",
+   "clip_id": "dict/83-islamic-signs/7824-alms-gift#r2",
+   "kept_in_training": "dict/83-islamic-signs/7824-alms-gift#r1"
+  },
+  {
+   "lemma": "alteration",
+   "group": "dict/79-construction/6358-alteration",
+   "clip_id": "dict/79-construction/6358-alteration#r2",
+   "kept_in_training": "dict/79-construction/6358-alteration#r1"
+  },
+  {
+   "lemma": "ambassador",
+   "group": "dict/62-professions/3907-ambassador",
+   "clip_id": "dict/62-professions/3907-ambassador#r2",
+   "kept_in_training": "dict/62-professions/3907-ambassador#r1"
+  },
+  {
+   "lemma": "ammunition",
+   "group": "dict/55-military/3072-ammunition",
+   "clip_id": "dict/55-military/3072-ammunition#r2",
+   "kept_in_training": "dict/55-military/3072-ammunition#r1"
+  },
+  {
+   "lemma": "analyze",
+   "group": "dict/72-verbs/4799-analyze",
+   "clip_id": "dict/72-verbs/4799-analyze#r2",
+   "kept_in_training": "dict/72-verbs/4799-analyze#r1"
+  },
+  {
+   "lemma": "anniversary",
+   "group": "dict/57-nouns-general/3190-anniversary",
+   "clip_id": "dict/57-nouns-general/3190-anniversary#r2",
+   "kept_in_training": "dict/57-nouns-general/3190-anniversary#r1"
+  },
+  {
+   "lemma": "announce",
+   "group": "dict/72-verbs/4801-announce",
+   "clip_id": "dict/72-verbs/4801-announce#r2",
+   "kept_in_training": "dict/72-verbs/4801-announce#r1"
+  },
+  {
+   "lemma": "annual",
+   "group": "dict/1-adjectives/5434-annual",
+   "clip_id": "dict/1-adjectives/5434-annual#r2",
+   "kept_in_training": "dict/1-adjectives/5434-annual#r1"
+  },
+  {
+   "lemma": "arrest",
+   "group": "dict/72-verbs/4816-arrest",
+   "clip_id": "dict/72-verbs/4816-arrest#r2",
+   "kept_in_training": "dict/72-verbs/4816-arrest#r1"
+  },
+  {
+   "lemma": "asleep",
+   "group": "dict/1-adjectives/5443-asleep",
+   "clip_id": "dict/1-adjectives/5443-asleep#r2",
+   "kept_in_training": "dict/1-adjectives/5443-asleep#r1"
+  },
+  {
+   "lemma": "assessment of person",
+   "group": "dict/59-office/7226-assessment-of-person",
+   "clip_id": "dict/59-office/7226-assessment-of-person#r2",
+   "kept_in_training": "dict/59-office/7226-assessment-of-person#r1"
+  },
+  {
+   "lemma": "audio",
+   "group": "dict/54-media/3030-audio",
+   "clip_id": "dict/54-media/3030-audio#r2",
+   "kept_in_training": "dict/54-media/3030-audio#r1"
+  },
+  {
+   "lemma": "audiology",
+   "group": "dict/42-health-medical-care/2272-audiology",
+   "clip_id": "dict/42-health-medical-care/2272-audiology#r2",
+   "kept_in_training": "dict/42-health-medical-care/2272-audiology#r1"
+  },
+  {
+   "lemma": "august",
+   "group": "dict/22-calendar-time/1153-august",
+   "clip_id": "dict/22-calendar-time/1153-august#r2",
+   "kept_in_training": "dict/22-calendar-time/1153-august#r1"
+  },
+  {
+   "lemma": "autism",
+   "group": "dict/42-health-medical-care/2273-autism",
+   "clip_id": "dict/42-health-medical-care/2273-autism#r2",
+   "kept_in_training": "dict/42-health-medical-care/2273-autism#r1"
+  },
+  {
+   "lemma": "awake",
+   "group": "dict/1-adjectives/5451-awake",
+   "clip_id": "dict/1-adjectives/5451-awake#r2",
+   "kept_in_training": "dict/1-adjectives/5451-awake#r1"
+  },
+  {
+   "lemma": "baitullah",
+   "group": "dict/83-islamic-signs/7938-baitullah",
+   "clip_id": "dict/83-islamic-signs/7938-baitullah#r2",
+   "kept_in_training": "dict/83-islamic-signs/7938-baitullah#r1"
+  },
+  {
+   "lemma": "bakery",
+   "group": "dict/20-buildings-places/962-bakery",
+   "clip_id": "dict/20-buildings-places/962-bakery#r2",
+   "kept_in_training": "dict/20-buildings-places/962-bakery#r1"
+  },
+  {
+   "lemma": "bandwidth",
+   "group": "dict/28-computer/6118-bandwidth",
+   "clip_id": "dict/28-computer/6118-bandwidth#r2",
+   "kept_in_training": "dict/28-computer/6118-bandwidth#r1"
+  },
+  {
+   "lemma": "banquet",
+   "group": "dict/57-nouns-general/3215-banquet",
+   "clip_id": "dict/57-nouns-general/3215-banquet#r2",
+   "kept_in_training": "dict/57-nouns-general/3215-banquet#r1"
+  },
+  {
+   "lemma": "barnyard",
+   "group": "dict/34-farming-agriculture/1776-barnyard",
+   "clip_id": "dict/34-farming-agriculture/1776-barnyard#r2",
+   "kept_in_training": "dict/34-farming-agriculture/1776-barnyard#r1"
+  },
+  {
+   "lemma": "bas relief",
+   "group": "dict/11-arts/431-bas-relief",
+   "clip_id": "dict/11-arts/431-bas-relief#r2",
+   "kept_in_training": "dict/11-arts/431-bas-relief#r1"
+  },
+  {
+   "lemma": "basil",
+   "group": "dict/68-spices/6232-basil",
+   "clip_id": "dict/68-spices/6232-basil#r2",
+   "kept_in_training": "dict/68-spices/6232-basil#r1"
+  },
+  {
+   "lemma": "beetroot",
+   "group": "dict/71-vegetables/4748-beetroot",
+   "clip_id": "dict/71-vegetables/4748-beetroot#r2",
+   "kept_in_training": "dict/71-vegetables/4748-beetroot#r1"
+  },
+  {
+   "lemma": "bench",
+   "group": "dict/10-around-the-house/406-bench",
+   "clip_id": "dict/10-around-the-house/406-bench#r2",
+   "kept_in_training": "dict/10-around-the-house/406-bench#r1"
+  },
+  {
+   "lemma": "bid",
+   "group": "dict/72-verbs/4850-bid",
+   "clip_id": "dict/72-verbs/4850-bid#r2",
+   "kept_in_training": "dict/72-verbs/4850-bid#r1"
+  },
+  {
+   "lemma": "bilingual",
+   "group": "dict/1-adjectives/5461-bilingual",
+   "clip_id": "dict/1-adjectives/5461-bilingual#r2",
+   "kept_in_training": "dict/1-adjectives/5461-bilingual#r1"
+  },
+  {
+   "lemma": "binary",
+   "group": "dict/1-adjectives/5462-binary",
+   "clip_id": "dict/1-adjectives/5462-binary#r2",
+   "kept_in_training": "dict/1-adjectives/5462-binary#r1"
+  },
+  {
+   "lemma": "biopic",
+   "group": "dict/54-media/6718-biopic",
+   "clip_id": "dict/54-media/6718-biopic#r2",
+   "kept_in_training": "dict/54-media/6718-biopic#r1"
+  },
+  {
+   "lemma": "birch",
+   "group": "dict/35-flowers-plants-trees/1832-birch",
+   "clip_id": "dict/35-flowers-plants-trees/1832-birch#r2",
+   "kept_in_training": "dict/35-flowers-plants-trees/1832-birch#r1"
+  },
+  {
+   "lemma": "birth",
+   "group": "dict/42-health-medical-care/2279-birth",
+   "clip_id": "dict/42-health-medical-care/2279-birth#r2",
+   "kept_in_training": "dict/42-health-medical-care/2279-birth#r1"
+  },
+  {
+   "lemma": "blind",
+   "group": "dict/1-adjectives/5465-blind",
+   "clip_id": "dict/1-adjectives/5465-blind#r2",
+   "kept_in_training": "dict/1-adjectives/5465-blind#r1"
+  },
+  {
+   "lemma": "blood pressure",
+   "group": "dict/42-health-medical-care/2284-blood-pressure",
+   "clip_id": "dict/42-health-medical-care/2284-blood-pressure#r2",
+   "kept_in_training": "dict/42-health-medical-care/2284-blood-pressure#r1"
+  },
+  {
+   "lemma": "bowl",
+   "group": "dict/47-kitchen/2665-bowl",
+   "clip_id": "dict/47-kitchen/2665-bowl#r2",
+   "kept_in_training": "dict/47-kitchen/2665-bowl#r1"
+  },
+  {
+   "lemma": "brick",
+   "group": "dict/23-carpentry/1207-brick",
+   "clip_id": "dict/23-carpentry/1207-brick#r2",
+   "kept_in_training": "dict/23-carpentry/1207-brick#r1"
+  },
+  {
+   "lemma": "broiler toaster teflon",
+   "group": "dict/21-burger-king/1068-broiler-toaster-teflon",
+   "clip_id": "dict/21-burger-king/1068-broiler-toaster-teflon#r2",
+   "kept_in_training": "dict/21-burger-king/1068-broiler-toaster-teflon#r1"
+  },
+  {
+   "lemma": "buffalo wings",
+   "group": "dict/81-kfc/6729-buffalo-wings",
+   "clip_id": "dict/81-kfc/6729-buffalo-wings#r2",
+   "kept_in_training": "dict/81-kfc/6729-buffalo-wings#r1"
+  },
+  {
+   "lemma": "byte",
+   "group": "dict/28-computer/6274-byte",
+   "clip_id": "dict/28-computer/6274-byte#r2",
+   "kept_in_training": "dict/28-computer/6274-byte#r1"
+  },
+  {
+   "lemma": "calf",
+   "group": "dict/51-mammals/2850-calf",
+   "clip_id": "dict/51-mammals/2850-calf#r2",
+   "kept_in_training": "dict/51-mammals/2850-calf#r1"
+  },
+  {
+   "lemma": "camcorder",
+   "group": "dict/54-media/6277-camcorder",
+   "clip_id": "dict/54-media/6277-camcorder#r2",
+   "kept_in_training": "dict/54-media/6277-camcorder#r1"
+  },
+  {
+   "lemma": "camera store",
+   "group": "dict/20-buildings-places/974-camera-store",
+   "clip_id": "dict/20-buildings-places/974-camera-store#r2",
+   "kept_in_training": "dict/20-buildings-places/974-camera-store#r1"
+  },
+  {
+   "lemma": "caricature",
+   "group": "dict/54-media/6884-caricature",
+   "clip_id": "dict/54-media/6884-caricature#r2",
+   "kept_in_training": "dict/54-media/6884-caricature#r1"
+  },
+  {
+   "lemma": "cat",
+   "group": "dict/51-mammals/2852-cat",
+   "clip_id": "dict/51-mammals/2852-cat#r2",
+   "kept_in_training": "dict/51-mammals/2852-cat#r1"
+  },
+  {
+   "lemma": "caterer",
+   "group": "dict/62-professions/3932-caterer",
+   "clip_id": "dict/62-professions/3932-caterer#r2",
+   "kept_in_training": "dict/62-professions/3932-caterer#r1"
+  },
+  {
+   "lemma": "cd",
+   "group": "dict/28-computer/7301-cd",
+   "clip_id": "dict/28-computer/7301-cd#r2",
+   "kept_in_training": "dict/28-computer/7301-cd#r1"
+  },
+  {
+   "lemma": "championship",
+   "group": "dict/69-sports-games/4531-championship",
+   "clip_id": "dict/69-sports-games/4531-championship#r2",
+   "kept_in_training": "dict/69-sports-games/4531-championship#r1"
+  },
+  {
+   "lemma": "checkers",
+   "group": "dict/69-sports-games/4532-checkers",
+   "clip_id": "dict/69-sports-games/4532-checkers#r2",
+   "kept_in_training": "dict/69-sports-games/4532-checkers#r1"
+  },
+  {
+   "lemma": "cheer",
+   "group": "dict/72-verbs/4897-cheer",
+   "clip_id": "dict/72-verbs/4897-cheer#r2",
+   "kept_in_training": "dict/72-verbs/4897-cheer#r1"
+  },
+  {
+   "lemma": "cheque",
+   "group": "dict/12-banking/581-cheque",
+   "clip_id": "dict/12-banking/581-cheque#r2",
+   "kept_in_training": "dict/12-banking/581-cheque#r1"
+  },
+  {
+   "lemma": "chief inspector",
+   "group": "dict/48-law-order/2746-chief-inspector",
+   "clip_id": "dict/48-law-order/2746-chief-inspector#r2",
+   "kept_in_training": "dict/48-law-order/2746-chief-inspector#r1"
+  },
+  {
+   "lemma": "child",
+   "group": "dict/32-family-marriage/1615-child",
+   "clip_id": "dict/32-family-marriage/1615-child#r2",
+   "kept_in_training": "dict/32-family-marriage/1615-child#r1"
+  },
+  {
+   "lemma": "chilli flakes",
+   "group": "dict/68-spices/7312-chilli-flakes",
+   "clip_id": "dict/68-spices/7312-chilli-flakes#r2",
+   "kept_in_training": "dict/68-spices/7312-chilli-flakes#r1"
+  },
+  {
+   "lemma": "cholera",
+   "group": "dict/42-health-medical-care/2301-cholera",
+   "clip_id": "dict/42-health-medical-care/2301-cholera#r2",
+   "kept_in_training": "dict/42-health-medical-care/2301-cholera#r1"
+  },
+  {
+   "lemma": "chori dar pajama",
+   "group": "dict/26-clothes-accessories/1361-chori-dar-pajama",
+   "clip_id": "dict/26-clothes-accessories/1361-chori-dar-pajama#r2",
+   "kept_in_training": "dict/26-clothes-accessories/1361-chori-dar-pajama#r1"
+  },
+  {
+   "lemma": "chubby",
+   "group": "dict/1-adjectives/5491-chubby",
+   "clip_id": "dict/1-adjectives/5491-chubby#r2",
+   "kept_in_training": "dict/1-adjectives/5491-chubby#r1"
+  },
+  {
+   "lemma": "circulation",
+   "group": "dict/18-body-anatomy/788-circulation",
+   "clip_id": "dict/18-body-anatomy/788-circulation#r2",
+   "kept_in_training": "dict/18-body-anatomy/788-circulation#r1"
+  },
+  {
+   "lemma": "climate",
+   "group": "dict/64-science/4153-climate",
+   "clip_id": "dict/64-science/4153-climate#r2",
+   "kept_in_training": "dict/64-science/4153-climate#r1"
+  },
+  {
+   "lemma": "coat",
+   "group": "dict/26-clothes-accessories/1363-coat",
+   "clip_id": "dict/26-clothes-accessories/1363-coat#r2",
+   "kept_in_training": "dict/26-clothes-accessories/1363-coat#r1"
+  },
+  {
+   "lemma": "cold cream",
+   "group": "dict/15-beauty/7318-cold-cream",
+   "clip_id": "dict/15-beauty/7318-cold-cream#r2",
+   "kept_in_training": "dict/15-beauty/7318-cold-cream#r1"
+  },
+  {
+   "lemma": "cold wave",
+   "group": "dict/73-weather/5336-cold-wave",
+   "clip_id": "dict/73-weather/5336-cold-wave#r2",
+   "kept_in_training": "dict/73-weather/5336-cold-wave#r1"
+  },
+  {
+   "lemma": "commerce",
+   "group": "dict/59-office/3742-commerce",
+   "clip_id": "dict/59-office/3742-commerce#r2",
+   "kept_in_training": "dict/59-office/3742-commerce#r1"
+  },
+  {
+   "lemma": "commonly",
+   "group": "dict/2-adverbs/220-commonly",
+   "clip_id": "dict/2-adverbs/220-commonly#r2",
+   "kept_in_training": "dict/2-adverbs/220-commonly#r1"
+  },
+  {
+   "lemma": "compute",
+   "group": "dict/72-verbs/4917-compute",
+   "clip_id": "dict/72-verbs/4917-compute#r2",
+   "kept_in_training": "dict/72-verbs/4917-compute#r1"
+  },
+  {
+   "lemma": "computer system",
+   "group": "dict/28-computer/6136-computer-system",
+   "clip_id": "dict/28-computer/6136-computer-system#r2",
+   "kept_in_training": "dict/28-computer/6136-computer-system#r1"
+  },
+  {
+   "lemma": "concealer",
+   "group": "dict/15-beauty/6452-concealer",
+   "clip_id": "dict/15-beauty/6452-concealer#r2",
+   "kept_in_training": "dict/15-beauty/6452-concealer#r1"
+  },
+  {
+   "lemma": "control panel",
+   "group": "dict/28-computer/6140-control-panel",
+   "clip_id": "dict/28-computer/6140-control-panel#r2",
+   "kept_in_training": "dict/28-computer/6140-control-panel#r1"
+  },
+  {
+   "lemma": "coop",
+   "group": "dict/34-farming-agriculture/1779-coop",
+   "clip_id": "dict/34-farming-agriculture/1779-coop#r2",
+   "kept_in_training": "dict/34-farming-agriculture/1779-coop#r1"
+  },
+  {
+   "lemma": "corner template",
+   "group": "dict/79-construction/6790-corner-template",
+   "clip_id": "dict/79-construction/6790-corner-template#r2",
+   "kept_in_training": "dict/79-construction/6790-corner-template#r1"
+  },
+  {
+   "lemma": "corrugated sheet",
+   "group": "dict/77-textile/6204-corrugated-sheet",
+   "clip_id": "dict/77-textile/6204-corrugated-sheet#r2",
+   "kept_in_training": "dict/77-textile/6204-corrugated-sheet#r1"
+  },
+  {
+   "lemma": "cpu",
+   "group": "dict/28-computer/6282-cpu",
+   "clip_id": "dict/28-computer/6282-cpu#r2",
+   "kept_in_training": "dict/28-computer/6282-cpu#r1"
+  },
+  {
+   "lemma": "crease",
+   "group": "dict/77-textile/7074-crease",
+   "clip_id": "dict/77-textile/7074-crease#r2",
+   "kept_in_training": "dict/77-textile/7074-crease#r1"
+  },
+  {
+   "lemma": "cucumber",
+   "group": "dict/71-vegetables/4757-cucumber",
+   "clip_id": "dict/71-vegetables/4757-cucumber#r2",
+   "kept_in_training": "dict/71-vegetables/4757-cucumber#r1"
+  },
+  {
+   "lemma": "d",
+   "group": "dict/101-english-alphabet/137-d_v1",
+   "clip_id": "dict/101-english-alphabet/137-d_v1#r2",
+   "kept_in_training": "dict/101-english-alphabet/137-d_v1#r1"
+  },
+  {
+   "lemma": "dairy",
+   "group": "dict/36-food-general/7345-dairy",
+   "clip_id": "dict/36-food-general/7345-dairy#r2",
+   "kept_in_training": "dict/36-food-general/7345-dairy#r1"
+  },
+  {
+   "lemma": "daisy",
+   "group": "dict/35-flowers-plants-trees/1847-daisy",
+   "clip_id": "dict/35-flowers-plants-trees/1847-daisy#r2",
+   "kept_in_training": "dict/35-flowers-plants-trees/1847-daisy#r1"
+  },
+  {
+   "lemma": "data terminal",
+   "group": "dict/28-computer/6287-data-terminal",
+   "clip_id": "dict/28-computer/6287-data-terminal#r2",
+   "kept_in_training": "dict/28-computer/6287-data-terminal#r1"
+  },
+  {
+   "lemma": "dead",
+   "group": "dict/1-adjectives/5526-dead",
+   "clip_id": "dict/1-adjectives/5526-dead#r2",
+   "kept_in_training": "dict/1-adjectives/5526-dead#r1"
+  },
+  {
+   "lemma": "deadline",
+   "group": "dict/57-nouns-general/3308-deadline",
+   "clip_id": "dict/57-nouns-general/3308-deadline#r2",
+   "kept_in_training": "dict/57-nouns-general/3308-deadline#r1"
+  },
+  {
+   "lemma": "death of quaid e azam",
+   "group": "dict/43-holidays-celebrations/2518-death-of-quaid-e-azam",
+   "clip_id": "dict/43-holidays-celebrations/2518-death-of-quaid-e-azam#r2",
+   "kept_in_training": "dict/43-holidays-celebrations/2518-death-of-quaid-e-azam#r1"
+  },
+  {
+   "lemma": "deduction",
+   "group": "dict/77-textile/6193-deduction",
+   "clip_id": "dict/77-textile/6193-deduction#r2",
+   "kept_in_training": "dict/77-textile/6193-deduction#r1"
+  },
+  {
+   "lemma": "denim",
+   "group": "dict/77-textile/6192-denim",
+   "clip_id": "dict/77-textile/6192-denim#r2",
+   "kept_in_training": "dict/77-textile/6192-denim#r1"
+  },
+  {
+   "lemma": "dense",
+   "group": "dict/1-adjectives/5534-dense",
+   "clip_id": "dict/1-adjectives/5534-dense#r2",
+   "kept_in_training": "dict/1-adjectives/5534-dense#r1"
+  },
+  {
+   "lemma": "dentist",
+   "group": "dict/62-professions/3949-dentist",
+   "clip_id": "dict/62-professions/3949-dentist#r2",
+   "kept_in_training": "dict/62-professions/3949-dentist#r1"
+  },
+  {
+   "lemma": "department store",
+   "group": "dict/20-buildings-places/992-department-store",
+   "clip_id": "dict/20-buildings-places/992-department-store#r2",
+   "kept_in_training": "dict/20-buildings-places/992-department-store#r1"
+  },
+  {
+   "lemma": "depression",
+   "group": "dict/42-health-medical-care/2321-depression",
+   "clip_id": "dict/42-health-medical-care/2321-depression#r2",
+   "kept_in_training": "dict/42-health-medical-care/2321-depression#r1"
+  },
+  {
+   "lemma": "dmas",
+   "group": "dict/53-mathematics/7368-dmas",
+   "clip_id": "dict/53-mathematics/7368-dmas#r2",
+   "kept_in_training": "dict/53-mathematics/7368-dmas#r1"
+  },
+  {
+   "lemma": "do chashmi hay",
+   "group": "dict/8-alphabet-urdu/398-do-chashmi-hay",
+   "clip_id": "dict/8-alphabet-urdu/398-do-chashmi-hay#r2",
+   "kept_in_training": "dict/8-alphabet-urdu/398-do-chashmi-hay#r1"
+  },
+  {
+   "lemma": "doctor office",
+   "group": "dict/20-buildings-places/7369-doctor-office",
+   "clip_id": "dict/20-buildings-places/7369-doctor-office#r2",
+   "kept_in_training": "dict/20-buildings-places/7369-doctor-office#r1"
+  },
+  {
+   "lemma": "dues",
+   "group": "dict/74-vocational/6011-dues",
+   "clip_id": "dict/74-vocational/6011-dues#r2",
+   "kept_in_training": "dict/74-vocational/6011-dues#r1"
+  },
+  {
+   "lemma": "duffelbag",
+   "group": "dict/57-nouns-general/7374-duffelbag",
+   "clip_id": "dict/57-nouns-general/7374-duffelbag#r2",
+   "kept_in_training": "dict/57-nouns-general/7374-duffelbag#r1"
+  },
+  {
+   "lemma": "edit",
+   "group": "dict/41-grammar/2228-edit",
+   "clip_id": "dict/41-grammar/2228-edit#r2",
+   "kept_in_training": "dict/41-grammar/2228-edit#r1"
+  },
+  {
+   "lemma": "eggs",
+   "group": "dict/36-food-general/1937-eggs",
+   "clip_id": "dict/36-food-general/1937-eggs#r2",
+   "kept_in_training": "dict/36-food-general/1937-eggs#r1"
+  },
+  {
+   "lemma": "embroider",
+   "group": "dict/66-sewing/4408-embroider",
+   "clip_id": "dict/66-sewing/4408-embroider#r2",
+   "kept_in_training": "dict/66-sewing/4408-embroider#r1"
+  },
+  {
+   "lemma": "erosion",
+   "group": "dict/34-farming-agriculture/1788-erosion",
+   "clip_id": "dict/34-farming-agriculture/1788-erosion#r2",
+   "kept_in_training": "dict/34-farming-agriculture/1788-erosion#r1"
+  },
+  {
+   "lemma": "etiquette",
+   "group": "dict/74-vocational/6012-etiquette",
+   "clip_id": "dict/74-vocational/6012-etiquette#r2",
+   "kept_in_training": "dict/74-vocational/6012-etiquette#r1"
+  },
+  {
+   "lemma": "eyelid",
+   "group": "dict/18-body-anatomy/795-eyelid",
+   "clip_id": "dict/18-body-anatomy/795-eyelid#r2",
+   "kept_in_training": "dict/18-body-anatomy/795-eyelid#r1"
+  },
+  {
+   "lemma": "fabric type",
+   "group": "dict/77-textile/6181-fabric-type",
+   "clip_id": "dict/77-textile/6181-fabric-type#r2",
+   "kept_in_training": "dict/77-textile/6181-fabric-type#r1"
+  },
+  {
+   "lemma": "face massage",
+   "group": "dict/15-beauty/652-face-massage",
+   "clip_id": "dict/15-beauty/652-face-massage#r2",
+   "kept_in_training": "dict/15-beauty/652-face-massage#r1"
+  },
+  {
+   "lemma": "facetime",
+   "group": "dict/28-computer/6303-facetime",
+   "clip_id": "dict/28-computer/6303-facetime#r2",
+   "kept_in_training": "dict/28-computer/6303-facetime#r1"
+  },
+  {
+   "lemma": "fake",
+   "group": "dict/48-law-order/2759-fake",
+   "clip_id": "dict/48-law-order/2759-fake#r2",
+   "kept_in_training": "dict/48-law-order/2759-fake#r1"
+  },
+  {
+   "lemma": "falcon",
+   "group": "dict/17-birds/745-falcon",
+   "clip_id": "dict/17-birds/745-falcon#r2",
+   "kept_in_training": "dict/17-birds/745-falcon#r1"
+  },
+  {
+   "lemma": "fantasy",
+   "group": "dict/57-nouns-general/3397-fantasy",
+   "clip_id": "dict/57-nouns-general/3397-fantasy#r2",
+   "kept_in_training": "dict/57-nouns-general/3397-fantasy#r1"
+  },
+  {
+   "lemma": "first person",
+   "group": "dict/41-grammar/2230-first-person",
+   "clip_id": "dict/41-grammar/2230-first-person#r2",
+   "kept_in_training": "dict/41-grammar/2230-first-person#r1"
+  },
+  {
+   "lemma": "fitness",
+   "group": "dict/15-beauty/6462-fitness",
+   "clip_id": "dict/15-beauty/6462-fitness#r2",
+   "kept_in_training": "dict/15-beauty/6462-fitness#r1"
+  },
+  {
+   "lemma": "flea",
+   "group": "dict/45-insects-spiders-reptiles/2598-flea",
+   "clip_id": "dict/45-insects-spiders-reptiles/2598-flea#r2",
+   "kept_in_training": "dict/45-insects-spiders-reptiles/2598-flea#r1"
+  },
+  {
+   "lemma": "flute",
+   "group": "dict/56-music-dance/3144-flute",
+   "clip_id": "dict/56-music-dance/3144-flute#r2",
+   "kept_in_training": "dict/56-music-dance/3144-flute#r1"
+  },
+  {
+   "lemma": "fly [textile]",
+   "group": "dict/77-textile/6688-fly-cloth",
+   "clip_id": "dict/77-textile/6688-fly-cloth#r2",
+   "kept_in_training": "dict/77-textile/6688-fly-cloth#r1"
+  },
+  {
+   "lemma": "football field",
+   "group": "dict/69-sports-games/4551-football-field",
+   "clip_id": "dict/69-sports-games/4551-football-field#r2",
+   "kept_in_training": "dict/69-sports-games/4551-football-field#r1"
+  },
+  {
+   "lemma": "forehead chandelier",
+   "group": "dict/46-jewelry/2637-forehead-chandelier",
+   "clip_id": "dict/46-jewelry/2637-forehead-chandelier#r2",
+   "kept_in_training": "dict/46-jewelry/2637-forehead-chandelier#r1"
+  },
+  {
+   "lemma": "forward slash",
+   "group": "dict/28-computer/6096-forward-slash",
+   "clip_id": "dict/28-computer/6096-forward-slash#r2",
+   "kept_in_training": "dict/28-computer/6096-forward-slash#r1"
+  },
+  {
+   "lemma": "frock",
+   "group": "dict/26-clothes-accessories/1372-frock",
+   "clip_id": "dict/26-clothes-accessories/1372-frock#r2",
+   "kept_in_training": "dict/26-clothes-accessories/1372-frock#r1"
+  },
+  {
+   "lemma": "ftp",
+   "group": "dict/28-computer/6341-ftp",
+   "clip_id": "dict/28-computer/6341-ftp#r2",
+   "kept_in_training": "dict/28-computer/6341-ftp#r1"
+  },
+  {
+   "lemma": "gallbladder",
+   "group": "dict/18-body-anatomy/7444-gallbladder",
+   "clip_id": "dict/18-body-anatomy/7444-gallbladder#r2",
+   "kept_in_training": "dict/18-body-anatomy/7444-gallbladder#r1"
+  },
+  {
+   "lemma": "gallery",
+   "group": "dict/20-buildings-places/1004-gallery",
+   "clip_id": "dict/20-buildings-places/1004-gallery#r2",
+   "kept_in_training": "dict/20-buildings-places/1004-gallery#r1"
+  },
+  {
+   "lemma": "gate",
+   "group": "dict/10-around-the-house/422-gate",
+   "clip_id": "dict/10-around-the-house/422-gate#r2",
+   "kept_in_training": "dict/10-around-the-house/422-gate#r1"
+  },
+  {
+   "lemma": "gel",
+   "group": "dict/15-beauty/661-gel",
+   "clip_id": "dict/15-beauty/661-gel#r2",
+   "kept_in_training": "dict/15-beauty/661-gel#r1"
+  },
+  {
+   "lemma": "geography",
+   "group": "dict/24-classroom/8052-geography",
+   "clip_id": "dict/24-classroom/8052-geography#r2",
+   "kept_in_training": "dict/24-classroom/8052-geography#r1"
+  },
+  {
+   "lemma": "glider",
+   "group": "dict/70-transport/4671-glider",
+   "clip_id": "dict/70-transport/4671-glider#r2",
+   "kept_in_training": "dict/70-transport/4671-glider#r1"
+  },
+  {
+   "lemma": "gold jewellery",
+   "group": "dict/46-jewelry/2639-gold-jewellery",
+   "clip_id": "dict/46-jewelry/2639-gold-jewellery#r2",
+   "kept_in_training": "dict/46-jewelry/2639-gold-jewellery#r1"
+  },
+  {
+   "lemma": "graphic designer",
+   "group": "dict/62-professions/3975-graphic-designer",
+   "clip_id": "dict/62-professions/3975-graphic-designer#r2",
+   "kept_in_training": "dict/62-professions/3975-graphic-designer#r1"
+  },
+  {
+   "lemma": "gulshan e iqbal",
+   "group": "dict/60-pakistan-places/3806-gulshan-e-iqbal",
+   "clip_id": "dict/60-pakistan-places/3806-gulshan-e-iqbal#r2",
+   "kept_in_training": "dict/60-pakistan-places/3806-gulshan-e-iqbal#r1"
+  },
+  {
+   "lemma": "gynaecology",
+   "group": "dict/42-health-medical-care/2360-gynaecology",
+   "clip_id": "dict/42-health-medical-care/2360-gynaecology#r2",
+   "kept_in_training": "dict/42-health-medical-care/2360-gynaecology#r1"
+  },
+  {
+   "lemma": "hair oil",
+   "group": "dict/15-beauty/667-hair-oil",
+   "clip_id": "dict/15-beauty/667-hair-oil#r2",
+   "kept_in_training": "dict/15-beauty/667-hair-oil#r1"
+  },
+  {
+   "lemma": "hallway",
+   "group": "dict/78-hospitality/6928-hallway",
+   "clip_id": "dict/78-hospitality/6928-hallway#r2",
+   "kept_in_training": "dict/78-hospitality/6928-hallway#r1"
+  },
+  {
+   "lemma": "hand soap",
+   "group": "dict/44-hygiene/2573-hand-soap",
+   "clip_id": "dict/44-hygiene/2573-hand-soap#r2",
+   "kept_in_training": "dict/44-hygiene/2573-hand-soap#r1"
+  },
+  {
+   "lemma": "handi",
+   "group": "dict/47-kitchen/2696-handi",
+   "clip_id": "dict/47-kitchen/2696-handi#r2",
+   "kept_in_training": "dict/47-kitchen/2696-handi#r1"
+  },
+  {
+   "lemma": "hard",
+   "group": "dict/1-adjectives/5645-hard",
+   "clip_id": "dict/1-adjectives/5645-hard#r2",
+   "kept_in_training": "dict/1-adjectives/5645-hard#r1"
+  },
+  {
+   "lemma": "hard hat",
+   "group": "dict/79-construction/6391-hard-hat",
+   "clip_id": "dict/79-construction/6391-hard-hat#r2",
+   "kept_in_training": "dict/79-construction/6391-hard-hat#r1"
+  },
+  {
+   "lemma": "head lice",
+   "group": "dict/42-health-medical-care/2361-head-lice",
+   "clip_id": "dict/42-health-medical-care/2361-head-lice#r2",
+   "kept_in_training": "dict/42-health-medical-care/2361-head-lice#r1"
+  },
+  {
+   "lemma": "head light",
+   "group": "dict/76-automobile/6031-head-light",
+   "clip_id": "dict/76-automobile/6031-head-light#r2",
+   "kept_in_training": "dict/76-automobile/6031-head-light#r1"
+  },
+  {
+   "lemma": "highlights (hair)",
+   "group": "dict/15-beauty/7484-highlights-hair",
+   "clip_id": "dict/15-beauty/7484-highlights-hair#r2",
+   "kept_in_training": "dict/15-beauty/7484-highlights-hair#r1"
+  },
+  {
+   "lemma": "himalayas",
+   "group": "dict/39-geography/2093-himalayas",
+   "clip_id": "dict/39-geography/2093-himalayas#r2",
+   "kept_in_training": "dict/39-geography/2093-himalayas#r1"
+  },
+  {
+   "lemma": "horse",
+   "group": "dict/51-mammals/2875-horse",
+   "clip_id": "dict/51-mammals/2875-horse#r2",
+   "kept_in_training": "dict/51-mammals/2875-horse#r1"
+  },
+  {
+   "lemma": "icu",
+   "group": "dict/42-health-medical-care/2373-icu",
+   "clip_id": "dict/42-health-medical-care/2373-icu#r2",
+   "kept_in_training": "dict/42-health-medical-care/2373-icu#r1"
+  },
+  {
+   "lemma": "immunization",
+   "group": "dict/42-health-medical-care/2375-immunization",
+   "clip_id": "dict/42-health-medical-care/2375-immunization#r2",
+   "kept_in_training": "dict/42-health-medical-care/2375-immunization#r1"
+  },
+  {
+   "lemma": "imperial system",
+   "group": "dict/53-mathematics/2971-imperial-system",
+   "clip_id": "dict/53-mathematics/2971-imperial-system#r2",
+   "kept_in_training": "dict/53-mathematics/2971-imperial-system#r1"
+  },
+  {
+   "lemma": "index",
+   "group": "dict/57-nouns-general/3454-index",
+   "clip_id": "dict/57-nouns-general/3454-index#r2",
+   "kept_in_training": "dict/57-nouns-general/3454-index#r1"
+  },
+  {
+   "lemma": "indus river",
+   "group": "dict/39-geography/2097-indus-river",
+   "clip_id": "dict/39-geography/2097-indus-river#r2",
+   "kept_in_training": "dict/39-geography/2097-indus-river#r1"
+  },
+  {
+   "lemma": "infection",
+   "group": "dict/42-health-medical-care/2377-infection",
+   "clip_id": "dict/42-health-medical-care/2377-infection#r2",
+   "kept_in_training": "dict/42-health-medical-care/2377-infection#r1"
+  },
+  {
+   "lemma": "insecticide",
+   "group": "dict/34-farming-agriculture/1800-insecticide",
+   "clip_id": "dict/34-farming-agriculture/1800-insecticide#r2",
+   "kept_in_training": "dict/34-farming-agriculture/1800-insecticide#r1"
+  },
+  {
+   "lemma": "intense",
+   "group": "dict/1-adjectives/5685-intense",
+   "clip_id": "dict/1-adjectives/5685-intense#r2",
+   "kept_in_training": "dict/1-adjectives/5685-intense#r1"
+  },
+  {
+   "lemma": "intern",
+   "group": "dict/62-professions/3986-intern",
+   "clip_id": "dict/62-professions/3986-intern#r2",
+   "kept_in_training": "dict/62-professions/3986-intern#r1"
+  },
+  {
+   "lemma": "interpreter",
+   "group": "dict/62-professions/3987-interpreter",
+   "clip_id": "dict/62-professions/3987-interpreter#r2",
+   "kept_in_training": "dict/62-professions/3987-interpreter#r1"
+  },
+  {
+   "lemma": "investigate",
+   "group": "dict/72-verbs/5095-investigate",
+   "clip_id": "dict/72-verbs/5095-investigate#r2",
+   "kept_in_training": "dict/72-verbs/5095-investigate#r1"
+  },
+  {
+   "lemma": "jam",
+   "group": "dict/36-food-general/1942-jam",
+   "clip_id": "dict/36-food-general/1942-jam#r2",
+   "kept_in_training": "dict/36-food-general/1942-jam#r1"
+  },
+  {
+   "lemma": "jeweler",
+   "group": "dict/62-professions/3991-jeweler",
+   "clip_id": "dict/62-professions/3991-jeweler#r2",
+   "kept_in_training": "dict/62-professions/3991-jeweler#r1"
+  },
+  {
+   "lemma": "juice maker",
+   "group": "dict/47-kitchen/2699-juice-maker",
+   "clip_id": "dict/47-kitchen/2699-juice-maker#r2",
+   "kept_in_training": "dict/47-kitchen/2699-juice-maker#r1"
+  },
+  {
+   "lemma": "jurist",
+   "group": "dict/62-professions/3995-jurist",
+   "clip_id": "dict/62-professions/3995-jurist#r2",
+   "kept_in_training": "dict/62-professions/3995-jurist#r1"
+  },
+  {
+   "lemma": "kindergarten",
+   "group": "dict/57-nouns-general/3475-kindergarten",
+   "clip_id": "dict/57-nouns-general/3475-kindergarten#r2",
+   "kept_in_training": "dict/57-nouns-general/3475-kindergarten#r1"
+  },
+  {
+   "lemma": "labor",
+   "group": "dict/42-health-medical-care/2392-labor",
+   "clip_id": "dict/42-health-medical-care/2392-labor#r2",
+   "kept_in_training": "dict/42-health-medical-care/2392-labor#r1"
+  },
+  {
+   "lemma": "lace",
+   "group": "dict/66-sewing/4419-lace",
+   "clip_id": "dict/66-sewing/4419-lace#r2",
+   "kept_in_training": "dict/66-sewing/4419-lace#r1"
+  },
+  {
+   "lemma": "ladder",
+   "group": "dict/23-carpentry/1233-ladder",
+   "clip_id": "dict/23-carpentry/1233-ladder#r2",
+   "kept_in_training": "dict/23-carpentry/1233-ladder#r1"
+  },
+  {
+   "lemma": "leprosy",
+   "group": "dict/42-health-medical-care/2393-leprosy",
+   "clip_id": "dict/42-health-medical-care/2393-leprosy#r2",
+   "kept_in_training": "dict/42-health-medical-care/2393-leprosy#r1"
+  },
+  {
+   "lemma": "lighthouse",
+   "group": "dict/20-buildings-places/1016-lighthouse",
+   "clip_id": "dict/20-buildings-places/1016-lighthouse#r2",
+   "kept_in_training": "dict/20-buildings-places/1016-lighthouse#r1"
+  },
+  {
+   "lemma": "lip gloss",
+   "group": "dict/15-beauty/680-lip-gloss",
+   "clip_id": "dict/15-beauty/680-lip-gloss#r2",
+   "kept_in_training": "dict/15-beauty/680-lip-gloss#r1"
+  },
+  {
+   "lemma": "liver",
+   "group": "dict/18-body-anatomy/816-liver",
+   "clip_id": "dict/18-body-anatomy/816-liver#r2",
+   "kept_in_training": "dict/18-body-anatomy/816-liver#r1"
+  },
+  {
+   "lemma": "loan",
+   "group": "dict/12-banking/597-loan",
+   "clip_id": "dict/12-banking/597-loan#r2",
+   "kept_in_training": "dict/12-banking/597-loan#r1"
+  },
+  {
+   "lemma": "location manager",
+   "group": "dict/54-media/6650-location-manager",
+   "clip_id": "dict/54-media/6650-location-manager#r2",
+   "kept_in_training": "dict/54-media/6650-location-manager#r1"
+  },
+  {
+   "lemma": "maiden name",
+   "group": "dict/32-family-marriage/1681-maiden-name",
+   "clip_id": "dict/32-family-marriage/1681-maiden-name#r2",
+   "kept_in_training": "dict/32-family-marriage/1681-maiden-name#r1"
+  },
+  {
+   "lemma": "mannequin",
+   "group": "dict/77-textile/7076-mannequin",
+   "clip_id": "dict/77-textile/7076-mannequin#r2",
+   "kept_in_training": "dict/77-textile/7076-mannequin#r1"
+  },
+  {
+   "lemma": "master",
+   "group": "dict/57-nouns-general/3484-master",
+   "clip_id": "dict/57-nouns-general/3484-master#r2",
+   "kept_in_training": "dict/57-nouns-general/3484-master#r1"
+  },
+  {
+   "lemma": "masterpiece",
+   "group": "dict/11-arts/479-masterpiece",
+   "clip_id": "dict/11-arts/479-masterpiece#r2",
+   "kept_in_training": "dict/11-arts/479-masterpiece#r1"
+  },
+  {
+   "lemma": "mate",
+   "group": "dict/32-family-marriage/1687-mate",
+   "clip_id": "dict/32-family-marriage/1687-mate#r2",
+   "kept_in_training": "dict/32-family-marriage/1687-mate#r1"
+  },
+  {
+   "lemma": "microscope",
+   "group": "dict/57-nouns-general/3497-microscope",
+   "clip_id": "dict/57-nouns-general/3497-microscope#r2",
+   "kept_in_training": "dict/57-nouns-general/3497-microscope#r1"
+  },
+  {
+   "lemma": "mile",
+   "group": "dict/53-mathematics/7564-mile",
+   "clip_id": "dict/53-mathematics/7564-mile#r2",
+   "kept_in_training": "dict/53-mathematics/7564-mile#r1"
+  },
+  {
+   "lemma": "minister",
+   "group": "dict/62-professions/4016-minister-government",
+   "clip_id": "dict/62-professions/4016-minister-government#r2",
+   "kept_in_training": "dict/62-professions/4016-minister-government#r1"
+  },
+  {
+   "lemma": "miscarriage",
+   "group": "dict/42-health-medical-care/2405-miscarriage",
+   "clip_id": "dict/42-health-medical-care/2405-miscarriage#r2",
+   "kept_in_training": "dict/42-health-medical-care/2405-miscarriage#r1"
+  },
+  {
+   "lemma": "missed",
+   "group": "dict/83-islamic-signs/7974-missed",
+   "clip_id": "dict/83-islamic-signs/7974-missed#r2",
+   "kept_in_training": "dict/83-islamic-signs/7974-missed#r1"
+  },
+  {
+   "lemma": "missile",
+   "group": "dict/55-military/3115-missile",
+   "clip_id": "dict/55-military/3115-missile#r2",
+   "kept_in_training": "dict/55-military/3115-missile#r1"
+  },
+  {
+   "lemma": "molecule",
+   "group": "dict/64-science/4208-molecule",
+   "clip_id": "dict/64-science/4208-molecule#r2",
+   "kept_in_training": "dict/64-science/4208-molecule#r1"
+  },
+  {
+   "lemma": "moment",
+   "group": "dict/57-nouns-general/3515-moment",
+   "clip_id": "dict/57-nouns-general/3515-moment#r2",
+   "kept_in_training": "dict/57-nouns-general/3515-moment#r1"
+  },
+  {
+   "lemma": "mouse [computer]",
+   "group": "dict/28-computer/1488-mouse-pc",
+   "clip_id": "dict/28-computer/1488-mouse-pc#r2",
+   "kept_in_training": "dict/28-computer/1488-mouse-pc#r1"
+  },
+  {
+   "lemma": "multifunction",
+   "group": "dict/76-automobile/6944-multifunction",
+   "clip_id": "dict/76-automobile/6944-multifunction#r2",
+   "kept_in_training": "dict/76-automobile/6944-multifunction#r1"
+  },
+  {
+   "lemma": "navy uniform",
+   "group": "dict/26-clothes-accessories/1393-navy-uniform",
+   "clip_id": "dict/26-clothes-accessories/1393-navy-uniform#r2",
+   "kept_in_training": "dict/26-clothes-accessories/1393-navy-uniform#r1"
+  },
+  {
+   "lemma": "nikah",
+   "group": "dict/32-family-marriage/1707-nikah",
+   "clip_id": "dict/32-family-marriage/1707-nikah#r2",
+   "kept_in_training": "dict/32-family-marriage/1707-nikah#r1"
+  },
+  {
+   "lemma": "nine",
+   "group": "dict/58-numbers/7598-nine",
+   "clip_id": "dict/58-numbers/7598-nine#r2",
+   "kept_in_training": "dict/58-numbers/7598-nine#r1"
+  },
+  {
+   "lemma": "nine chains necklace",
+   "group": "dict/46-jewelry/2642-nine-chains-necklace",
+   "clip_id": "dict/46-jewelry/2642-nine-chains-necklace#r2",
+   "kept_in_training": "dict/46-jewelry/2642-nine-chains-necklace#r1"
+  },
+  {
+   "lemma": "noisy",
+   "group": "dict/1-adjectives/5753-noisy",
+   "clip_id": "dict/1-adjectives/5753-noisy#r2",
+   "kept_in_training": "dict/1-adjectives/5753-noisy#r1"
+  },
+  {
+   "lemma": "noodle",
+   "group": "dict/36-food-general/1950-noodle",
+   "clip_id": "dict/36-food-general/1950-noodle#r2",
+   "kept_in_training": "dict/36-food-general/1950-noodle#r1"
+  },
+  {
+   "lemma": "nose",
+   "group": "dict/18-body-anatomy/826-nose",
+   "clip_id": "dict/18-body-anatomy/826-nose#r2",
+   "kept_in_training": "dict/18-body-anatomy/826-nose#r1"
+  },
+  {
+   "lemma": "november",
+   "group": "dict/22-calendar-time/1180-november",
+   "clip_id": "dict/22-calendar-time/1180-november#r2",
+   "kept_in_training": "dict/22-calendar-time/1180-november#r1"
+  },
+  {
+   "lemma": "now",
+   "group": "dict/2-adverbs/248-now",
+   "clip_id": "dict/2-adverbs/248-now#r2",
+   "kept_in_training": "dict/2-adverbs/248-now#r1"
+  },
+  {
+   "lemma": "nowshera",
+   "group": "dict/60-pakistan-places/3834-nowshera",
+   "clip_id": "dict/60-pakistan-places/3834-nowshera#r2",
+   "kept_in_training": "dict/60-pakistan-places/3834-nowshera#r1"
+  },
+  {
+   "lemma": "olive",
+   "group": "dict/35-flowers-plants-trees/1881-olive",
+   "clip_id": "dict/35-flowers-plants-trees/1881-olive#r2",
+   "kept_in_training": "dict/35-flowers-plants-trees/1881-olive#r1"
+  },
+  {
+   "lemma": "on the job training",
+   "group": "dict/74-vocational/7037-on-the-job-training",
+   "clip_id": "dict/74-vocational/7037-on-the-job-training#r2",
+   "kept_in_training": "dict/74-vocational/7037-on-the-job-training#r1"
+  },
+  {
+   "lemma": "oxcart",
+   "group": "dict/70-transport/4702-oxcart",
+   "clip_id": "dict/70-transport/4702-oxcart#r2",
+   "kept_in_training": "dict/70-transport/4702-oxcart#r1"
+  },
+  {
+   "lemma": "park [buildings-places]",
+   "group": "dict/20-buildings-places/1029-park-place",
+   "clip_id": "dict/20-buildings-places/1029-park-place#r2",
+   "kept_in_training": "dict/20-buildings-places/1029-park-place#r1"
+  },
+  {
+   "lemma": "parquet flooring",
+   "group": "dict/79-construction/6810-parquet-flooring",
+   "clip_id": "dict/79-construction/6810-parquet-flooring#r2",
+   "kept_in_training": "dict/79-construction/6810-parquet-flooring#r1"
+  },
+  {
+   "lemma": "parts of solid",
+   "group": "dict/53-mathematics/7632-parts-of-solid",
+   "clip_id": "dict/53-mathematics/7632-parts-of-solid#r2",
+   "kept_in_training": "dict/53-mathematics/7632-parts-of-solid#r1"
+  },
+  {
+   "lemma": "peace",
+   "group": "dict/55-military/3121-peace",
+   "clip_id": "dict/55-military/3121-peace#r2",
+   "kept_in_training": "dict/55-military/3121-peace#r1"
+  },
+  {
+   "lemma": "peshawar",
+   "group": "dict/60-pakistan-places/3838-peshawar",
+   "clip_id": "dict/60-pakistan-places/3838-peshawar#r2",
+   "kept_in_training": "dict/60-pakistan-places/3838-peshawar#r1"
+  },
+  {
+   "lemma": "pesticides",
+   "group": "dict/34-farming-agriculture/6242-pesticides",
+   "clip_id": "dict/34-farming-agriculture/6242-pesticides#r2",
+   "kept_in_training": "dict/34-farming-agriculture/6242-pesticides#r1"
+  },
+  {
+   "lemma": "phuleli",
+   "group": "dict/60-pakistan-places/3839-phuleli",
+   "clip_id": "dict/60-pakistan-places/3839-phuleli#r2",
+   "kept_in_training": "dict/60-pakistan-places/3839-phuleli#r1"
+  },
+  {
+   "lemma": "pinterest",
+   "group": "dict/28-computer/6110-pinterest",
+   "clip_id": "dict/28-computer/6110-pinterest#r2",
+   "kept_in_training": "dict/28-computer/6110-pinterest#r1"
+  },
+  {
+   "lemma": "pir jo goth",
+   "group": "dict/60-pakistan-places/7643-pir-jo-goth",
+   "clip_id": "dict/60-pakistan-places/7643-pir-jo-goth#r2",
+   "kept_in_training": "dict/60-pakistan-places/7643-pir-jo-goth#r1"
+  },
+  {
+   "lemma": "pizza",
+   "group": "dict/37-food-dishes/2000-pizza",
+   "clip_id": "dict/37-food-dishes/2000-pizza#r2",
+   "kept_in_training": "dict/37-food-dishes/2000-pizza#r1"
+  },
+  {
+   "lemma": "plan",
+   "group": "dict/72-verbs/5158-plan",
+   "clip_id": "dict/72-verbs/5158-plan#r2",
+   "kept_in_training": "dict/72-verbs/5158-plan#r1"
+  },
+  {
+   "lemma": "plumber",
+   "group": "dict/62-professions/4031-plumber",
+   "clip_id": "dict/62-professions/4031-plumber#r2",
+   "kept_in_training": "dict/62-professions/4031-plumber#r1"
+  },
+  {
+   "lemma": "poison",
+   "group": "dict/57-nouns-general/3551-poison",
+   "clip_id": "dict/57-nouns-general/3551-poison#r2",
+   "kept_in_training": "dict/57-nouns-general/3551-poison#r1"
+  },
+  {
+   "lemma": "poisonous",
+   "group": "dict/1-adjectives/5789-poisonous",
+   "clip_id": "dict/1-adjectives/5789-poisonous#r2",
+   "kept_in_training": "dict/1-adjectives/5789-poisonous#r1"
+  },
+  {
+   "lemma": "positioning",
+   "group": "dict/76-automobile/6226-positioning",
+   "clip_id": "dict/76-automobile/6226-positioning#r2",
+   "kept_in_training": "dict/76-automobile/6226-positioning#r1"
+  },
+  {
+   "lemma": "pouf",
+   "group": "dict/15-beauty/6472-pouf",
+   "clip_id": "dict/15-beauty/6472-pouf#r2",
+   "kept_in_training": "dict/15-beauty/6472-pouf#r1"
+  },
+  {
+   "lemma": "pounce",
+   "group": "dict/11-arts/506-pounce",
+   "clip_id": "dict/11-arts/506-pounce#r2",
+   "kept_in_training": "dict/11-arts/506-pounce#r1"
+  },
+  {
+   "lemma": "pre production",
+   "group": "dict/54-media/6655-pre-production",
+   "clip_id": "dict/54-media/6655-pre-production#r2",
+   "kept_in_training": "dict/54-media/6655-pre-production#r1"
+  },
+  {
+   "lemma": "pregnancy test",
+   "group": "dict/42-health-medical-care/2438-pregnancy-test",
+   "clip_id": "dict/42-health-medical-care/2438-pregnancy-test#r2",
+   "kept_in_training": "dict/42-health-medical-care/2438-pregnancy-test#r1"
+  },
+  {
+   "lemma": "princess",
+   "group": "dict/62-professions/4042-princess",
+   "clip_id": "dict/62-professions/4042-princess#r2",
+   "kept_in_training": "dict/62-professions/4042-princess#r1"
+  },
+  {
+   "lemma": "process",
+   "group": "dict/57-nouns-general/3567-process",
+   "clip_id": "dict/57-nouns-general/3567-process#r2",
+   "kept_in_training": "dict/57-nouns-general/3567-process#r1"
+  },
+  {
+   "lemma": "provincial government",
+   "group": "dict/40-government/2202-provincial-government",
+   "clip_id": "dict/40-government/2202-provincial-government#r2",
+   "kept_in_training": "dict/40-government/2202-provincial-government#r1"
+  },
+  {
+   "lemma": "punctual",
+   "group": "dict/1-adjectives/5807-punctual",
+   "clip_id": "dict/1-adjectives/5807-punctual#r2",
+   "kept_in_training": "dict/1-adjectives/5807-punctual#r1"
+  },
+  {
+   "lemma": "punctuation",
+   "group": "dict/41-grammar/2244-punctuation",
+   "clip_id": "dict/41-grammar/2244-punctuation#r2",
+   "kept_in_training": "dict/41-grammar/2244-punctuation#r1"
+  },
+  {
+   "lemma": "purple",
+   "group": "dict/27-colors/1447-purple",
+   "clip_id": "dict/27-colors/1447-purple#r2",
+   "kept_in_training": "dict/27-colors/1447-purple#r1"
+  },
+  {
+   "lemma": "radiation",
+   "group": "dict/64-science/4226-radiation",
+   "clip_id": "dict/64-science/4226-radiation#r2",
+   "kept_in_training": "dict/64-science/4226-radiation#r1"
+  },
+  {
+   "lemma": "ranger",
+   "group": "dict/62-professions/4051-ranger",
+   "clip_id": "dict/62-professions/4051-ranger#r2",
+   "kept_in_training": "dict/62-professions/4051-ranger#r1"
+  },
+  {
+   "lemma": "rangers",
+   "group": "dict/48-law-order/2785-rangers",
+   "clip_id": "dict/48-law-order/2785-rangers#r2",
+   "kept_in_training": "dict/48-law-order/2785-rangers#r1"
+  },
+  {
+   "lemma": "reason",
+   "group": "dict/72-verbs/5182-reason",
+   "clip_id": "dict/72-verbs/5182-reason#r2",
+   "kept_in_training": "dict/72-verbs/5182-reason#r1"
+  },
+  {
+   "lemma": "record",
+   "group": "dict/28-computer/6967-record",
+   "clip_id": "dict/28-computer/6967-record#r2",
+   "kept_in_training": "dict/28-computer/6967-record#r1"
+  },
+  {
+   "lemma": "reduce",
+   "group": "dict/64-science/4232-reduce",
+   "clip_id": "dict/64-science/4232-reduce#r2",
+   "kept_in_training": "dict/64-science/4232-reduce#r1"
+  },
+  {
+   "lemma": "region",
+   "group": "dict/39-geography/2136-region",
+   "clip_id": "dict/39-geography/2136-region#r2",
+   "kept_in_training": "dict/39-geography/2136-region#r1"
+  },
+  {
+   "lemma": "replace",
+   "group": "dict/72-verbs/5196-replace",
+   "clip_id": "dict/72-verbs/5196-replace#r2",
+   "kept_in_training": "dict/72-verbs/5196-replace#r1"
+  },
+  {
+   "lemma": "research",
+   "group": "dict/72-verbs/5201-research",
+   "clip_id": "dict/72-verbs/5201-research#r2",
+   "kept_in_training": "dict/72-verbs/5201-research#r1"
+  },
+  {
+   "lemma": "resolution",
+   "group": "dict/54-media/7078-resolution",
+   "clip_id": "dict/54-media/7078-resolution#r2",
+   "kept_in_training": "dict/54-media/7078-resolution#r1"
+  },
+  {
+   "lemma": "responsible",
+   "group": "dict/1-adjectives/5828-responsible",
+   "clip_id": "dict/1-adjectives/5828-responsible#r2",
+   "kept_in_training": "dict/1-adjectives/5828-responsible#r1"
+  },
+  {
+   "lemma": "retaining structure",
+   "group": "dict/79-construction/6410-retaining-structure",
+   "clip_id": "dict/79-construction/6410-retaining-structure#r2",
+   "kept_in_training": "dict/79-construction/6410-retaining-structure#r1"
+  },
+  {
+   "lemma": "riverbed",
+   "group": "dict/39-geography/2139-riverbed",
+   "clip_id": "dict/39-geography/2139-riverbed#r2",
+   "kept_in_training": "dict/39-geography/2139-riverbed#r1"
+  },
+  {
+   "lemma": "run",
+   "group": "dict/72-verbs/5217-run",
+   "clip_id": "dict/72-verbs/5217-run#r2",
+   "kept_in_training": "dict/72-verbs/5217-run#r1"
+  },
+  {
+   "lemma": "sailing",
+   "group": "dict/69-sports-games/4606-sailing",
+   "clip_id": "dict/69-sports-games/4606-sailing#r2",
+   "kept_in_training": "dict/69-sports-games/4606-sailing#r1"
+  },
+  {
+   "lemma": "salt",
+   "group": "dict/68-spices/4498-salt",
+   "clip_id": "dict/68-spices/4498-salt#r2",
+   "kept_in_training": "dict/68-spices/4498-salt#r1"
+  },
+  {
+   "lemma": "schedule",
+   "group": "dict/22-calendar-time/1185-schedule",
+   "clip_id": "dict/22-calendar-time/1185-schedule#r2",
+   "kept_in_training": "dict/22-calendar-time/1185-schedule#r1"
+  },
+  {
+   "lemma": "school uniform",
+   "group": "dict/26-clothes-accessories/1407-school-uniform",
+   "clip_id": "dict/26-clothes-accessories/1407-school-uniform#r2",
+   "kept_in_training": "dict/26-clothes-accessories/1407-school-uniform#r1"
+  },
+  {
+   "lemma": "scientific resources",
+   "group": "dict/64-science/4240-scientific-resources",
+   "clip_id": "dict/64-science/4240-scientific-resources#r2",
+   "kept_in_training": "dict/64-science/4240-scientific-resources#r1"
+  },
+  {
+   "lemma": "scraper",
+   "group": "dict/23-carpentry/1253-scraper",
+   "clip_id": "dict/23-carpentry/1253-scraper#r2",
+   "kept_in_training": "dict/23-carpentry/1253-scraper#r1"
+  },
+  {
+   "lemma": "scrub",
+   "group": "dict/44-hygiene/2578-scrub",
+   "clip_id": "dict/44-hygiene/2578-scrub#r2",
+   "kept_in_training": "dict/44-hygiene/2578-scrub#r1"
+  },
+  {
+   "lemma": "search",
+   "group": "dict/72-verbs/5226-search",
+   "clip_id": "dict/72-verbs/5226-search#r2",
+   "kept_in_training": "dict/72-verbs/5226-search#r1"
+  },
+  {
+   "lemma": "self sufficient",
+   "group": "dict/83-islamic-signs/7994-self-sufficient",
+   "clip_id": "dict/83-islamic-signs/7994-self-sufficient#r2",
+   "kept_in_training": "dict/83-islamic-signs/7994-self-sufficient#r1"
+  },
+  {
+   "lemma": "senator",
+   "group": "dict/57-nouns-general/3628-senator",
+   "clip_id": "dict/57-nouns-general/3628-senator#r2",
+   "kept_in_training": "dict/57-nouns-general/3628-senator#r1"
+  },
+  {
+   "lemma": "sensitive",
+   "group": "dict/1-adjectives/5859-sensitive",
+   "clip_id": "dict/1-adjectives/5859-sensitive#r2",
+   "kept_in_training": "dict/1-adjectives/5859-sensitive#r1"
+  },
+  {
+   "lemma": "separate",
+   "group": "dict/72-verbs/5233-separate",
+   "clip_id": "dict/72-verbs/5233-separate#r2",
+   "kept_in_training": "dict/72-verbs/5233-separate#r1"
+  },
+  {
+   "lemma": "sexually transmitted disease",
+   "group": "dict/42-health-medical-care/2455-sexually-transmitted-disease",
+   "clip_id": "dict/42-health-medical-care/2455-sexually-transmitted-disease#r2",
+   "kept_in_training": "dict/42-health-medical-care/2455-sexually-transmitted-disease#r1"
+  },
+  {
+   "lemma": "sheep",
+   "group": "dict/51-mammals/2902-sheep",
+   "clip_id": "dict/51-mammals/2902-sheep#r2",
+   "kept_in_training": "dict/51-mammals/2902-sheep#r1"
+  },
+  {
+   "lemma": "shopping mall",
+   "group": "dict/20-buildings-places/7716-shopping-mall",
+   "clip_id": "dict/20-buildings-places/7716-shopping-mall#r2",
+   "kept_in_training": "dict/20-buildings-places/7716-shopping-mall#r1"
+  },
+  {
+   "lemma": "short term",
+   "group": "dict/1-adjectives/5869-short-term",
+   "clip_id": "dict/1-adjectives/5869-short-term#r2",
+   "kept_in_training": "dict/1-adjectives/5869-short-term#r1"
+  },
+  {
+   "lemma": "sialkot",
+   "group": "dict/60-pakistan-places/3856-sialkot",
+   "clip_id": "dict/60-pakistan-places/3856-sialkot#r2",
+   "kept_in_training": "dict/60-pakistan-places/3856-sialkot#r1"
+  },
+  {
+   "lemma": "sit",
+   "group": "dict/72-verbs/5250-sit",
+   "clip_id": "dict/72-verbs/5250-sit#r2",
+   "kept_in_training": "dict/72-verbs/5250-sit#r1"
+  },
+  {
+   "lemma": "slide show",
+   "group": "dict/28-computer/6568-slide-show",
+   "clip_id": "dict/28-computer/6568-slide-show#r2",
+   "kept_in_training": "dict/28-computer/6568-slide-show#r1"
+  },
+  {
+   "lemma": "slope",
+   "group": "dict/57-nouns-general/3650-slope",
+   "clip_id": "dict/57-nouns-general/3650-slope#r2",
+   "kept_in_training": "dict/57-nouns-general/3650-slope#r1"
+  },
+  {
+   "lemma": "smog",
+   "group": "dict/73-weather/5381-smog",
+   "clip_id": "dict/73-weather/5381-smog#r2",
+   "kept_in_training": "dict/73-weather/5381-smog#r1"
+  },
+  {
+   "lemma": "snow leopard",
+   "group": "dict/51-mammals/2904-snow-leopard",
+   "clip_id": "dict/51-mammals/2904-snow-leopard#r2",
+   "kept_in_training": "dict/51-mammals/2904-snow-leopard#r1"
+  },
+  {
+   "lemma": "south",
+   "group": "dict/39-geography/2146-south",
+   "clip_id": "dict/39-geography/2146-south#r2",
+   "kept_in_training": "dict/39-geography/2146-south#r1"
+  },
+  {
+   "lemma": "spam",
+   "group": "dict/28-computer/6572-spam",
+   "clip_id": "dict/28-computer/6572-spam#r2",
+   "kept_in_training": "dict/28-computer/6572-spam#r1"
+  },
+  {
+   "lemma": "sphere",
+   "group": "dict/53-mathematics/3011-sphere",
+   "clip_id": "dict/53-mathematics/3011-sphere#r2",
+   "kept_in_training": "dict/53-mathematics/3011-sphere#r1"
+  },
+  {
+   "lemma": "squirrel",
+   "group": "dict/51-mammals/2905-squirrel",
+   "clip_id": "dict/51-mammals/2905-squirrel#r2",
+   "kept_in_training": "dict/51-mammals/2905-squirrel#r1"
+  },
+  {
+   "lemma": "stare",
+   "group": "dict/72-verbs/5262-stare",
+   "clip_id": "dict/72-verbs/5262-stare#r2",
+   "kept_in_training": "dict/72-verbs/5262-stare#r1"
+  },
+  {
+   "lemma": "status",
+   "group": "dict/57-nouns-general/3671-status",
+   "clip_id": "dict/57-nouns-general/3671-status#r2",
+   "kept_in_training": "dict/57-nouns-general/3671-status#r1"
+  },
+  {
+   "lemma": "steel girder",
+   "group": "dict/79-construction/6986-steel-girder",
+   "clip_id": "dict/79-construction/6986-steel-girder#r2",
+   "kept_in_training": "dict/79-construction/6986-steel-girder#r1"
+  },
+  {
+   "lemma": "stubborn",
+   "group": "dict/1-adjectives/5904-stubborn",
+   "clip_id": "dict/1-adjectives/5904-stubborn#r2",
+   "kept_in_training": "dict/1-adjectives/5904-stubborn#r1"
+  },
+  {
+   "lemma": "surah yaseen",
+   "group": "dict/83-islamic-signs/8002-surah-yaseen",
+   "clip_id": "dict/83-islamic-signs/8002-surah-yaseen#r2",
+   "kept_in_training": "dict/83-islamic-signs/8002-surah-yaseen#r1"
+  },
+  {
+   "lemma": "sweep",
+   "group": "dict/72-verbs/5281-sweep",
+   "clip_id": "dict/72-verbs/5281-sweep#r2",
+   "kept_in_training": "dict/72-verbs/5281-sweep#r1"
+  },
+  {
+   "lemma": "swimming pool",
+   "group": "dict/10-around-the-house/6000-swimming-pool",
+   "clip_id": "dict/10-around-the-house/6000-swimming-pool#r2",
+   "kept_in_training": "dict/10-around-the-house/6000-swimming-pool#r1"
+  },
+  {
+   "lemma": "swordfish",
+   "group": "dict/52-marine-life/2934-swordfish",
+   "clip_id": "dict/52-marine-life/2934-swordfish#r2",
+   "kept_in_training": "dict/52-marine-life/2934-swordfish#r1"
+  },
+  {
+   "lemma": "syrup",
+   "group": "dict/36-food-general/1963-syrup",
+   "clip_id": "dict/36-food-general/1963-syrup#r2",
+   "kept_in_training": "dict/36-food-general/1963-syrup#r1"
+  },
+  {
+   "lemma": "tablet computer",
+   "group": "dict/28-computer/6845-tablet-computer",
+   "clip_id": "dict/28-computer/6845-tablet-computer#r2",
+   "kept_in_training": "dict/28-computer/6845-tablet-computer#r1"
+  },
+  {
+   "lemma": "takeoff",
+   "group": "dict/3-airport/199-takeoff",
+   "clip_id": "dict/3-airport/199-takeoff#r2",
+   "kept_in_training": "dict/3-airport/199-takeoff#r1"
+  },
+  {
+   "lemma": "teacher",
+   "group": "dict/62-professions/4079-teacher_v1",
+   "clip_id": "dict/62-professions/4079-teacher_v1#r2",
+   "kept_in_training": "dict/62-professions/4079-teacher_v1#r1"
+  },
+  {
+   "lemma": "technical",
+   "group": "dict/76-automobile/6082-technical",
+   "clip_id": "dict/76-automobile/6082-technical#r2",
+   "kept_in_training": "dict/76-automobile/6082-technical#r1"
+  },
+  {
+   "lemma": "thankful",
+   "group": "dict/1-adjectives/5925-thankful",
+   "clip_id": "dict/1-adjectives/5925-thankful#r2",
+   "kept_in_training": "dict/1-adjectives/5925-thankful#r1"
+  },
+  {
+   "lemma": "thread take up lever",
+   "group": "dict/77-textile/7030-thread-take-up-lever",
+   "clip_id": "dict/77-textile/7030-thread-take-up-lever#r2",
+   "kept_in_training": "dict/77-textile/7030-thread-take-up-lever#r1"
+  },
+  {
+   "lemma": "tissue",
+   "group": "dict/57-nouns-general/3692-tissue",
+   "clip_id": "dict/57-nouns-general/3692-tissue#r2",
+   "kept_in_training": "dict/57-nouns-general/3692-tissue#r1"
+  },
+  {
+   "lemma": "together",
+   "group": "dict/2-adverbs/268-together",
+   "clip_id": "dict/2-adverbs/268-together#r2",
+   "kept_in_training": "dict/2-adverbs/268-together#r1"
+  },
+  {
+   "lemma": "toilet roll",
+   "group": "dict/21-burger-king/1145-toilet-roll",
+   "clip_id": "dict/21-burger-king/1145-toilet-roll#r2",
+   "kept_in_training": "dict/21-burger-king/1145-toilet-roll#r1"
+  },
+  {
+   "lemma": "tonight",
+   "group": "dict/2-adverbs/269-tonight",
+   "clip_id": "dict/2-adverbs/269-tonight#r2",
+   "kept_in_training": "dict/2-adverbs/269-tonight#r1"
+  },
+  {
+   "lemma": "touching",
+   "group": "dict/1-adjectives/5934-touching",
+   "clip_id": "dict/1-adjectives/5934-touching#r2",
+   "kept_in_training": "dict/1-adjectives/5934-touching#r1"
+  },
+  {
+   "lemma": "towel radiator",
+   "group": "dict/79-construction/6429-towel-radiator",
+   "clip_id": "dict/79-construction/6429-towel-radiator#r2",
+   "kept_in_training": "dict/79-construction/6429-towel-radiator#r1"
+  },
+  {
+   "lemma": "trade",
+   "group": "dict/59-office/3775-trade",
+   "clip_id": "dict/59-office/3775-trade#r2",
+   "kept_in_training": "dict/59-office/3775-trade#r1"
+  },
+  {
+   "lemma": "tradition",
+   "group": "dict/57-nouns-general/3694-tradition",
+   "clip_id": "dict/57-nouns-general/3694-tradition#r2",
+   "kept_in_training": "dict/57-nouns-general/3694-tradition#r1"
+  },
+  {
+   "lemma": "transfer",
+   "group": "dict/72-verbs/5298-transfer",
+   "clip_id": "dict/72-verbs/5298-transfer#r2",
+   "kept_in_training": "dict/72-verbs/5298-transfer#r1"
+  },
+  {
+   "lemma": "treatment",
+   "group": "dict/74-vocational/7040-treatment",
+   "clip_id": "dict/74-vocational/7040-treatment#r2",
+   "kept_in_training": "dict/74-vocational/7040-treatment#r1"
+  },
+  {
+   "lemma": "tricycle",
+   "group": "dict/70-transport/4733-tricycle",
+   "clip_id": "dict/70-transport/4733-tricycle#r2",
+   "kept_in_training": "dict/70-transport/4733-tricycle#r1"
+  },
+  {
+   "lemma": "trillion",
+   "group": "dict/58-numbers/3732-trillion",
+   "clip_id": "dict/58-numbers/3732-trillion#r2",
+   "kept_in_training": "dict/58-numbers/3732-trillion#r1"
+  },
+  {
+   "lemma": "ttay",
+   "group": "dict/8-alphabet-urdu/367-ttay",
+   "clip_id": "dict/8-alphabet-urdu/367-ttay#r2",
+   "kept_in_training": "dict/8-alphabet-urdu/367-ttay#r1"
+  },
+  {
+   "lemma": "tube",
+   "group": "dict/11-arts/536-tube",
+   "clip_id": "dict/11-arts/536-tube#r2",
+   "kept_in_training": "dict/11-arts/536-tube#r1"
+  },
+  {
+   "lemma": "turpentine",
+   "group": "dict/23-carpentry/1264-turpentine",
+   "clip_id": "dict/23-carpentry/1264-turpentine#r2",
+   "kept_in_training": "dict/23-carpentry/1264-turpentine#r1"
+  },
+  {
+   "lemma": "vacuum cleaner",
+   "group": "dict/25-cleaning-products/1344-vacuum-cleaner",
+   "clip_id": "dict/25-cleaning-products/1344-vacuum-cleaner#r2",
+   "kept_in_training": "dict/25-cleaning-products/1344-vacuum-cleaner#r1"
+  },
+  {
+   "lemma": "vector graphics",
+   "group": "dict/28-computer/6846-vector-graphics",
+   "clip_id": "dict/28-computer/6846-vector-graphics#r2",
+   "kept_in_training": "dict/28-computer/6846-vector-graphics#r1"
+  },
+  {
+   "lemma": "veil",
+   "group": "dict/26-clothes-accessories/7781-veil",
+   "clip_id": "dict/26-clothes-accessories/7781-veil#r2",
+   "kept_in_training": "dict/26-clothes-accessories/7781-veil#r1"
+  },
+  {
+   "lemma": "visual",
+   "group": "dict/1-adjectives/5976-visual",
+   "clip_id": "dict/1-adjectives/5976-visual#r2",
+   "kept_in_training": "dict/1-adjectives/5976-visual#r1"
+  },
+  {
+   "lemma": "waistcoat",
+   "group": "dict/26-clothes-accessories/1429-waistcoat",
+   "clip_id": "dict/26-clothes-accessories/1429-waistcoat#r2",
+   "kept_in_training": "dict/26-clothes-accessories/1429-waistcoat#r1"
+  },
+  {
+   "lemma": "wapda",
+   "group": "dict/40-government/2216-wapda",
+   "clip_id": "dict/40-government/2216-wapda#r2",
+   "kept_in_training": "dict/40-government/2216-wapda#r1"
+  },
+  {
+   "lemma": "wash (dishes)",
+   "group": "dict/72-verbs/5317-wash-dishes",
+   "clip_id": "dict/72-verbs/5317-wash-dishes#r2",
+   "kept_in_training": "dict/72-verbs/5317-wash-dishes#r1"
+  },
+  {
+   "lemma": "water glass",
+   "group": "dict/47-kitchen/7793-water-glass",
+   "clip_id": "dict/47-kitchen/7793-water-glass#r2",
+   "kept_in_training": "dict/47-kitchen/7793-water-glass#r1"
+  },
+  {
+   "lemma": "weaver",
+   "group": "dict/62-professions/4088-weaver",
+   "clip_id": "dict/62-professions/4088-weaver#r2",
+   "kept_in_training": "dict/62-professions/4088-weaver#r1"
+  },
+  {
+   "lemma": "wood wool",
+   "group": "dict/79-construction/6436-wood-wool",
+   "clip_id": "dict/79-construction/6436-wood-wool#r2",
+   "kept_in_training": "dict/79-construction/6436-wood-wool#r1"
+  },
+  {
+   "lemma": "world",
+   "group": "dict/39-geography/2160-world",
+   "clip_id": "dict/39-geography/2160-world#r2",
+   "kept_in_training": "dict/39-geography/2160-world#r1"
+  },
+  {
+   "lemma": "yellow",
+   "group": "dict/27-colors/1451-yellow",
+   "clip_id": "dict/27-colors/1451-yellow#r2",
+   "kept_in_training": "dict/27-colors/1451-yellow#r1"
+  },
+  {
+   "lemma": "zaal",
+   "group": "dict/8-alphabet-urdu/375-zaal",
+   "clip_id": "dict/8-alphabet-urdu/375-zaal#r2",
+   "kept_in_training": "dict/8-alphabet-urdu/375-zaal#r1"
+  }
+ ]
+}

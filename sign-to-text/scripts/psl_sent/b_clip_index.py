@@ -145,6 +145,13 @@ def dict_sources() -> tuple[list[tuple[str, str, str]], dict]:
             if k in found and not found[k].startswith("zip:"):
                 info["old_replaced_by_chunk"] += 1
             found[k] = zip_spec(rel, m)
+    # An older file can be the same video as a chunk file with another name (`4079-teacher.npz` is the chunk's
+    # `4079-teacher_v1.npz`, bit for bit). Drop an older file when a chunk holds its word id in the same category.
+    chunk_ids = {(c, f.split("-")[0]) for (c, f), s in found.items() if s.startswith("zip:")}
+    same = [k for k, s in found.items() if not s.startswith("zip:") and (k[0], k[1].split("-")[0]) in chunk_ids]
+    for k in same:
+        del found[k]
+    info["old_dropped_same_word_id"] = len(same)
     return [(c, f, s) for (c, f), s in sorted(found.items())], info
 
 

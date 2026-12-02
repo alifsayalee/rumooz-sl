@@ -1,0 +1,61 @@
+{
+ "videos_ours": 6224,
+ "in_his_manifest": 6065,
+ "his_files_in_this_zip": 3116,
+ "both_two_reps": 3050,
+ "agree_sign_both_reps": 3043,
+ "agree_extent_both_reps": 2886,
+ "ours_unclear_his_two": 56,
+ "ours_two_his_not_two": 5,
+ "disagreements": [
+  {
+   "video": "1-adjectives/5537-desperate",
+   "overlap_sign": [
+    0.93,
+    0.42
+   ]
+  },
+  {
+   "video": "101-english-alphabet/157-w_v2",
+   "overlap_sign": [
+    0.41,
+    0.35
+   ]
+  },
+  {
+   "video": "101-english-alphabet/159-y_v2",
+   "overlap_sign": [
+    0.46,
+    0.83
+   ]
+  },
+  {
+   "video": "12-banking/578-bill-payment",
+   "overlap_sign": [
+    0.72,
+    0.37
+   ]
+  },
+  {
+   "video": "20-buildings-places/1019-market_v1",
+   "overlap_sign": [
+    0.81,
+    0.49
+   ]
+  },
+  {
+   "video": "43-holidays-celebrations/7583-muharram",
+   "overlap_sign": [
+    0.29,
+    0.84
+   ]
+  },
+  {
+   "video": "45-insects-spiders-reptiles/2605-larva",
+   "overlap_sign": [
+    0.47,
+    0.74
+   ]
+  }
+ ]
+}

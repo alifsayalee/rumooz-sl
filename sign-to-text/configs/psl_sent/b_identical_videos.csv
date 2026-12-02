@@ -1,0 +1,29 @@
+videos,lemmas,same_lemma
+dict/12-banking/6254-stock-exchange_v1 | dict/12-banking/6254-stock-exchange_v2,stock exchange,1
+dict/14-beach/609-beach | dict/14-beach/610-fishing,beach | fishing,0
+dict/32-family-marriage/1651-granddaughter-maternal | dict/32-family-marriage/1652-granddaughter-paternal,granddaughter (maternal) | granddaughter (paternal),0
+dict/32-family-marriage/1657-grandson-maternal | dict/32-family-marriage/1658-grandson-paternal,grandson (maternal) | grandson (paternal),0
+dict/60-pakistan-places/3802-gujranwala | dict/60-pakistan-places/7463-gujranwala-punjab,gujranwala | gujranwala (punjab),0
+dict/60-pakistan-places/3803-gulberg | dict/60-pakistan-places/7464-gulberg-lahore,gulberg | gulberg (lahore),0
+dict/60-pakistan-places/3804-gulistan-e-jauhar | dict/60-pakistan-places/7465-gulistan-e-jauar-karachi,gulistan e jauar | gulistan e jauhar,0
+dict/60-pakistan-places/3806-gulshan-e-iqbal | dict/60-pakistan-places/7467-gulishan-e-iqbal-karachi,gulishan e iqbal | gulshan e iqbal,0
+dict/60-pakistan-places/3811-hyderi-town | dict/60-pakistan-places/7496-hyderi-town-karachi,hyderi town | hyderi town (karachi),0
+dict/60-pakistan-places/3814-johar-town | dict/60-pakistan-places/7523-johar-town-lahore,johar town | johar town (lahore),0
+dict/60-pakistan-places/3823-larkana | dict/60-pakistan-places/7537-larkana-sindh,larkana | larkana (sindh),0
+dict/60-pakistan-places/3829-model-town | dict/60-pakistan-places/7573-model-town-lahore,model town | model town (lahore),0
+dict/60-pakistan-places/3836-pakistan_v1 | dict/60-pakistan-places/3836-pakistan_v2,pakistan,1
+dict/60-pakistan-places/3839-phuleli | dict/60-pakistan-places/7641-phuleli-canal-hyderabad,phuleli | phuleli canal,0
+dict/60-pakistan-places/3846-queens-road | dict/60-pakistan-places/7673-queens-road-sukkur,queens road | queens road (sukkur),0
+dict/60-pakistan-places/3848-racecourse-park | dict/60-pakistan-places/7676-racecourse-park-lahore,racecourse park | racecourse park (lahore),0
+dict/60-pakistan-places/3849-rashidabaad | dict/60-pakistan-places/7678-rashidabad-tando-allah-yar,rashidabaad | rashidabad,0
+dict/60-pakistan-places/3851-rohri | dict/60-pakistan-places/7685-rohri-sindh,rohri | rohri (sindh),0
+dict/60-pakistan-places/7449-gilgit-baltistan_v1 | dict/60-pakistan-places/7449-gilgit-baltistan_v2,gilgit baltistan,1
+dict/62-professions/4008-manager_v1 | dict/62-professions/4008-manager_v2,manager,1
+dict/68-spices/4484-coriander | dict/68-spices/7333-coriander-powder,coriander | coriander powder,0
+dict/69-sports-games/4575-kabbadi | dict/69-sports-games/7527-kabaddi,kabaddi | kabbadi,0
+dict/69-sports-games/4631-time-out | dict/69-sports-games/7763-timeout,time out | timeout,0
+dict/69-sports-games/7613-one-day-cricket_v1 | dict/69-sports-games/7613-one-day-cricket_v2,one day cricket,1
+dict/72-verbs/4887-carve | dict/72-verbs/4888-catch,carve | catch,0
+dict/73-weather/5328-autumn_v1 | dict/73-weather/5328-autumn_v2,autumn,1
+dict/73-weather/5409-winter_v1 | dict/73-weather/5409-winter_v2,winter,1
+dict/8-alphabet-urdu/394-noon | dict/8-alphabet-urdu/395-noon-ghunna,noon [alphabet-urdu] | noon ghunna,0
