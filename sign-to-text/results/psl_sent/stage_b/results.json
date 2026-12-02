@@ -1,0 +1,2411 @@
+{
+ "runs": [
+  "B0_seed0",
+  "B0_seed1",
+  "B1_R1_seed0",
+  "B1_R1_seed1",
+  "B1_R2_seed0",
+  "B1_R3_seed0"
+ ],
+ "missing": [],
+ "twins": [
+  {
+   "sentence_no": "1",
+   "cslr_english": "Close the door",
+   "fesf_word_id": "4274",
+   "fesf_english": "Close the door",
+   "score": "1.0",
+   "runner_up": "4275 Close the window (0.33)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "2",
+   "cslr_english": "Did you eat the food?",
+   "fesf_word_id": "4280",
+   "fesf_english": "Did you eat?",
+   "score": "0.5",
+   "runner_up": "7153 Use food chart (0.25)",
+   "check": "",
+   "used": "0"
+  },
+  {
+   "sentence_no": "2",
+   "cslr_english": "Did you eat the food?",
+   "fesf_word_id": "4308",
+   "fesf_english": "Have you eaten?",
+   "score": "0.5",
+   "runner_up": "7153 Use food chart (0.25)",
+   "check": "",
+   "used": "0"
+  },
+  {
+   "sentence_no": "3",
+   "cslr_english": "Do you want to drink a soft drink?",
+   "fesf_word_id": "4293",
+   "fesf_english": "Do you want a soft drink?",
+   "score": "1.0",
+   "runner_up": "4295 Do you want to go to the movies? (0.20)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "4",
+   "cslr_english": "Are you ready?",
+   "fesf_word_id": "4267",
+   "fesf_english": "are you ready?",
+   "score": "1.0",
+   "runner_up": "4265 are you deaf? (0.00)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "5",
+   "cslr_english": "Did you pass or fail?",
+   "fesf_word_id": "4281",
+   "fesf_english": "Did you pass or fail?",
+   "score": "1.0",
+   "runner_up": "7085 Are you muslim or non-muslim? (0.20)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "6",
+   "cslr_english": "Do you use a hearing aid?",
+   "fesf_word_id": "4292",
+   "fesf_english": "Do you use a hearing aid?",
+   "score": "1.0",
+   "runner_up": "4273 can I use the toilet? (0.25)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "7",
+   "cslr_english": "Do you want to watch the TV?",
+   "fesf_word_id": "4290",
+   "fesf_english": "Do you like to watch TV?",
+   "score": "0.5",
+   "runner_up": "4293 Do you want a soft drink? (0.20)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "8",
+   "cslr_english": "Do you know how to speak English?",
+   "fesf_word_id": "4291",
+   "fesf_english": "Do you speak English?",
+   "score": "0.5",
+   "runner_up": "4310 how are you? (0.25)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "9",
+   "cslr_english": "Are you deaf and mute?",
+   "fesf_word_id": "4265",
+   "fesf_english": "are you deaf?",
+   "score": "0.333",
+   "runner_up": "4341 I was born deaf (0.20)",
+   "check": "weak",
+   "used": "0"
+  },
+  {
+   "sentence_no": "10",
+   "cslr_english": "Come visit me",
+   "fesf_word_id": "4277",
+   "fesf_english": "come visit me sometime",
+   "score": "1.0",
+   "runner_up": "4276 come here! (0.33)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "12",
+   "cslr_english": "Are you hungry?",
+   "fesf_word_id": "4266",
+   "fesf_english": "are you hungry?",
+   "score": "1.0",
+   "runner_up": "4265 are you deaf? (0.00)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "13",
+   "cslr_english": "Can I go to drink water?",
+   "fesf_word_id": "4285",
+   "fesf_english": "Do you go to school?",
+   "score": "0.25",
+   "runner_up": "4293 Do you want a soft drink? (0.20)",
+   "check": "weak",
+   "used": "0"
+  },
+  {
+   "sentence_no": "13",
+   "cslr_english": "Can I go to drink water?",
+   "fesf_word_id": "4300",
+   "fesf_english": "Go away!",
+   "score": "0.25",
+   "runner_up": "4293 Do you want a soft drink? (0.20)",
+   "check": "weak",
+   "used": "0"
+  },
+  {
+   "sentence_no": "13",
+   "cslr_english": "Can I go to drink water?",
+   "fesf_word_id": "4333",
+   "fesf_english": "I have to go shopping",
+   "score": "0.25",
+   "runner_up": "4293 Do you want a soft drink? (0.20)",
+   "check": "weak",
+   "used": "0"
+  },
+  {
+   "sentence_no": "14",
+   "cslr_english": "Do you go to school?",
+   "fesf_word_id": "4285",
+   "fesf_english": "Do you go to school?",
+   "score": "1.0",
+   "runner_up": "4300 Go away! (0.33)",
+   "check": "",
+   "used": "1"
+  },
+  {
+   "sentence_no": "15",
+   "cslr_english": "Did you understand?",
+   "fesf_word_id": "4282",
+   "fesf_english": "Did you understand?",
+   "score": "1.0",
+   "runner_up": "4330 I do not understand (0.50)",
+   "check": "",
+   "used": "1"
+  }
+ ],
+ "test1": {
+  "R1": {
+   "held_out": [
+    7,
+    8,
+    12
+   ],
+   "new_words": {
+    "7": [
+     "see",
+     "tv"
+    ],
+    "8": [
+     "english",
+     "know",
+     "speak"
+    ],
+    "12": [
+     "hungry"
+    ]
+   },
+   "reference_lines": {
+    "silent": {
+     "answer": [],
+     "content_wer": 1.0
+    },
+    "best_training_label": {
+     "answer": [
+      "what",
+      "you",
+      "ready"
+     ],
+     "content_wer": 1.0
+    },
+    "best_fixed_answer": {
+     "answer": [
+      "hungry"
+     ],
+     "content_wer": 0.6666666666666666,
+     "searched": "the empty answer and every unbroken run of signs inside the 14 labels"
+    }
+   },
+   "reference_lines_all_three": {
+    "silent": {
+     "answer": [],
+     "content_wer": 1.0
+    },
+    "best_training_label": {
+     "answer": [
+      "what",
+      "you",
+      "ready"
+     ],
+     "content_wer": 1.0
+    },
+    "best_fixed_answer": {
+     "answer": [
+      "hungry"
+     ],
+     "content_wer": 0.6666666666666666,
+     "searched": "the empty answer and every unbroken run of signs inside the 14 labels"
+    }
+   },
+   "runs": {
+    "B0_seed0": {
+     "7": {
+      "clips": 62,
+      "content_wer": 0.8709677419354839,
+      "content": {
+       "sub": 63,
+       "dele": 84,
+       "ins": 15,
+       "ref_len": 186
+      },
+      "full_wer": 0.7838709677419354,
+      "sub_del_ins": [
+       56,
+       187,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.31451612903225806
+     },
+     "8": {
+      "clips": 61,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 53,
+       "dele": 130,
+       "ins": 0,
+       "ref_len": 183
+      },
+      "full_wer": 0.9475409836065574,
+      "sub_del_ins": [
+       39,
+       250,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "12": {
+      "clips": 20,
+      "content_wer": 1.05,
+      "content": {
+       "sub": 7,
+       "dele": 13,
+       "ins": 1,
+       "ref_len": 20
+      },
+      "full_wer": 0.9333333333333333,
+      "sub_del_ins": [
+       4,
+       52,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "average": {
+      "content_wer": 0.9736559139784946,
+      "full_wer": 0.8882484282272753,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.10483870967741936
+     },
+     "pooled": {
+      "clips": 143,
+      "content_wer": 0.9408740359897172,
+      "content": {
+       "sub": 123,
+       "dele": 227,
+       "ins": 16,
+       "ref_len": 389
+      },
+      "full_wer": 0.8711111111111111,
+      "sub_del_ins": [
+       99,
+       489,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.11926605504587157
+     }
+    },
+    "B0_seed1": {
+     "7": {
+      "clips": 62,
+      "content_wer": 0.8709677419354839,
+      "content": {
+       "sub": 64,
+       "dele": 76,
+       "ins": 22,
+       "ref_len": 186
+      },
+      "full_wer": 0.7741935483870968,
+      "sub_del_ins": [
+       66,
+       174,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.3709677419354839
+     },
+     "8": {
+      "clips": 61,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 30,
+       "dele": 153,
+       "ins": 0,
+       "ref_len": 183
+      },
+      "full_wer": 0.9508196721311475,
+      "sub_del_ins": [
+       21,
+       269,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "12": {
+      "clips": 20,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 9,
+       "dele": 11,
+       "ins": 0,
+       "ref_len": 20
+      },
+      "full_wer": 0.95,
+      "sub_del_ins": [
+       6,
+       51,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "average": {
+      "content_wer": 0.956989247311828,
+      "full_wer": 0.8916710735060814,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.12365591397849462
+     },
+     "pooled": {
+      "clips": 143,
+      "content_wer": 0.9383033419023136,
+      "content": {
+       "sub": 103,
+       "dele": 240,
+       "ins": 22,
+       "ref_len": 389
+      },
+      "full_wer": 0.8696296296296296,
+      "sub_del_ins": [
+       93,
+       494,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.14067278287461774
+     }
+    },
+    "B1_R1_seed0": {
+     "7": {
+      "clips": 62,
+      "content_wer": 0.8924731182795699,
+      "content": {
+       "sub": 32,
+       "dele": 133,
+       "ins": 1,
+       "ref_len": 186
+      },
+      "full_wer": 0.5451612903225806,
+      "sub_del_ins": [
+       29,
+       140,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.016129032258064516,
+      "new_word_recall": 0.1693548387096774
+     },
+     "8": {
+      "clips": 61,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 28,
+       "dele": 155,
+       "ins": 0,
+       "ref_len": 183
+      },
+      "full_wer": 0.6295081967213115,
+      "sub_del_ins": [
+       25,
+       167,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.03278688524590164,
+      "new_word_recall": 0.0
+     },
+     "12": {
+      "clips": 20,
+      "content_wer": 1.05,
+      "content": {
+       "sub": 7,
+       "dele": 13,
+       "ins": 1,
+       "ref_len": 20
+      },
+      "full_wer": 0.4,
+      "sub_del_ins": [
+       4,
+       20,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "average": {
+      "content_wer": 0.9808243727598566,
+      "full_wer": 0.5248898290146308,
+      "exact_share": 0.0,
+      "memorised_share": 0.016305305834655386,
+      "new_word_recall": 0.056451612903225805
+     },
+     "pooled": {
+      "clips": 143,
+      "content_wer": 0.9511568123393316,
+      "content": {
+       "sub": 67,
+       "dele": 301,
+       "ins": 2,
+       "ref_len": 389
+      },
+      "full_wer": 0.5703703703703704,
+      "sub_del_ins": [
+       58,
+       327,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.02097902097902098,
+      "new_word_recall": 0.06422018348623854
+     }
+    },
+    "B1_R1_seed1": {
+     "7": {
+      "clips": 62,
+      "content_wer": 0.9408602150537635,
+      "content": {
+       "sub": 55,
+       "dele": 116,
+       "ins": 4,
+       "ref_len": 186
+      },
+      "full_wer": 0.567741935483871,
+      "sub_del_ins": [
+       54,
+       118,
+       4
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.016129032258064516,
+      "new_word_recall": 0.12096774193548387
+     },
+     "8": {
+      "clips": 61,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 98,
+       "dele": 85,
+       "ins": 0,
+       "ref_len": 183
+      },
+      "full_wer": 0.6229508196721312,
+      "sub_del_ins": [
+       97,
+       93,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.5245901639344263,
+      "new_word_recall": 0.0
+     },
+     "12": {
+      "clips": 20,
+      "content_wer": 1.45,
+      "content": {
+       "sub": 17,
+       "dele": 3,
+       "ins": 9,
+       "ref_len": 20
+      },
+      "full_wer": 0.5833333333333334,
+      "sub_del_ins": [
+       13,
+       13,
+       9
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "average": {
+      "content_wer": 1.1302867383512545,
+      "full_wer": 0.5913420294964452,
+      "exact_share": 0.0,
+      "memorised_share": 0.18023973206416358,
+      "new_word_recall": 0.04032258064516129
+     },
+     "pooled": {
+      "clips": 143,
+      "content_wer": 0.9948586118251928,
+      "content": {
+       "sub": 170,
+       "dele": 204,
+       "ins": 13,
+       "ref_len": 389
+      },
+      "full_wer": 0.5940740740740741,
+      "sub_del_ins": [
+       164,
+       224,
+       13
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.23076923076923078,
+      "new_word_recall": 0.045871559633027525
+     }
+    }
+   }
+  },
+  "R2": {
+   "held_out": [
+    1,
+    10,
+    15
+   ],
+   "new_words": {
+    "1": [
+     "door",
+     "shut"
+    ],
+    "10": [
+     "come",
+     "house"
+    ],
+    "15": [
+     "understand"
+    ]
+   },
+   "reference_lines": {
+    "silent": {
+     "answer": [],
+     "content_wer": 1.0
+    },
+    "best_training_label": {
+     "answer": [
+      "what",
+      "you",
+      "hungry"
+     ],
+     "content_wer": 1.1666666666666667
+    },
+    "best_fixed_answer": {
+     "answer": [
+      "door",
+      "shut"
+     ],
+     "content_wer": 0.6666666666666666,
+     "searched": "the empty answer and every unbroken run of signs inside the 14 labels"
+    }
+   },
+   "reference_lines_all_three": {
+    "silent": {
+     "answer": [],
+     "content_wer": 1.0
+    },
+    "best_training_label": {
+     "answer": [
+      "what",
+      "you",
+      "hungry"
+     ],
+     "content_wer": 1.1666666666666667
+    },
+    "best_fixed_answer": {
+     "answer": [
+      "door",
+      "shut"
+     ],
+     "content_wer": 0.6666666666666666,
+     "searched": "the empty answer and every unbroken run of signs inside the 14 labels"
+    }
+   },
+   "runs": {
+    "B0_seed0": {
+     "1": {
+      "clips": 53,
+      "content_wer": 0.9905660377358491,
+      "content": {
+       "sub": 8,
+       "dele": 97,
+       "ins": 0,
+       "ref_len": 106
+      },
+      "full_wer": 0.9905660377358491,
+      "sub_del_ins": [
+       8,
+       97,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.009433962264150943
+     },
+     "10": {
+      "clips": 20,
+      "content_wer": 0.9166666666666666,
+      "content": {
+       "sub": 7,
+       "dele": 48,
+       "ins": 0,
+       "ref_len": 60
+      },
+      "full_wer": 0.9166666666666666,
+      "sub_del_ins": [
+       7,
+       48,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.1
+     },
+     "15": {
+      "clips": 36,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 32,
+       "dele": 40,
+       "ins": 0,
+       "ref_len": 72
+      },
+      "full_wer": 1.0,
+      "sub_del_ins": [
+       32,
+       40,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "average": {
+      "content_wer": 0.9690775681341718,
+      "full_wer": 0.9690775681341718,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.03647798742138365
+     },
+     "pooled": {
+      "clips": 109,
+      "content_wer": 0.9747899159663865,
+      "content": {
+       "sub": 47,
+       "dele": 185,
+       "ins": 0,
+       "ref_len": 238
+      },
+      "full_wer": 0.9747899159663865,
+      "sub_del_ins": [
+       47,
+       185,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.027472527472527472
+     }
+    },
+    "B0_seed1": {
+     "1": {
+      "clips": 53,
+      "content_wer": 0.9716981132075472,
+      "content": {
+       "sub": 8,
+       "dele": 95,
+       "ins": 0,
+       "ref_len": 106
+      },
+      "full_wer": 0.9716981132075472,
+      "sub_del_ins": [
+       8,
+       95,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.02830188679245283
+     },
+     "10": {
+      "clips": 20,
+      "content_wer": 0.8833333333333333,
+      "content": {
+       "sub": 7,
+       "dele": 46,
+       "ins": 0,
+       "ref_len": 60
+      },
+      "full_wer": 0.8833333333333333,
+      "sub_del_ins": [
+       7,
+       46,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.15
+     },
+     "15": {
+      "clips": 36,
+      "content_wer": 0.9583333333333334,
+      "content": {
+       "sub": 27,
+       "dele": 42,
+       "ins": 0,
+       "ref_len": 72
+      },
+      "full_wer": 0.9583333333333334,
+      "sub_del_ins": [
+       27,
+       42,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.08333333333333333
+     },
+     "average": {
+      "content_wer": 0.9377882599580714,
+      "full_wer": 0.9377882599580714,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.08721174004192872
+     },
+     "pooled": {
+      "clips": 109,
+      "content_wer": 0.9453781512605042,
+      "content": {
+       "sub": 42,
+       "dele": 183,
+       "ins": 0,
+       "ref_len": 238
+      },
+      "full_wer": 0.9453781512605042,
+      "sub_del_ins": [
+       42,
+       183,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.06593406593406594
+     }
+    },
+    "B1_R2_seed0": {
+     "1": {
+      "clips": 53,
+      "content_wer": 1.0377358490566038,
+      "content": {
+       "sub": 63,
+       "dele": 43,
+       "ins": 4,
+       "ref_len": 106
+      },
+      "full_wer": 1.0377358490566038,
+      "sub_del_ins": [
+       63,
+       43,
+       4
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.07547169811320754,
+      "new_word_recall": 0.0
+     },
+     "10": {
+      "clips": 20,
+      "content_wer": 0.9166666666666666,
+      "content": {
+       "sub": 16,
+       "dele": 36,
+       "ins": 3,
+       "ref_len": 60
+      },
+      "full_wer": 0.9166666666666666,
+      "sub_del_ins": [
+       16,
+       36,
+       3
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.125
+     },
+     "15": {
+      "clips": 36,
+      "content_wer": 1.1388888888888888,
+      "content": {
+       "sub": 28,
+       "dele": 10,
+       "ins": 44,
+       "ref_len": 72
+      },
+      "full_wer": 1.1388888888888888,
+      "sub_del_ins": [
+       28,
+       10,
+       44
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.2222222222222222,
+      "new_word_recall": 0.0
+     },
+     "average": {
+      "content_wer": 1.0310971348707196,
+      "full_wer": 1.0310971348707196,
+      "exact_share": 0.0,
+      "memorised_share": 0.09923130677847658,
+      "new_word_recall": 0.041666666666666664
+     },
+     "pooled": {
+      "clips": 109,
+      "content_wer": 1.0378151260504203,
+      "content": {
+       "sub": 107,
+       "dele": 89,
+       "ins": 51,
+       "ref_len": 238
+      },
+      "full_wer": 1.0378151260504203,
+      "sub_del_ins": [
+       107,
+       89,
+       51
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.11009174311926606,
+      "new_word_recall": 0.027472527472527472
+     }
+    }
+   }
+  },
+  "R3": {
+   "held_out": [
+    4,
+    13,
+    14
+   ],
+   "new_words": {
+    "4": [
+     "ready"
+    ],
+    "13": [
+     "go",
+     "water"
+    ],
+    "14": [
+     "go",
+     "school"
+    ]
+   },
+   "reference_lines": {
+    "silent": {
+     "answer": [],
+     "content_wer": 1.0
+    },
+    "best_training_label": {
+     "answer": [
+      "what",
+      "you",
+      "hungry"
+     ],
+     "content_wer": 1.0
+    },
+    "best_fixed_answer": {
+     "answer": [
+      "ready"
+     ],
+     "content_wer": 0.5,
+     "searched": "the empty answer and every unbroken run of signs inside the 14 labels"
+    }
+   },
+   "reference_lines_all_three": {
+    "silent": {
+     "answer": [],
+     "content_wer": 1.0
+    },
+    "best_training_label": {
+     "answer": [
+      "what",
+      "you",
+      "hungry"
+     ],
+     "content_wer": 1.0
+    },
+    "best_fixed_answer": {
+     "answer": [
+      "ready"
+     ],
+     "content_wer": 0.6666666666666666,
+     "searched": "the empty answer and every unbroken run of signs inside the 14 labels"
+    }
+   },
+   "runs": {
+    "B0_seed0": {
+     "4": {
+      "clips": 58,
+      "content_wer": 1.103448275862069,
+      "content": {
+       "sub": 35,
+       "dele": 23,
+       "ins": 6,
+       "ref_len": 58
+      },
+      "full_wer": 0.9195402298850575,
+      "sub_del_ins": [
+       29,
+       131,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "13": {
+      "clips": 22,
+      "content_wer": 0.9772727272727273,
+      "content": {
+       "sub": 11,
+       "dele": 75,
+       "ins": 0,
+       "ref_len": 88
+      },
+      "full_wer": 0.9636363636363636,
+      "sub_del_ins": [
+       11,
+       95,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "14": {
+      "clips": 24,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 15,
+       "dele": 31,
+       "ins": 2,
+       "ref_len": 48
+      },
+      "full_wer": 0.8333333333333334,
+      "sub_del_ins": [
+       7,
+       73,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.041666666666666664
+     },
+     "average": {
+      "content_wer": 1.026907001044932,
+      "full_wer": 0.9055033089515848,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.013888888888888888
+     },
+     "pooled": {
+      "clips": 104,
+      "content_wer": 1.0206185567010309,
+      "content": {
+       "sub": 61,
+       "dele": 129,
+       "ins": 8,
+       "ref_len": 194
+      },
+      "full_wer": 0.9105263157894737,
+      "sub_del_ins": [
+       47,
+       299,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.013333333333333334
+     },
+     "average_without_disputed": {
+      "content_wer": 1.040360501567398,
+      "full_wer": 0.9415882967607105,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     }
+    },
+    "B0_seed1": {
+     "4": {
+      "clips": 58,
+      "content_wer": 1.103448275862069,
+      "content": {
+       "sub": 31,
+       "dele": 27,
+       "ins": 6,
+       "ref_len": 58
+      },
+      "full_wer": 0.9540229885057471,
+      "sub_del_ins": [
+       29,
+       137,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "13": {
+      "clips": 22,
+      "content_wer": 0.9772727272727273,
+      "content": {
+       "sub": 13,
+       "dele": 73,
+       "ins": 0,
+       "ref_len": 88
+      },
+      "full_wer": 0.9636363636363636,
+      "sub_del_ins": [
+       13,
+       93,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "14": {
+      "clips": 24,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 16,
+       "dele": 31,
+       "ins": 1,
+       "ref_len": 48
+      },
+      "full_wer": 0.8958333333333334,
+      "sub_del_ins": [
+       10,
+       76,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.020833333333333332
+     },
+     "average": {
+      "content_wer": 1.026907001044932,
+      "full_wer": 0.9378308951584814,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.006944444444444444
+     },
+     "pooled": {
+      "clips": 104,
+      "content_wer": 1.0206185567010309,
+      "content": {
+       "sub": 60,
+       "dele": 131,
+       "ins": 7,
+       "ref_len": 194
+      },
+      "full_wer": 0.9421052631578948,
+      "sub_del_ins": [
+       52,
+       306,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.006666666666666667
+     },
+     "average_without_disputed": {
+      "content_wer": 1.040360501567398,
+      "full_wer": 0.9588296760710553,
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     }
+    },
+    "B1_R3_seed0": {
+     "4": {
+      "clips": 58,
+      "content_wer": 2.0,
+      "content": {
+       "sub": 58,
+       "dele": 0,
+       "ins": 58,
+       "ref_len": 58
+      },
+      "full_wer": 0.6551724137931034,
+      "sub_del_ins": [
+       60,
+       0,
+       54
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.9310344827586207,
+      "new_word_recall": 0.0
+     },
+     "13": {
+      "clips": 22,
+      "content_wer": 0.8409090909090909,
+      "content": {
+       "sub": 26,
+       "dele": 48,
+       "ins": 0,
+       "ref_len": 88
+      },
+      "full_wer": 0.7,
+      "sub_del_ins": [
+       26,
+       51,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "14": {
+      "clips": 24,
+      "content_wer": 1.0,
+      "content": {
+       "sub": 8,
+       "dele": 40,
+       "ins": 0,
+       "ref_len": 48
+      },
+      "full_wer": 0.5208333333333334,
+      "sub_del_ins": [
+       8,
+       42,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.08333333333333333,
+      "new_word_recall": 0.0
+     },
+     "average": {
+      "content_wer": 1.2803030303030303,
+      "full_wer": 0.6253352490421457,
+      "exact_share": 0.0,
+      "memorised_share": 0.3381226053639847,
+      "new_word_recall": 0.0
+     },
+     "pooled": {
+      "clips": 104,
+      "content_wer": 1.2268041237113403,
+      "content": {
+       "sub": 92,
+       "dele": 88,
+       "ins": 58,
+       "ref_len": 194
+      },
+      "full_wer": 0.6342105263157894,
+      "sub_del_ins": [
+       94,
+       93,
+       54
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.5384615384615384,
+      "new_word_recall": 0.0
+     },
+     "average_without_disputed": {
+      "content_wer": 1.4204545454545454,
+      "full_wer": 0.6775862068965517,
+      "exact_share": 0.0,
+      "memorised_share": 0.46551724137931033,
+      "new_word_recall": 0.0
+     }
+    }
+   }
+  }
+ },
+ "rule_R1": {
+  "both_b1_below_both_b0_in_each_sentence": false,
+  "average_difference_points": -9.023297491039427,
+  "difference_at_least_10": false,
+  "beats": false,
+  "n_b1_runs": 2,
+  "n_b0_runs": 2,
+  "per_sentence": {
+   "7": {
+    "b1_max": 0.9408602150537635,
+    "b0_min": 0.8709677419354839
+   },
+   "8": {
+    "b1_max": 1.0,
+    "b0_min": 1.0
+   },
+   "12": {
+    "b1_max": 1.45,
+    "b0_min": 1.0
+   }
+  }
+ },
+ "rule_numbers_R2": {
+  "both_b1_below_both_b0_in_each_sentence": false,
+  "average_difference_points": -7.766422082459818,
+  "difference_at_least_10": false,
+  "beats": false,
+  "n_b1_runs": 1,
+  "n_b0_runs": 2,
+  "per_sentence": {
+   "1": {
+    "b1_max": 1.0377358490566038,
+    "b0_min": 0.9716981132075472
+   },
+   "10": {
+    "b1_max": 0.9166666666666666,
+    "b0_min": 0.8833333333333333
+   },
+   "15": {
+    "b1_max": 1.1388888888888888,
+    "b0_min": 0.9583333333333334
+   }
+  }
+ },
+ "rule_numbers_R3": {
+  "both_b1_below_both_b0_in_each_sentence": false,
+  "average_difference_points": -38.009404388714735,
+  "difference_at_least_10": false,
+  "beats": false,
+  "n_b1_runs": 1,
+  "n_b0_runs": 2,
+  "per_sentence": {
+   "4": {
+    "b1_max": 2.0,
+    "b0_min": 1.103448275862069
+   },
+   "13": {
+    "b1_max": 0.8409090909090909,
+    "b0_min": 0.9772727272727273
+   }
+  }
+ },
+ "test1b": {
+  "B0_seed0": [
+   {
+    "id": "fesf/4266-are-you-hungry#r1",
+    "sentence": 12,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 2,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4266-are-you-hungry#r2",
+    "sentence": 12,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 2,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4267-are-you-ready#r1",
+    "sentence": 4,
+    "hyp": [
+     "you",
+     "complete"
+    ],
+    "clips": 1,
+    "recall": 0.5,
+    "precision": 0.5,
+    "guessed_words": 2,
+    "output_words": 2
+   },
+   {
+    "id": "fesf/4267-are-you-ready#r2",
+    "sentence": 4,
+    "hyp": [
+     "complete"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4274-close-the-door#r1",
+    "sentence": 1,
+    "hyp": [
+     "dadi ka khandan"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 1,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4274-close-the-door#r2",
+    "sentence": 1,
+    "hyp": [
+     "dadi ka khandan"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 1,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4277-come-visit-me-sometime#r1",
+    "sentence": 10,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 2,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4277-come-visit-me-sometime#r2",
+    "sentence": 10,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 2,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4282-did-you-understand#r1",
+    "sentence": 15,
+    "hyp": [
+     "awkward"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4282-did-you-understand#r2",
+    "sentence": 15,
+    "hyp": [
+     "lizard"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4285-do-you-go-to-school#r1",
+    "sentence": 14,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4285-do-you-go-to-school#r2",
+    "sentence": 14,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r1",
+    "sentence": 7,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r2",
+    "sentence": 7,
+    "hyp": [
+     "ambassador"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r1",
+    "sentence": 8,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r2",
+    "sentence": 8,
+    "hyp": [
+     "ice cream vendor"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   }
+  ],
+  "B0_seed1": [
+   {
+    "id": "fesf/4266-are-you-hungry#r1",
+    "sentence": 12,
+    "hyp": [
+     "maggot"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4266-are-you-hungry#r2",
+    "sentence": 12,
+    "hyp": [
+     "you"
+    ],
+    "clips": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4267-are-you-ready#r1",
+    "sentence": 4,
+    "hyp": [
+     "you",
+     "complete",
+     "when"
+    ],
+    "clips": 1,
+    "recall": 0.5,
+    "precision": 0.3333333333333333,
+    "guessed_words": 2,
+    "output_words": 3
+   },
+   {
+    "id": "fesf/4267-are-you-ready#r2",
+    "sentence": 4,
+    "hyp": [
+     "crops"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4274-close-the-door#r1",
+    "sentence": 1,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 1,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4274-close-the-door#r2",
+    "sentence": 1,
+    "hyp": [
+     "family tree"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 1,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4277-come-visit-me-sometime#r1",
+    "sentence": 10,
+    "hyp": [
+     "farmhouse"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4277-come-visit-me-sometime#r2",
+    "sentence": 10,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 2,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4282-did-you-understand#r1",
+    "sentence": 15,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 2,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4282-did-you-understand#r2",
+    "sentence": 15,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 2,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4285-do-you-go-to-school#r1",
+    "sentence": 14,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4285-do-you-go-to-school#r2",
+    "sentence": 14,
+    "hyp": [
+     "pickles"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r1",
+    "sentence": 7,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r2",
+    "sentence": 7,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r1",
+    "sentence": 8,
+    "hyp": [],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": null,
+    "guessed_words": 3,
+    "output_words": 0
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r2",
+    "sentence": 8,
+    "hyp": [
+     "ice cream vendor"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   }
+  ],
+  "B1_R1_seed0": [
+   {
+    "id": "fesf/4266-are-you-hungry#r1",
+    "sentence": 12,
+    "hyp": [
+     "digital signal"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4266-are-you-hungry#r2",
+    "sentence": 12,
+    "hyp": [
+     "you"
+    ],
+    "clips": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r1",
+    "sentence": 7,
+    "hyp": [
+     "actual"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r2",
+    "sentence": 7,
+    "hyp": [
+     "actual"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r1",
+    "sentence": 8,
+    "hyp": [
+     "false"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r2",
+    "sentence": 8,
+    "hyp": [
+     "agreeable"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   }
+  ],
+  "B1_R1_seed1": [
+   {
+    "id": "fesf/4266-are-you-hungry#r1",
+    "sentence": 12,
+    "hyp": [
+     "flea"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4266-are-you-hungry#r2",
+    "sentence": 12,
+    "hyp": [
+     "flea"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r1",
+    "sentence": 7,
+    "hyp": [
+     "audiology"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4290-do-you-like-to-watch-tv#r2",
+    "sentence": 7,
+    "hyp": [
+     "cockroach"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r1",
+    "sentence": 8,
+    "hyp": [
+     "ice cream shop"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4291-do-you-speak-english#r2",
+    "sentence": 8,
+    "hyp": [
+     "france"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   }
+  ],
+  "B1_R2_seed0": [
+   {
+    "id": "fesf/4274-close-the-door#r1",
+    "sentence": 1,
+    "hyp": [
+     "pantry"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 1,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4274-close-the-door#r2",
+    "sentence": 1,
+    "hyp": [
+     "pantry"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 1,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4277-come-visit-me-sometime#r1",
+    "sentence": 10,
+    "hyp": [
+     "racecourse park (lahore)"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4277-come-visit-me-sometime#r2",
+    "sentence": 10,
+    "hyp": [
+     "deadline"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4282-did-you-understand#r1",
+    "sentence": 15,
+    "hyp": [
+     "opinion"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4282-did-you-understand#r2",
+    "sentence": 15,
+    "hyp": [
+     "fenugreek powder"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   }
+  ],
+  "B1_R3_seed0": [
+   {
+    "id": "fesf/4267-are-you-ready#r1",
+    "sentence": 4,
+    "hyp": [
+     "you",
+     "complete"
+    ],
+    "clips": 1,
+    "recall": 0.5,
+    "precision": 0.5,
+    "guessed_words": 2,
+    "output_words": 2
+   },
+   {
+    "id": "fesf/4267-are-you-ready#r2",
+    "sentence": 4,
+    "hyp": [
+     "fearsome"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 2,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4285-do-you-go-to-school#r1",
+    "sentence": 14,
+    "hyp": [
+     "diamond jewellery"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   },
+   {
+    "id": "fesf/4285-do-you-go-to-school#r2",
+    "sentence": 14,
+    "hyp": [
+     "idiom"
+    ],
+    "clips": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 3,
+    "output_words": 1
+   }
+  ]
+ },
+ "test2": {
+  "B1_R1_seed0": {
+   "clips": 102,
+   "content_wer": 0.048458149779735685,
+   "content": {
+    "sub": 3,
+    "dele": 4,
+    "ins": 4,
+    "ref_len": 227
+   },
+   "full_wer": 0.028720626631853787,
+   "sub_del_ins": [
+    3,
+    6,
+    2
+   ],
+   "exact_share": 0.9313725490196079,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed0 on B1_R1_seed0's test-2 clips": {
+   "clips": 102,
+   "content_wer": 0.986784140969163,
+   "content": {
+    "sub": 69,
+    "dele": 154,
+    "ins": 1,
+    "ref_len": 227
+   },
+   "full_wer": 0.9399477806788512,
+   "sub_del_ins": [
+    53,
+    307,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed1 on B1_R1_seed0's test-2 clips": {
+   "clips": 102,
+   "content_wer": 0.9823788546255506,
+   "content": {
+    "sub": 69,
+    "dele": 154,
+    "ins": 0,
+    "ref_len": 227
+   },
+   "full_wer": 0.9347258485639687,
+   "sub_del_ins": [
+    52,
+    306,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B1_R1_seed1": {
+   "clips": 102,
+   "content_wer": 0.039647577092511016,
+   "content": {
+    "sub": 5,
+    "dele": 3,
+    "ins": 1,
+    "ref_len": 227
+   },
+   "full_wer": 0.031331592689295036,
+   "sub_del_ins": [
+    4,
+    7,
+    1
+   ],
+   "exact_share": 0.9509803921568627,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed0 on B1_R1_seed1's test-2 clips": {
+   "clips": 102,
+   "content_wer": 0.986784140969163,
+   "content": {
+    "sub": 69,
+    "dele": 154,
+    "ins": 1,
+    "ref_len": 227
+   },
+   "full_wer": 0.9399477806788512,
+   "sub_del_ins": [
+    53,
+    307,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed1 on B1_R1_seed1's test-2 clips": {
+   "clips": 102,
+   "content_wer": 0.9823788546255506,
+   "content": {
+    "sub": 69,
+    "dele": 154,
+    "ins": 0,
+    "ref_len": 227
+   },
+   "full_wer": 0.9347258485639687,
+   "sub_del_ins": [
+    52,
+    306,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B1_R2_seed0": {
+   "clips": 108,
+   "content_wer": 0.054901960784313725,
+   "content": {
+    "sub": 3,
+    "dele": 5,
+    "ins": 6,
+    "ref_len": 255
+   },
+   "full_wer": 0.032119914346895075,
+   "sub_del_ins": [
+    4,
+    7,
+    4
+   ],
+   "exact_share": 0.9074074074074074,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed0 on B1_R2_seed0's test-2 clips": {
+   "clips": 108,
+   "content_wer": 0.9568627450980393,
+   "content": {
+    "sub": 85,
+    "dele": 157,
+    "ins": 2,
+    "ref_len": 255
+   },
+   "full_wer": 0.9164882226980728,
+   "sub_del_ins": [
+    67,
+    361,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed1 on B1_R2_seed0's test-2 clips": {
+   "clips": 108,
+   "content_wer": 0.9725490196078431,
+   "content": {
+    "sub": 81,
+    "dele": 164,
+    "ins": 3,
+    "ref_len": 255
+   },
+   "full_wer": 0.9100642398286938,
+   "sub_del_ins": [
+    60,
+    365,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B1_R3_seed0": {
+   "clips": 109,
+   "content_wer": 0.045283018867924525,
+   "content": {
+    "sub": 1,
+    "dele": 7,
+    "ins": 4,
+    "ref_len": 265
+   },
+   "full_wer": 0.02733485193621868,
+   "sub_del_ins": [
+    1,
+    7,
+    4
+   ],
+   "exact_share": 0.908256880733945,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed0 on B1_R3_seed0's test-2 clips": {
+   "clips": 109,
+   "content_wer": 0.9509433962264151,
+   "content": {
+    "sub": 82,
+    "dele": 169,
+    "ins": 1,
+    "ref_len": 265
+   },
+   "full_wer": 0.9202733485193622,
+   "sub_del_ins": [
+    66,
+    338,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "B0_seed1 on B1_R3_seed0's test-2 clips": {
+   "clips": 109,
+   "content_wer": 0.969811320754717,
+   "content": {
+    "sub": 80,
+    "dele": 174,
+    "ins": 3,
+    "ref_len": 265
+   },
+   "full_wer": 0.908883826879271,
+   "sub_del_ins": [
+    60,
+    339,
+    0
+   ],
+   "exact_share": 0.0,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  }
+ },
+ "test3": {
+  "B0_seed0": {
+   "all": {
+    "clips": 452,
+    "recall": 0.0037105751391465678,
+    "precision": 0.01509433962264151,
+    "guessed_words": 1078,
+    "output_words": 265
+   },
+   "twins": {
+    "clips": 22,
+    "recall": 0.017857142857142856,
+    "precision": 0.08333333333333333,
+    "guessed_words": 56,
+    "output_words": 12
+   },
+   "others": {
+    "clips": 430,
+    "recall": 0.0029354207436399216,
+    "precision": 0.011857707509881422,
+    "guessed_words": 1022,
+    "output_words": 253
+   }
+  },
+  "B0_seed1": {
+   "all": {
+    "clips": 452,
+    "recall": 0.0037105751391465678,
+    "precision": 0.013513513513513514,
+    "guessed_words": 1078,
+    "output_words": 296
+   },
+   "twins": {
+    "clips": 22,
+    "recall": 0.03571428571428571,
+    "precision": 0.13333333333333333,
+    "guessed_words": 56,
+    "output_words": 15
+   },
+   "others": {
+    "clips": 430,
+    "recall": 0.0019569471624266144,
+    "precision": 0.0071174377224199285,
+    "guessed_words": 1022,
+    "output_words": 281
+   }
+  },
+  "B1_R1_seed0": {
+   "all": {
+    "clips": 452,
+    "recall": 0.01855287569573284,
+    "precision": 0.043478260869565216,
+    "guessed_words": 1078,
+    "output_words": 460
+   },
+   "twins": {
+    "clips": 22,
+    "recall": 0.05357142857142857,
+    "precision": 0.13636363636363635,
+    "guessed_words": 56,
+    "output_words": 22
+   },
+   "others": {
+    "clips": 430,
+    "recall": 0.016634050880626222,
+    "precision": 0.03881278538812785,
+    "guessed_words": 1022,
+    "output_words": 438
+   }
+  },
+  "B1_R1_seed1": {
+   "all": {
+    "clips": 452,
+    "recall": 0.008348794063079777,
+    "precision": 0.019693654266958426,
+    "guessed_words": 1078,
+    "output_words": 457
+   },
+   "twins": {
+    "clips": 22,
+    "recall": 0.0,
+    "precision": 0.0,
+    "guessed_words": 56,
+    "output_words": 22
+   },
+   "others": {
+    "clips": 430,
+    "recall": 0.008806262230919765,
+    "precision": 0.020689655172413793,
+    "guessed_words": 1022,
+    "output_words": 435
+   }
+  },
+  "B1_R2_seed0": {
+   "all": {
+    "clips": 452,
+    "recall": 0.012059369202226345,
+    "precision": 0.028446389496717725,
+    "guessed_words": 1078,
+    "output_words": 457
+   },
+   "twins": {
+    "clips": 22,
+    "recall": 0.08928571428571429,
+    "precision": 0.25,
+    "guessed_words": 56,
+    "output_words": 20
+   },
+   "others": {
+    "clips": 430,
+    "recall": 0.007827788649706457,
+    "precision": 0.018306636155606407,
+    "guessed_words": 1022,
+    "output_words": 437
+   }
+  },
+  "B1_R3_seed0": {
+   "all": {
+    "clips": 452,
+    "recall": 0.01020408163265306,
+    "precision": 0.023758099352051837,
+    "guessed_words": 1078,
+    "output_words": 463
+   },
+   "twins": {
+    "clips": 22,
+    "recall": 0.03571428571428571,
+    "precision": 0.08695652173913043,
+    "guessed_words": 56,
+    "output_words": 23
+   },
+   "others": {
+    "clips": 430,
+    "recall": 0.008806262230919765,
+    "precision": 0.020454545454545454,
+    "guessed_words": 1022,
+    "output_words": 440
+   }
+  }
+ },
+ "test4": {
+  "B0_seed0": {
+   "clips": 30,
+   "wer": 0.7692307692307693,
+   "sub_del_ins": [
+    19,
+    39,
+    2
+   ],
+   "exact": 0
+  },
+  "B0_seed1": {
+   "clips": 30,
+   "wer": 0.7307692307692307,
+   "sub_del_ins": [
+    23,
+    33,
+    1
+   ],
+   "exact": 0
+  },
+  "B1_R1_seed0": {
+   "clips": 30,
+   "wer": 0.6923076923076923,
+   "sub_del_ins": [
+    21,
+    33,
+    0
+   ],
+   "exact": 0
+  },
+  "B1_R1_seed1": {
+   "clips": 30,
+   "wer": 0.6666666666666666,
+   "sub_del_ins": [
+    23,
+    29,
+    0
+   ],
+   "exact": 1
+  },
+  "B1_R2_seed0": {
+   "clips": 30,
+   "wer": 0.717948717948718,
+   "sub_del_ins": [
+    22,
+    34,
+    0
+   ],
+   "exact": 0
+  },
+  "B1_R3_seed0": {
+   "clips": 30,
+   "wer": 0.7307692307692307,
+   "sub_del_ins": [
+    23,
+    33,
+    1
+   ],
+   "exact": 0
+  }
+ },
+ "test5": {
+  "B0_seed0": {
+   "clips": 300,
+   "right": 195,
+   "share": 0.65
+  },
+  "B0_seed1": {
+   "clips": 300,
+   "right": 212,
+   "share": 0.7066666666666667
+  },
+  "B1_R1_seed0": {
+   "clips": 300,
+   "right": 251,
+   "share": 0.8366666666666667
+  },
+  "B1_R1_seed1": {
+   "clips": 300,
+   "right": 243,
+   "share": 0.81
+  },
+  "B1_R2_seed0": {
+   "clips": 300,
+   "right": 243,
+   "share": 0.81
+  },
+  "B1_R3_seed0": {
+   "clips": 300,
+   "right": 249,
+   "share": 0.83
+  }
+ }
+}

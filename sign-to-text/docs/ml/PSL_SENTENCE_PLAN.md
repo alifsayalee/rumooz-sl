@@ -869,3 +869,90 @@ Addendum 7 (v2) is the plan of stage B; from here on its text and the files belo
   - `tests/test_psl_sent_b_core.py` `d34bb0746739ebe708f93e3cc91738e0dbcdfeff5717ac6164b59213f16e7d32`
   - `scripts/psl_sent/b_kaggle_driver.py` `555d737c0a4bfbea778f9306a0019d227eb89c184ce8e36e364eb59a62cb3d41` (as pushed for the GPU
     run, `STAGE = "both"`; the rehearsal kernel differs only in `STAGE = "cpu_rehearsal"`)
+
+## Addendum 11: stage B results (3 Dec 2026, about 03:45 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-b` version 2 (private), dataset version 2, pushed 3 Dec 00:19
+PKT and started at once (the queue of Addenda 9 and 10 did not hold this push). One session: timing run, then
+the six runs. **N = 13,829 steps** (40 GPU-minutes on a Tesla T4, 5.76 steps per second, batch 32), read by the
+driver from `timing.json`. 6 of 6 runs done at the first attempt, 41 to 43 minutes each, two at a time; whole
+session 2.78 hours. Every run used the pack, lists, pools and code of Addenda 8 and 10 (hashes in each run's
+`inputs.json`; `b_compose.py` e7c8248a... in all six). A rehearsal kernel without GPU
+(`alifsayali/rumooz-psl-sent-b-cpu`) had passed the same path before; its outputs were not scored. Scored on
+the laptop with the frozen `b_score_runs.py`: `results/psl_sent/stage_b/RESULTS.md` and `results.json`. Claude
+recomputed test 2, test 5 and the content WER of the R1 sentences from `decoded.jsonl` with a separate script:
+same numbers.
+
+**Blind review of the Addendum 10 recipe (Opus 5.5 high, during the run): "sound with minor points".** No
+defect that changes results, no way for a held-out label or clip into training, B0 unchanged, examples do not
+depend on loader workers. It confirmed by its own check (3,000 draws) that the frames of a joined example come
+in the order of its label. Its one request, a test that ties frame order to label order, was added after the
+run started (`test_real_examples_frames_follow_the_label`; it fails when the join order is reversed; 84 tests
+pass). New SHA-256 of `tests/test_psl_sent_b_core.py`: `d932d09d3c37f933beb90f03b636d1a99afbacb79bc30e6bd4f5c7291db71f0b`.
+
+### Test 1, new sentences (the question of stage B)
+
+| set | run | average content WER | average new-word recall | exactly right | answer is a training label |
+|---|---|---|---|---|---|
+| R1 (7, 8, 12) | B0 seed 0 / seed 1 | 97.4% / 95.7% | 10.5% / 12.4% | 0% / 0% | 0% / 0% |
+| R1 | B1 seed 0 / seed 1 | 98.1% / 113.0% | 5.6% / 4.0% | 0% / 0% | 1.6% / 18.0% |
+| R2 (1, 10, 15) | B0 seed 0 / seed 1 | 96.9% / 93.8% | 3.6% / 8.7% | 0% / 0% | 0% / 0% |
+| R2 | B1 seed 0 | 103.1% | 4.2% | 0% | 9.9% |
+| R3 (4, 13; 14 apart) | B0 seed 0 / seed 1 | 104.0% / 104.0% | 0% / 0% | 0% / 0% | 0% / 0% |
+| R3 | B1 seed 0 | 142.0% | 0% | 0% | 46.6% |
+
+Reference lines on R1: silent 100.0%; best training label 100.0%; best fixed answer (`hungry`) 66.7%.
+
+- **The rule of B.5 on R1: not met.** Per sentence, highest B1 against lowest B0 content WER: S7 94.1% / 87.1%,
+  S8 100.0% / 100.0%, S12 145.0% / 100.0%; average difference -9.0 points (at least +10 was needed).
+  **"B1 beats B0 on new sentences" is not said.** R2 and R3 point the same way (-7.8 and -38.0).
+- **What the models answer on a new sentence** (most frequent outputs, R1): B1 says `what you` and stops (25 of
+  62 clips of S7, 36 of 61 of S8, 13 of 20 of S12 for seed 0), or adds a sign of a training sentence. B0 mostly
+  says nothing (S8: 16 and 33 of 61; S12: 13 and 11 of 20) and now and then finds `tv see` in S7 (new-word
+  recall 31.5% and 37.1% there, against 16.9% and 12.1% for B1). B0 seed 0 is exactly right on 0 of the 652
+  real clips.
+- **Read against the expectation written in B.5:** B1 does not find the new words more often than B0; it
+  mostly gives the opening it learnt and, on R3, a whole training sentence in almost half of the clips. So
+  with 11 real sentences in the mix, also strongly varied, the model recites and does not read. The second
+  half of the written expectation applies: the next step is more different real sentences.
+
+### The other tests
+
+- **Test 2, known sentences, clips kept out of training (expected to be good; not a finding about reading):**
+  B1 exactly right on 93.1% and 95.1% (R1 seeds 0 and 1, 102 clips), 90.7% (R2, 108), 90.8% (R3, 109);
+  content WER 4.0% to 5.5%. B0 on the same clips: 0% exact, content WER 95% to 99%.
+- **Test 1b and test 3, psl.org.pk sentences (other signers):** nothing. Word spotting over all 452 clips:
+  recall 0.4% to 1.9%, precision 1.4% to 4.3%; the twins of the held-out sentences get unrelated single words.
+- **Test 4, HFAD real sentences (development; these three people are in training as single signs):** WER 66.7%
+  to 76.9%, 0 or 1 of 30 exactly right.
+- **Test 5, second repetition of 300 dictionary words (same signer; 6,406 possible answers):** B0 65.0% and
+  70.7%; B1 83.7%, 81.0%, 81.0%, 83.0%. Without the two items of Addendum 8: B0 65.1% and 71.1%; B1 83.9%,
+  81.2%, 81.2%, 83.2%. B0 gives no answer at all for 51 and 36 of the 300; B1 for none.
+
+### A look after the results (not a planned test; marked as such)
+
+Claude looked at what the B1 models answer on the psl.org.pk videos of the sentences **they were trained on**
+(the twins of their training sentences; other signers, another camera): **0 of 16, 0 of 16, 0 of 16 and 0 of
+18 equal the label**; the answers are unrelated single dictionary words (`pantry` for "Close the door" in five
+of the six answers of the three models trained on that sentence). So the 91% to 95% of test 2 holds inside the CSLRPSL2024 recordings and does not
+carry over to the psl.org.pk videos. Two readings that this look cannot separate: the model depends on the
+people and the camera set-up of CSLRPSL2024, or the psl.org.pk signers sign these sentences with other signs.
+It is a warning, not a measurement.
+
+### What stage B says
+
+1. **Stitching single dictionary signs into written sentences does not teach the model to read real
+   signing**, also not with 6,406 signs, 100,000 written sentences per run and tight joins: the stitched-only
+   model stays silent on real sentences.
+2. **Mixing in real sentence videos, also strongly varied, does not change that for new sentences.** It makes
+   the model learn those sentences as wholes.
+3. **What the model does learn:** single signs of the signer it saw (81% to 84% of 300 words among 6,406), and
+   whole sentences it saw real videos of, inside the same set of recordings (91% to 95% exactly right).
+4. **Not measured anywhere in stage B:** a person the model has never seen, and a phone. The look above
+   suggests that known sentences do not carry over to another recording set-up.
+5. Limits as written before the run: three held-out sentences per set and one or two seeds, so no statistical
+   range; the labels are one line per sentence, not a transcription of each clip; people cannot be held out in
+   CSLRPSL2024; the lighter recipe of Addendum 7 never ran, so nothing is known about "light against strong"
+   variation.
+
+**No further run is started without Ali.** Proposals for him are in the project log (section 56).

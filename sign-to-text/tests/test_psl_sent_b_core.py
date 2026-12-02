@@ -478,6 +478,47 @@ def test_composer_mix_mirror_real_variations_and_determinism(tmp_path, monkeypat
     assert bc.REAL_AUG.size == (0.75, 1.25) and bc.REAL_SPEED == (0.7, 1.45) and bc.REAL_KINDS == (0.5, 0.25, 0.25)
 
 
+def test_real_examples_frames_follow_the_label(tmp_path, monkeypatch):
+    """Blind review, 3 Dec 2026: nothing tied the ORDER OF THE FRAMES to the order of the label. Every clip gets
+    its own mark in one body point (x = k, y = k * k, so an in-between frame of a join, which lies on a straight
+    line between two marks, is never mistaken for a clip); with the whole-example augmentation and the stretch
+    switched off, the marks read from the frames of a real example must spell its label."""
+    import rumooz_ml.psl_sent.b_compose as bc
+    comp = _composer(tmp_path, "B1")
+    monkeypatch.setattr(bc, "augment_example", lambda seq, rng, cfg=None: seq)
+    monkeypatch.setattr(bc, "REAL_STRETCH_XY", 0.0)
+    ident, k = {}, 0
+
+    def mark(c, label):
+        nonlocal k
+        k += 1
+        c.seq.xy[:, 0, 0], c.seq.xy[:, 0, 1] = float(k), float(k * k)
+        c.seq.found[:, 0] = True
+        ident[k] = tuple(label)
+    for no in sorted(comp.real):
+        for c in comp.real[no]:
+            mark(c, comp.real_labels[no])
+    for lem in sorted(comp.clips):
+        for c in comp.clips[lem]:
+            mark(c, (lem,))
+    kinds = set()
+    for i in range(900):
+        seq, toks, kind = comp._real(np.random.default_rng([3, 0, i]))
+        kinds.add(kind)
+        x, y = seq.xy[:, 0, 0], seq.xy[:, 0, 1]
+        ids = [int(round(float(a))) for a, b_ in zip(x, y)
+               if abs(a - round(float(a))) < 1e-3 and abs(b_ - a * a) < 1e-2 and round(float(a)) >= 1]
+        order = [a for j, a in enumerate(ids) if j == 0 or a != ids[j - 1]]
+        assert sum((ident[a] for a in order), ()) == tuple(toks), (kind, order, toks)
+        if kind == "real":
+            assert len(order) == 1
+        elif kind == "real_pair":
+            assert len(order) == 2
+        else:
+            assert len(order) in (2, 3)
+    assert kinds == {"real", "real_pair", "real_plus"}
+
+
 def test_composer_b0_never_real_and_never_a_banned_run(tmp_path):
     comp = _composer(tmp_path, "B0")
     ban = BanRuns(banned_runs(read_cslr(ROOT)))
