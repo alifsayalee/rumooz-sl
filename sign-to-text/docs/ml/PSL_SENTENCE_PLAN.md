@@ -1268,3 +1268,44 @@ kernel without GPU runs 20 steps of both arms and all tests first.
 - W34 trains 72 dictionary words and a few own outputs out of about 6,400; the other signs still come from
   one signer.
 - Nothing here measures real sentences by a new signer; the lesson videos are for that, next.
+
+## Addendum 16: sign speed, a third arm (4 Dec 2026, about 03:04 PKT; written before any stage D run)
+
+**Why.** Ali (4 Dec, about 02:50): the model has to read a dictionary word inside a real sentence; find out how
+others do it. Two things came in after Addendum 15 was written.
+
+1. **A measurement on our own data** (`scripts/analysis/psl_sent_d_sign_lengths.py`, VERIFIED): for the 24 words
+   that we hold both as real word pieces (Addendum 12) and as dictionary clips, the sign inside a real sentence
+   lasts **about half as long** as the sign segment of the dictionary clip: median ratio 0.51, from 0.16
+   (`speak`) to 1.06 (`school`); `want` 0.29, `go` 0.34, `what` 0.42, `you` 0.55. Over everything: dictionary
+   sign segments have a median of 74 frames, real pieces 21 frames (25 per second). So the stitched training
+   sentences are signed much more slowly than real ones. Limits: the piece borders were marked by a non-signer
+   and carried over by matching; the real clips are of fast signers; 24 words.
+2. **A literature search by a helper (Opus 5.5 high; its reading, NOT checked by Claude):** no source shows that
+   dictionary clips of one signer are enough for continuous recognition; gains come from real continuous
+   examples of each word (cut out, mined from captioned video, or recorded), from more signers with
+   normalisation and variation, and from adapting to the person who will sign. Named as helpful and cheap:
+   speeding dictionary clips up and trimming their holds; a speed change of 0.5 to 1.5 times, mirroring, affine
+   changes and masking as variation; a signer-removal head (small gain); limiting the outputs to the demo words
+   and a blank penalty at decoding. Named as not working at our size: training CTC on unchecked pseudo-labels,
+   large self-supervised models, learning from news captions by translation. Its first recommendation: record
+   the team signing scripted sentences and fine-tune on the person who will present.
+
+**What changes in stage D: one more arm and one more run. Nothing else of Addendum 15 changes.**
+- **Arm D2 = D1 + sentence speed.** In the kinds written, random and piece_mix (not single, not the real word
+  pieces, not the real clips), every dictionary or W34 clip, after it is cut to its sign, is shortened in time
+  to r times its length, with r drawn for each clip log-uniformly between 0.25 and 1.0 (median 0.5, the measured
+  median). It is resampled the way the time warp of Addendum 10 resamples (found flags from the nearer frame);
+  no clip is made shorter than 6 frames. The D1 variation is then applied as in D1.
+- **Run added:** `D2_ALL_seed0_2N` (27,658 steps), on the second GPU after `D1_ALL_seed0_2N` and before
+  `D0_ALL_seed0_4N`. The session grows to about 6.5 hours.
+- **Test 3 added to every run** (the psl.org.pk sentences, as in stage B): real sentences of the dictionary's
+  own signers, so it shows the step from single signs to sentences without the step to a new person.
+- **How D2 is read:** against `D1_ALL_seed0_2N` (same steps, same seed) on test 3 and test 4 (HFAD real
+  sentences). A gap below 5 points of word error is not read as a difference. Test 5 (single dictionary signs)
+  and test 7 must not fall by more than 5 points against D1 at 2N, otherwise the speed change costs too much.
+- **Not in this stage** (kept for the next ones): mining word pieces from the lesson videos, the team's own
+  recordings and fine-tuning on the presenter, limiting the outputs to the demo words, a signer-removal head.
+
+**The demo model rule of D.7 now covers five runs.** If D2 wins at 2N, a long D2 run is a new decision with its
+own dated note; it is not started tonight.
