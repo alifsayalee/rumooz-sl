@@ -253,3 +253,93 @@ and every visibility outside the 7 body points is NaN. The sentence file's sign 
 **Not tested / limits:** `b_run_grid.py` beyond the six runs; the real sentence writer only through
 `b_make_test_lists.py` and the trials (the torch tests use a fixed pool); `b_predict.py` only on CSLRPSL2024
 clips (not on a phone recording).
+
+## Stage C (real-word mixing): plan Addendum 12; files named c_*; stage A, A2 and B files untouched
+
+**Files.**
+- `rumooz_ml/psl_sent/c_compose.py`: `CComposer` (arm C1, a subclass of `b_compose.BComposer`, which is NOT
+  changed: arms B0 and B1 make bit for bit the examples they made for the stage-B results; a test checks the
+  SHA-256 of `b_compose.py` against Addendum 10 and that B0 / B1 built by the stage-C script equal those built by
+  `b_train_run.py`); reading and checking the pieces file (`read_piece_rows`, `ok_pieces`, `check_piece_rows`,
+  `prepared_lengths`); set ALL (`sets_with_all`); test 6 (`build_test6`, `run_test2_keys`).
+- `scripts/psl_sent/c_train_run.py`: one run, arms B0 / B1 / C1, sets R1 / R2 / R3 / ALL, `--pieces`. It imports
+  the training loop, the model, the data class and the checks from `b_train_run.py` (not changed); own `build`
+  and `decode` (test 6 added for every arm). No timing mode.
+- `scripts/psl_sent/c_run_grid.py`: runs given as `ARM:SET:SEED:STEPS`, queued in that order, one process per GPU,
+  resumable, logs and `grid_status.json` as `b_run_grid.py`; `--gpus 0` runs on the CPU; `--smoke-model` for the
+  rehearsal.
+- `scripts/psl_sent/c_kaggle_driver.py`: `STAGE` ("grid" or "cpu_rehearsal"), `RUNS`, `POOL_DIR =
+  configs/psl_sent/c_pools`, `N_SENTENCES = 500000` at the top. Unpacks `psl_sent_b_code*.bin`, checks its
+  inputs (the pools of the seeds used, the pieces file, the c_* and b_* scripts), then runs the grid.
+- `scripts/psl_sent/c_eval_saved.py`: test 6 for saved models (also the stage-B models), CPU, one at a time.
+- `scripts/psl_sent/c_score_runs.py`: numbers of every run found, with the stage-B numbers of the same set.
+- `tests/test_psl_sent_c_core.py`: 9 tests (composer, leak rules, frame order, determinism, B unchanged, set ALL,
+  test 6, the pieces checks, tiny C1 runs on R1 and ALL with the scorer and `c_eval_saved.py`, the grid queue).
+
+**Commands** (Windows paths; on Kaggle the driver builds them):
+
+    .venv\Scripts\python -I scripts\psl_sent\c_train_run.py --arm C1 --set R1 --seed 0 --steps 13829 --batch 32 ^
+        --max-len 600 --pool-dir configs\psl_sent\c_pools --n-sentences 500000 --out <runs>\C1_R1_seed0
+    .venv\Scripts\python -I scripts\psl_sent\c_run_grid.py C1:ALL:0:27658 C1:R1:0:13829 C1:R1:1:13829 ^
+        C1:R2:0:13829 C1:R3:0:13829 --points <psl_sent_b_points_v1.npz> --pool-dir configs\psl_sent\c_pools ^
+        --n-sentences 500000 --out <runs>
+    .venv\Scripts\python -I scripts\psl_sent\c_eval_saved.py --runs <stage B runs> --models B0_seed0,B1_R1_seed0 [--set R1]
+    .venv\Scripts\python -I scripts\psl_sent\c_score_runs.py --runs <runs> --baseline results\psl_sent\stage_b\results.json --out <dir>
+
+The code archive for Kaggle (`psl_sent_b_code.bin`) must now also hold `configs/psl_sent/c_pools/` (seeds 0 and
+1), `data/manifests/psl_c_pieces.csv` and the c_* files.
+
+**Choices made where the brief was open:**
+- A separate script `c_train_run.py` (not new options in `b_train_run.py`), so the file that made the stage-B
+  results stays as it was; it also runs B1 on ALL and B0 (with test 6).
+- C1's forbidden list is B1's (`forbidden_for_run(..., "B1", set)`), so C1 never loads more than B1 does. Set ALL
+  is added in code to a copy of `b_sets.json`'s content (held out: none; training: the 14 sentence numbers of
+  `cslr_glosses.csv`); the test-2 clips stay out through `b_test2.json` as for B1.
+- Leak guard: `CComposer` raises `ForbiddenClipError` when a piece's clip is not one of the real training clips
+  it was given, is on the run's forbidden list, or belongs to another sentence than the row says; and when a real
+  training clip itself is on the forbidden list.
+- Piece sentence: the redraw (held-out run, or exactly a training label) gives up after 200 draws with an error
+  (never happened). "Exactly a training label" is compared without synonyms (piece words are label tokens).
+- Mixed sentence: the 0.7 coin is drawn only for words that have training pieces; every part, real pieces
+  included, gets its own speed from `cfg.speed` (0.7 to 1.4), as in the piece sentence. The pool sentences with a
+  piece word are indexed once (a numpy array, small to send to loader workers).
+- Pieces file checks at run start (exit 2, nothing written): every row's clip must be in the pack, a CSLR clip of
+  the row's sentence, with `n_frames` equal to the prepared clip's length (computed from the pack's time stamps
+  only, no points read, so held-out clips are not loaded at training time); ok rows must lie inside the clip and
+  name the label's word at that position. Rows with ok = 0 (they hold start > end) are checked for their clip only.
+- Test 6 is built for every arm. The run's test-2 clips: those of its training sentences (set R*: as test 2 of
+  B1); all 14 sentences for set ALL and for arm B0. A draw is skipped (not redrawn in place) when it holds a
+  banned run (the 14 labels with / without `what`, over the synonyms; not the HFAD exact sentences). Its id is
+  `test6/<k>:<clip>@<start>-<end>+...`. `c_eval_saved.py` reads a model on its own set's test 6 (B0: ALL) or
+  on `--set` for every model; any set is clean for any model (test-2 clips were never trained on).
+- Scorer: smoke-model runs refused unless `--allow-smoke`; different inputs are printed as notes, not refused
+  (the steps differ on purpose between ALL and R*). Test 5 "without twins" leaves out the items whose dictionary
+  video is in a group of `b_identical_videos.csv` with `same_lemma` 0. Extra column (plan C.4): recall of the
+  shared words of each held-out sentence (its content words that also occur in a training label; `what` and
+  `you` left out). Arm B0 runs are scored on the held-out sentences of every set.
+- Rehearsal: two runs (C1 on R1 and on ALL), 20 steps, with the 2-layer test model (the stage-B rehearsal used
+  the real model for its runs).
+
+**Real-data trials (3 Dec 2026, laptop, CPU, 2-layer test model, 20 steps, batch 8, no loader workers, pools of
+`configs/psl_sent/b_pools` with 100,000 sentences; outputs not kept):**
+- C1 on R1: 407 real training clips (as B1), 353 of them with usable pieces; **24 words with training pieces,
+  1,331 pieces, per word min 16 / median 39 / max 277** (`what` 266, `you` 277; least: `come`, `house`,
+  `school` 16); 51,683 of the 100,000 pool sentences contain a piece word. Decoded: test1 143, test2 102, test3
+  452, test4 30, test5 300, test6 300 (test 6 uses 86 of the 102 test-2 clips, 24 words, 22 to 200 frames).
+- C1 on ALL: 522 real training clips (652 minus the 130 test-2 clips), 449 with pieces; **30 words, 1,779
+  pieces, min 16 / median 39 / max 373**; 53,650 pool sentences with a piece word. Decoded: test2 130, test3
+  452, test4 30, test5 300, test6 300 (no test1); test 6 uses 105 of the 130 test-2 clips, 30 words.
+- Example kinds in the 160 training examples (the same in both: the kind is the first draw of an example):
+  piece_mix 46, piece_seq 33, written 27, real 17, single 13, random 10, real_pair 7, real_plus 7. Over the first
+  1,500 example numbers of C1 on R1 (separate check): real kinds 19.1 %, piece_seq 24.9 %, piece_mix 26.4 %,
+  stitched 29.7 %; no held-out run, no piece sentence equal to a training label, no piece of a test-2 or
+  held-out clip; pieces are 4 to 76 frames (median 20).
+- `c_eval_saved.py` on the saved stage-B models, test 6 of R1: B0_seed0 WER 97.6 %, 0 of 300 exact, 83 without
+  an answer; B1_R1_seed0 WER 87.4 %, 0 of 300 exact, 15 without an answer.
+- `c_score_runs.py` on the two trial runs with the stage-B baseline: tables written; the baseline numbers it
+  prints agree with Addendum 11; test 5 "without twins" leaves out exactly `gulshan e iqbal` and `phuleli`.
+
+**Not tested:** loader workers > 0 with arm C1 (the stage-B workers test is skipped by default here too); the
+GPU path; the Kaggle driver itself (no rehearsal kernel was pushed); `configs/psl_sent/c_pools` (empty when
+this was written: the trials used `b_pools`); the full-size model with C1 examples; `c_run_grid.py` as a real
+subprocess (the test calls the training script in the same process).

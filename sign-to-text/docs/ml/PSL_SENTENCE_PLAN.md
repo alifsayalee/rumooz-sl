@@ -1042,3 +1042,65 @@ clips); a piece sentence is never one of the training labels and never contains 
 Boundaries by a non-signer, one reference per sentence; a cut piece carries the movement from and to its
 neighbours; 98 clips are not used for pieces; about 25 real words only. The code is written by a helper
 (Opus 5.5 high) from a written brief and is reviewed before the freeze (next addendum, with the hashes).
+
+## Addendum 13: freeze of stage C (3 Dec 2026, about 17:12 PKT; before any stage C training and any stage C score)
+
+Addendum 12 is the plan of stage C; from here on its text and the files below are frozen.
+
+- **Built** by a helper (Opus 5.5 high) from a written brief: `rumooz_ml/psl_sent/c_compose.py` (arm C1), a
+  separate training script `scripts/psl_sent/c_train_run.py` (the stage B script is untouched; arms B0 and B1
+  give exactly the examples they gave), set `ALL`, test 6, `c_run_grid.py`, `c_kaggle_driver.py`,
+  `c_eval_saved.py`, `c_score_runs.py`, 9 new tests. **93 tests pass, 1 skipped.** Details and the helper's own
+  choices: `docs/ml/psl_sent_code_notes.md`, section "Stage C".
+- **Blind review (second helper, Opus 5.5 high): no leak found; "sound with minor points" once the second
+  sentence list exists.** It checked on the real files that for R1, R2, R3 and ALL no piece of a held-out
+  sentence or of a test-2 clip reaches training, that pieces never overlap and follow the label order, that
+  test 6 uses test-2 clips only, and that the scorer's numbers are computed correctly. Its points, and what
+  was done:
+  - the sentence list of seed 1 was still being written during the review: it exists now, and the rehearsal
+    was changed to use both seeds so that both lists are opened there;
+  - a piece sentence could come out exactly as one of the HFAD real sentences of test 4 (`you come`,
+    `i (me) come`; a label only, no frames): now excluded (Claude's change after the review, one condition in
+    `c_compose.py`; tests pass);
+  - **for sentences 1, 9, 10 and 14 the reference clip whose boundaries were marked by hand is a test-2 clip**
+    (S143, S937, S1016, S1424). Its frames never reach training, but the boundaries of those sentences'
+    training pieces were carried over from it, and test 6 uses its hand-marked pieces. Left as it is and said
+    here;
+  - **what test 6 measures, said more exactly:** the same 24 to 30 words are drawn over and over in training,
+    so a two-word order of test 6 will almost surely have been a training label, built from other clips. Test
+    6 therefore measures **reading known real words from clips never seen, in orders that are not fixed
+    sentences**; it favours C1 over the stage B models by design.
+- **Numbers before the run (from the helper's trials with the 2-layer test model; no score of a C1 model was
+  looked at):**
+  - Set R1: 407 real training clips, 353 of them with pieces; 24 words with pieces; 1,331 pieces; per word 16
+    to 277, median 39. Set ALL: 522 clips, 449 with pieces; 30 words; 1,779 pieces.
+  - Example kinds over 1,500 examples of C1 on R1: real 19.1 %, piece sentence 24.9 %, mixed sentence 26.4 %,
+    stitched 29.7 %.
+  - **Stage B models on test 6 of R1 (helper's run of `c_eval_saved.py`, not repeated by Claude):** B0 seed 0
+    word error 97.6 %, B1 R1 seed 0 87.4 %, neither exactly right on any of the 300.
+  - Written sentences: 500,000 per seed; the ban dropped 402 and 389.
+  - A trial from an unpacked copy of the code archive (Claude): C1 on R1 seed 1 with the 500,000 list runs and
+    decodes all tests (143 / 102 / 452 / 30 / 300 / 300 rows for tests 1 to 6).
+  - Skeleton sheet of 8 piece and mixed examples looked at by Claude (`data/qc/psl_dict/c_examples.png`).
+- **Run:** dataset `alifsayali/rumooz-psl-sent-b-data` version 3 (same pack; new code archive
+  `psl_sent_b_code.bin` with the stage C files, the pieces and the two sentence lists); first the rehearsal
+  kernel without GPU `alifsayali/rumooz-psl-sent-c-cpu` (2-layer test model, two runs of 20 steps), then
+  `alifsayali/rumooz-psl-sent-c`, one session: `C1:ALL:0:27658 C1:R1:0:13829 C1:R1:1:13829 C1:R2:0:13829
+  C1:R3:0:13829` (arm : set : seed : steps), batch 32, maximum length 600, 2 workers per run, two runs at a
+  time. Scoring on the laptop with `c_score_runs.py --baseline results/psl_sent/stage_b/results.json`.
+- **Not tested before the run:** loader workers with arm C1 and the GPU path of the new script (the rehearsal
+  tests the workers; the GPU path is the stage B path with another composer).
+- **Frozen files (SHA-256):**
+  - `rumooz_ml/psl_sent/c_compose.py` `e687b142f1634dca62263aca47d722da85000d08383bf323be5ea5925b0604bd`
+  - `scripts/psl_sent/c_train_run.py` `15f0e40eedd12095d69022b2ff8d9d3b625a39dd5caecf831ec8af995ea2c849`
+  - `scripts/psl_sent/c_run_grid.py` `462ed152cf3a9fdbfd563a758ccc3d52a9e85fa4545c52fd659b24b26eedb689`
+  - `scripts/psl_sent/c_kaggle_driver.py` `a2ea114c6f41c5f545970092eb9c0b94fd757b2acf90e3676d07f833b0d77ca8`
+  - `scripts/psl_sent/c_eval_saved.py` `bf4e6cd3d8374d8b353c62f8327f00a47a6222bb038f94572acb9784190dcd5d`
+  - `scripts/psl_sent/c_score_runs.py` `1ced6c8b486ecbe175a7bb06163f44f48b33c8db55e6e5e4de9fc88300432790`
+  - `scripts/psl_sent/c_transfer.py` `d6776da62d02c0f38baf82577beb9abcf92f698f2a680a3ebf3c9bbfbc9ee291`
+  - `tests/test_psl_sent_c_core.py` `5d6409cb2a51563564fa29f63d1f167b7232424bdea70eb4b9a2f1800785a487`
+  - `configs/psl_sent/c_reference_cuts.csv` `b1b9b79e4168c631817b9461af9e36db9354e77864792a1d7da4d42925cda523`
+  - `data/manifests/psl_c_pieces.csv` `c5699f534c3a019d4cbfeced145dc1a383009ed3cca75ef02c1a63db8647098b`
+  - `configs/psl_sent/c_pools/b_pool_seed0.json.gz` `c0206c14db704f28680c67fe7b3d33557c9404449e8af59531eb6e0b80eb33eb`
+  - `configs/psl_sent/c_pools/b_pool_seed1.json.gz` `060cc759cca171fe9b0439dd62445737668982d5faef2ead3112512cb88c3e01`
+  - `configs/psl_sent/c_pools/b_pairs.json` `f3507fae0708420d37990b6e2184cb11e6dc6d85eb22e6b4e6afd0454be8a161`
