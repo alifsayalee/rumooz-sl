@@ -956,3 +956,89 @@ It is a warning, not a measurement.
    variation.
 
 **No further run is started without Ali.** Proposals for him are in the project log (section 56).
+
+## Addendum 12: stage C, real words cut out of the real sentences and mixed into new sentences (3 Dec 2026, about 16:34 PKT; before any stage C training; NOT frozen)
+
+**Why.** Ali, 3 Dec, after Addendum 11: the words of the real sentence videos should be cut out and used to
+build many new sentences, mixed with the stitched signs ("find a suitable way to get words outta the real
+signed sentences ... mix it in a manner so my model starts working"); more written sentences; helpers allowed.
+
+**A limit said before anything is run.** In the 14 labels almost every content word occurs in one sentence
+only (`tv`, `see`, `english`, `speak`, `know`, `hungry`, `door`, `shut`, `house`, `come`, `understand`, `ready`,
+`water`, `school`, `complete`, `pass`, `fail`, `use` and the six `cslr:` words). Shared between sentences are
+only `what`, `you`, `want` (3, 7), `drink` (3, 13), `go` (13, 14) and `i (me)` (10, 13). So when a sentence is
+held out, its own words never exist as real pieces in training. **Test 1 (new real sentences) is therefore not
+expected to move much.** What stage C can show is narrower: whether the model learns to read real words it has
+seen in NEW ORDERS and new sentences (test 6 below), and whether that costs anything on known sentences.
+
+### C.1 Where the words are inside a real clip
+
+CSLRPSL2024 has one label per sentence and no word times. Three ways were tried on 3 Dec:
+- **Asking the stage-B model** (the best CTC path that spells the label): rejected. The model says the first
+  two words at the first frame (`what` pieces of 2 frames in every clip, `door` of 2 frames): it learnt the
+  sentences as wholes and does not know which part is which word.
+- **Searching each word's dictionary / HFAD clip inside the real clip** (subsequence DTW): rejected. The
+  matches collapse to one or two frames and land in different places in clips of the same sentence.
+- **Used:** the boundaries were **marked once per sentence on one reference clip, by Claude looking at the
+  video** (`configs/psl_sent/c_reference_cuts.csv`), and carried to every other clip of the same sentence by
+  lining the two clips up frame by frame (DTW on the model's input features, also against the mirrored clip)
+  (`scripts/psl_sent/c_transfer.py` -> `data/manifests/psl_c_pieces.csv`).
+  - **Claude is not a signer.** Seven rows are marked UNSURE: `use` in sentence 6 (may be a sentence-final
+    gesture), `english` / `speak` / `know` in 8, `water` / `drink` in 13 (one gesture seen, split in two);
+    `cslr:or` in 5 is the turn between thumb up and thumb down, no sign of its own. A signer should check
+    the file.
+  - Seen in the reference videos: the opening `what` is an open hand shaken or turned; `you` is the index
+    finger raised and then pointed forward; sentence 14's "school" is a hand at the mouth followed by writing
+    on the palm, which fits the read-me's "read write" (the dispute of Addendum 7); several sentences end with
+    an open palm that no label word covers (15, perhaps 6).
+  - **Result: 554 of 652 clips** give a piece of at least 4 frames for every word (2,594 rows written, rows of
+    the other 98 clips are marked not usable: 28 of sentence 4, 18 of 2, 14 each of 5, 7 and 8, 5 of 3, 3 of
+    14, 2 of 9). 50 clips line up better mirrored.
+  - Looked at by Claude (`data/qc/psl_dict/c_word_pieces.png`, 10 words x 3 clips, points only): the same
+    word shows the same hand places across signers (`door`, `shut`, `ready`, `house`, `hungry`, `pass`); `tv`
+    and one `go` have many frames without a detected hand.
+
+### C.2 Arm C1 (real-word mixing)
+
+An example is, with these chances:
+- **0.20** a real example as in arm B1 of Addendum 10 (clip alone / two clips joined / clip plus stitched
+  signs);
+- **0.25** a **piece sentence**: 1 to 6 different words that have real pieces, in random order, one piece per
+  word from any training clip, each at its own speed 0.7 to 1.4, joined like stitched signs;
+- **0.25** a **mixed sentence**: a written sentence that contains at least one word with real pieces; each such
+  word is a real piece 7 times in 10, every other word a dictionary / HFAD clip as in stitched sentences;
+- **0.30** a stitched example as in arm B0.
+Piece and mixed sentences get the strong settings of Addendum 10 (stretch, wider size / tilt / shift, hidden
+hand). **Guards:** pieces come only from the clips the run trains on (its training sentences, not the test-2
+clips); a piece sentence is never one of the training labels and never contains a held-out label as a run.
+
+**Written sentences:** 500,000 per seed (was 100,000), from the same writer with the same ban
+(`configs/psl_sent/c_pools`). A run of N steps draws about 190,000 written sentences, so most are used once.
+
+### C.3 Runs
+
+- **C1 on R1 (seeds 0 and 1), on R2 and on R3, N = 13,829 steps** as in stage B, so that B0 and B1 of
+  Addendum 11 are the comparison (their sentence list was 100,000; that difference is stated with the result).
+- **One model on ALL 14 sentences, 27,658 steps (2 N):** the model for the demonstration. It has no test 1.
+- Same model, loss, batch, pack, vocabulary, test lists as stage B. Kaggle, one session, after a rehearsal
+  without GPU.
+
+### C.4 Tests and how they are read (written before the run)
+
+- **Test 6 (new): new sentences from real word pieces of clips never trained on.** 300 sequences of 2 to 5
+  different words in random order; every piece comes from the run's test-2 clips; no augmentation; a sequence
+  that contains one of the 14 labels as a run is skipped. Also computed for the saved stage B models.
+  **Expectation:** C1 clearly better than B1 here. If it is not, the pieces or the mixing are at fault.
+  It is an artificial test (cut and joined pieces, random order, the same recordings).
+- **Test 1** as in stage B, with the same numbers. **Expectation: little change**, for the reason above. Where
+  a held-out sentence holds a shared word (`want` in 7, `drink` and `go` and `i (me)` in 13, `go` in 14, `i (me)`
+  in 10), the recall of that word is reported apart: that is where a gain could come from.
+- **Test 2** (known sentences, new clips): should stay within 5 points of B1's 91 to 95 % exact; a larger drop
+  means the mixing harms what already works.
+- Tests 3, 4, 5 as before. **Nothing here measures a new person or a phone.**
+
+### C.5 Limits
+
+Boundaries by a non-signer, one reference per sentence; a cut piece carries the movement from and to its
+neighbours; 98 clips are not used for pieces; about 25 real words only. The code is written by a helper
+(Opus 5.5 high) from a written brief and is reviewed before the freeze (next addendum, with the hashes).

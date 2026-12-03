@@ -1,0 +1,55 @@
+sentence_no,clip_id,pos,lemma,start,end,note
+1,cslr/S143,0,door,0,17,two flat hands together at the chest
+1,cslr/S143,1,shut,18,46,both palms raised side by side
+2,cslr/S221,0,what,7,22,open hand turning in front
+2,cslr/S221,1,you,23,40,index finger up then pointing forward
+2,cslr/S221,2,cslr:food,41,58,bunched hand at the mouth
+2,cslr/S221,3,complete,59,86,both hands spread apart
+3,cslr/S308,0,what,3,13,open hand in front
+3,cslr/S308,1,you,14,34,index finger up then pointing forward
+3,cslr/S308,2,cslr:soft-drink,35,64,one hand over the other fist
+3,cslr/S308,3,drink,65,92,hand at the side of the face
+3,cslr/S308,4,want,93,108,hand at the chin then down
+4,cslr/S432,0,what,2,7,short open hand raise
+4,cslr/S432,1,you,8,37,index finger up then pointing forward
+4,cslr/S432,2,ready,38,68,both hands up then spread apart
+5,cslr/S546,0,what,0,11,open hand shaking
+5,cslr/S546,1,you,12,32,index finger up then pointing forward
+5,cslr/S546,2,pass,33,52,thumb up
+5,cslr/S546,3,cslr:or,53,57,turn between thumb up and thumb down (no separate sign seen)
+5,cslr/S546,4,fail,58,80,thumb down
+6,cslr/S633,0,what,0,12,open hand raised
+6,cslr/S633,1,you,13,29,index finger up then pointing forward
+6,cslr/S633,2,cslr:hearing-aid,30,55,index finger at the ear
+6,cslr/S633,3,use,56,77,open palm raised facing out (UNSURE: could be a sentence-final gesture)
+7,cslr/S745,0,what,6,26,open hand palm up shaking
+7,cslr/S745,1,you,27,43,index finger up then pointing forward
+7,cslr/S745,2,tv,44,74,both hands draw a box
+7,cslr/S745,3,see,75,97,two fingers at the eyes then away
+7,cslr/S745,4,want,98,118,hand at the nose and mouth then down
+8,cslr/S848,0,what,22,31,short open hand raise
+8,cslr/S848,1,you,32,47,index finger up then pointing forward
+8,cslr/S848,2,english,48,57,hand sweeping across (UNSURE)
+8,cslr/S848,3,speak,58,70,flat hand at the mouth (UNSURE)
+8,cslr/S848,4,know,71,96,index finger upright at the lips and nose (UNSURE)
+9,cslr/S937,0,what,5,17,open hand palm up
+9,cslr/S937,1,you,18,42,index finger up then pointing forward
+9,cslr/S937,2,cslr:deaf,43,61,index finger at the ear
+9,cslr/S937,3,cslr:mute,62,86,fingers at the mouth
+10,cslr/S1016,0,i (me),8,29,hand on the chest
+10,cslr/S1016,1,house,30,46,both hands form a roof
+10,cslr/S1016,2,come,47,78,raised hand sweeping down toward the body
+12,cslr/S1204,0,what,2,25,open hand raised and moving
+12,cslr/S1204,1,you,26,45,index finger up then pointing forward
+12,cslr/S1204,2,hungry,46,98,flat hand on the stomach then bunched hand at the mouth
+13,cslr/S1316,0,what,2,22,open hand in front shaking
+13,cslr/S1316,1,i (me),23,47,fist on the chest
+13,cslr/S1316,2,water,48,60,index finger at the lips (UNSURE: only one gesture seen for water and drink; split in two)
+13,cslr/S1316,3,drink,61,72,index finger at the lips (UNSURE: see water)
+13,cslr/S1316,4,go,73,86,open hand raised and waving
+14,cslr/S1424,0,what,5,19,open hand shaking
+14,cslr/S1424,1,you,20,35,index finger up then pointing forward
+14,cslr/S1424,2,school,36,89,hand at the mouth then writing on the other palm (the read-me's read write)
+14,cslr/S1424,3,go,90,108,open hand raised
+15,cslr/S1520,0,you,0,15,index finger up then pointing forward
+15,cslr/S1520,1,understand,16,52,flat hand at the temple then an open palm facing out
