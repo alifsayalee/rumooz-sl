@@ -1,0 +1,820 @@
+{
+ "runs": {
+  "C1_ALL_seed0": {
+   "arm": "C1",
+   "set": "ALL",
+   "seed": 0,
+   "steps": 27658,
+   "n_sentences": 500000,
+   "smoke_model": false,
+   "example_kinds": {
+    "piece_mix": 221459,
+    "piece_seq": 221386,
+    "written": 159073,
+    "real_plus": 44255,
+    "random": 52429,
+    "real": 88752,
+    "single": 53122,
+    "real_pair": 44580
+   },
+   "decoded_per_test": {
+    "test2": 130,
+    "test3": 452,
+    "test4": 30,
+    "test5": 300,
+    "test6": 300
+   },
+   "test1": null,
+   "test2": {
+    "clips": 130,
+    "content_wer": 0.10561056105610561,
+    "content": {
+     "sub": 11,
+     "dele": 11,
+     "ins": 10,
+     "ref_len": 303
+    },
+    "full_wer": 0.06990291262135923,
+    "sub_del_ins": [
+     13,
+     20,
+     3
+    ],
+    "exact_share": 0.8076923076923077,
+    "memorised_share": 0.0,
+    "new_word_recall": null
+   },
+   "test4": {
+    "clips": 30,
+    "wer": 0.5897435897435898,
+    "exact": 2
+   },
+   "test5": {
+    "clips": 300,
+    "right": 265,
+    "share": 0.8833333333333333,
+    "clips_without_twins": 298,
+    "right_without_twins": 264,
+    "share_without_twins": 0.8859060402684564,
+    "left_out": [
+     "dict/60-pakistan-places/3806-gulshan-e-iqbal#r2",
+     "dict/60-pakistan-places/3839-phuleli#r2"
+    ]
+   },
+   "test6": {
+    "sequences": 300,
+    "wer": 0.1833489242282507,
+    "sub_del_ins": [
+     107,
+     47,
+     42
+    ],
+    "exact": 152,
+    "exact_share": 0.5066666666666667,
+    "no_answer": 0
+   }
+  },
+  "C1_R1_seed0": {
+   "arm": "C1",
+   "set": "R1",
+   "seed": 0,
+   "steps": 13829,
+   "n_sentences": 500000,
+   "smoke_model": false,
+   "example_kinds": {
+    "piece_mix": 110548,
+    "piece_seq": 110785,
+    "written": 79610,
+    "real_plus": 21906,
+    "random": 26178,
+    "real": 44268,
+    "single": 26626,
+    "real_pair": 22607
+   },
+   "decoded_per_test": {
+    "test1": 143,
+    "test2": 102,
+    "test3": 452,
+    "test4": 30,
+    "test5": 300,
+    "test6": 300
+   },
+   "test1": {
+    "set": "R1",
+    "held_out": [
+     7,
+     8,
+     12
+    ],
+    "sentences": {
+     "7": {
+      "clips": 62,
+      "content_wer": 0.8010752688172043,
+      "content": {
+       "sub": 102,
+       "dele": 35,
+       "ins": 12,
+       "ref_len": 186
+      },
+      "full_wer": 0.5161290322580645,
+      "sub_del_ins": [
+       91,
+       65,
+       4
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.016129032258064516,
+      "new_word_recall": 0.056451612903225805
+     },
+     "8": {
+      "clips": 61,
+      "content_wer": 1.010928961748634,
+      "content": {
+       "sub": 85,
+       "dele": 98,
+       "ins": 2,
+       "ref_len": 183
+      },
+      "full_wer": 0.7081967213114754,
+      "sub_del_ins": [
+       58,
+       156,
+       2
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "12": {
+      "clips": 20,
+      "content_wer": 1.55,
+      "content": {
+       "sub": 18,
+       "dele": 2,
+       "ins": 11,
+       "ref_len": 20
+      },
+      "full_wer": 0.55,
+      "sub_del_ins": [
+       18,
+       8,
+       7
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     }
+    },
+    "average": {
+     "content_wer": 1.1206680768552795,
+     "full_wer": 0.5914419178565132,
+     "exact_share": 0.0,
+     "memorised_share": 0.005376344086021505,
+     "new_word_recall": 0.01881720430107527
+    },
+    "pooled": {
+     "clips": 143,
+     "content_wer": 0.9383033419023136,
+     "content": {
+      "sub": 205,
+      "dele": 135,
+      "ins": 25,
+      "ref_len": 389
+     },
+     "full_wer": 0.605925925925926,
+     "sub_del_ins": [
+      167,
+      229,
+      13
+     ],
+     "exact_share": 0.0,
+     "memorised_share": 0.006993006993006993,
+     "new_word_recall": 0.021406727828746176
+    },
+    "shared_word_recall": {
+     "7": {
+      "words": [
+       "want"
+      ],
+      "recall": 0.6774193548387096
+     },
+     "8": {
+      "words": [],
+      "recall": null
+     },
+     "12": {
+      "words": [],
+      "recall": null
+     }
+    }
+   },
+   "test2": {
+    "clips": 102,
+    "content_wer": 0.11894273127753303,
+    "content": {
+     "sub": 9,
+     "dele": 8,
+     "ins": 10,
+     "ref_len": 227
+    },
+    "full_wer": 0.08093994778067885,
+    "sub_del_ins": [
+     12,
+     15,
+     4
+    ],
+    "exact_share": 0.803921568627451,
+    "memorised_share": 0.0,
+    "new_word_recall": null
+   },
+   "test4": {
+    "clips": 30,
+    "wer": 0.7051282051282052,
+    "exact": 1
+   },
+   "test5": {
+    "clips": 300,
+    "right": 113,
+    "share": 0.37666666666666665,
+    "clips_without_twins": 298,
+    "right_without_twins": 113,
+    "share_without_twins": 0.37919463087248323,
+    "left_out": [
+     "dict/60-pakistan-places/3806-gulshan-e-iqbal#r2",
+     "dict/60-pakistan-places/3839-phuleli#r2"
+    ]
+   },
+   "test6": {
+    "sequences": 300,
+    "wer": 0.16776007497656983,
+    "sub_del_ins": [
+     92,
+     49,
+     38
+    ],
+    "exact": 158,
+    "exact_share": 0.5266666666666666,
+    "no_answer": 0
+   }
+  },
+  "C1_R1_seed1": {
+   "arm": "C1",
+   "set": "R1",
+   "seed": 1,
+   "steps": 13829,
+   "n_sentences": 500000,
+   "smoke_model": false,
+   "example_kinds": {
+    "piece_mix": 110518,
+    "real": 44450,
+    "piece_seq": 110804,
+    "real_pair": 21736,
+    "single": 26623,
+    "random": 26331,
+    "written": 79887,
+    "real_plus": 22179
+   },
+   "decoded_per_test": {
+    "test1": 143,
+    "test2": 102,
+    "test3": 452,
+    "test4": 30,
+    "test5": 300,
+    "test6": 300
+   },
+   "test1": {
+    "set": "R1",
+    "held_out": [
+     7,
+     8,
+     12
+    ],
+    "sentences": {
+     "7": {
+      "clips": 62,
+      "content_wer": 0.7150537634408602,
+      "content": {
+       "sub": 63,
+       "dele": 63,
+       "ins": 7,
+       "ref_len": 186
+      },
+      "full_wer": 0.4612903225806452,
+      "sub_del_ins": [
+       53,
+       88,
+       2
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.11290322580645161
+     },
+     "8": {
+      "clips": 61,
+      "content_wer": 1.005464480874317,
+      "content": {
+       "sub": 69,
+       "dele": 114,
+       "ins": 1,
+       "ref_len": 183
+      },
+      "full_wer": 0.659016393442623,
+      "sub_del_ins": [
+       54,
+       146,
+       1
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "12": {
+      "clips": 20,
+      "content_wer": 1.15,
+      "content": {
+       "sub": 18,
+       "dele": 2,
+       "ins": 3,
+       "ref_len": 20
+      },
+      "full_wer": 0.4,
+      "sub_del_ins": [
+       17,
+       6,
+       1
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     }
+    },
+    "average": {
+     "content_wer": 0.9568394147717257,
+     "full_wer": 0.5067689053410894,
+     "exact_share": 0.0,
+     "memorised_share": 0.0,
+     "new_word_recall": 0.03763440860215054
+    },
+    "pooled": {
+     "clips": 143,
+     "content_wer": 0.8740359897172236,
+     "content": {
+      "sub": 150,
+      "dele": 179,
+      "ins": 11,
+      "ref_len": 389
+     },
+     "full_wer": 0.5451851851851852,
+     "sub_del_ins": [
+      124,
+      240,
+      4
+     ],
+     "exact_share": 0.0,
+     "memorised_share": 0.0,
+     "new_word_recall": 0.04281345565749235
+    },
+    "shared_word_recall": {
+     "7": {
+      "words": [
+       "want"
+      ],
+      "recall": 0.7580645161290323
+     },
+     "8": {
+      "words": [],
+      "recall": null
+     },
+     "12": {
+      "words": [],
+      "recall": null
+     }
+    }
+   },
+   "test2": {
+    "clips": 102,
+    "content_wer": 0.1013215859030837,
+    "content": {
+     "sub": 7,
+     "dele": 7,
+     "ins": 9,
+     "ref_len": 227
+    },
+    "full_wer": 0.07049608355091384,
+    "sub_del_ins": [
+     11,
+     14,
+     2
+    ],
+    "exact_share": 0.8235294117647058,
+    "memorised_share": 0.0,
+    "new_word_recall": null
+   },
+   "test4": {
+    "clips": 30,
+    "wer": 0.6410256410256411,
+    "exact": 0
+   },
+   "test5": {
+    "clips": 300,
+    "right": 121,
+    "share": 0.4033333333333333,
+    "clips_without_twins": 298,
+    "right_without_twins": 121,
+    "share_without_twins": 0.40604026845637586,
+    "left_out": [
+     "dict/60-pakistan-places/3806-gulshan-e-iqbal#r2",
+     "dict/60-pakistan-places/3839-phuleli#r2"
+    ]
+   },
+   "test6": {
+    "sequences": 300,
+    "wer": 0.16494845360824742,
+    "sub_del_ins": [
+     101,
+     46,
+     29
+    ],
+    "exact": 165,
+    "exact_share": 0.55,
+    "no_answer": 0
+   }
+  },
+  "C1_R2_seed0": {
+   "arm": "C1",
+   "set": "R2",
+   "seed": 0,
+   "steps": 13829,
+   "n_sentences": 500000,
+   "smoke_model": false,
+   "example_kinds": {
+    "piece_mix": 110543,
+    "piece_seq": 110786,
+    "written": 79612,
+    "real_plus": 21908,
+    "random": 26177,
+    "real": 44269,
+    "single": 26626,
+    "real_pair": 22607
+   },
+   "decoded_per_test": {
+    "test1": 109,
+    "test2": 108,
+    "test3": 452,
+    "test4": 30,
+    "test5": 300,
+    "test6": 300
+   },
+   "test1": {
+    "set": "R2",
+    "held_out": [
+     1,
+     10,
+     15
+    ],
+    "sentences": {
+     "1": {
+      "clips": 53,
+      "content_wer": 1.0188679245283019,
+      "content": {
+       "sub": 80,
+       "dele": 26,
+       "ins": 2,
+       "ref_len": 106
+      },
+      "full_wer": 1.0188679245283019,
+      "sub_del_ins": [
+       80,
+       26,
+       2
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "10": {
+      "clips": 20,
+      "content_wer": 0.8,
+      "content": {
+       "sub": 14,
+       "dele": 34,
+       "ins": 0,
+       "ref_len": 60
+      },
+      "full_wer": 0.8,
+      "sub_del_ins": [
+       14,
+       34,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.15
+     },
+     "15": {
+      "clips": 36,
+      "content_wer": 0.7777777777777778,
+      "content": {
+       "sub": 37,
+       "dele": 4,
+       "ins": 15,
+       "ref_len": 72
+      },
+      "full_wer": 0.7777777777777778,
+      "sub_del_ins": [
+       37,
+       4,
+       15
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     }
+    },
+    "average": {
+     "content_wer": 0.8655485674353599,
+     "full_wer": 0.8655485674353599,
+     "exact_share": 0.0,
+     "memorised_share": 0.0,
+     "new_word_recall": 0.049999999999999996
+    },
+    "pooled": {
+     "clips": 109,
+     "content_wer": 0.8907563025210085,
+     "content": {
+      "sub": 131,
+      "dele": 64,
+      "ins": 17,
+      "ref_len": 238
+     },
+     "full_wer": 0.8907563025210085,
+     "sub_del_ins": [
+      131,
+      64,
+      17
+     ],
+     "exact_share": 0.0,
+     "memorised_share": 0.0,
+     "new_word_recall": 0.03296703296703297
+    },
+    "shared_word_recall": {
+     "1": {
+      "words": [],
+      "recall": null
+     },
+     "10": {
+      "words": [
+       "i (me)"
+      ],
+      "recall": 0.3
+     },
+     "15": {
+      "words": [],
+      "recall": null
+     }
+    }
+   },
+   "test2": {
+    "clips": 108,
+    "content_wer": 0.09803921568627451,
+    "content": {
+     "sub": 9,
+     "dele": 9,
+     "ins": 7,
+     "ref_len": 255
+    },
+    "full_wer": 0.06209850107066381,
+    "sub_del_ins": [
+     9,
+     19,
+     1
+    ],
+    "exact_share": 0.8148148148148148,
+    "memorised_share": 0.0,
+    "new_word_recall": null
+   },
+   "test4": {
+    "clips": 30,
+    "wer": 0.5897435897435898,
+    "exact": 2
+   },
+   "test5": {
+    "clips": 300,
+    "right": 119,
+    "share": 0.39666666666666667,
+    "clips_without_twins": 298,
+    "right_without_twins": 119,
+    "share_without_twins": 0.39932885906040266,
+    "left_out": [
+     "dict/60-pakistan-places/3806-gulshan-e-iqbal#r2",
+     "dict/60-pakistan-places/3839-phuleli#r2"
+    ]
+   },
+   "test6": {
+    "sequences": 300,
+    "wer": 0.2026897214217099,
+    "sub_del_ins": [
+     110,
+     62,
+     39
+    ],
+    "exact": 144,
+    "exact_share": 0.48,
+    "no_answer": 0
+   }
+  },
+  "C1_R3_seed0": {
+   "arm": "C1",
+   "set": "R3",
+   "seed": 0,
+   "steps": 13829,
+   "n_sentences": 500000,
+   "smoke_model": false,
+   "example_kinds": {
+    "piece_mix": 110549,
+    "piece_seq": 110785,
+    "written": 79609,
+    "real_plus": 21906,
+    "random": 26177,
+    "real": 44269,
+    "single": 26626,
+    "real_pair": 22607
+   },
+   "decoded_per_test": {
+    "test1": 104,
+    "test2": 109,
+    "test3": 452,
+    "test4": 30,
+    "test5": 300,
+    "test6": 300
+   },
+   "test1": {
+    "set": "R3",
+    "held_out": [
+     4,
+     13,
+     14
+    ],
+    "sentences": {
+     "4": {
+      "clips": 58,
+      "content_wer": 1.1896551724137931,
+      "content": {
+       "sub": 58,
+       "dele": 0,
+       "ins": 11,
+       "ref_len": 58
+      },
+      "full_wer": 0.3793103448275862,
+      "sub_del_ins": [
+       61,
+       5,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "13": {
+      "clips": 22,
+      "content_wer": 0.6477272727272727,
+      "content": {
+       "sub": 8,
+       "dele": 49,
+       "ins": 0,
+       "ref_len": 88
+      },
+      "full_wer": 0.5454545454545454,
+      "sub_del_ins": [
+       8,
+       52,
+       0
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     },
+     "14": {
+      "clips": 24,
+      "content_wer": 1.0416666666666667,
+      "content": {
+       "sub": 20,
+       "dele": 28,
+       "ins": 2,
+       "ref_len": 48
+      },
+      "full_wer": 0.5520833333333334,
+      "sub_del_ins": [
+       17,
+       34,
+       2
+      ],
+      "exact_share": 0.0,
+      "memorised_share": 0.0,
+      "new_word_recall": 0.0
+     }
+    },
+    "average": {
+     "content_wer": 0.9596830372692442,
+     "full_wer": 0.492282741205155,
+     "exact_share": 0.0,
+     "memorised_share": 0.0,
+     "new_word_recall": 0.0
+    },
+    "pooled": {
+     "clips": 104,
+     "content_wer": 0.9072164948453608,
+     "content": {
+      "sub": 86,
+      "dele": 77,
+      "ins": 13,
+      "ref_len": 194
+     },
+     "full_wer": 0.4710526315789474,
+     "sub_del_ins": [
+      86,
+      91,
+      2
+     ],
+     "exact_share": 0.0,
+     "memorised_share": 0.0,
+     "new_word_recall": 0.0
+    },
+    "average_without_disputed": {
+     "content_wer": 0.9186912225705329,
+     "full_wer": 0.4623824451410658,
+     "exact_share": 0.0,
+     "memorised_share": 0.0,
+     "new_word_recall": 0.0
+    },
+    "shared_word_recall": {
+     "4": {
+      "words": [],
+      "recall": null
+     },
+     "13": {
+      "words": [
+       "drink",
+       "i (me)"
+      ],
+      "recall": 0.7045454545454546
+     },
+     "14": {
+      "words": [],
+      "recall": null
+     }
+    }
+   },
+   "test2": {
+    "clips": 109,
+    "content_wer": 0.12075471698113208,
+    "content": {
+     "sub": 7,
+     "dele": 16,
+     "ins": 9,
+     "ref_len": 265
+    },
+    "full_wer": 0.09339407744874716,
+    "sub_del_ins": [
+     8,
+     31,
+     2
+    ],
+    "exact_share": 0.7339449541284404,
+    "memorised_share": 0.0,
+    "new_word_recall": null
+   },
+   "test4": {
+    "clips": 30,
+    "wer": 0.6666666666666666,
+    "exact": 0
+   },
+   "test5": {
+    "clips": 300,
+    "right": 128,
+    "share": 0.4266666666666667,
+    "clips_without_twins": 298,
+    "right_without_twins": 127,
+    "share_without_twins": 0.4261744966442953,
+    "left_out": [
+     "dict/60-pakistan-places/3806-gulshan-e-iqbal#r2",
+     "dict/60-pakistan-places/3839-phuleli#r2"
+    ]
+   },
+   "test6": {
+    "sequences": 300,
+    "wer": 0.15940685820203893,
+    "sub_del_ins": [
+     73,
+     68,
+     31
+    ],
+    "exact": 166,
+    "exact_share": 0.5533333333333333,
+    "no_answer": 0
+   }
+  }
+ },
+ "notes": [],
+ "baseline": "results/psl_sent/stage_b/results.json"
+}

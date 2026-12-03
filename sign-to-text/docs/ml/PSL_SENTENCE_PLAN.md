@@ -1104,3 +1104,66 @@ Addendum 12 is the plan of stage C; from here on its text and the files below ar
   - `configs/psl_sent/c_pools/b_pool_seed0.json.gz` `c0206c14db704f28680c67fe7b3d33557c9404449e8af59531eb6e0b80eb33eb`
   - `configs/psl_sent/c_pools/b_pool_seed1.json.gz` `060cc759cca171fe9b0439dd62445737668982d5faef2ead3112512cb88c3e01`
   - `configs/psl_sent/c_pools/b_pairs.json` `f3507fae0708420d37990b6e2184cb11e6dc6d85eb22e6b4e6afd0454be8a161`
+
+## Addendum 14: stage C results (3 Dec 2026, about 19:18 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-c` version 1 (private), dataset version 3, pushed 17:16 PKT,
+started at once, one session of 1.94 hours: 5 of 5 runs done at the first attempt on Tesla T4. The rehearsal
+kernel without GPU had finished both its runs before. Scored on the laptop with the frozen `c_score_runs.py`
+(`results/psl_sent/stage_c/RESULTS.md`, `results.json`); test 2, test 5 and test 6 recomputed by Claude with
+a separate script (`scripts/analysis/psl_sent_c_hand_check.py`): same numbers. Test 6 of the stage B models
+was run by Claude with `c_eval_saved.py`.
+
+| set | model | test 6: word error / exactly right | test 2: exactly right | test 5: right | test 1: average content WER | test 4 WER |
+|---|---|---|---|---|---|---|
+| R1 | B1 (stage B), seeds 0 / 1 | 87.4 % / 0 % and 87.1 % / 0 % | 93.1 % and 95.1 % | 83.7 % and 81.0 % | 98.1 % and 113.0 % | 69.2 % and 66.7 % |
+| R1 | **C1**, seeds 0 / 1 | **16.8 % / 52.7 % and 16.5 % / 55.0 %** | 80.4 % and 82.4 % | 37.7 % and 40.3 % | 112.1 % and 95.7 % | 70.5 % and 64.1 % |
+| R2 | B1 | 101.0 % / 0 % | 90.7 % | 81.0 % | 103.1 % | 71.8 % |
+| R2 | **C1** | **20.3 % / 48.0 %** | 81.5 % | 39.7 % | 86.6 % | 59.0 % |
+| R3 | B1 | 84.9 % / 0 % | 90.8 % | 83.0 % | 142.0 % | 73.1 % |
+| R3 | **C1** | **15.9 % / 55.3 %** | 73.4 % | 42.7 % | 91.9 % | 66.7 % |
+| ALL | **C1, 27,658 steps** | 18.3 % / 50.7 % | 80.8 % (105 of 130) | 88.3 % (265 of 300) | no test 1 | 59.0 % |
+
+Stitched-only B0 for reference (Addendum 11): test 5 65.0 % and 70.7 %; test 1 content WER 93.8 % to 104.0 %.
+
+**Read against C.4 (written before the run):**
+- **Test 6, expectation met.** The stage B models cannot read new orders of real word pieces at all (85 % to
+  101 % of the words wrong, no sequence right). C1 gets 16 % to 20 % of the words wrong and about half of the
+  300 sequences entirely right (two-word sequences 48 and 52 of about 70, five-word ones 27 and 30 of about
+  85). So the pieces carry the words, and the model reads these 24 to 30 real words outside their sentences,
+  from clips it never saw. Limits as written: cut and joined pieces, the same recordings, and short orders
+  will have been training labels.
+- **Test 1, as expected: little.** No held-out sentence is read exactly. New-word recall stays at 0 % to 5 %.
+  **Where a held-out sentence holds a word that training has as real pieces, that word is now found:** `want`
+  in sentence 7 in 67.7 % and 75.8 % of the clips, `drink` / `i (me)` in sentence 13 in 70.5 %, `i (me)` in
+  sentence 10 in 30.0 %. That moves the content WER of those sentences (sentence 7: 80.1 % and 71.5 % against
+  87 % to 94 % in stage B; sentence 13: 64.8 % against 84 % to 98 %; sentence 15: 77.8 % against 96 % to
+  114 %), and C1 no longer answers with a memorised training sentence (0 % to 0.5 %; B1 up to 47 %). The
+  average over a set moves both ways (R1 seed 0 is worse than B1, seed 1 better), so no claim is made on the
+  averages.
+- **Test 2: worse by more than the 5 points allowed in C.4.** Known sentences from new clips fall from 91 % to
+  95 % exactly right to 73 % to 82 % (content WER 9.8 % to 12.1 % against 4.0 % to 5.5 %). The wrong answers mostly
+  lose `what` or `you` or one neighbouring word; sentence 3 is the worst (4 and 5 of 11). **The mixing costs
+  accuracy on whole known sentences.**
+- **Test 5: at equal length the dictionary signs suffer.** With N steps C1 gets 38 % to 43 % of the 300
+  second repetitions (B1 81 % to 84 %, B0 65 % to 71 %): only 3 examples in 10 are stitched dictionary signs
+  now, and a mixed sentence has them only around the real words. **With twice the steps (the ALL model) it
+  is 88.3 %**, the best so far. One model only; there is no ALL model at N to compare with.
+- **Test 4** (HFAD real sentences): 59 % to 70.5 % of the words wrong (stage B 67 % to 77 %).
+
+**What stage C says.**
+1. Cutting the real words out and recombining them works for what it can do: the model reads the real words
+   it has pieces of in new orders, which it could not do at all before.
+2. It does not create words: a sentence whose own words exist only as dictionary signs is still not read.
+3. It has a price at equal training length (whole known sentences, dictionary signs); twice the steps buys
+   the dictionary signs back.
+4. Everything is inside the CSLRPSL2024 recordings. **A new person and a phone are still not measured.**
+
+**The model for a demonstration is `C1_ALL_seed0`** (all 14 sentences, 27,658 steps): known sentences 80.8 %
+exactly right from new clips, new orders of its 30 real words 81.7 % of the words right, dictionary signs
+88.3 % (same signer, second repetition). The stage B models read whole known sentences better (91 % to 95 %)
+but nothing else.
+
+**Limits.** Word boundaries by a non-signer from one clip per sentence; for sentences 1, 9, 10 and 14 that
+clip is a test-2 clip (Addendum 13); one or two seeds; no statistical range; the 500,000-sentence list and the
+recipe changed together against stage B, so their effects cannot be told apart.
