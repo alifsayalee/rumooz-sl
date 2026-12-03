@@ -343,3 +343,84 @@ The code archive for Kaggle (`psl_sent_b_code.bin`) must now also hold `configs/
 GPU path; the Kaggle driver itself (no rehearsal kernel was pushed); `configs/psl_sent/c_pools` (empty when
 this was written: the trials used `b_pools`); the full-size model with C1 examples; `c_run_grid.py` as a real
 subprocess (the test calls the training script in the same process).
+
+## Word-order model (shallow fusion), 3 Dec 2026; new files only, nothing existing changed
+
+**Files:** `rumooz_ml/psl_sent/lm.py` (trigram model over the CTC model's own 6,406 tokens, `<s>` / `</s>`),
+`rumooz_ml/psl_sent/lm_decode.py` (CTC prefix beam search with shallow fusion, numpy / plain Python),
+`scripts/psl_sent/lm_build.py`, `scripts/psl_sent/lm_eval.py`, `tests/test_psl_sent_lm.py` (45 tests, toy data),
+`data/sentences/psl_lm_v0.npz` (3.3 MB), `results/psl_sent_lm_v0/` (`dev_grid.*`, `lm_eval.*`,
+`lm_eval_rows.jsonl` with every output).
+
+**Commands** (`<runs>` = `results/kaggle_alifsayali_rumooz-psl-sent-b_v2/psl_sent_b_runs`):
+
+    .venv\Scripts\python -I scripts\psl_sent\lm_build.py
+    .venv\Scripts\python -I scripts\psl_sent\lm_eval.py --runs <runs> --lm data\sentences\psl_lm_v0.npz --dev
+    .venv\Scripts\python -I scripts\psl_sent\lm_eval.py --runs <runs> --models B1_R1_seed0,B0_seed0 ^
+        --lm data\sentences\psl_lm_v0.npz --alpha 0.2 --beta 1.0 --beam 8
+
+**Text:** only `data/sentences/psl_sentences_v0.jsonl` (field `lemmas`), not the `b_pools` / `c_pools` lists
+(the 14 real sentences were removed from those on purpose) and no test label file. 999,081 sentences; 56,861
+(5.7 %) left out because a lemma is not a model token (65 words; mostly `why`, `me`, `where`, `please`); every
+100th line (line % 100 == 99) held back: 932,813 counted, 9,407 for perplexity. 5.85 M words incl. `</s>`;
+5,339 of 6,406 tokens ever seen; 227,651 bigram and 887,514 trigram types.
+
+**Smoothing:** interpolated absolute discounting with fixed values: trigram -> bigram -> unigram, discounts by
+Ney's rule n1 / (n1 + 2 n2) of each order (D2 0.542, D3 0.648), the unigram mixed with a uniform floor of 1 %
+over the tokens plus `</s>`. Every level sums to 1 (tested). **Held-back perplexity 22.3** (unigram alone 175.7).
+The file holds the token list and its SHA-256; `lm_eval.py` refuses a model with another token list.
+
+**Decoder:** score = log P_ctc + alpha log P_lm + beta x (number of words); `</s>` is added at the end. Only the
+20 best tokens of each step (plus blank) are possible at that step. Paths to the same prefix are added ("sum").
+Mode "max" keeps only each prefix's best path; with beam 1 and alpha 0 it equals greedy exactly (tested, and on
+every real clip below: 2,775 of 2,775). The usual "sum" search with beam 1 is not always greedy (merged paths can
+outweigh the best path): it differed on 3 of 2,775 clips, all stitched A.
+
+**Tuning (once, not on a reported test):** development set = 300 new stitched sentences made like stitched test
+A (pool seed 1 minus pool seed 0, training clips, no augmentation) with seed **20261217** instead of 20261203 and
+no sentence in common with tests A or B; model B1_R1_seed0; beam 8. Greedy 9.25 % WER / 58.0 % exact; beam 8
+alone 8.31 %; best **alpha 0.2, beta 1.0**: 4.59 % / 77.3 %. The best point is on the edge of the given grid
+(smallest alpha, largest beta); the grid was not widened, so better values may exist outside it.
+
+**Results with the frozen values** (WER % / exactly right %; "beam" = the same search without the word-order model):
+
+| model | test | n | greedy | beam | fused |
+|---|---|---|---|---|---|
+| B1_R1_seed0 | stitched A | 300 | 9.3 / 58.0 | 8.6 / 60.0 | 5.3 / 73.7 |
+| B1_R1_seed0 | stitched B | 300 | 59.3 / 7.0 | 58.7 / 7.3 | 75.7 / 1.7 |
+| B1_R1_seed0 | test 2 | 102 | 2.9 / 93.1 | 2.6 / 94.1 | 3.4 / 91.2 |
+| B1_R1_seed0 | test 1 | 143 | 57.0 / 0.0 | 56.4 / 0.0 | 54.1 / 0.0 |
+| B1_R1_seed0 | test 5 | 300 | 16.3 / 83.7 | 16.3 / 83.7 | 27.3 / 72.7 |
+| B1_R1_seed0 | test 6 (R1) | 300 | 87.4 / 0.0 | 86.6 / 0.3 | 87.3 / 0.0 |
+| B0_seed0 | stitched A | 300 | 10.6 / 52.7 | 9.6 / 56.0 | 5.9 / 71.0 |
+| B0_seed0 | stitched B | 300 | 66.1 / 3.3 | 64.6 / 4.3 | 79.7 / 0.3 |
+| B0_seed0 | test 2 (its `cslr` rows of the 130 test-2 clips) | 130 | 92.2 / 0.0 | 92.0 / 0.0 | 90.5 / 0.0 |
+| B0_seed0 | test 5 | 300 | 34.7 / 65.3 | 34.3 / 65.7 | 44.3 / 55.7 |
+| B0_seed0 | test 6 (ALL) | 300 | 96.4 / 0.0 | 96.4 / 0.0 | 96.5 / 0.0 |
+
+- Greedy reproduces the stored `hyp` of `decoded.jsonl` for 102/102 (test 2), 143/143 (test 1), 300/300
+  (test 5) of B1_R1_seed0 and 130/130 (test 2), 299/300 (test 5) of B0_seed0. The one difference:
+  `dict/26-clothes-accessories/1429-waistcoat#r2`, stored (Kaggle GPU) nothing, here (laptop CPU) `waistcoat`;
+  most likely a near tie between blank and the sign that the GPU and CPU arithmetic break differently (not
+  checked further). Test 6 greedy for B1_R1_seed0 (87.4 %) equals the earlier `c_eval_saved.py` number.
+- The word-order model helps only where the sentence comes from the same writer (stitched A: deletions 90 -> 47,
+  insertions 33 -> 4). It makes random-order sequences (stitched B) and single signs (test 5) clearly WORSE, and
+  real sentences (test 2) a little worse for B1: single signs become other words that the text likes alone
+  (`ammunition` -> `crockery`); the CSLR-only tokens (`cslr:deaf`, `cslr:mute`, `cslr:hearing-aid`, `cslr:food`,
+  `cslr:or`, `cslr:soft-drink`) never occur in the text, get only the floor, and are dropped (`what you
+  cslr:hearing-aid use` -> `what you use`). 18.5 % of the test-2 words of R1 and 10.7 % of the test-5 words never
+  occur in the text. Test 1 improves a little (57.0 -> 54.1, substitutions 58 -> 26) but no sentence becomes
+  exactly right. Beam search alone gives a small, consistent gain everywhere.
+- Time per clip (laptop CPU, 2 threads): model 14 ms mean (max 81); beam 8 alone 8 ms; fused 13 ms mean, 11
+  median, 65 max. The 15-point grid took about 19 ms per clip per point.
+
+**Warning:** the text comes from our own sentence writer, the same writer whose sentences are stitched for test
+A, for the development set and for training. A gain on stitched sentences is therefore partly built in: the
+word-order model has seen the writer's grammar and many of the very word sequences (it is not a sign that
+recognition improved). Real signers do not follow the writer's grammar or word choice, and the real-sentence and
+single-sign tests above already show the cost. Do not use fused numbers as the headline for real signing.
+
+**Not tested:** other alpha / beta outside the grid, other beam widths or top-k values; a word-order model that
+also contains the `cslr:*` tokens or one built from other text; the 4-gram or other smoothing; seed-1 models and
+B1 on R2 / R3; tests 3 and 4 (the brief did not ask); stitched tests for non-seed-0 models (not possible: they
+trained on another pool); GPU decoding; whether the single stored-output difference is a GPU / CPU tie.

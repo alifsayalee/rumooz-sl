@@ -1,0 +1,213 @@
+{
+ "model": "B1_R1_seed0",
+ "dev_seed": 20261217,
+ "n": 300,
+ "skipped_long": 0,
+ "beam": 8,
+ "topk": 20,
+ "lm": "psl_lm_v0.npz",
+ "greedy": {
+  "n": 300,
+  "wer": 0.09251101321585903,
+  "errors": 147,
+  "ref_words": 1589,
+  "exact": 174,
+  "exact_share": 0.58,
+  "no_answer": 0
+ },
+ "beam_alpha0": {
+  "n": 300,
+  "wer": 0.08307111390811832,
+  "errors": 132,
+  "ref_words": 1589,
+  "exact": 182,
+  "exact_share": 0.6066666666666667,
+  "no_answer": 0
+ },
+ "grid": [
+  {
+   "n": 300,
+   "wer": 0.06356198867212083,
+   "errors": 101,
+   "ref_words": 1589,
+   "exact": 210,
+   "exact_share": 0.7,
+   "no_answer": 0,
+   "alpha": 0.2,
+   "beta": 0.0,
+   "seconds_per_clip": 0.01922677666666762
+  },
+  {
+   "n": 300,
+   "wer": 0.05223410950283197,
+   "errors": 83,
+   "ref_words": 1589,
+   "exact": 224,
+   "exact_share": 0.7466666666666667,
+   "no_answer": 0,
+   "alpha": 0.2,
+   "beta": 0.5,
+   "seconds_per_clip": 0.018670312333464
+  },
+  {
+   "n": 300,
+   "wer": 0.045940843297671494,
+   "errors": 73,
+   "ref_words": 1589,
+   "exact": 232,
+   "exact_share": 0.7733333333333333,
+   "no_answer": 0,
+   "alpha": 0.2,
+   "beta": 1.0,
+   "seconds_per_clip": 0.018738819666711305
+  },
+  {
+   "n": 300,
+   "wer": 0.0711139081183134,
+   "errors": 113,
+   "ref_words": 1589,
+   "exact": 202,
+   "exact_share": 0.6733333333333333,
+   "no_answer": 0,
+   "alpha": 0.4,
+   "beta": 0.0,
+   "seconds_per_clip": 0.017721336666727438
+  },
+  {
+   "n": 300,
+   "wer": 0.06041535556954059,
+   "errors": 96,
+   "ref_words": 1589,
+   "exact": 215,
+   "exact_share": 0.7166666666666667,
+   "no_answer": 0,
+   "alpha": 0.4,
+   "beta": 0.5,
+   "seconds_per_clip": 0.018836621333224078
+  },
+  {
+   "n": 300,
+   "wer": 0.05286343612334802,
+   "errors": 84,
+   "ref_words": 1589,
+   "exact": 225,
+   "exact_share": 0.75,
+   "no_answer": 0,
+   "alpha": 0.4,
+   "beta": 1.0,
+   "seconds_per_clip": 0.01841395966669855
+  },
+  {
+   "n": 300,
+   "wer": 0.0893643801132788,
+   "errors": 142,
+   "ref_words": 1589,
+   "exact": 187,
+   "exact_share": 0.6233333333333333,
+   "no_answer": 0,
+   "alpha": 0.6,
+   "beta": 0.0,
+   "seconds_per_clip": 0.017455557999977223
+  },
+  {
+   "n": 300,
+   "wer": 0.07614852108244179,
+   "errors": 121,
+   "ref_words": 1589,
+   "exact": 200,
+   "exact_share": 0.6666666666666666,
+   "no_answer": 0,
+   "alpha": 0.6,
+   "beta": 0.5,
+   "seconds_per_clip": 0.018565386666644677
+  },
+  {
+   "n": 300,
+   "wer": 0.06482064191315293,
+   "errors": 103,
+   "ref_words": 1589,
+   "exact": 212,
+   "exact_share": 0.7066666666666667,
+   "no_answer": 0,
+   "alpha": 0.6,
+   "beta": 1.0,
+   "seconds_per_clip": 0.017952177666593343
+  },
+  {
+   "n": 300,
+   "wer": 0.12208936438011328,
+   "errors": 194,
+   "ref_words": 1589,
+   "exact": 166,
+   "exact_share": 0.5533333333333333,
+   "no_answer": 0,
+   "alpha": 0.8,
+   "beta": 0.0,
+   "seconds_per_clip": 0.018459610333278153
+  },
+  {
+   "n": 300,
+   "wer": 0.09817495280050346,
+   "errors": 156,
+   "ref_words": 1589,
+   "exact": 185,
+   "exact_share": 0.6166666666666667,
+   "no_answer": 0,
+   "alpha": 0.8,
+   "beta": 0.5,
+   "seconds_per_clip": 0.017363673999983197
+  },
+  {
+   "n": 300,
+   "wer": 0.08055380742605413,
+   "errors": 128,
+   "ref_words": 1589,
+   "exact": 196,
+   "exact_share": 0.6533333333333333,
+   "no_answer": 0,
+   "alpha": 0.8,
+   "beta": 1.0,
+   "seconds_per_clip": 0.019093469666549935
+  },
+  {
+   "n": 300,
+   "wer": 0.14977973568281938,
+   "errors": 238,
+   "ref_words": 1589,
+   "exact": 158,
+   "exact_share": 0.5266666666666666,
+   "no_answer": 0,
+   "alpha": 1.0,
+   "beta": 0.0,
+   "seconds_per_clip": 0.020510037333394092
+  },
+  {
+   "n": 300,
+   "wer": 0.12649465072372562,
+   "errors": 201,
+   "ref_words": 1589,
+   "exact": 170,
+   "exact_share": 0.5666666666666667,
+   "no_answer": 0,
+   "alpha": 1.0,
+   "beta": 0.5,
+   "seconds_per_clip": 0.01771202799999931
+  },
+  {
+   "n": 300,
+   "wer": 0.10446821900566394,
+   "errors": 166,
+   "ref_words": 1589,
+   "exact": 182,
+   "exact_share": 0.6066666666666667,
+   "no_answer": 0,
+   "alpha": 1.0,
+   "beta": 1.0,
+   "seconds_per_clip": 0.018192076999888136
+  }
+ ],
+ "best": {
+  "alpha": 0.2,
+  "beta": 1.0
+ }
+}
