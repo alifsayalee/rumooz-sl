@@ -1167,3 +1167,104 @@ but nothing else.
 **Limits.** Word boundaries by a non-signer from one clip per sentence; for sentences 1, 9, 10 and 14 that
 clip is a test-2 clip (Addendum 13); one or two seeds; no statistical range; the 500,000-sentence list and the
 recipe changed together against stage B, so their effects cannot be told apart.
+
+## Addendum 15: stage D plan, new signers (4 Dec 2026, about 02:53 PKT; written before any stage D run)
+
+**Why.** Two looks on 4 Dec at people the model has never seen (project log 60 and 63):
+- Seven sentences of a lesson video by another signer, filmed on a phone: the demo model `C1_ALL_seed0` answers
+  `what | you` to almost every one.
+- The 34-signer word set: of 3,629 single-word clips of 72 words that are in our sign list, the same model reads
+  **213 exactly right (5.9 %)**. On the dictionary signer's own second repetitions it reads 88.3 % (test 5).
+So the model has learned one signer. Stage D asks: **does training on many signers make it read people it has
+never seen, and does that carry over to words it knows only from the dictionary signer?**
+Ali (4 Dec): train more now, 2 million written sentences, it has to work on the words we have; missing words
+will be recorded later; work through the night.
+
+### D.1 New data
+
+1. **W34** (the 34-signer word set; GitHub `MuminahKhurram/Isolated_Pakistani_Sign_Language_Recognition_System_Springer_Nature`,
+   used with the owner's permission, Ali, 4 Dec 2026). Only the `*_original.csv` files: 4,087 clips, 81 words,
+   34 persons (1 to 17 persons per word, median 13). Converted by `scripts/analysis/words34_to_points.py`:
+   columns read by position, hand blocks swapped (the source's column names are wrong, log 63).
+   **Assumed, not stated by the source:** picture shape 9:16, 30 frames per second. The source normalises every
+   frame on its own shoulders and drops frames where the body is not clearly seen.
+2. **WLPSL** (Kaggle `jahanzebnaeem/wlpsl`, academic use, permission per Ali, 4 Dec 2026): 248 videos, 31
+   words, 8 per word; its read-me says 12 people. Points taken again with the common extractor from the videos
+   (`data/landmarks/tasks_full/wlpsl`). **Test only, never trained.** If any earlier stage is found to have
+   trained on WLPSL clips, test 8 is dropped and that is reported.
+3. **Lesson videos** (135 videos of one signer with the sentence written on screen): **not in stage D.** Their
+   points are not extracted and their sign order is not written yet. Next stage.
+
+### D.2 Words and signs
+- A W34 or WLPSL word is given the dictionary sign when exactly one entry of our sign list has that base name
+  (the name without a bracket; the aliases color = colour, grey = gray, eggs = egg, lentils = lentil,
+  hard-of-hearing = hard of hearing). Then the W34 clips and the dictionary clips of that word train the same
+  output. **That they show the same sign is assumed; no signer has checked it.**
+- A W34 word with no entry or with more than one entry (i, old, right, grandfather, grandmother ...) gets an own
+  output `w34:<word>`, trained from W34 clips only. Such outputs do not occur in written sentences; they occur
+  as single signs, in random sequences and in tests.
+- A WLPSL word with no single entry is left out of test 8; the count is reported.
+- The sign list grows by the `w34:` outputs; everything else in it stays as in stage C.
+
+### D.3 Test signers
+`Person_009` (1,185 of the 4,087 files) is always a training signer. The other 33 persons, sorted by name, are
+shuffled with numpy `default_rng(20261204)`; **the first 8 are the test signers.** No clip of a test signer is
+used in training in any form. The list is written to `configs/psl_sent/d_signers.json` before any training.
+
+### D.4 Training recipe
+Base: arm C1 on set ALL exactly as frozen in Addendum 13 (0.20 real clips, 0.25 sequences of real word pieces,
+0.25 written sentences with real pieces, 0.30 stitched as B0).
+- **Arm D0 = C1 + many signers.** Wherever an example needs a dictionary clip of a word that has W34 clips of
+  training signers (kinds written, single, random, and the dictionary words inside piece_mix), it takes a W34
+  clip of a randomly drawn training signer with probability 0.5, otherwise the dictionary clip as before. A
+  `w34:` output always takes a W34 clip. W34 clips are cut to the sign with the same rule as dictionary clips.
+- **Arm D1 = D0 + strong variation.** With probability 0.5 the whole stitched example (kinds written, single,
+  random, piece_mix, piece_seq; not the real clips, which already have it) also gets the variation of
+  Addendum 10 with the same settings (time warp, size, rotation, shift, jitter, width / height stretch, hidden
+  hand), one draw for the whole example.
+- **Written sentences: 2,000,000** for seed 0, as four lists of 500,000 (the frozen stage C list of seed 0 and
+  three new lists made the same way with other seeds), with the same bans as stage C.
+- Model, loss, optimiser, batch, schedule: as stage C. N = 13,829 steps.
+
+### D.5 Runs (one Kaggle session, two GPUs, alifsayali, private)
+| run | arm | steps |
+|---|---|---|
+| `D1_ALL_seed0_8N` | D1 | 110,632 |
+| `D0_ALL_seed0_2N` | D0 | 27,658 |
+| `D1_ALL_seed0_2N` | D1 | 27,658 |
+| `D0_ALL_seed0_4N` | D0 | 55,316 |
+Stage C ran 27,658 steps in 76 minutes on one GPU, so the session should take a little over 5 hours. A rehearsal
+kernel without GPU runs 20 steps of both arms and all tests first.
+
+### D.6 Tests
+- **Test 7, new signers, trained words:** every W34 clip of the 8 test signers, one clip = one file read whole.
+  Right = the answer is exactly the one output of the word. Reported for all words and separately for the
+  words that share the dictionary output. Base line: `C1_ALL_seed0` on the same clips, on the laptop.
+- **Test 8, new signers, words known only from the dictionary signer:** the WLPSL clips (D.2). Base line: the
+  same model.
+- **Test 9, new signers, several signs in a row:** 300 sequences of 2 to 4 different words, each built from the
+  W34 clips of ONE test signer, no variation, seed 20261204, joined the way test 6 joins pieces.
+- **Tests 2, 4, 5 and 6** as in stage C, to see what is lost.
+
+### D.7 What is expected and how it will be read (written before the run)
+- **Test 7** should rise far above the base line, because the test signers' words are trained from other
+  people. **"Works on new signers for trained words" = at least 50 % exactly right.** Below 20 % the idea has
+  failed as built.
+- **Test 8** says whether learning 72 words from many people helps words seen from one person only. A small
+  rise is expected at best. D1 against D0 at equal steps says whether strong variation helps there. A gap
+  below 5 points (12 of 248 clips) is not read as a difference.
+- **Test 9** is stitched, so it flatters; it is read only against test 7.
+- **Limits on what may be lost,** against `C1_ALL_seed0` (27,658 steps): test 2 not more than 5 points below
+  80.8 %, test 5 not more than 5 points below 88.3 %, test 6 word error not more than 5 points above 18.3 %.
+- **Model for the demonstration:** the run with the highest test 7 result among those that keep the three
+  limits; if none keeps them, the highest test 7 result is named together with what it lost.
+- One seed, no statistical range. The 8N and 4N runs differ from the 2N runs in length AND are of different
+  arms, so "longer helps" can be read only within an arm (D0: 2N against 4N; D1: 2N against 8N).
+
+### D.8 Limits known before the run
+- The test signers come from the same collection as the training signers (same camera set-up and the same
+  source normalisation). A person on another phone is a harder case; WLPSL is the nearer test of that.
+- Picture shape and frame rate of W34 are assumed. Sign variants are not checked by a signer.
+- W34 trains 72 dictionary words and a few own outputs out of about 6,400; the other signs still come from
+  one signer.
+- Nothing here measures real sentences by a new signer; the lesson videos are for that, next.
