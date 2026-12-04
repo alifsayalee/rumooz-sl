@@ -1,0 +1,34 @@
+# psl.org.pk sentences: glosses CHECKED BY ALI against the videos (5 Dec 2026), 29 of the 30 sentences of the short
+# check sheet (Claude Notes/Recording/PSL_Gloss_Check_FIRST_30.csv; row 21, id 4385, was left empty).
+# Ali wrote the signs in plain words; Claude mapped them to entries of the sign list (configs/psl_sent/d_vocab.json).
+# One line: id <TAB> signs in the order signed, separated by "; " <TAB> Ali's own words <TAB> note on the mapping.
+# "question mark" is the question sign Ali added at the end of questions.
+4266	you; hungry; question mark	YOU -> HUNGRY -> ?
+4267	you; ready; question mark	YOU -> READY -> ?
+4271	i (me); you; help; question mark	I/ME -> YOU -> HELP -> ?
+4272	i (me); you; order; take; question mark	I/ME -> YOU -> ORDER/FOOD -> TAKE -> ?	Ali: ORDER/FOOD; mapped to order
+4277	sometimes; visit; i (me)	SOMETIMES -> VISIT/HOME/HOUSE -> ME	Ali: VISIT/HOME/HOUSE; mapped to visit
+4280	you; eat; question mark	YOU -> EAT -> ?
+4295	you; want; go; movie; question mark	YOU -> WANT TO GO -> MOVIE/FILM -> ?	"WANT TO GO" read as two signs (want, go): UNSURE; Ali left the Y/N cell empty
+4304	night; good	NIGHT -> GOOD
+4311	i (me); help; you; how [sentences] #4324; question mark	I/ME -> HELP -> YOU -> HOW -> ?
+4329	i (me); this; like; no	I/ME -> THIS -> LIKE -> NO
+4333	i (me); shopping; go	I/ME -> SHOPPING -> GO
+4337	i (me); speak; bit	I/ME -> SPEAK -> LITTLE/BIT/LITTLE BIT	mapped to bit
+4343	i (me); back; soon	I/ME -> COME BACK/BACK -> SOON	mapped to back
+4344	i (me); this; job; interview	I/ME -> THIS -> JOB -> INTERVIEW
+4345	later; i (me); see; you	LATER/AFTER -> I/ME -> SEE/WATCH -> YOU	mapped to later, see
+4347	here; far; this; question mark	HERE -> FAR -> THIS/IT -> ?	mapped to this
+4357	brother; mine [pronouns]; young	BROTHER -> MY/I -> YOUNGER	mapped to mine [pronouns], young
+4359	mine [pronouns]; name	MY -> NAME
+4361	you; i (me); meet; happy; good	YOU -> ME -> MEET -> HAPPY -> GOOD (thumbs up)
+4368	smoking; allow; no	SMOKING -> ALLOW/ALLOWED -> NO/NOT
+7055	i (me); need; apply; leave	I/ME -> NEED -> APPLY / APPLICATION -> LEAVE	mapped to apply
+7084	eye; numb	EYE -> NUMB
+7123	you; when; diabetes; question mark	YOU -> WHEN/HOW LONG -> DIABETES -> ?	mapped to when
+7142	age; young; operation	AGE -> YOUNG -> OPERATION
+7150	retina; weak	RETINA -> WEAK
+7158	visit; reference	VISIT -> REFERENCE
+7164	you; current [adjectives]; glasses; condition; what	YOU -> CURRENT -> GLASSES -> CONDITION / GOOD OR BAD (thumbs up and thumbs down) -> WHAT / QUESTION MARK	last sign "WHAT / QUESTION MARK" mapped to what: UNSURE; "condition" is signed as good-or-bad (thumbs up, thumbs down)
+7167	you; job; what; question mark	YOU/YOUR -> JOB -> WHAT -> ?
+7816	you; language	YOU/YOUR -> LANGUAGE
