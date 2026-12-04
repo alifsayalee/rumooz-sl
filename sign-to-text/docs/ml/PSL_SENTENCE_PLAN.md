@@ -1482,3 +1482,72 @@ order, uncorrected on-screen text).
 **Not decided here (new dated plan needed):** real sentence examples for the demonstration words (the team's
 own recordings, the lesson videos, UET's annotated sentences if they answer); more people for the words of the
 demonstration; fine-tuning on the presenter; limiting the outputs to the demonstration words.
+
+## Addendum 19: stage E plan, DRAFT (4 Dec 2026, about 16:24 PKT; NOT frozen, not reviewed, nothing built or run)
+
+**Why.** Ali, 4 Dec afternoon, after Addendum 18: plan the next stage (demo sentences from the words that work,
+recorded by the team) and "add asl isl side test". He also asked how sign language work separates training and
+test data; the answer (E.1) is written here because it fixes how stage E is tested.
+
+### E.1 How training and test are kept apart (checked on the sources by Claude, 4 Dec)
+Sign language recognition follows the usual rule (nothing of the test is used in training) and adds two
+stricter kinds of test, because a model can learn a person or a sentence by heart:
+- **Unseen signers.** RWTH-PHOENIX-Weather 2014 SI5: "8 signers in train and 1 signer (unseen signer, which is
+  signer 5) in test" (the data set's README-si5). ASL Citizen: "Splits are user-independent" (Microsoft's data
+  set page).
+- **Unseen sentences.** Alyami and Luqman, "A Comparative Study of Continuous Sign Language Recognition
+  Techniques" (arXiv 2406.12369): the models are "further tested with unseen signers and sentences" (abstract).
+- A split that mixes the clips of all signers at random puts the test people into training. PakSign (Naz et
+  al., CVIU 260, 2025) reports 90.49 % for 52 signs on a split "into an 80:20 ratio"; the paper does not say
+  that the test signers are kept out of training.
+
+**Rule for stage E:** every number names its kind: (a) known sentence, new clip; (b) unseen sentence;
+(c) unseen person. A person or a sentence of a test never enters training, and the split is written down
+before the recordings are looked at.
+
+### E.2 The team's recordings (main path)
+- **Sheet:** `results/psl_sent/recording_list_v1.md` (draft): the 14 known sentences, 24 new sentences built
+  only from words that stage D reads (real word pieces, and W34 words that the long run reads from new people
+  in at least half of the clips), and their single words. The sign order on the sheet is Claude's (Urdu order,
+  as Ali decided on 1 Dec); **the signers sign naturally and the order they really use is written down.** No
+  signer has checked the sheet.
+- **Recording:** at least 3 people, each sentence 3 times, each single word 2 times, phone on a stand, upper
+  body and both hands in the picture, hands down before and after.
+- **Split, fixed now:** one person is the unseen person (all of that person's clips are test only; chosen by
+  the team before recording, not the presenter). Of the other people, repetitions 1 and 2 train, repetition 3
+  tests. Six of the 24 new sentences (numbers 15, 19, 23, 27, 31, 35 of the sheet) are unseen sentences: none
+  of their clips train, from anybody.
+- **First, before any training:** the demo model `D1_ALL_seed0_8N` reads every recording as it is. That is the
+  first number for a new person on a phone signing real sentences.
+- **Then one arm, F1:** the demo model trained further on the training part of the recordings mixed into the
+  stage D recipe (share to be fixed at the freeze). Read against the unchanged demo model on the three test
+  kinds; the stage D limits on tests 2, 5, 6 and test 7 hold.
+- **Reading time:** every result is given twice, with all 6,420 outputs and with the outputs limited to the
+  words of the sheet.
+
+### E.3 Side test: start from American and Indian single signs (Ali, 4 Dec)
+- **Question:** does a model that first learned single signs of many people in ASL and ISL read new PSL
+  signers better, above all for words that PSL training has from one person only (test 8, where stage D showed
+  nothing)?
+- **Arms, same model, same steps, seed 0:** `D1_ALL_seed0_2N` (exists) against `P1`: the same model first
+  trained on the ASL set (GISLR, 94,477 clips) and the ISL set (INCLUDE) as one-sign examples with outputs of
+  their own, then the D1 recipe for 27,658 steps with the PSL outputs.
+- **Read on** test 8 (168 clips) and test 7 against `D1_ALL_seed0_2N`: a gap below 5 points is not a
+  difference; tests 2, 5, 6 keep the stage D limits. Reported apart from the main path: Dr. Aimal's direction
+  of 30 Nov is a PSL-only model.
+- **Open before it can be frozen (not checked yet):** the ASL and ISL points were prepared for the earlier
+  single-sign models; they must be brought into the 49-point layout of this model and checked by skeleton
+  pictures. Earlier findings that speak against a large gain: adding the Indian FDMSE set made PakSign worse
+  (31 Oct), and neither set contains sentences.
+
+### E.4 Candidate, not planned: the psl.org.pk sentences in training
+Ali allowed on 1 Dec that the 226 psl.org.pk sentence videos may be split into training and test; so far all
+are test 3. They are 224 sentences, each signed twice (452 clips), by the dictionary's signers. Their labels
+are not fit for training yet: they hold only the words that matched a dictionary entry, in English order (104
+of the 434 labelled clips have one word; "are you deaf" is labelled `you`), and 166 of the 239 label words
+occur in one sentence only. They need full labels in sign order first. If that is done, an unseen-sentence
+part stays test.
+
+### E.5 Not claimed
+A comparison with PakSign's 90.49 % is not made: other words, single signs only, another split. A fair one
+needs the same clips and the same split, and PakSign is test-only here (a dated note and Ali's word first).
