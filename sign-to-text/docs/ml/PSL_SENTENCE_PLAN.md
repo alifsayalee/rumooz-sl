@@ -1663,3 +1663,54 @@ The control exists so that "more training" is not mistaken for "real sentences".
   signs of a U sentence have no real-sentence example in T.
 - Same signers and studio as the dictionary. Nothing here says anything about a new person or a phone.
 - One seed.
+
+## Addendum 22: the PakSign baseline (stage K) built, reviewed and frozen (4 Dec 2026, about 17:09 PKT; before any stage K GPU run and any PakSign score)
+
+**Built** by a helper (Opus 5.5 high) from Addendum 20.2; checked by Claude (the splits with separate code: no
+clip in both parts of any split, every sign in both parts of the random splits, each signer split = one whole
+signer); reviewed blind by a second helper. A rehearsal kernel without GPU (`rumooz-psl-sent-k-cpu` version 1,
+private) ran both phases, the choice of length and the scorer with the final code: all 10 short runs exit
+code 0.
+
+**Counts (VERIFIED on the files):** 1,279 clips, 109,828 frames at 25 a second (39 to 168 per clip, median 83).
+Random splits: 1,023 training and 256 test clips each. The pilot: 767 training and 256 validation clips, wholly
+inside the training part of split 0. Signer splits, test clips: P1 260, P2 259, P3 260, P4 243, P5 257.
+
+**The blind review found nothing that must be fixed and no leak.** Its checks: the splits file rebuilt byte
+for byte from the manifest; training reads only the training list through a guard that refuses test clips;
+nothing is computed over the data set; no early stopping; the length is chosen from the pilot runs only; the
+one-sign score equals a brute-force sum and torch's own CTC loss; the stage D model never saw PakSign (no
+PakSign file hash among the 9,442 + 4,335 rows of its packs).
+
+**To be stated with the results (review, section B):**
+1. **Under the random split nearly every test clip has a twin in training:** 1,277 of the 1,280 test clips of
+   the five splits have a clip of the same signer and the same sign in training (3.2 on average). That is the
+   paper's protocol, and it is why the signer split is reported beside it.
+2. The training length is chosen on clips that are test clips of other runs (the validation quarter overlaps
+   the test parts of splits 1 to 4 and of every signer split). One choice among three lengths; as planned.
+3. K1 starts from a model that already has 44 of the 52 words as outputs, learned from other people. The output
+   layer is new. Whether a PakSign signer is also in the stage D data cannot be checked.
+4. The five random-split accuracies share test clips (40 to 64 between two splits), so their standard deviation
+   is optimistic. Ours is the sample standard deviation; the paper does not say which kind its 0.72 is.
+5. The length is chosen with 767 training clips and used with about 1,020.
+6. P4 has the weakest points (a hand found in 70 % of its frames; the others 83 % to 91 %).
+
+**Built as the plan says, with these choices where it was open:** test part = 256 clips shared out within each
+sign; training seed = the split's seed (signer Pk: k - 1); variation exactly what arm D1 gives the kind
+`single`; both GPUs share one queue; the scorer withholds the reading if a run is missing.
+
+**Frozen (sha256):**
+  - `rumooz_ml/psl_sent/k_data.py` `f54ff517454e2e54797c17a46482ab2ecb0813c34b0b5cd59a15f2adbc89b037`
+  - `scripts/psl_sent/k_pack.py` `674e436146ad04f04ff9dbd1bac295dfbe9e3924734bfefac92b33b09b316864`
+  - `scripts/psl_sent/k_train_run.py` `9ac3684e212da825d552863897d2653531b0bc9389ebb015177b42b5755cfc6e`
+  - `scripts/psl_sent/k_run_grid.py` `6bf72dcdd28c25d9cc73a4c020381262b14a381c62711eecefb72a857fe6d3fb`
+  - `scripts/psl_sent/k_kaggle_driver.py` `8f9ea7c1350900f5b6ef750967d263b3a4a6964195eacd401e46eed631323d06`
+  - `scripts/psl_sent/k_score_runs.py` `e22d3fbf5c2911178005b36933a5a5ac36cc4af720973c3183f267c38a52c934`
+  - `tests/test_psl_sent_k_core.py` `a84c20d43019debf7e07582a49debe60bb5555f4d781cf9a4ae59a3762d161d6`
+  - `configs/psl_sent/k_splits.json` `5a9781ecf157ed60b38318fc583ad59850be46416a0e3246d826bc68b6452cef`
+  - `kaggle_upload/psl_sent_k/psl_sent_k_points_v1.npz` `758616f8fd2c14e9d1f839439e1e7fb0e5688ebc37c2b48f941bf010fbbcc9b4`
+  - `kaggle_upload/psl_sent_k/psl_sent_k_code.bin` `b3177e3489e31bc6726003d8d44ef9fffe7867bb55852c397aeee5028981b946`
+  - `results/kaggle_alifsayali_rumooz-psl-sent-d/psl_sent_d_runs/D1_ALL_seed0_8N/model.pt` `69dda0de2e4f1feec2c60f22aa50d581bbf67acf5f671b202d2cb7a468924e59`
+
+Kaggle: private dataset `alifsayali/rumooz-psl-sent-k-data` (pack, code archive, the stage D model file); GPU
+kernel `alifsayali/rumooz-psl-sent-k`. The PakSign pack and the code archive are not in git.
