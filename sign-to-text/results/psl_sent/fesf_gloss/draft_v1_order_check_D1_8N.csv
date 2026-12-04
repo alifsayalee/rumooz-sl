@@ -1,0 +1,453 @@
+id,clip,frames,draft,model_best_order,rank_of_draft_order,orders_tried,model_free_answer
+4265,fesf/4265-are-you-deaf#r1,85,?what | you | ~deaf,,,,age
+4265,fesf/4265-are-you-deaf#r2,131,?what | you | ~deaf,,,,eleven
+4266,fesf/4266-are-you-hungry#r1,88,?what | you | hungry,you | hungry,1,2,weak
+4266,fesf/4266-are-you-hungry#r2,164,?what | you | hungry,you | hungry,1,2,you
+4267,fesf/4267-are-you-ready#r1,112,?what | you | ready,you | ready,1,2,you
+4267,fesf/4267-are-you-ready#r2,119,?what | you | ready,you | ready,1,2,you
+4268,fesf/4268-assalam-o-alaikum#r1,127,~assalam o alaikum,,,,salute
+4268,fesf/4268-assalam-o-alaikum#r2,122,~assalam o alaikum,,,,salute
+4269,fesf/4269-beware#r1,83,~beware,,,,first position
+4269,fesf/4269-beware#r2,104,~beware,,,,donkey
+4270,fesf/4270-call-the-ambulance#r1,184,ambulance | call,ambulance | call,1,2,mobile number
+4270,fesf/4270-call-the-ambulance#r2,184,ambulance | call,ambulance | call,1,2,mobile number
+4271,fesf/4271-can-i-help-you#r1,161,?what | i (me) | you | help,i (me) | you | help,1,6,dry
+4271,fesf/4271-can-i-help-you#r2,183,?what | i (me) | you | help,i (me) | you | help,1,6,dry
+4272,fesf/4272-can-i-take-your-order#r1,160,?what | i (me) | you | order | take,i (me) | you | order | take,1,24,dry
+4272,fesf/4272-can-i-take-your-order#r2,162,?what | i (me) | you | order | take,i (me) | you | order | take,1,24,wet
+4273,fesf/4273-can-i-use-the-toilet#r1,121,?what | i (me) | ~toilet | use,i (me) | use,1,2,endurance
+4273,fesf/4273-can-i-use-the-toilet#r2,181,?what | i (me) | ~toilet | use,i (me) | use,1,2,endurance
+4274,fesf/4274-close-the-door#r1,201,door | shut,door | shut,1,2,pantry
+4274,fesf/4274-close-the-door#r2,207,door | shut,shut | door,2,2,pantry
+4275,fesf/4275-close-the-window#r1,140,~window | shut,,,,target killing
+4275,fesf/4275-close-the-window#r2,166,~window | shut,,,,target killing
+4276,fesf/4276-come-here!#r1,104,here | come,come | here,2,2,islamic calendar
+4276,fesf/4276-come-here!#r2,149,here | come,here | come,1,2,islamic calendar
+4277,fesf/4277-come-visit-me-sometime#r1,172,sometimes | i (me) | visit | come,sometimes | come | visit | i (me),3,24,dismiss
+4277,fesf/4277-come-visit-me-sometime#r2,141,sometimes | i (me) | visit | come,sometimes | come | visit | i (me),5,24,again
+4278,fesf/4278-congratulations!#r1,137,~congratulations,,,,nervous
+4278,fesf/4278-congratulations!#r2,123,~congratulations,,,,nervous
+4279,fesf/4279-did-you-ask-him#r1,152,?what | you | that | ask,you | that | ask,1,6,you
+4279,fesf/4279-did-you-ask-him#r2,173,?what | you | that | ask,ask | that | you,5,6,elaborate
+4280,fesf/4280-did-you-eat#r1,168,?what | you | eat,eat | you,2,2,bachelors degree
+4280,fesf/4280-did-you-eat#r2,183,?what | you | eat,eat | you,2,2,remarkable
+4281,fesf/4281-did-you-pass-or-fail#r1,179,?what | you | pass | ~or | fail,you | fail | pass,2,6,cheap
+4281,fesf/4281-did-you-pass-or-fail#r2,201,?what | you | pass | ~or | fail,fail | pass | you,5,6,app store
+4282,fesf/4282-did-you-understand#r1,114,?what | you | understand,you | understand,1,2,somehow
+4282,fesf/4282-did-you-understand#r2,120,?what | you | understand,you | understand,1,2,somehow
+4283,fesf/4283-do-you-allow-animals#r1,187,?what | you | ~animal | allow,allow | you,2,2,resource
+4283,fesf/4283-do-you-allow-animals#r2,263,?what | you | ~animal | allow,allow | you,2,2,useful
+4284,fesf/4284-do-you-feel-all-right#r1,179,?what | you | fine | feel,fine | you | feel,6,6,hence
+4284,fesf/4284-do-you-feel-all-right#r2,233,?what | you | fine | feel,feel | you | fine,6,6,hence
+4285,fesf/4285-do-you-go-to-school#r1,180,?what | you | school | go,you | school | go,1,6,quarter
+4285,fesf/4285-do-you-go-to-school#r2,129,?what | you | school | go,school | you | go,4,6,bachelors degree
+4286,fesf/4286-do-you-have-a-pet#r1,171,?what | you | ~pet,,,,red chilli
+4286,fesf/4286-do-you-have-a-pet#r2,175,?what | you | ~pet,,,,sugar
+4287,fesf/4287-do-you-have-any-aspirin#r1,204,?what | you | aspirin,aspirin | you,2,2,noise maker
+4287,fesf/4287-do-you-have-any-aspirin#r2,240,?what | you | aspirin,aspirin | you,2,2,tomorrow
+4288,fesf/4288-do-you-have-more-of-this#r1,191,?what | you | this | more,you | this | more,1,6,instead
+4288,fesf/4288-do-you-have-more-of-this#r2,253,?what | you | this | more,you | this | more,1,6,again
+4289,fesf/4289-do-you-know-where-i-can-find-a-room-here#r1,511,?what | you | know | i (me) | here | ~room | ~where | find,you | know | i (me) | find | here,2,120,oven | understand | them | because | us | angle iron
+4289,fesf/4289-do-you-know-where-i-can-find-a-room-here#r2,518,?what | you | know | i (me) | here | ~room | ~where | find,here | know | i (me) | you | find,24,120,prostrate | basketball court
+4290,fesf/4290-do-you-like-to-watch-tv#r1,167,?what | you | tv | watch | like,like | you | watch | tv,23,24,realistic
+4290,fesf/4290-do-you-like-to-watch-tv#r2,211,?what | you | tv | watch | like,tv | you | like | watch,18,24,horizontal
+4291,fesf/4291-do-you-speak-english#r1,177,?what | you | english | speak,english | you | speak,5,6,horizontal
+4291,fesf/4291-do-you-speak-english#r2,177,?what | you | english | speak,english | speak | you,5,6,false
+4292,fesf/4292-do-you-use-a-hearing-aid#r1,197,?what | you | hearing | aid | use,aid | you | hearing | use,14,24,coke
+4292,fesf/4292-do-you-use-a-hearing-aid#r2,170,?what | you | hearing | aid | use,aid | you | hearing | use,9,24,coke
+4293,fesf/4293-do-you-want-a-soft-drink#r1,157,?what | you | cold drink | drink | want,you | drink | cold drink | want,4,24,instead
+4293,fesf/4293-do-you-want-a-soft-drink#r2,210,?what | you | cold drink | drink | want,you | drink | cold drink | want,4,24,what
+4294,fesf/4294-do-you-want-milk-and-sugar#r1,156,?what | you | milk | sugar | want,sugar | you | milk | want,7,24,iron
+4294,fesf/4294-do-you-want-milk-and-sugar#r2,156,?what | you | milk | sugar | want,sugar | you | milk | want,7,24,iron
+4295,fesf/4295-do-you-want-to-go-to-the-movies#r1,204,?what | you | movie | go | want,you | movie | go | want,1,24,command
+4295,fesf/4295-do-you-want-to-go-to-the-movies#r2,174,?what | you | movie | go | want,you | movie | go | want,1,24,command
+4296,fesf/4296-doesn-t-matter#r1,111,~matter | no,,,,slow
+4296,fesf/4296-doesn-t-matter#r2,111,~matter | no,,,,slow
+4297,fesf/4297-don-t-touch#r1,137,touch | no,touch | no,1,2,europe
+4297,fesf/4297-don-t-touch#r2,144,touch | no,touch | no,1,2,computer mouse
+4298,fesf/4298-eid-mubarak#r1,164,~eid | ~congratulations,,,,
+4298,fesf/4298-eid-mubarak#r2,163,~eid | ~congratulations,,,,father in law
+4299,fesf/4299-excuse-me#r1,110,excuse | ?i (me),,,,excuse
+4299,fesf/4299-excuse-me#r2,163,excuse | ?i (me),,,,violet
+4300,fesf/4300-go-away!#r1,112,go | ?away,,,,yew
+4300,fesf/4300-go-away!#r2,122,go | ?away,,,,campus
+4301,fesf/4301-good-afternoon#r1,145,afternoon | good,afternoon | good,1,2,summarize
+4301,fesf/4301-good-afternoon#r2,135,afternoon | good,afternoon | good,1,2,reward of good deeds
+4302,fesf/4302-good-evening#r1,146,evening | good,evening | good,1,2,evening
+4302,fesf/4302-good-evening#r2,131,evening | good,evening | good,1,2,evening
+4303,fesf/4303-good-morning#r1,146,morning | good,morning | good,1,2,remember
+4303,fesf/4303-good-morning#r2,133,morning | good,morning | good,1,2,remember
+4304,fesf/4304-good-night#r1,159,night | good,night | good,1,2,dinner
+4304,fesf/4304-good-night#r2,139,night | good,night | good,1,2,dinner
+4305,fesf/4305-goodbye#r1,135,~goodbye,,,,bitmap
+4305,fesf/4305-goodbye#r2,119,~goodbye,,,,understand
+4306,fesf/4306-happy-new-year!#r1,242,new | year | happy,happy | new | year,2,6,
+4306,fesf/4306-happy-new-year!#r2,186,new | year | happy,new | year | happy,1,6,modern
+4307,fesf/4307-have-a-nice-day!#r1,176,good | day,good | day,1,2,masterpiece
+4307,fesf/4307-have-a-nice-day!#r2,135,good | day,good | day,1,2,exact
+4308,fesf/4308-have-you-eaten#r1,131,?what | you | eat,you | eat,1,2,air freshener
+4308,fesf/4308-have-you-eaten#r2,149,?what | you | eat,you | eat,1,2,work
+4309,fesf/4309-hello_v1#r1,112,~hello,,,,nod
+4309,fesf/4309-hello_v1#r2,112,~hello,,,,math
+4309,fesf/4309-hello_v2#r1,81,~hello,,,,salute
+4309,fesf/4309-hello_v2#r2,89,~hello,,,,leaf blower
+4310,fesf/4310-how-are-you#r1,127,you | how [sentences] #4324,how [sentences] #4324 | you,2,2,coincidental
+4310,fesf/4310-how-are-you#r2,128,you | how [sentences] #4324,how [sentences] #4324 | you,2,2,coincidental
+4311,fesf/4311-how-can-i-help-you#r1,191,i (me) | you | how [sentences] #4324 | help,i (me) | help | you | how [sentences] #4324,6,24,soon
+4311,fesf/4311-how-can-i-help-you#r2,220,i (me) | you | how [sentences] #4324 | help,i (me) | help | you | how [sentences] #4324,4,24,i (me)
+4312,fesf/4312-how-do-i-get-there#r1,218,i (me) | there | how [sentences] #4324 | go,there | i (me) | how [sentences] #4324 | go,9,24,
+4312,fesf/4312-how-do-i-get-there#r2,230,i (me) | there | how [sentences] #4324 | go,i (me) | go | how [sentences] #4324 | there,3,24,unity of allah
+4313,fesf/4313-how-do-you-feel#r1,226,you | how [sentences] #4324 | feel,how [sentences] #4324 | you | feel,2,6,obviously
+4313,fesf/4313-how-do-you-feel#r2,181,you | how [sentences] #4324 | feel,you | feel | how [sentences] #4324,2,6,obviously
+4314,fesf/4314-how-far-is-it#r1,198,far | ~how much,,,,distance
+4314,fesf/4314-how-far-is-it#r2,184,far | ~how much,,,,book
+4315,fesf/4315-how-far#r1,127,far | ~how much,,,,scrunchy
+4315,fesf/4315-how-far#r2,118,far | ~how much,,,,retaining structure
+4316,fesf/4316-how-long-are-you-staying#r1,232,you | ~how long | stay,stay | you,2,2,fifteen
+4316,fesf/4316-how-long-are-you-staying#r2,248,you | ~how long | stay,stay | you,2,2,fifteen
+4317,fesf/4317-how-long#r1,131,~how long,,,,birthday
+4317,fesf/4317-how-long#r2,128,~how long,,,,birthday
+4318,fesf/4318-how-many-children-do-you-have#r1,256,you | children | ~how many,children | you,2,2,instead
+4318,fesf/4318-how-many-children-do-you-have#r2,224,you | children | ~how many,you | children,1,2,interest rate
+4319,fesf/4319-how-many#r1,111,~how many,,,,coincidental
+4319,fesf/4319-how-many#r2,134,~how many,,,,heavy
+4320,fesf/4320-how-much-does-it-cost#r1,207,this | cost | what,this | cost | what,1,6,rhinoceros
+4320,fesf/4320-how-much-does-it-cost#r2,156,this | cost | what,this | what | cost,2,6,something
+4321,fesf/4321-how-much#r1,125,~how much,,,,yield
+4321,fesf/4321-how-much#r2,125,~how much,,,,explode
+4322,fesf/4322-how-often#r1,135,~how many | time,,,,landform
+4322,fesf/4322-how-often#r2,152,~how many | time,,,,what
+4323,fesf/4323-how-old-are-you#r1,161,you | age | ~how many,you | age,1,2,yours
+4323,fesf/4323-how-old-are-you#r2,162,you | age | ~how many,you | age,1,2,dry
+4324,fesf/4324-how-question#r1,112,how [sentences] #4324,,,,greeting card
+4324,fesf/4324-how-question#r2,130,how [sentences] #4324,,,,mortal
+4325,fesf/4325-i-am-a-student#r1,197,i (me) | student,i (me) | student,1,2,silver jewellery
+4325,fesf/4325-i-am-a-student#r2,237,i (me) | student,i (me) | student,1,2,impress
+4326,fesf/4326-i-am-learning-sign-language#r1,226,i (me) | sign (language) | learn,learn | i (me) | sign (language),3,6,copy fitting
+4326,fesf/4326-i-am-learning-sign-language#r2,239,i (me) | sign (language) | learn,learn | i (me) | sign (language),2,6,copy fitting
+4327,fesf/4327-i-am-studying-to-be-an-interpreter#r1,216,i (me) | interpreter | study,study | i (me) | interpreter,6,6,steam
+4327,fesf/4327-i-am-studying-to-be-an-interpreter#r2,205,i (me) | interpreter | study,study | i (me) | interpreter,5,6,steam
+4328,fesf/4328-i-do-not-believe-you#r1,155,i (me) | you | ~believe | no,i (me) | you | no,1,6,unity of allah
+4328,fesf/4328-i-do-not-believe-you#r2,181,i (me) | you | ~believe | no,i (me) | you | no,1,6,chalazion
+4329,fesf/4329-i-do-not-like-this#r1,189,i (me) | this | like | no,this | i (me) | like | no,4,24,suicide
+4329,fesf/4329-i-do-not-like-this#r2,151,i (me) | this | like | no,i (me) | this | like | no,1,24,doctorate
+4330,fesf/4330-i-do-not-understand#r1,177,i (me) | understand | no,understand | i (me) | no,2,6,pain in eye
+4330,fesf/4330-i-do-not-understand#r2,179,i (me) | understand | no,understand | i (me) | no,3,6,pain in eye
+4331,fesf/4331-i-have-a-question#r1,222,mine [pronouns] | question,mine [pronouns] | question,1,2,obesity
+4331,fesf/4331-i-have-a-question#r2,199,mine [pronouns] | question,mine [pronouns] | question,1,2,maple
+4332,fesf/4332-i-have-to-buy-some-medicine#r1,185,i (me) | some | medicine | buy,medicine | some | i (me) | buy,19,24,charing cross (lahore)
+4332,fesf/4332-i-have-to-buy-some-medicine#r2,185,i (me) | some | medicine | buy,some | i (me) | medicine | buy,7,24,best friend
+4333,fesf/4333-i-have-to-go-shopping#r1,177,i (me) | shopping | go,shopping | i (me) | go,3,6,horse
+4333,fesf/4333-i-have-to-go-shopping#r2,192,i (me) | shopping | go,shopping | i (me) | go,2,6,horse
+4334,fesf/4334-i-like-to-complete-my-work-early#r1,204,i (me) | mine [pronouns] | work | early | complete | like,,,,snack
+4334,fesf/4334-i-like-to-complete-my-work-early#r2,186,i (me) | mine [pronouns] | work | early | complete | like,,,,apple co
+4335,fesf/4335-i-need-to-go-to-the-bank#r1,198,i (me) | bank | go | need,bank | need | i (me) | go,15,24,ups
+4335,fesf/4335-i-need-to-go-to-the-bank#r2,207,i (me) | bank | go | need,bank | i (me) | go | need,3,24,internet banking or online banking
+4336,fesf/4336-i-need-to-wash-my-shirt#r1,197,i (me) | mine [pronouns] | shirt | wash (clothes) | need,wash (clothes) | mine [pronouns] | i (me) | shirt | need,78,120,kidnap
+4336,fesf/4336-i-need-to-wash-my-shirt#r2,228,i (me) | mine [pronouns] | shirt | wash (clothes) | need,wash (clothes) | i (me) | mine [pronouns] | shirt | need,67,120,pti
+4337,fesf/4337-i-speak-a-little-bit#r1,193,i (me) | bit | speak,bit | i (me) | speak,6,6,barfi
+4337,fesf/4337-i-speak-a-little-bit#r2,199,i (me) | bit | speak,bit | i (me) | speak,5,6,spy
+4338,fesf/4338-i-started-a-computer-class-today#r1,248,i (me) | today | computer | class | start,i (me) | today | computer | class | start,1,120,
+4338,fesf/4338-i-started-a-computer-class-today#r2,229,i (me) | today | computer | class | start,i (me) | today | computer | class | start,1,120,
+4339,fesf/4339-i-studied-all-night#r1,236,i (me) | all | night | study,night | i (me) | all | study,17,24,convention centre
+4339,fesf/4339-i-studied-all-night#r2,232,i (me) | all | night | study,night | i (me) | all | study,6,24,hail storm
+4340,fesf/4340-i-want-to-visit-the-deaf-club#r1,177,i (me) | ~deaf | club | visit | want,i (me) | visit | club | want,5,24,unity of allah
+4340,fesf/4340-i-want-to-visit-the-deaf-club#r2,211,i (me) | ~deaf | club | visit | want,i (me) | want | club | visit,2,24,unity of allah
+4341,fesf/4341-i-was-born-deaf#r1,191,i (me) | ~deaf | born,born | i (me),2,2,deposit slip
+4341,fesf/4341-i-was-born-deaf#r2,195,i (me) | ~deaf | born,i (me) | born,1,2,spy
+4342,fesf/4342-i-went-to-a-school-for-hearing-children#r1,240,i (me) | hearing | children | school | go,school | i (me) | go | hearing | children,89,120,pleasant
+4342,fesf/4342-i-went-to-a-school-for-hearing-children#r2,233,i (me) | hearing | children | school | go,children | i (me) | go | school | hearing,59,120,pleasant
+4343,fesf/4343-i-will-be-back-soon#r1,174,i (me) | soon | back | come,i (me) | soon | come | back,9,24,i (me)
+4343,fesf/4343-i-will-be-back-soon#r2,185,i (me) | soon | back | come,i (me) | come | back | soon,8,24,i (me)
+4344,fesf/4344-i-would-like-to-interview-for-this-job#r1,221,i (me) | this | job | interview | like,i (me) | like | this | job | interview,2,120,interview
+4344,fesf/4344-i-would-like-to-interview-for-this-job#r2,229,i (me) | this | job | interview | like,i (me) | this | job | interview | like,1,120,special needs | interview
+4345,fesf/4345-i-ll-see-you-later#r1,138,i (me) | you | later | see,you | i (me) | see | later,20,24,rewind
+4345,fesf/4345-i-ll-see-you-later#r2,183,i (me) | you | later | see,later | i (me) | see | you,23,24,masoom shah minara
+4346,fesf/4346-is-it-broken#r1,212,?what | this | broken,this | broken,1,2,this
+4346,fesf/4346-is-it-broken#r2,222,?what | this | broken,this | broken,1,2,nicotine
+4347,fesf/4347-is-it-far-from-here#r1,221,?what | this | here | from | far,this | far | here | from,3,24,this
+4347,fesf/4347-is-it-far-from-here#r2,240,?what | this | here | from | far,this | far | here | from,5,24,something
+4348,fesf/4348-is-it-true#r1,207,?what | this | true,this | true,1,2,edhi foundation
+4348,fesf/4348-is-it-true#r2,152,?what | this | true,this | true,1,2,you
+4349,fesf/4349-is-somebody-meeting-you#r1,241,?what | ~somebody | you | meeting,meeting | you,2,2,assessment of person
+4349,fesf/4349-is-somebody-meeting-you#r2,191,?what | ~somebody | you | meeting,meeting | you,2,2,hay rake
+4350,fesf/4350-is-that-enough-for-you#r1,220,?what | this | you | ~enough,this | you,1,2,intermediate
+4350,fesf/4350-is-that-enough-for-you#r2,166,?what | this | you | ~enough,this | you,1,2,intermediate
+4351,fesf/4351-it-was-cold-this-morning#r1,176,today | morning | cold,morning | cold | today,3,6,condition
+4351,fesf/4351-it-was-cold-this-morning#r2,147,today | morning | cold,morning | today | cold,3,6,size
+4352,fesf/4352-let-s-go-to-a-restaurant#r1,153,restaurant | go,restaurant | go,1,2,public garden
+4352,fesf/4352-let-s-go-to-a-restaurant#r2,162,restaurant | go,go | restaurant,2,2,nausea
+4353,fesf/4353-math-is-a-difficult-subject-for-me#r1,218,math | i (me) | difficult | ~subject,math | difficult | i (me),2,6,goiter
+4353,fesf/4353-math-is-a-difficult-subject-for-me#r2,182,math | i (me) | difficult | ~subject,math | difficult | i (me),2,6,cymbal
+4354,fesf/4354-may-i-have-your-business-card#r1,161,?what | i (me) | you | business card | take,business card | you | i (me) | take,17,24,nutmeg
+4354,fesf/4354-may-i-have-your-business-card#r2,179,?what | i (me) | you | business card | take,business card | you | i (me) | take,12,24,nutmeg
+4355,fesf/4355-maybe#r1,136,~maybe,,,,seek
+4355,fesf/4355-maybe#r2,122,~maybe,,,,ugly
+4356,fesf/4356-maybe-it-will-rain-tomorrow#r1,165,~maybe | tomorrow | rain,tomorrow | rain,1,2,lost wax method
+4356,fesf/4356-maybe-it-will-rain-tomorrow#r2,175,~maybe | tomorrow | rain,tomorrow | rain,1,2,lost wax method
+4357,fesf/4357-my-brother-is-younger-than-me#r1,157,mine [pronouns] | brother | i (me) | young,brother | i (me) | mine [pronouns] | young,13,24,brotherly
+4357,fesf/4357-my-brother-is-younger-than-me#r2,110,mine [pronouns] | brother | i (me) | young,brother | i (me) | mine [pronouns] | young,14,24,brotherly
+4358,fesf/4358-my-internet-connection-is-slow#r1,201,mine [pronouns] | internet | ~connection | slow,internet | mine [pronouns] | slow,2,6,offline
+4358,fesf/4358-my-internet-connection-is-slow#r2,143,mine [pronouns] | internet | ~connection | slow,mine [pronouns] | internet | slow,1,6,offline
+4359,fesf/4359-my-name-is..#r1,132,mine [pronouns] | name,mine [pronouns] | name,1,2,mine [pronouns]
+4359,fesf/4359-my-name-is..#r2,140,mine [pronouns] | name,mine [pronouns] | name,1,2,mine [pronouns]
+4360,fesf/4360-my-sign-language-has-already-improved#r1,201,mine [pronouns] | sign (language) | ~already | improve,improve | mine [pronouns] | sign (language),4,6,postpone
+4360,fesf/4360-my-sign-language-has-already-improved#r2,183,mine [pronouns] | sign (language) | ~already | improve,mine [pronouns] | sign (language) | improve,1,6,postpone
+4361,fesf/4361-nice-to-meet-you#r1,163,you | meet | happy,you | meet | happy,1,6,doctors office
+4361,fesf/4361-nice-to-meet-you#r2,152,you | meet | happy,you | meet | happy,1,6,malnourishment
+4363,fesf/4363-no-talking-during-the-test#r1,131,~test | talk | no,talk | no,1,2,video editing
+4363,fesf/4363-no-talking-during-the-test#r2,157,~test | talk | no,talk | no,1,2,video editing
+4364,fesf/4364-please#r1,135,~please,,,,excuse
+4364,fesf/4364-please#r2,128,~please,,,,excuse
+4365,fesf/4365-see-you-later!#r1,142,later | see,later | see,1,2,red chilli
+4365,fesf/4365-see-you-later!#r2,123,later | see,later | see,1,2,sugar
+4366,fesf/4366-sign-slowly-please#r1,209,slow | sign (language) | ?~please,sign (language) | slow,2,2,intense
+4366,fesf/4366-sign-slowly-please#r2,123,slow | sign (language) | ?~please,slow | sign (language),1,2,intense
+4367,fesf/4367-sixty-thousand-people-live-in-my-city#r1,198,mine [pronouns] | city | 60 | one thousand | people | live,,,,bahadurabad
+4367,fesf/4367-sixty-thousand-people-live-in-my-city#r2,177,mine [pronouns] | city | 60 | one thousand | people | live,,,,bahadurabad
+4368,fesf/4368-smoking-is-not-allowed#r1,184,smoking | allow | no,smoking | allow | no,1,6,theirs
+4368,fesf/4368-smoking-is-not-allowed#r2,129,smoking | allow | no,smoking | allow | no,1,6,umpire
+4369,fesf/4369-thank-you_v1#r1,127,~thank you,,,,education
+4369,fesf/4369-thank-you_v1#r2,125,~thank you,,,,education
+4369,fesf/4369-thank-you_v2#r1,98,~thank you,,,,education
+4369,fesf/4369-thank-you_v2#r2,113,~thank you,,,,cslr:food
+4370,fesf/4370-thank-you-for-dining-with-us.#r1,121,we | with | eat | ~thank you,with | eat | we,6,6,parsley
+4370,fesf/4370-thank-you-for-dining-with-us.#r2,127,we | with | eat | ~thank you,with | eat | we,6,6,parsley
+4371,fesf/4371-the-cake-is-in-the-oven.#r1,108,cake | oven,cake | oven,1,2,america
+4371,fesf/4371-the-cake-is-in-the-oven.#r2,140,cake | oven,cake | oven,1,2,gathering
+4372,fesf/4372-the-flight-has-been-delayed-an-hour.#r1,131,~flight | hour | delay,delay | hour,2,2,expert
+4372,fesf/4372-the-flight-has-been-delayed-an-hour.#r2,138,~flight | hour | delay,delay | hour,2,2,mousse
+4373,fesf/4373-the-garbage-truck-comes-once-a-week.#r1,129,~garbage | truck | week | once | come,truck | once | week | come,4,24,sewage
+4373,fesf/4373-the-garbage-truck-comes-once-a-week.#r2,174,~garbage | truck | week | once | come,truck | week | come | once,2,24,van
+4374,fesf/4374-the-police-station-is-two-blocks-away.#r1,141,police station | two | ~block | far,police station | two | far,1,6,police station
+4374,fesf/4374-the-police-station-is-two-blocks-away.#r2,195,police station | two | ~block | far,police station | two | far,1,6,
+4375,fesf/4375-the-teacher-asked-me-a-lot-of-questions.#r1,163,teacher | i (me) | ~lot | question | ask,ask | i (me) | teacher | question,4,24,marathon
+4375,fesf/4375-the-teacher-asked-me-a-lot-of-questions.#r2,173,teacher | i (me) | ~lot | question | ask,teacher | i (me) | question | ask,1,24,exchane
+4376,fesf/4376-there-has-been-an-accident#r1,168,~accident,,,,active
+4376,fesf/4376-there-has-been-an-accident#r2,157,~accident,,,,customer
+4377,fesf/4377-there-is-no-sign-for-that-you-have-to-fingerspell-it.#r1,246,this | sign (language) | no | you | ~fingerspell,sign (language) | this | no | you,8,24,catch out
+4377,fesf/4377-there-is-no-sign-for-that-you-have-to-fingerspell-it.#r2,194,this | sign (language) | no | you | ~fingerspell,sign (language) | no | you | this,4,24,customer | you
+4378,fesf/4378-this-is-very-important.#r1,136,this | very | ~important,this | very,1,2,pottery
+4378,fesf/4378-this-is-very-important.#r2,148,this | very | ~important,this | very,1,2,vice
+4379,fesf/4379-walaikum-as-salaam#r1,138,~walaikum assalam,,,,female
+4379,fesf/4379-walaikum-as-salaam#r2,133,~walaikum assalam,,,,grapefruit
+4380,fesf/4380-welcome#r1,158,welcome,,,,upbeat
+4380,fesf/4380-welcome#r2,156,welcome,,,,upbeat
+4381,fesf/4381-well-done!#r1,117,very | good,very | good,1,2,believable | good
+4381,fesf/4381-well-done!#r2,105,very | good,very | good,1,2,football
+4382,fesf/4382-what-for#r1,123,what | ?for,,,,minute
+4382,fesf/4382-what-for#r2,124,what | ?for,,,,reluctant
+4383,fesf/4383-what-is-your-email-address#r1,190,you | e mail | address | what,you | e mail | what | address,2,24,present (hazir)
+4383,fesf/4383-what-is-your-email-address#r2,172,you | e mail | address | what,address | e mail | you | what,7,24,dirt
+4384,fesf/4384-what-is-your-name#r1,215,you | name | what,what | you | name,4,6,because
+4384,fesf/4384-what-is-your-name#r2,175,you | name | what,what | you | name,3,6,dry
+4385,fesf/4385-what-is-your-telephone-number#r1,204,you | telephone number | what,what | you | telephone number,2,6,yours | mobile number
+4385,fesf/4385-what-is-your-telephone-number#r2,199,you | telephone number | what,what | you | telephone number,3,6,yours | mobile number
+4386,fesf/4386-what#r1,122,what,,,,each
+4386,fesf/4386-what#r2,112,what,,,,expose show
+4387,fesf/4387-when#r1,117,when,,,,deafness
+4387,fesf/4387-when#r2,116,when,,,,deafness
+4388,fesf/4388-where-do-you-live#r1,180,you | ~where | live,live | you,2,2,yours
+4388,fesf/4388-where-do-you-live#r2,161,you | ~where | live,live | you,2,2,
+4389,fesf/4389-where#r1,113,~where,,,,fifth
+4389,fesf/4389-where#r2,109,~where,,,,fifth
+4390,fesf/4390-which#r1,145,~which,,,,diameter
+4390,fesf/4390-which#r2,151,~which,,,,regulator
+4391,fesf/4391-who#r1,143,who [sentences],,,,short tempered
+4391,fesf/4391-who#r2,127,who [sentences],,,,short tempered
+4392,fesf/4392-whose#r1,141,~whose,,,,time lapse
+4392,fesf/4392-whose#r2,136,~whose,,,,hydrogen
+4393,fesf/4393-why#r1,117,~why,,,,unwilling
+4393,fesf/4393-why#r2,115,~why,,,,unwilling
+4394,fesf/4394-with-whom#r1,160,whom | ?with,,,,make an appointment
+4394,fesf/4394-with-whom#r2,149,whom | ?with,,,,make an appointment
+4395,fesf/4395-wow-excitement#r1,122,~wow,,,,any
+4395,fesf/4395-wow-excitement#r2,114,~wow,,,,evening
+4396,fesf/4396-yes#r1,87,~yes,,,,beak
+4396,fesf/4396-yes#r2,92,~yes,,,,beak
+7054,fesf/7054-i-am-sick#r1,105,i (me) | sick,sick | i (me),2,2,six [numbers]
+7054,fesf/7054-i-am-sick#r2,111,i (me) | sick,sick | i (me),2,2,6 s technique
+7055,fesf/7055-i-need-to-apply-for-leave.#r1,138,i (me) | leave | apply | need,need | i (me) | apply | leave,17,24,i need ketchup
+7055,fesf/7055-i-need-to-apply-for-leave.#r2,132,i (me) | leave | apply | need,need | i (me) | leave | apply,21,24,i need ketchup
+7056,fesf/7056-i-will-be-late#r1,109,i (me) | late,late | i (me),2,2,religion
+7056,fesf/7056-i-will-be-late#r2,107,i (me) | late,late | i (me),2,2,second
+7083,fesf/7083-after-3-months-visit-again#r1,273,three | month | after | again | visit,after | three | again | month | visit,34,120,spider | come
+7083,fesf/7083-after-3-months-visit-again#r2,199,three | month | after | again | visit,month | after | three | again | visit,19,120,expiry date
+7084,fesf/7084-anesthesia-of-eye-numbness-of-eye#r1,187,eye | numb,eye | numb,1,2,eye infection
+7084,fesf/7084-anesthesia-of-eye-numbness-of-eye#r2,139,eye | numb,eye | numb,1,2,nasal spray
+7085,fesf/7085-are-you-muslim-or-non-muslim#r1,339,you | muslim | ~or | ~non | muslim,,,,expensive
+7085,fesf/7085-are-you-muslim-or-non-muslim#r2,283,you | muslim | ~or | ~non | muslim,,,,expensive
+7088,fesf/7088-are-you-receiving-treatment-from-any-other-doctor-or-hospital#r1,383,?what | you | ~other | doctor | ~or | hospital | treatment | receive,you | doctor | hospital | receive | treatment,2,120,
+7088,fesf/7088-are-you-receiving-treatment-from-any-other-doctor-or-hospital#r2,300,?what | you | ~other | doctor | ~or | hospital | treatment | receive,you | doctor | hospital | treatment | receive,1,120,
+7097,fesf/7097-are-you-renting-or-do-you-own-your-house#r1,318,?what | you | hire (rent) | ~or | you | ~own | house,,,,cellulose
+7097,fesf/7097-are-you-renting-or-do-you-own-your-house#r2,267,?what | you | hire (rent) | ~or | you | ~own | house,,,,cellulose
+7098,fesf/7098-are-you-taking-consultation-from-another-doctor#r1,292,?what | you | ~another | doctor | ~consultation | take,doctor | take | you,2,6,fifteen
+7098,fesf/7098-are-you-taking-consultation-from-another-doctor#r2,232,?what | you | ~another | doctor | ~consultation | take,you | doctor | take,1,6,
+7099,fesf/7099-are-you-wearing-glasses-for-the-first-time#r1,250,?what | you | first | time | glasses | wear,you | glasses | time | first | wear,43,120,college
+7099,fesf/7099-are-you-wearing-glasses-for-the-first-time#r2,196,?what | you | first | time | glasses | wear,first | you | glasses | time | wear,56,120,cheap
+7100,fesf/7100-check-your-feet-daily#r1,276,you | foot | daily | check,daily | you | foot | check,21,24,
+7100,fesf/7100-check-your-feet-daily#r2,236,you | foot | daily | check,daily | you | check | foot,17,24,arrogant
+7101,fesf/7101-checkup-of-your-eye-sight#r1,254,you | eye | check,check | eye | you,5,6,lacrimation
+7101,fesf/7101-checkup-of-your-eye-sight#r2,231,you | eye | check,check | you | eye,4,6,nearsightedness
+7102,fesf/7102-chemical-injury-of-eyes#r1,229,~chemical | eye | ~injury,,,,dry eyes
+7102,fesf/7102-chemical-injury-of-eyes#r2,177,~chemical | eye | ~injury,,,,dry eyes
+7103,fesf/7103-come-tomorrow-for-surgery#r1,252,surgery | tomorrow | come,tomorrow | come | surgery,5,6,later
+7103,fesf/7103-come-tomorrow-for-surgery#r2,194,surgery | tomorrow | come,tomorrow | come | surgery,4,6,later
+7104,fesf/7104-cut-your-nails-after-bath-and-don-t-cut-corners#r1,351,~bath | after | you | nail | cut | ~corner | cut | no,,,,wall | target killing
+7104,fesf/7104-cut-your-nails-after-bath-and-don-t-cut-corners#r2,299,~bath | after | you | nail | cut | ~corner | cut | no,,,,wall
+7105,fesf/7105-do-you-feel-dizzy#r1,215,?what | you | dizzy | feel,you | dizzy | feel,1,6,stereo
+7105,fesf/7105-do-you-feel-dizzy#r2,167,?what | you | dizzy | feel,you | dizzy | feel,1,6,stereo
+7106,fesf/7106-do-you-feel-itching#r1,222,?what | you | ~itch | feel,you | feel,1,2,shrine
+7106,fesf/7106-do-you-feel-itching#r2,198,?what | you | ~itch | feel,you | feel,1,2,shrine
+7107,fesf/7107-do-you-have-any-debts#r1,262,?what | you | debt,debt | you,2,2,college
+7107,fesf/7107-do-you-have-any-debts#r2,210,?what | you | debt,debt | you,2,2,toxic substance
+7108,fesf/7108-do-you-have-any-assets#r1,276,?what | you | ~asset,,,,pakistan armed forces
+7108,fesf/7108-do-you-have-any-assets#r2,225,?what | you | ~asset,,,,toxic substance
+7109,fesf/7109-do-you-have-bruise-or-irritation-in-your-feet#r1,378,?what | you | foot | bruise | ~or | irritate,irritate | foot | bruise | you,9,24,erosin | hurt
+7109,fesf/7109-do-you-have-bruise-or-irritation-in-your-feet#r2,353,?what | you | foot | bruise | ~or | irritate,irritate | you | bruise | foot,10,24,double needle machine
+7110,fesf/7110-do-you-have-diabetes#r1,221,?what | you | diabetes,diabetes | you,2,2,insulin injection
+7110,fesf/7110-do-you-have-diabetes#r2,186,?what | you | diabetes,diabetes | you,2,2,nonvascular
+7111,fesf/7111-do-you-have-gold-silver#r1,285,?what | you | gold | ~or | silver,you | gold | silver,1,6,something
+7111,fesf/7111-do-you-have-gold-silver#r2,253,?what | you | gold | ~or | silver,you | silver | gold,2,6,chemical agent
+7112,fesf/7112-do-you-have-trade-items#r1,282,?what | you | trade | ~item,you | trade,1,2,toxic substance
+7112,fesf/7112-do-you-have-trade-items#r2,217,?what | you | trade | ~item,you | trade,1,2,toxic substance
+7113,fesf/7113-do-your-hands-feet-get-numb#r1,341,?what | you | hand | ~or | foot | numb,hand | foot | you | numb,4,24,carbohydrates | species
+7113,fesf/7113-do-your-hands-feet-get-numb#r2,301,?what | you | hand | ~or | foot | numb,hand | you | numb | foot,5,24,school holiday | species
+7114,fesf/7114-does-anyone-in-your-family-have-diabetes#r1,295,?what | you | family | ~anyone | diabetes,family | diabetes | you,6,6,clay
+7114,fesf/7114-does-anyone-in-your-family-have-diabetes#r2,230,?what | you | family | ~anyone | diabetes,diabetes | you | family,6,6,hoax
+7115,fesf/7115-does-your-eye-feel-itchy#r1,248,?what | you | eye | ~itch | feel,eye | you | feel,5,6,jaundice
+7115,fesf/7115-does-your-eye-feel-itchy#r2,214,?what | you | eye | ~itch | feel,eye | you | feel,5,6,eye allergy
+7116,fesf/7116-don-t-be-afraid#r1,174,~afraid | no,,,,spin bowler
+7116,fesf/7116-don-t-be-afraid#r2,146,~afraid | no,,,,folding card
+7117,fesf/7117-don-t-put-pressure-on-your-eye#r1,212,you | eye | pressure | no,eye | no | you | pressure,21,24,ghz
+7117,fesf/7117-don-t-put-pressure-on-your-eye#r2,166,you | eye | pressure | no,eye | you | no | pressure,20,24,ghz
+7118,fesf/7118-don-t-walk-with-bare-feet-on-grass#r1,262,grass | ~bare | foot | walk | no,walk | no | foot | grass,9,24,ladyfinger
+7118,fesf/7118-don-t-walk-with-bare-feet-on-grass#r2,227,grass | ~bare | foot | walk | no,walk | no | foot | grass,13,24,ladyfinger
+7119,fesf/7119-during-studies-is-your-vision-weak#r1,395,?what | study | you | ~vision | weak,study | you | weak,1,6,reading room | eleven
+7119,fesf/7119-during-studies-is-your-vision-weak#r2,276,?what | study | you | ~vision | weak,study | you | weak,1,6,reading room
+7120,fesf/7120-eye-is-red#r1,175,eye | red,eye | red,1,2,opthalmologist
+7120,fesf/7120-eye-is-red#r2,165,eye | red,eye | red,1,2,opthalmologist
+7121,fesf/7121-family-medical-history#r1,256,family | medical | history,family | medical | history,1,6,lubricant
+7121,fesf/7121-family-medical-history#r2,212,family | medical | history,family | medical | history,1,6,lubricant
+7122,fesf/7122-feeling-of-hotness-or-coldness#r1,282,hot | ~or | cold | feel,hot | cold | feel,1,6,corn
+7122,fesf/7122-feeling-of-hotness-or-coldness#r2,226,hot | ~or | cold | feel,hot | cold | feel,1,6,corn
+7123,fesf/7123-how-long-have-you-been-diabetic#r1,282,you | when | diabetes,when | diabetes | you,5,6,stereo | blood sugar test
+7123,fesf/7123-how-long-have-you-been-diabetic#r2,244,you | when | diabetes,you | diabetes | when,2,6,stereo | blood sugar test
+7124,fesf/7124-how-long-have-you-been-facing-this-problem#r1,274,you | this | ~problem | when,this | you | when,5,6,pakistan armed forces
+7124,fesf/7124-how-long-have-you-been-facing-this-problem#r2,232,you | this | ~problem | when,this | you | when,5,6,heat gun
+7125,fesf/7125-how-long-have-you-been-suffering-with-this-disease#r1,303,you | when | this | disease | suffer,this | suffer | you | disease | when,35,120,fajr prayer
+7125,fesf/7125-how-long-have-you-been-suffering-with-this-disease#r2,267,you | when | this | disease | suffer,this | suffer | you | disease | when,29,120,fajr prayer
+7126,fesf/7126-how-long-have-you-been-wearing-glasses#r1,267,you | when | glasses | wear,when | you | glasses | wear,2,24,stereo
+7126,fesf/7126-how-long-have-you-been-wearing-glasses#r2,219,you | when | glasses | wear,you | when | glasses | wear,1,24,stereo
+7127,fesf/7127-how-many-kids-do-you-have#r1,199,you | child | ~how many,child | you,2,2,fired
+7127,fesf/7127-how-many-kids-do-you-have#r2,173,you | child | ~how many,you | child,1,2,ground
+7128,fesf/7128-how-many-times-do-you-pass-urine-at-night#r1,269,night | you | ~how many | time | ~urine,night | time | you,3,6,zarda
+7128,fesf/7128-how-many-times-do-you-pass-urine-at-night#r2,223,night | you | ~how many | time | ~urine,time | you | night,3,6,start delay
+7129,fesf/7129-i-forgot-to-bring-my-registration-card.#r1,242,i (me) | mine [pronouns] | ~registration | card | bring | forget,bring | mine [pronouns] | i (me) | card | forget,16,120,divide
+7129,fesf/7129-i-forgot-to-bring-my-registration-card.#r2,203,i (me) | mine [pronouns] | ~registration | card | bring | forget,bring | mine [pronouns] | i (me) | card | forget,13,120,
+7130,fesf/7130-is-blood-pressure-high-or-low#r1,301,blood pressure | high | ~or | low,high | blood pressure | low,3,6,hypertension
+7130,fesf/7130-is-blood-pressure-high-or-low#r2,228,blood pressure | high | ~or | low,blood pressure | low | high,2,6,hypertension
+7131,fesf/7131-is-he-eligible-for-zakat-or-donation-support#r1,421,?what | that | zakat | ~or | donation | ~eligible,that | zakat | donation,1,6,absolute
+7131,fesf/7131-is-he-eligible-for-zakat-or-donation-support#r2,324,?what | that | zakat | ~or | donation | ~eligible,that | zakat | donation,1,6,absolute
+7132,fesf/7132-is-the-line-straight-or-crooked#r1,330,line | straight | ~or | crooked,line | crooked | straight,4,6,bun
+7132,fesf/7132-is-the-line-straight-or-crooked#r2,287,line | straight | ~or | crooked,straight | line | crooked,4,6,six [sports-games]
+7133,fesf/7133-is-this-your-first-visit#r1,227,?what | you | first | visit,you | visit | first,4,6,channay ki daal | come
+7133,fesf/7133-is-this-your-first-visit#r2,172,?what | you | first | visit,you | first | visit,1,6,channay ki daal | come
+7134,fesf/7134-is-this-your-follow-up-visit#r1,265,?what | you | follow | visit,you | follow | visit,1,6,still life | come
+7134,fesf/7134-is-this-your-follow-up-visit#r2,213,?what | you | follow | visit,you | follow | visit,1,6,name | come
+7137,fesf/7137-is-your-vision-clear#r1,257,?what | you | ~vision | fine,fine | you,2,2,expiry date
+7137,fesf/7137-is-your-vision-clear#r2,220,?what | you | ~vision | fine,fine | you,2,2,ghz
+7138,fesf/7138-keep-your-feet-moisturized#r1,259,you | foot | ~moist | ~keep,you | foot,1,2,phishing
+7138,fesf/7138-keep-your-feet-moisturized#r2,222,you | foot | ~moist | ~keep,you | foot,1,2,phishing
+7139,fesf/7139-need-cash-payment#r1,208,~cash | ~payment | need,,,,invent
+7139,fesf/7139-need-cash-payment#r2,168,~cash | ~payment | need,,,,invent
+7140,fesf/7140-next-time-bring-card-with-you#r1,315,next | time | you | with | card | bring,,,,jinnah cap
+7140,fesf/7140-next-time-bring-card-with-you#r2,244,next | time | you | with | card | bring,,,,stereo
+7141,fesf/7141-opd-refraction-department#r1,333,~opd | ~refraction | department,,,,coriander seed
+7141,fesf/7141-opd-refraction-department#r2,252,~opd | ~refraction | department,,,,coriander seed
+7142,fesf/7142-operation-in-young-age#r1,184,young | age | operation,operation | age | young,5,6,factory outlet
+7142,fesf/7142-operation-in-young-age#r2,160,young | age | operation,operation | age | young,4,6,factory outlet
+7143,fesf/7143-payment-for-blood-test#r1,225,blood test | ~payment,,,,blood test
+7143,fesf/7143-payment-for-blood-test#r2,197,blood test | ~payment,,,,seekh kabab
+7144,fesf/7144-pediatric-department#r1,192,~pediatric | department,,,,nihari
+7144,fesf/7144-pediatric-department#r2,156,~pediatric | department,,,,
+7145,fesf/7145-registration-room#r1,197,~room | ~registration,,,,lounge
+7145,fesf/7145-registration-room#r2,151,~room | ~registration,,,,meditational solitude
+7146,fesf/7146-regular-checkup#r1,253,~regular | ~checkup,,,,chore
+7146,fesf/7146-regular-checkup#r2,185,~regular | ~checkup,,,,guard
+7147,fesf/7147-tests-are-cheap-here#r1,225,here | ~test | cheap,here | cheap,1,2,acceleration
+7147,fesf/7147-tests-are-cheap-here#r2,182,here | ~test | cheap,here | cheap,1,2,pakistan armed forces
+7148,fesf/7148-tests-are-expensive-in-other-laboratories#r1,270,~other | laboratory | ~test | expensive,laboratory | expensive,1,2,laboratory
+7148,fesf/7148-tests-are-expensive-in-other-laboratories#r2,220,~other | laboratory | ~test | expensive,laboratory | expensive,1,2,laboratory
+7149,fesf/7149-the-eye-s-membrane-needs-to-be-clear#r1,297,eye | membrane | ~clean | need,eye | membrane | need,1,6,blepharitis
+7149,fesf/7149-the-eye-s-membrane-needs-to-be-clear#r2,233,eye | membrane | ~clean | need,eye | membrane | need,1,6,pterygium
+7150,fesf/7150-the-retina-is-weak#r1,227,retina | weak,retina | weak,1,2,unity
+7150,fesf/7150-the-retina-is-weak#r2,189,retina | weak,retina | weak,1,2,retina
+7151,fesf/7151-use-cotton-socks#r1,228,~cotton | socks | use,socks | use,1,2,coke
+7151,fesf/7151-use-cotton-socks#r2,182,~cotton | socks | use,socks | use,1,2,coke
+7152,fesf/7152-use-cream-before-wearing-socks#r1,282,socks | wear | before | ~cream | use,socks | wear | before | use,1,24,computer room
+7152,fesf/7152-use-cream-before-wearing-socks#r2,212,socks | wear | before | ~cream | use,socks | before | wear | use,2,24,computer room
+7153,fesf/7153-use-food-chart#r1,245,~food | chart | use,chart | use,1,2,mulberry
+7153,fesf/7153-use-food-chart#r2,200,~food | chart | use,chart | use,1,2,mulberry
+7154,fesf/7154-use-simple-shoe-with-half-inch-sole#r1,344,half | inch | ~sole | simple | shoe | use,inch | simple | half | shoe | use,5,120,sri lanka
+7154,fesf/7154-use-simple-shoe-with-half-inch-sole#r2,277,half | inch | ~sole | simple | shoe | use,inch | simple | shoe | half | use,4,120,electric junction box
+7155,fesf/7155-use-smbg-self-management-blood-glucose#r1,326,~self | ~management | blood | glucose | use,blood | glucose | use,1,6,
+7155,fesf/7155-use-smbg-self-management-blood-glucose#r2,257,~self | ~management | blood | glucose | use,blood | glucose | use,1,6,
+7158,fesf/7158-visit-reference#r1,201,visit | reference,reference | visit,2,2,overpass | seem
+7158,fesf/7158-visit-reference#r2,172,visit | reference,reference | visit,2,2,come | seem
+7159,fesf/7159-we-are-bearing-all-your-expenses#r1,261,we | you | all | ~expense | bearing,we | you | all | bearing,1,24,
+7159,fesf/7159-we-are-bearing-all-your-expenses#r2,214,we | you | all | ~expense | bearing,we | you | all | bearing,1,24,
+7160,fesf/7160-we-are-supporting-you-with-some-amount#r1,277,we | you | some | ~amount | help,we | you | help | some,3,24,unimpressive
+7160,fesf/7160-we-are-supporting-you-with-some-amount#r2,212,we | you | some | ~amount | help,we | you | help | some,2,24,unimpressive
+7161,fesf/7161-we-can-t-operate#r1,201,we | operation | no,operation | we | no,3,6,barbecue grill
+7161,fesf/7161-we-can-t-operate#r2,165,we | operation | no,operation | we | no,3,6,cumulative
+7162,fesf/7162-welfare-support-amount#r1,246,welfare | ~support | ~amount,,,,welfare
+7162,fesf/7162-welfare-support-amount#r2,204,welfare | ~support | ~amount,,,,welfare | donation
+7163,fesf/7163-what-are-your-expenses#r1,222,you | ~expense | what,you | what,1,2,nomad
+7163,fesf/7163-what-are-your-expenses#r2,192,you | ~expense | what,you | what,1,2,toxic substance
+7164,fesf/7164-what-is-the-condition-of-your-current-glasses#r1,345,you | current [adjectives] | glasses | condition | what,condition | glasses | what | you | current [adjectives],41,120,something
+7164,fesf/7164-what-is-the-condition-of-your-current-glasses#r2,262,you | current [adjectives] | glasses | condition | what,condition | glasses | current [adjectives] | you | what,36,120,something
+7165,fesf/7165-what-is-your-father-s-name#r1,217,you | father's name | what,father's name | what | you,2,6,iron
+7165,fesf/7165-what-is-your-father-s-name#r2,175,you | father's name | what,father's name | what | you,2,6,toxic substance
+7166,fesf/7166-what-is-your-husband-s-name#r1,230,you | husband | name | what,husband | name | what | you,4,24,milk
+7166,fesf/7166-what-is-your-husband-s-name#r2,192,you | husband | name | what,husband | name | what | you,4,24,chroma
+7167,fesf/7167-what-is-your-job#r1,190,you | what | job,job | what | you,2,6,expiry date
+7167,fesf/7167-what-is-your-job#r2,172,you | what | job,job | what | you,2,6,expiry date
+7168,fesf/7168-what-is-your-monthly-earning#r1,235,you | monthly | earn | what,monthly | you | what | earn,18,24,expiry date
+7168,fesf/7168-what-is-your-monthly-earning#r2,211,you | monthly | earn | what,monthly | what | you | earn,10,24,waiter
+7169,fesf/7169-what-is-your-monthly-salary#r1,219,you | monthly | salary | what,monthly | you | what | salary,11,24,acceleration
+7169,fesf/7169-what-is-your-monthly-salary#r2,188,you | monthly | salary | what,monthly | you | what | salary,10,24,expiry date
+7170,fesf/7170-when-did-you-have-surgery#r1,259,you | surgery | when,you | surgery | when,1,6,prostrate
+7170,fesf/7170-when-did-you-have-surgery#r2,227,you | surgery | when,you | surgery | when,1,6,color laser printer
+7171,fesf/7171-when-do-you-need-this-report#r1,239,you | this | report | need | when,report | this | need | when | you,25,120,chance
+7171,fesf/7171-when-do-you-need-this-report#r2,201,you | this | report | need | when,this | you | report | need | when,8,120,i need ketchup
+7172,fesf/7172-which-medicine-are-you-using#r1,294,you | ~which | medicine | use,you | medicine | use,1,6,get breakfast | use
+7172,fesf/7172-which-medicine-are-you-using#r2,248,you | ~which | medicine | use,you | medicine | use,1,6,data file | use
+7173,fesf/7173-you-have-cataract-disease#r1,255,you | eye cataract,eye cataract | you,2,2,jaundice
+7173,fesf/7173-you-have-cataract-disease#r2,212,you | eye cataract,eye cataract | you,2,2,eye cataract
+7174,fesf/7174-your-eye-is-larger-than-normal-size#r1,291,you | eye | ~normal | size | big,eye | big | you | size,16,24,broke
+7174,fesf/7174-your-eye-is-larger-than-normal-size#r2,232,you | eye | ~normal | size | big,size | you | eye | big,7,24,laser measure
+7175,fesf/7175-your-eye-is-smaller-than-normal-size#r1,272,you | eye | ~normal | size | ~small,size | you | eye,6,6,broke | bitmap
+7175,fesf/7175-your-eye-is-smaller-than-normal-size#r2,222,you | eye | ~normal | size | ~small,size | you | eye,6,6,laser measure
+7176,fesf/7176-dry-your-feet-properly-after-taking-a-bath#r1,294,~bath | after | you | foot | properly | dry,dry | you | properly | after | foot,14,120,column
+7176,fesf/7176-dry-your-feet-properly-after-taking-a-bath#r2,257,~bath | after | you | foot | properly | dry,dry | you | properly | after | foot,59,120,wall tiles
+7377,fesf/7377-eid#r1,139,~eid,,,,shaving razor
+7377,fesf/7377-eid#r2,133,~eid,,,,eid ul fitr
+7493,fesf/7493-how#r1,113,how [sentences] #4324,,,,extra
+7493,fesf/7493-how#r2,111,how [sentences] #4324,,,,custard
+7514,fesf/7514-it-is-fine.#r1,144,fine,,,,magazine
+7514,fesf/7514-it-is-fine.#r2,118,fine,,,,magazine
+7515,fesf/7515-it-s-up-to-you#r1,197,you | ~wish,,,,wet
+7515,fesf/7515-it-s-up-to-you#r2,161,you | ~wish,,,,school
+7743,fesf/7743-stay-here-today#r1,182,today | here | stay,today | here | stay,1,6,down
+7743,fesf/7743-stay-here-today#r2,153,today | here | stay,today | here | stay,1,6,device driver
+7798,fesf/7798-what-is-your-e-mail-address#r1,255,you | e mail | address | what,e mail | address | what | you,8,24,dirt
+7798,fesf/7798-what-is-your-e-mail-address#r2,216,you | e mail | address | what,e mail | address | what | you,4,24,dirt
+7816,fesf/7816-your-language#r1,178,you | language,language | you,2,2,sindhi
+7816,fesf/7816-your-language#r2,137,you | language,language | you,2,2,sindhi
+8105,fesf/8105-i-am-fine-thank-you#r1,117,i (me) | fine | ~thank you,fine | i (me),2,2,equator
+8105,fesf/8105-i-am-fine-thank-you#r2,128,i (me) | fine | ~thank you,fine | i (me),2,2,equator
+8106,fesf/8106-i-am-sorry#r1,117,i (me) | sorry,sorry | i (me),2,2,badge
+8106,fesf/8106-i-am-sorry#r2,127,i (me) | sorry,sorry | i (me),2,2,badge
+8108,fesf/8108-walaikum-assalam#r1,118,~walaikum assalam,,,,waziristan
+8108,fesf/8108-walaikum-assalam#r2,110,~walaikum assalam,,,,waziristan

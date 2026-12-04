@@ -1551,3 +1551,64 @@ part stays test.
 ### E.5 Not claimed
 A comparison with PakSign's 90.49 % is not made: other words, single signs only, another split. A fair one
 needs the same clips and the same split, and PakSign is test-only here (a dated note and Ali's word first).
+
+## Addendum 20: draft glosses of the psl.org.pk sentences; the PakSign baseline (4 Dec 2026, about 16:42 PKT; written before any PakSign training or score)
+
+### 20.1 Draft glosses of the 224 psl.org.pk sentences (report; Ali: "can u gloss the sentences?")
+- **What was made:** `data/manifests/fesf_sentence_gloss_draft_v1.tsv`: for each of the 224 sentences the signs
+  Claude expects, in Urdu word order, written from the English and Roman Urdu text only. `?` marks a sign that
+  may or may not be there (the question sign of a yes/no question), `~` a sign that our sign list has no entry
+  for. **It is a guess, not a transcription: nobody has compared it with the videos.**
+- **Counts (VERIFIED, `scripts/analysis/fesf_gloss_draft_check.py`):** 688 signs in all drafts; 118 of the 224
+  sentences use only signs of our list; 83 different signs are missing (among them where, which, why, hello,
+  goodbye, deaf, thank you, or, how many: several exist in the dictionary only as these sentence videos).
+- **Order test with the demo model `D1_ALL_seed0_8N` (report only):** for clips whose draft has 2 to 5 different
+  known signs, every order of those signs was scored. The draft's order is the model's best order in 136 of 334
+  clips (40.7 %; guessing gives 24.7 %): 79 of 122 with two signs, 43 of 108 with three, 10 of 76 with four,
+  4 of 28 with five. The two repetitions of a sentence choose the same order in 109 of 167 sentences (guessing:
+  41), and in 57 of them it is the draft's order. In free reading the model still finds only 28 of 1,122 draft
+  signs (2.5 %). So the model carries some information about the order although it cannot read the sentences;
+  the test cannot confirm a gloss. The optional question sign is never preferred, which says nothing: a longer
+  label always scores lower.
+- **Check sheet for a person who knows PSL:** `results/psl_sent/fesf_gloss/gloss_check_sheet_v1.csv` (one row
+  per sentence, link to the video, the draft, what the order test says, an empty column for the right signs).
+- **Use:** the draft may be used for a training experiment only under a dated plan that keeps unseen sentences
+  as the test and says that both the training labels and the test labels are unchecked.
+
+### 20.2 The PakSign baseline (Ali, 4 Dec about 16:35: "train a baseline model so we can achieve ma'ams numbers, that'll be our baseline, we can then upscale it")
+- **The number to reach:** PakSign (Naz et al., CVIU 260, 2025), 52 signs, 5 signers, 1,279 clips, single signs:
+  Efficient-Sign_B4 **90.49 % +- 0.72** top-1, on a split "into an 80:20 ratio" with 4-fold cross-validation on
+  the training part (Table 5; ST-GCN 52.56 %, MSE-GCN 87.01 %). The paper's own split is not published and it
+  does not say that test signers are kept out of training.
+- **Rule change, for this baseline only:** until now PakSign was a test set that this work never trained on.
+  By Ali's instruction it is trained on here, in models of their own. No PakSign clip enters the sentence model.
+  The data stays private (academic use, Dr. Neelma Naz).
+- **Data:** the 1,279 point files as converted on 29 Oct (`data/landmarks/paksign`, the authors' MediaPipe
+  Holistic points, frame taken as 480 x 480), whole clip, through this model's own steps (25 frames a second,
+  the 49 points, x and y).
+- **Model:** the encoder of the sentence model (as stage D), 52 outputs and the blank, one sign as the label.
+  - **K0, from scratch.**
+  - **K1, from the demo model:** the encoder starts from `D1_ALL_seed0_8N` (6,420 PSL signs; it never saw a
+    PakSign clip), with a new output layer.
+  Variation in training: the per-clip variation that arm D1 gives to the kind `single`, nothing new.
+- **Protocol R, as the paper (random split):** 5 splits (seeds 0 to 4), each 80 % training and 20 % test, drawn
+  within every sign so that all 52 signs are in both parts. Result = mean and standard deviation of the 5 test
+  accuracies.
+- **Protocol S, unseen signer (the rule of E.1):** 5 runs, each trained on 4 signers and tested on the fifth.
+  Reported apart; this is the number that says what a new person gets.
+- **Choosing the training length without the test:** for split seed 0 only, a quarter of the training part is
+  set aside (validation); K0 and K1 are trained for 1,500, 3,000 and 6,000 steps on the rest; per arm the
+  length with the best validation accuracy is used for all runs of that arm (a tie: the shorter). The schedule
+  is stage D's, scaled to the length; K1 uses the same schedule. Nothing else is tuned, no test clip is looked
+  at before the settings are fixed.
+- **Answer and score:** the model is asked which of the 52 signs fits the clip best as a one-sign answer
+  (highest CTC score); top-1 accuracy. Also given: the plain best-path reading being exactly the label.
+- **How it is read (fixed now):** on protocol R, "at Ma'am's level" = mean at or above 89.77 % (her mean minus
+  her standard deviation); "above" = our mean minus our standard deviation above 91.21 %; below 89.77 % = not
+  reached, and the number is reported as it is. K1 against K0: a gap below 2 points on R (5 of 256 test clips)
+  is not read as a difference. Protocol S is reported, not judged against the paper.
+- **Runs:** 6 for choosing the length, then 2 arms x (5 + 5) = 20; one Kaggle session with GPU (alifsayali,
+  private), after a rehearsal without GPU.
+- **Limits known before the run:** not the paper's split and not its model selection; one architecture, no
+  search; P4's points are the weakest (99 clips with the body found in under 80 % of the frames); 256 test
+  clips per split, so one clip is 0.4 points.
