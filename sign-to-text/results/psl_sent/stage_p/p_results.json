@@ -1,0 +1,287 @@
+{
+ "P1": {
+  "arm": "D1",
+  "set": "ALL",
+  "seed": 0,
+  "steps": 27658,
+  "n_sentences": 500000,
+  "smoke_model": false,
+  "example_kinds": {
+   "piece_mix": 221641,
+   "piece_seq": 221549,
+   "written+strong": 79283,
+   "written": 79689,
+   "real_plus": 44298,
+   "random": 26189,
+   "real": 88804,
+   "single": 26586,
+   "random+strong": 25840,
+   "real_pair": 44611,
+   "single+strong": 26566
+  },
+  "decoded_per_test": {
+   "test2": 130,
+   "test3": 452,
+   "test4": 30,
+   "test5": 300,
+   "test6": 300,
+   "test7": 853,
+   "test8": 208,
+   "test9": 300
+  },
+  "test1": null,
+  "test2": {
+   "clips": 130,
+   "content_wer": 0.11551155115511551,
+   "content": {
+    "sub": 11,
+    "dele": 13,
+    "ins": 11,
+    "ref_len": 303
+   },
+   "full_wer": 0.07184466019417475,
+   "sub_del_ins": [
+    13,
+    22,
+    2
+   ],
+   "exact_share": 0.7923076923076923,
+   "memorised_share": 0.0,
+   "new_word_recall": null
+  },
+  "test4": {
+   "clips": 30,
+   "wer": 0.6153846153846154,
+   "exact": 0
+  },
+  "test5": {
+   "clips": 300,
+   "right": 269,
+   "share": 0.8966666666666666,
+   "clips_without_twins": 298,
+   "right_without_twins": 269,
+   "share_without_twins": 0.9026845637583892,
+   "left_out": [
+    "dict/60-pakistan-places/3806-gulshan-e-iqbal#r2",
+    "dict/60-pakistan-places/3839-phuleli#r2"
+   ]
+  },
+  "test6": {
+   "sequences": 300,
+   "wer": 0.15154349859681945,
+   "sub_del_ins": [
+    75,
+    57,
+    30
+   ],
+   "exact": 176,
+   "exact_share": 0.5866666666666667,
+   "no_answer": 0
+  },
+  "test7": {
+   "all": {
+    "clips": 853,
+    "exact": 441,
+    "share": 0.5169988276670574,
+    "no_answer": 45
+   },
+   "shared": {
+    "clips": 687,
+    "exact": 369,
+    "share": 0.537117903930131,
+    "no_answer": 41
+   },
+   "own": {
+    "clips": 166,
+    "exact": 72,
+    "share": 0.43373493975903615,
+    "no_answer": 4
+   },
+   "words": 79,
+   "per_signer": {
+    "w34_Person_001": {
+     "clips": 215,
+     "exact": 107,
+     "share": 0.49767441860465117,
+     "no_answer": 13
+    },
+    "w34_Person_007": {
+     "clips": 72,
+     "exact": 31,
+     "share": 0.4305555555555556,
+     "no_answer": 3
+    },
+    "w34_Person_013": {
+     "clips": 72,
+     "exact": 54,
+     "share": 0.75,
+     "no_answer": 0
+    },
+    "w34_Person_017": {
+     "clips": 74,
+     "exact": 39,
+     "share": 0.527027027027027,
+     "no_answer": 9
+    },
+    "w34_Person_020": {
+     "clips": 72,
+     "exact": 46,
+     "share": 0.6388888888888888,
+     "no_answer": 1
+    },
+    "w34_Person_021": {
+     "clips": 72,
+     "exact": 41,
+     "share": 0.5694444444444444,
+     "no_answer": 0
+    },
+    "w34_Person_026": {
+     "clips": 216,
+     "exact": 95,
+     "share": 0.4398148148148148,
+     "no_answer": 17
+    },
+    "w34_Person_032": {
+     "clips": 60,
+     "exact": 28,
+     "share": 0.4666666666666667,
+     "no_answer": 2
+    }
+   }
+  },
+  "test8": {
+   "clips": 208,
+   "exact": 31,
+   "share": 0.14903846153846154,
+   "no_answer": 24
+  },
+  "test8_split": {
+   "also_w34_or_real_label_word": {
+    "clips": 40,
+    "exact": 18,
+    "share": 0.45,
+    "no_answer": 2
+   },
+   "dictionary_only": {
+    "clips": 168,
+    "exact": 13,
+    "share": 0.07738095238095238,
+    "no_answer": 22
+   }
+  },
+  "test9": {
+   "sequences": 300,
+   "wer": 0.6183035714285714,
+   "sub_del_ins": [
+    299,
+    244,
+    11
+   ],
+   "ref_words": 896,
+   "exact": 28,
+   "exact_share": 0.09333333333333334
+  },
+  "test3": {
+   "clips": 452,
+   "word_spotting": {
+    "all": {
+     "clips": 452,
+     "recall": 0.025974025974025976,
+     "precision": 0.06561085972850679,
+     "guessed_words": 1078,
+     "output_words": 442
+    },
+    "twins": {
+     "clips": 22,
+     "recall": 0.03571428571428571,
+     "precision": 0.13636363636363635,
+     "guessed_words": 56,
+     "output_words": 22
+    },
+    "others": {
+     "clips": 430,
+     "recall": 0.025440313111545987,
+     "precision": 0.06190476190476191,
+     "guessed_words": 1022,
+     "output_words": 420
+    }
+   },
+   "clips_with_label": 434,
+   "wer_against_label": 0.9804270462633452,
+   "sub_del_ins": [
+    389,
+    707,
+    6
+   ],
+   "label_words": 1124,
+   "exact_against_label": 1
+  },
+  "name": "P1_ALL_seed0_2N"
+ },
+ "reading": {
+  "test8_dictionary_only": [
+   4.76,
+   "no difference (gap below 5 points)"
+  ],
+  "test7_all": [
+   6.92,
+   "GAIN"
+  ]
+ },
+ "limits": {
+  "test2": {
+   "value": 0.7923076923076923,
+   "kept": true
+  },
+  "test5": {
+   "value": 0.8966666666666666,
+   "kept": true
+  },
+  "test6": {
+   "value": 0.15154349859681945,
+   "kept": true
+  }
+ },
+ "pre_check": {
+  "asl": {
+   "clips": 10339,
+   "top1_correct": 4094,
+   "top1": 0.39597640003868845,
+   "top5_correct": 6699,
+   "top5": 0.6479350033852403,
+   "top1_in_own_language": 0.9998065576941677,
+   "per_signer": {
+    "18796": {
+     "clips": 3502,
+     "top1": 1873
+    },
+    "30680": {
+     "clips": 3338,
+     "top1": 1238
+    },
+    "4718": {
+     "clips": 3499,
+     "top1": 983
+    }
+   },
+   "chance_top1": 0.001953125
+  },
+  "isl": {
+   "clips": 816,
+   "top1_correct": 794,
+   "top1": 0.9730392156862745,
+   "top5_correct": 811,
+   "top5": 0.9938725490196079,
+   "top1_in_own_language": 1.0,
+   "per_signer": {
+    "include": {
+     "clips": 816,
+     "top1": 794
+    }
+   },
+   "chance_top1": 0.001953125
+  },
+  "note": "printed only to show that the first step learned something; NOT a result (Addendum 23, P.3)"
+ },
+ "stage_d_file": "results/psl_sent/stage_d/results.json"
+}

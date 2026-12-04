@@ -1991,3 +1991,48 @@ would make the 106 sentences with missing or doubtful signs usable and the label
 UET's 648 annotated sentences are the next sources).
 
 **Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-s/psl_sent_s_runs` (both models, local, not in git).
+
+## Addendum 28: stage P results, starting from ASL and ISL single signs (4 Dec 2026, about 20:58 PKT)
+
+**How it ran.** The ASL conversion (kernel `rumooz-psl-sent-p-gislr-prep`, no GPU) gave 94,477 clips of 250
+signs with 0 errors, the condition of Addendum 25. Kernel `alifsayali/rumooz-psl-sent-p` version 1 (private)
+ran 1.66 hours on one Tesla T4: `P0_pre` 22.6 minutes, then `P1_ALL_seed0_2N` 77 minutes, both exit code 0.
+Scored with the frozen `d_score_runs.py` counting through `p_score_runs.py`
+(`results/psl_sent/stage_p/P_RESULTS.md`, `p_results.json`); tests 4 to 9 counted again by Claude with the
+stage D hand-check script: same numbers.
+
+**Checks fixed in Addendum 25, before reading:**
+- `P1`'s recorded data inputs (both packs, the lists, the sign list) have the same hashes as those of
+  `D1_ALL_seed0_2N`; its settings differ only in the name and the start weights; **it drew exactly the same
+  training examples** (the same count of every kind, 1,765 examples drawn again for length in both runs).
+- **The first step learned:** on the three ASL signers it never saw, 4,094 of 10,339 clips right (39.6 %; chance
+  0.4 %; mark 4 %). ISL test list 794 of 816 (printed only; same signers as its training).
+
+| run | steps | test 7: new signers, trained words (853) | test 8: new signers, dictionary-only words (168) | test 5 (300) | test 2 | test 6 word error | test 9 word error | test 3 | test 4 |
+|---|---|---|---|---|---|---|---|---|---|
+| `D1_ALL_seed0_2N` (from scratch) | 27,658 | 382 (44.8 %) | 5 (3.0 %) | 85.3 % | 80.8 % | 17.9 % | 66.2 % | 98.3 % | 64.1 % |
+| **`P1_ALL_seed0_2N` (from ASL + ISL)** | 27,658 | **441 (51.7 %)** | 13 (7.7 %) | 89.7 % | 79.2 % | 15.2 % | 61.8 % | 98.0 % | 61.5 % |
+| `D1_ALL_seed0_8N` (PSL only, four times the steps) | 110,632 | 634 (74.3 %) | 11 (6.5 %) | 96.3 % | 82.3 % | 15.2 % | 45.6 % | 98.0 % | 52.6 % |
+
+**Read by P.3 (written before the run):**
+- **Test 7: +6.9 points (59 clips more): a gain** (mark: 5 points).
+- **Test 8: +8 clips (4.76 points): no difference** (9 clips were needed, Addendum 25). It is one clip under the
+  mark, in the direction of a gain.
+- Limits kept: test 2 79.2 % (75.8 %), test 5 89.7 % (83.3 %), test 6 15.2 % (23.3 %).
+- Nothing on real sentences, as expected (test 3 98.0 %).
+
+**What it says, and what it does not.**
+1. Starting from many signers of two other sign languages makes the same PSL training read new PSL signers
+   somewhat better for words that also have many PSL signers (44.8 % to 51.7 %).
+2. For words that PSL training has from one person only, the question this stage was built for, the result is
+   **"no difference" by the rule**: 13 of 168 against 5. The foreign signers do not replace PSL signers.
+3. `P1` has had twice the training steps of the run it is compared with (the first half on other languages),
+   so "more steps" and "other languages" cannot be told apart by this pair; the PSL-only run with four times
+   the steps is far ahead on test 7 (74.3 %). D0 and D1 at the same length already differ by 2.8 points on
+   test 7. One seed.
+4. The ASL clips were used as recorded (left-handed signers not turned), half of the first step's examples were
+   ISL clips seen about 131 times each: a start prepared differently could do better or worse.
+5. Side test only: the main line stays PSL-only (Dr. Aimal, 30 Nov). The demo model is unchanged.
+
+**Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-p/psl_sent_p_runs` (both models, local, not in git).
+GPU quota after the three sessions of the evening: 19.24 of 30 hours used (refresh 5 Dec 05:00 PKT).
