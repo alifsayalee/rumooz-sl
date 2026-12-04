@@ -2129,3 +2129,43 @@ the 52 scores equals the stored stage K answer on all 1,279 clips (mean 64.49 %)
   - `scripts/psl_sent/l_pack.py` `f1acfb6dc24bd1d3e2852ba111315b280c63f523d4454832d668ffa31ab240d0`
   - `tests/test_psl_sent_l_core.py` `112398c0d6d5aeff76982e45bbeb0df345ce7000d526656a6919931b1b4ab59c`
   - `kaggle_upload/psl_sent_l/psl_sent_l_code.bin` `4b5a6b6ae433b59a276a9c86c5a914f81f204cd5442fd337698e5d7d949fa9da`
+
+## Addendum 31: stage W plan, a word model beyond the PakSign paper (5 Dec 2026, about 04:21 PKT; written before it is built; NOT frozen)
+
+**Why.** Ali, 5 Dec about 04:15: train a model on words like PakSign; we have far more word data than the paper,
+so a better word result could be reported now, with real sentences named as the goal for the final defence.
+What already stands (Addendum 26): on PakSign's own kind of split 97.81 % against the paper's 90.49 %, and
+78.25 % for a signer never seen, a number the paper does not have. Stage W adds what only our data can show.
+
+### W.1 How many people does a word need? (the signer curve)
+- **Data:** the 34-signer word set (W34): 81 words, 4,087 clips; the 8 test signers of stage D (853 clips, 79
+  words) are the test, as in test 7; the 26 others are the training signers. Signers did not all sign the same
+  words (most gave 72 clips, one gave 1,185).
+- **Model:** as stage K: the sentence model's encoder as a single-sign reader with an output per W34 word;
+  3,000 steps (stage K's chosen length, not tuned again); variation as arm D1 gives the kind `single`.
+  - **from scratch**, and
+  - **from `C1_ALL_seed0`** (the PSL model of 3 Dec: the dictionary and the 14 real sentences; it never saw a
+    W34 clip; on these test clips it has 2.3 %).
+- **Runs:** training on n = 1, 2, 4, 8, 16 and 26 training signers. The signers are put in a random order with
+  a fixed seed and the first n are taken; for n = 1, 2, 4, 8 three different orders (seeds 0, 1, 2), for 16 and
+  26 one. 14 runs per arm, 28 in all.
+- **Reported:** top-1 on the 853 test clips against n; and, pooled over the runs, top-1 against the number of
+  training signers who signed THAT word (0, 1, 2, 3 to 4, 5 to 8, 9 or more), because that is what a word needs.
+- **Read as:** a description, no pass mark. It answers how many people must record each word of the
+  demonstration, and it is the figure a word paper needs.
+
+### W.2 PakSign, unseen signer, with the rest of our PSL word data
+- Arm K1 of stage K (start from `D1_ALL_seed0_8N`, 3,000 steps, protocol S), with the clips of the same 52 words
+  from our other sources added to training: the dictionary and HFAD clips (44 of the 52 words; 17 of them with
+  three HFAD signers) and the W34 training-signer clips (11 shared words: brother, cold, come, difficult,
+  father, happy, open, sad, say, see, you). Half of the examples are PakSign clips, half from the other
+  sources. Test as stage K: one whole PakSign signer per run. 5 runs.
+- **Read against K1's 78.25 %:** 3 points or more up = more PSL word data from other people helps a new signer.
+
+### W.3 Limits and what a paper would still need
+- One seed per run except the orders of W.1; W34's frame rate and picture shape are assumed; no signer has
+  checked that the sources sign a word the same way.
+- The comparison with the paper is on our own random split; the paper's split and code are not published. An
+  exact comparison needs them from Dr. Neelma Naz.
+- Publishing results on other people's data needs each owner's word for that use (PakSign: Dr. Neelma Naz; W34
+  and WLPSL: their owners; psl.org.pk; HFAD). That is Ali's and the supervisor's call, not decided here.
