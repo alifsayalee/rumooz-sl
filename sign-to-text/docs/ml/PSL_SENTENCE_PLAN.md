@@ -1309,3 +1309,87 @@ others do it. Two things came in after Addendum 15 was written.
 
 **The demo model rule of D.7 now covers five runs.** If D2 wins at 2N, a long D2 run is a new decision with its
 own dated note; it is not started tonight.
+
+## Addendum 17: stage D built, reviewed and frozen (4 Dec 2026, about 09:05 PKT; before any stage D GPU run)
+
+**What happened in the night.** The stage D code was built by a helper (Opus 5.5 high) from Addenda 15 and 16. The
+internet failed some time after 04:20 and stopped the helper for about four hours; it was resumed at 08:45 and
+finished. Claude ran the unit tests (20 pass), looked at the outputs and at skeleton pictures of converted W34
+clips next to a dictionary clip (`data/qc/stage_d/water_w34_vs_dict.png`: same hand, same side, upright). A
+second helper reviewed the code blind.
+
+**Built (VERIFIED on the files unless marked):**
+- **Words (D.2):** of the 81 W34 words, 67 share a dictionary output and **14 get an own output** (`w34:bad`,
+  `believe`, `closed`, `grandfather`, `grandmother`, `he`, `i`, `old`, `open`, `orange`, `right`, `say`, `she`,
+  `small`). The sign list has 6,406 + 14 = 6,420 outputs; the old ones keep their places. Of the 31 WLPSL words,
+  26 are used and 5 left out (dumb, extreme, funny, important, yes).
+- **Signers (D.3):** test signers `Person_021, 017, 020, 026, 013, 032, 001, 007` with **853 clips**; 26 training
+  signers with 3,234 clips (1,185 of them `Person_009`). The words `j` and `z` have no test-signer clip, so test 7
+  covers 79 words: 687 clips of shared outputs and 166 of own outputs.
+- **Extra pack:** 4,335 clips (4,087 W34 + 248 WLPSL), 41.8 MB. For 88 W34 and 6 WLPSL clips the sign cut was
+  unsure; those are used whole.
+- **Sentences:** three new lists of 500,000 (writer seeds 2, 3, 4; bans dropped 383, 372, 424) plus the stage C
+  seed-0 list = **2,000,000 written sentences, of which 1,299,673 are different** (helper's count).
+- **Base line `C1_ALL_seed0` on the new tests (helper's run on the laptop; test 7 answers equal Claude's earlier
+  `b_predict` output on all 853 clips):**
+
+  | test | clips | result |
+  |---|---|---|
+  | 7, all words | 853 | 20 exactly right, 2.3 % |
+  | 7, shared outputs | 687 | 20, 2.9 % |
+  | 8, all 26 words | 208 | 16, 7.7 % |
+  | 8, dictionary-only words | 168 | 6, 3.6 % |
+  | 9 | 300 sequences | 96.1 % of words wrong, none exactly right |
+  | 3 | 434 with a label | 99.3 % of words wrong against the label; spotting recall 0.9 % |
+
+**Blind review: no leak found.** None of the 853 test-signer clips and no WLPSL clip can reach training; the split
+file equals the rule; no clip is in both packs; tests 2 to 6 are untouched. Its findings and what was done:
+1. *Test 8 mixes in five words that stage D trains from other people* (cheap, good, late, new are W34 words,
+   ready is a real-sentence word; 40 of the 208 clips). **Test 8 is now read on the 168 clips of the 21
+   dictionary-only words;** the 208-clip number is printed beside it. D.7's "12 of 248 clips" becomes: a gap below
+   5 points (8 of 168 clips) is not read as a difference.
+2. *A run that fails after its model was saved was retried from step 0, deleting the model.* Fixed in
+   `d_run_grid.py`: such a run is not retried, the model is kept and can be decoded on the laptop.
+3. *With one GPU the five runs would pass Kaggle's session limit.* The driver now stops if it does not get two.
+4. *The D1 variation was stacked on the word-piece kinds, which already carry the same variation since stage C.*
+   **Change to D.4: the D1 / D2 strong variation applies to the kinds written, single and random only,** not to
+   piece_seq and piece_mix. (D.4 listed them because Claude had not seen that they already had it.)
+5. *The 6-frame minimum of D2 holds for the shortening step only;* the per-sign speed change that stage A applies
+   afterwards can leave 5 frames. Kept as it is.
+6. *The 14 own outputs are trained little* (kinds single and random only) and the base line cannot answer them.
+   **The 50 % and 20 % marks of D.7 are read on the shared-output number as well as on all words.**
+
+**Other things that differ from what Addenda 15 and 16 say, kept as built:**
+- The word rule of D.2, taken from `words34_score.py`, strips a `cslr:` prefix and round brackets only: the W34
+  word `food` trains the output `cslr:food` (which has no dictionary clip), `free` maps to `free (at liberty)`,
+  and `i` becomes `w34:i` because the list has both `i` and `i (me)`.
+- The real-clip kinds get no W34 clips. `w34:` outputs and `cslr:food` occur in single and random.
+- D0 and D1 do not draw the same examples (the variation uses the main random stream).
+- Test 9 cuts its clips to the sign and joins them like stitched sentences; test 3 is scored as in stage B plus
+  word error against each clip's label.
+- W34 clips are only 8 % of all sign clips drawn (they exist for 81 of about 6,400 outputs).
+- D.8 said "72 dictionary words": it is 67 shared outputs plus 14 own ones.
+
+**Frozen for the GPU run (sha256):**
+  - `rumooz_ml/psl_sent/d_data.py` `a9f90d0991b5c13abc3cd2b9b1a16b637b0648b86c82fd0b67c19650dcf1ce12`
+  - `rumooz_ml/psl_sent/d_compose.py` `2993f12aaf724312da5115561b5ead99d5bc23d28099851913a7000787b8dcd6`
+  - `scripts/psl_sent/d_prepare.py` `0b382bebd977ccc7d5820d3be8e032ee5206e4109ae47e4d5385f3cdf3722f50`
+  - `scripts/psl_sent/d_pack.py` `a7cce162f2f944a06b1f6927c84342c1bb94c79f034113bfc1589eaeea038bb1`
+  - `scripts/psl_sent/d_train_run.py` `ec1a4707263f9ab4b3f3e5fc36919d871f4ab49cbe141a73ee901e55e8d91003`
+  - `scripts/psl_sent/d_run_grid.py` `81df1ea0ee4ed46ad265adb4767853508c61c6eb2308347bb5ffa38aed99e6eb`
+  - `scripts/psl_sent/d_kaggle_driver.py` `8dbd326bb27d41507fabead98c9555eb7d077cf17665f23ff838bd98c403a22c`
+  - `scripts/psl_sent/d_score_runs.py` `d5e212159692da46dd6365aa0d101b6b0298d02cd5f234a9948e744290d23075`
+  - `scripts/psl_sent/d_eval_saved.py` `65c43f4a6d86279a2ece747fef556a93805adc4c0bdb2aa3901d9531f9c7addb`
+  - `tests/test_psl_sent_d_core.py` `41e473b8f792a54e29c8bb2949f028d83f737101a270044a794575c665c35bbb`
+  - `configs/psl_sent/d_words.csv` `b1079e109b465f1d73c4b07fb96ab339696c5a14ba9cef885f973fdfccd0acb9`
+  - `configs/psl_sent/d_vocab.json` `af1e8cd6d10ac6a6c3f31fde52dc795f5b95565d6f11edd88002e7e579fedf0c`
+  - `configs/psl_sent/d_signers.json` `c265af44994bc133e58a2a77fd70f4d1ecf98204c5c857bcdbbac56ac5611e18`
+  - `configs/psl_sent/d_pools/b_pool_seed2.json.gz` `f037906275b7276c1854fcad02bdce6339130aaff7d4700d0a3b8e2430319de6`
+  - `configs/psl_sent/d_pools/b_pool_seed3.json.gz` `49f9f2185e6199a74a5d21d5547bfa8af25dedea3f7c65cb2672ca9b3659b589`
+  - `configs/psl_sent/d_pools/b_pool_seed4.json.gz` `23ab3ec85cb327b0f64317680235a13627f9767c0e7423b6798c00fee3061d29`
+  - `configs/psl_sent/c_pools/b_pool_seed0.json.gz` `c0206c14db704f28680c67fe7b3d33557c9404449e8af59531eb6e0b80eb33eb`
+  - `kaggle_upload/psl_sent_b/psl_sent_d_extra_v1.npz` `c7c0f34ba63d37eada18e7d08e3af10608d70571b55cbc7660526e135c5023ba`
+  - `kaggle_upload/psl_sent_b/psl_sent_b_points_v1.npz` `3f8f5db0c21f35c4e98c5f506aa24e19db0bd5cbeedeea78407c36b1e3955ed5`
+
+The code archive on Kaggle is built from these files after this note; a rehearsal kernel without GPU runs the
+final code before the GPU session starts.

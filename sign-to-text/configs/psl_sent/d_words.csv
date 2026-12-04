@@ -1,0 +1,113 @@
+source_set,word,token,kind,reason
+w34,apple,apple,shared,exactly one entry: apple
+w34,bad,w34:bad,own,no entry
+w34,banana,banana,shared,exactly one entry: banana
+w34,believe,w34:believe,own,no entry
+w34,big,big,shared,exactly one entry: big
+w34,black,black,shared,exactly one entry: black
+w34,blue,blue,shared,exactly one entry: blue
+w34,boy,boy,shared,exactly one entry: boy
+w34,bread,bread,shared,exactly one entry: bread
+w34,brother,brother,shared,exactly one entry: brother
+w34,cheap,cheap,shared,exactly one entry: cheap
+w34,closed,w34:closed,own,no entry
+w34,cold,cold,shared,exactly one entry: cold
+w34,color,color,shared,exactly one entry: color
+w34,come,come,shared,exactly one entry: come
+w34,daughter,daughter,shared,exactly one entry: daughter
+w34,difficult,difficult,shared,exactly one entry: difficult
+w34,easy,easy,shared,exactly one entry: easy
+w34,eggs,eggs,shared,exactly one entry: eggs
+w34,expensive,expensive,shared,exactly one entry: expensive
+w34,family,family,shared,exactly one entry: family
+w34,father,father,shared,exactly one entry: father
+w34,find,find,shared,exactly one entry: find
+w34,food,cslr:food,shared,exactly one entry: cslr:food
+w34,free,free (at liberty),shared,exactly one entry: free (at liberty)
+w34,girl,girl,shared,exactly one entry: girl
+w34,go,go,shared,exactly one entry: go
+w34,good,good,shared,exactly one entry: good
+w34,grandfather,w34:grandfather,own,2 entries: grandfather (maternal) | grandfather (paternal)
+w34,grandmother,w34:grandmother,own,2 entries: grandmother (maternal) | grandmother (paternal)
+w34,grape,grape,shared,exactly one entry: grape
+w34,green,green,shared,exactly one entry: green
+w34,grey,grey,shared,exactly one entry: grey
+w34,happy,happy,shared,exactly one entry: happy
+w34,hard-of-hearing,hard of hearing,shared,exactly one entry: hard of hearing (via alias 'hard of hearing')
+w34,he,w34:he,own,no entry
+w34,help,help,shared,exactly one entry: help
+w34,hot,hot,shared,exactly one entry: hot
+w34,hungry,hungry,shared,exactly one entry: hungry
+w34,husband,husband,shared,exactly one entry: husband
+w34,i,w34:i,own,2 entries: i | i (me)
+w34,j,j,shared,exactly one entry: j
+w34,know,know,shared,exactly one entry: know
+w34,late,late,shared,exactly one entry: late
+w34,lentils,lentils,shared,exactly one entry: lentils
+w34,make,make,shared,exactly one entry: make
+w34,mango,mango,shared,exactly one entry: mango
+w34,melon,melon,shared,exactly one entry: melon
+w34,milk,milk,shared,exactly one entry: milk
+w34,mother,mother,shared,exactly one entry: mother
+w34,need,need,shared,exactly one entry: need
+w34,new,new,shared,exactly one entry: new
+w34,old,w34:old,own,2 entries: old | old (age)
+w34,open,w34:open,own,no entry
+w34,orange,w34:orange,own,no entry
+w34,pink,pink,shared,exactly one entry: pink
+w34,purple,purple,shared,exactly one entry: purple
+w34,red,red,shared,exactly one entry: red
+w34,rice,rice,shared,exactly one entry: rice
+w34,right,w34:right,own,4 entries: right | right (correct) | right (entitlement) | right (side)
+w34,roti,roti,shared,exactly one entry: roti
+w34,sad,sad,shared,exactly one entry: sad
+w34,say,w34:say,own,no entry
+w34,see,see,shared,exactly one entry: see
+w34,she,w34:she,own,no entry
+w34,sick,sick,shared,exactly one entry: sick
+w34,sister,sister,shared,exactly one entry: sister
+w34,small,w34:small,own,no entry
+w34,son,son,shared,exactly one entry: son
+w34,sorry,sorry,shared,exactly one entry: sorry
+w34,take,take,shared,exactly one entry: take
+w34,think,think,shared,exactly one entry: think
+w34,use,use,shared,exactly one entry: use
+w34,water,water,shared,exactly one entry: water
+w34,we,we,shared,exactly one entry: we
+w34,white,white,shared,exactly one entry: white
+w34,wife,wife,shared,exactly one entry: wife
+w34,wrong,wrong,shared,exactly one entry: wrong
+w34,yellow,yellow,shared,exactly one entry: yellow
+w34,you,you,shared,exactly one entry: you
+w34,z,z,shared,exactly one entry: z
+wlpsl,alert,alert,shared,exactly one entry: alert
+wlpsl,careful,careful,shared,exactly one entry: careful
+wlpsl,cheap,cheap,shared,exactly one entry: cheap
+wlpsl,crazy,crazy,shared,exactly one entry: crazy
+wlpsl,dangerous,dangerous,shared,exactly one entry: dangerous
+wlpsl,decent,decent,shared,exactly one entry: decent
+wlpsl,dumb,,left_out,no entry
+wlpsl,excited,excited,shared,exactly one entry: excited
+wlpsl,extreme,,left_out,no entry
+wlpsl,fantastic,fantastic,shared,exactly one entry: fantastic
+wlpsl,far,far,shared,exactly one entry: far
+wlpsl,fearful,fearful,shared,exactly one entry: fearful
+wlpsl,foreign,foreign,shared,exactly one entry: foreign
+wlpsl,funny,,left_out,no entry
+wlpsl,good,good,shared,exactly one entry: good
+wlpsl,healthy,healthy,shared,exactly one entry: healthy
+wlpsl,heavy,heavy,shared,exactly one entry: heavy
+wlpsl,important,,left_out,no entry
+wlpsl,intelligent,intelligent,shared,exactly one entry: intelligent
+wlpsl,interesting,interesting,shared,exactly one entry: interesting
+wlpsl,late,late,shared,exactly one entry: late
+wlpsl,less,less,shared,exactly one entry: less
+wlpsl,new,new,shared,exactly one entry: new
+wlpsl,no,no,shared,exactly one entry: no
+wlpsl,noisy,noisy,shared,exactly one entry: noisy
+wlpsl,peaceful,peaceful,shared,exactly one entry: peaceful
+wlpsl,quick,quick,shared,exactly one entry: quick
+wlpsl,ready,ready,shared,exactly one entry: ready
+wlpsl,secure,secure,shared,exactly one entry: secure
+wlpsl,smart,smart,shared,exactly one entry: smart
+wlpsl,yes,,left_out,no entry
