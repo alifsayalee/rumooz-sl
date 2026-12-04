@@ -1942,3 +1942,52 @@ draft sign is 15.0 % (wrong clip 18.3 %; no information would be 50 % for both, 
 follow the draft's order in 19. **It is not a labeller:** about four signs in five are not found, and a label
 error of 15 % to 20 % is out of reach this way. The signs inside a sentence are too far from their dictionary
 form (shorter, joined), which is the same thing test 3 measures.
+
+## Addendum 27: stage S results, psl.org.pk sentences in training (4 Dec 2026, about 20:05 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-s` version 1 (private) waited about 75 minutes for GPUs,
+then ran 1.34 hours on two Tesla T4: S0 and S1 at the first attempt, exit code 0. Scored with the frozen
+`s_score_runs.py` (`results/psl_sent/stage_s/RESULTS.md`, `results.json`) and with
+`scripts/analysis/psl_sent_s_strict.py` (written before the run; its "all" lines equal the scorer's numbers).
+S1 drew 88,350 examples of the new kind (10.0 %); every other kind is the same as in S0 within a few examples.
+
+**Unseen real sentences (test 10) and twins (test 11), against the draft labels:**
+| model | test 10, the line the rule is read on (26 sentences, 52 clips, 172 signs; leading `what` ignored) | test 10, all 58 clips | test 11, twins (24 clips, 68 signs) |
+|---|---|---|---|
+| base line `D1_ALL_seed0_8N` | 97.7 % of the signs wrong; 4 found | 97.9 %; 4 of 188 found | 95.6 %; 3 found |
+| `S0_ALL_seed0_2N` (control: more training, no real sentences) | 98.8 %; 2 found | 98.9 %; 2 found | 95.6 %; 3 found |
+| **`S1_ALL_seed0_2N` (132 real sentence clips in training)** | **83.7 %; 28 found (16.3 %)** | 81.9 %; 35 found (18.6 %); 1 clip exactly right | 72.1 %; 19 found (27.9 %); 2 exactly right |
+Ignoring a leading `what` changes no number on test 10.
+
+**Read by S.4 and Addendum 24 (written before the run):**
+- **S1 against S0 on the strict line: 15.1 points less word error, 15.1 points more signs found: "helps"** (mark:
+  10 points). More training alone does nothing (S0 is no better than the base line).
+- **All limits kept by S1:** test 2 80.8 % (limit 75.8 %), test 5 94.7 % (83.3 %), test 6 word error 16.7 %
+  (23.3 %), test 7 75.5 % (69.3 %). S0: 83.1 %, 94.3 %, 14.7 %, 76.2 %. Test 2 is 2.3 points lower in S1 than in
+  S0 (the cost named in Addendum 24, within the limit).
+- **Test 3 on the 117 other sentences** (old keyword labels, 222 clips): S0 98.6 %, S1 87.8 % of the words
+  wrong.
+
+**What the gain consists of (looked at after the run):** nearly all of it is the two signs that occur in many
+training sentences: `you` is found in 19 of 32 unseen-sentence clips (S0: 1 of 32), `i (me)` in 8 of 10 (0 of
+10); `help` 2 of 2, `good` 2 of 6, `this` 2 of 8. Signs that training has in one sentence or none are still
+not found. The answers are still short: 1.28 signs on average against 3.24 in the label (S0 1.07). Some
+"wrong" answers are near-synonyms of the label (`yours | mobile number` for `you | telephone number | what`),
+which the unchecked labels count as errors.
+
+**What stage S says.**
+1. **Real sentences in training are what moves real sentences.** This is the first time anything lowered the
+   error on real sentences the model had not seen (98.8 % to 83.7 %), with 132 clips and unchecked labels.
+2. **It teaches a sign in its sentence form only for signs it has several real examples of.** 117 of the 163
+   signs occur in one sentence only; for those nothing was learned. The gain will follow the number of
+   labelled real sentences per sign.
+3. Nothing was lost on the other tests.
+4. Same signers and studio as the dictionary; one seed; labels are guesses in training and in the test. The
+   numbers compare S1 with S0; they are not an accuracy.
+
+**Not decided here.** `S1_ALL_seed0_2N` is not made the demo model (S.4: only by a new dated decision). What
+follows from it: more labelled real sentences per sign (the check sheet filled in by a person who knows PSL
+would make the 106 sentences with missing or doubtful signs usable and the labels real; the lesson videos and
+UET's 648 annotated sentences are the next sources).
+
+**Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-s/psl_sent_s_runs` (both models, local, not in git).
