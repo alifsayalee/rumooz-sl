@@ -2036,3 +2036,64 @@ stage D hand-check script: same numbers.
 
 **Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-p/psl_sent_p_runs` (both models, local, not in git).
 GPU quota after the three sessions of the evening: 19.24 of 30 hours used (refresh 5 Dec 05:00 PKT).
+
+## Addendum 29: Ali's checked glosses; 14 papers read; stage L plan, ideas from the papers tested on PakSign (5 Dec 2026, about 03:59 PKT; written before stage L is built or run)
+
+### 29.1 Glosses checked by Ali (report)
+Ali (a child of deaf adults) checked 29 of the 30 sentences of the short sheet against the videos and wrote the
+signs he saw (`data/manifests/fesf_sentence_gloss_checked_ali_v1.tsv`; his own words are kept beside the
+mapping to our sign list; two mappings are marked unsure). Against them (VERIFIED,
+`scripts/analysis/fesf_gloss_draft_vs_checked.py`):
+- **Claude's draft was exactly right for 16 of 29 sentences (55 %) and had a sign error of 31.5 %** (28 of 89
+  signs), leaving the question sign aside; 7 drafts had the right signs in the wrong order, 6 had other signs.
+- **Ali added a question sign at the end of 10 of the 11 questions** (`question mark`, an entry of our sign
+  list). The draft never had it; 98 of the 224 sentences are questions. With it the draft is exactly right in
+  10 of 29 (sign error 36.4 %).
+- The order follows no single rule: some sentences are in Urdu order (`I | SHOPPING | GO`), some in English
+  order (`I | NEED | APPLY | LEAVE`).
+- Stage S scored again on the 15 checked test sentences (30 clips): against the checked labels S0 has 95.1 % of
+  the signs wrong and S1 75.6 % (against the draft labels 96.4 % and 76.2 %). The reading of Addendum 27 holds
+  on real labels.
+
+### 29.2 The 14 papers Ali added (folder `december downloaded papers`; read in full by a helper, key numbers checked by Claude in the text of four of them)
+**None of the 14 tests on a person kept out of training, and none reads real continuous sentences.**
+| paper | what it reads | input | classes | its number | for us |
+|---|---|---|---|---|---|
+| Mujeeb 2023 | alphabet handshapes (+3 moving letters) | images, black background | 36 + 3 | 96.12 % / 98.59 % | no: still pictures of letters |
+| Leiva 2025; Rahman 2023; Karim 2023 | 10 / 10 / 9 gestures | sensor gloves | 10 | 0.96 to 0.98; 71.4 % | no: gloves; we use a phone camera |
+| Farooq 2023 | English text to PSL gloss (for an avatar) | text, about 50,000 sentence pairs | - | BLEU-1 0.83, BLEU-4 0.51, WER 0.17 | for the text side (29.3) |
+| Hamza and Wali 2025 | 80 one-hand dictionary words | MediaPipe hand paths drawn as pictures | 80 | 92.50 % | ideas L4; the method itself: see below |
+| Hamza and Wali 2023 | 80 dictionary words | raw video (C3D, I3D, TSM) | 80 | 93.33 % | ideas L1, L5; the method itself: see below |
+| Revathi 2025 | ASL alphabet | images | 29 | "96 %" | no: ASL letters, mostly a plan |
+| Nawaz 2025 | 5 whole sentences as 5 classes | MediaPipe hands | 6 | 100 % on 30 clips | no as a model; ideas L2, L5 |
+| Kadu 2024 | ISL handshapes | hand points | 27 | 96.9 % | no: still handshapes |
+| Imran 2021; Kausar 2016; Raees 2016; Shah 2021 | PSL alphabet / digits | images | 21 to 37 | 80 % to 92 % | no: still pictures of letters |
+**Why the two dictionary-word methods are not rebuilt:** both train on the first repetition of a dictionary
+video and test on the second (same person, same video). That is our test 5, where the demo model has 96.3 % of
+300 words right among 6,420 outputs; they report 92.5 % and 93.3 % among 80. The raw-video models also need the
+videos (PakSign has points only) and far more compute than the app allows.
+**Already known from our own stages:** cutting the dictionary clips to the sign and joining them into
+sentences (the natural reading of Hamza and Wali 2023, section 6) is what stages A to D do; it does not read
+real sentences (test 3, 98 %).
+
+### 29.3 Farooq 2023 against Ali's checked glosses (report)
+Its examples put the verb last and drop small words ("Mother car drive now"). That is the rule Claude's draft
+followed, and Ali's check shows the draft's order right in about half of the psl.org.pk sentences. So a rule
+for English to PSL order cannot label these videos; the paper's 50,000 sentence pairs (not public: "Code
+availability Not applicable") would matter for the text side (signs to a sentence, and Waleed's avatar).
+
+### 29.4 Stage L: five ideas from the papers, tested on PakSign with a signer never seen
+All on the stage K data and code (Addenda 20.2, 22, 26), 3,000 steps, **protocol S (five runs, each tested on
+one whole signer)**. Base lines (Addendum 26): K0 (from scratch) 64.49 %, K1 (from the PSL model) 78.25 %.
+| test | idea, and where it comes from | runs |
+|---|---|---|
+| **L1 no variation** | Hamza and Wali 2023: variation of the training clips is what makes little data work (66.67 % to 93.33 %). Ours is on by default; here it is switched off | K0 and K1 without any training variation |
+| **L2 smoothing and speed** | Nawaz 2025: a 3-frame moving average of the points and frame-to-frame differences as extra inputs | K0 with both (the input doubles, so K1 cannot be used) |
+| **L3 gap filling** | Leiva 2025 and Hamza and Wali 2025: fill points the tracker lost. A point missing for at most 5 frames is filled on a straight line between its neighbours and counts as found | K0 and K1 |
+| **L4 voting over groups of points** | Hamza and Wali 2025: one model per point, majority vote (77 % to 92.5 %). Here: models on (right hand + body), (left hand + body), (both hands, no body) and the K0 base line on all points; their scores are added | 3 new K0 models per signer; **against** 3 more K0 models on all points with other seeds, voted the same way with the base line, so that "voting" and "groups" can be told apart |
+| **L5 unknown signs** | Hamza and Wali 2023 (a confidence threshold) and Nawaz 2025 (an "Other" class) | on random split 0, from the PSL model: (a) trained on 42 signs, 10 signs never trained; how well the top score separates known test clips from clips of the 10 unknown signs (area under the curve; share of unknown clips rejected when 95 % of the known clips are kept); (b) 32 signs, 10 other signs trained as one class "other", the same 10 unknown signs: share of unknown clips answered "other" |
+**How it is read (fixed now):** on protocol S, mean of the five signers against the base line of the same arm:
+3 points or more up = helps, 3 or more down = hurts, between = no difference. L4: groups against seeds, 2 points.
+L5 is reported. Nothing is chosen on test clips; no setting is tuned.
+**Limits:** 52 single signs, 5 signers, one seed per run (except the seeds of L4); the ideas are tested in our
+model, not in the papers' own models; nothing here is about sentences.
