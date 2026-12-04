@@ -1,0 +1,31 @@
+﻿no.,id,video page,English,Roman Urdu,"draft signs in order (? = maybe, ~ = no entry in our sign list)",CORRECT signs in order (write ok if the draft is right),note,used as
+1,4266,https://psl.org.pk/dictionary/65-sentences/4266-are-you-hungry,are you hungry?,Kya tum bhooke ho?,?what; you; hungry,,,test (twin of a known sentence)
+2,4267,https://psl.org.pk/dictionary/65-sentences/4267-are-you-ready,are you ready?,kya aap tayyar hain?,?what; you; ready,,,test (twin of a known sentence)
+3,4271,https://psl.org.pk/dictionary/65-sentences/4271-can-i-help-you,can I help you?,Kya main aap ki madad kar sakta hoon?,?what; i (me); you; help,,,test (unseen sentence)
+4,4272,https://psl.org.pk/dictionary/65-sentences/4272-can-i-take-your-order,can I take your order?,kya main aap ka hukum le sakta hoon?,?what; i (me); you; order; take,,,training
+5,4277,https://psl.org.pk/dictionary/65-sentences/4277-come-visit-me-sometime,come visit me sometime,kabhi mujhe se milne aao.,sometimes; i (me); visit; come,,,test (twin of a known sentence)
+6,4280,https://psl.org.pk/dictionary/65-sentences/4280-did-you-eat,Did you eat?,kia tum ne kha ya?,?what; you; eat,,,test (twin of a known sentence)
+7,4295,https://psl.org.pk/dictionary/65-sentences/4295-do-you-want-to-go-to-the-movies,Do you want to go to the movies?,kya aap filmon dekhna jana chahte hain?,?what; you; movie; go; want,,,test (unseen sentence)
+8,4304,https://psl.org.pk/dictionary/65-sentences/4304-good-night,good night,Shab bakhair.,night; good,,,test (unseen sentence)
+9,4311,https://psl.org.pk/dictionary/65-sentences/4311-how-can-i-help-you,How can I help you?,main aap ki kaise madad kar sakta hoon?,i (me); you; how [sentences] #4324; help,,,training
+10,4329,https://psl.org.pk/dictionary/65-sentences/4329-i-do-not-like-this,I do not like this,mujhe yeh pasand nahi.,i (me); this; like; no,,,training
+11,4333,https://psl.org.pk/dictionary/65-sentences/4333-i-have-to-go-shopping,I have to go shopping,mujhe kharidari karne jaana hai.,i (me); shopping; go,,,training
+12,4337,https://psl.org.pk/dictionary/65-sentences/4337-i-speak-a-little-bit,I speak a little bit,mai thora sa bolta hoon.,i (me); bit; speak,,,training
+13,4343,https://psl.org.pk/dictionary/65-sentences/4343-i-will-be-back-soon,I will be back soon,main jald hi wapas aaonga.,i (me); soon; back; come,,,training
+14,4344,https://psl.org.pk/dictionary/65-sentences/4344-i-would-like-to-interview-for-this-job,I would like to interview for this job,main is kaam ke liye interview karna chaahoon ga.,i (me); this; job; interview; like,,,training
+15,4345,https://psl.org.pk/dictionary/65-sentences/4345-i-ll-see-you-later,I'll see you later,main aap se baad mein milta hoon.,i (me); you; later; see,,,training
+16,4347,https://psl.org.pk/dictionary/65-sentences/4347-is-it-far-from-here,Is it far from here?,Kya yeh yahaan se door hai?,?what; this; here; from; far,,,test (unseen sentence)
+17,4357,https://psl.org.pk/dictionary/65-sentences/4357-my-brother-is-younger-than-me,My brother is younger than me,Mera bhai mujh se chhota hai.,mine [pronouns]; brother; i (me); young,,,test (unseen sentence)
+18,4359,https://psl.org.pk/dictionary/65-sentences/4359-my-name-is..,my name is..,mera naam ... hai.,mine [pronouns]; name,,,training
+19,4361,https://psl.org.pk/dictionary/65-sentences/4361-nice-to-meet-you,Nice to meet you,aap se mil kar khushi hui.,you; meet; happy,,,test (unseen sentence)
+20,4368,https://psl.org.pk/dictionary/65-sentences/4368-smoking-is-not-allowed,Smoking is not allowed,Tambaaku noshi ki ijaazat nahi hai.,smoking; allow; no,,,training
+21,4385,https://psl.org.pk/dictionary/65-sentences/4385-what-is-your-telephone-number,what is your telephone number?,aap ka telephone number kya hai?,you; telephone number; what,,,test (unseen sentence)
+22,7055,https://psl.org.pk/dictionary/65-sentences/7055-i-need-to-apply-for-leave.,I need to apply for leave.,mujhe chhutti ke liye darkhwast deni hai.,i (me); leave; apply; need,,,test (unseen sentence)
+23,7084,https://psl.org.pk/dictionary/65-sentences/7084-anesthesia-of-eye-numbness-of-eye,anesthesia of eye (numbness of eye),Aankh ka sun hona.,eye; numb,,,test (unseen sentence)
+24,7123,https://psl.org.pk/dictionary/65-sentences/7123-how-long-have-you-been-diabetic,How long have you been diabetic?,Aapko kab se ziabetas hai?,you; when; diabetes,,,training
+25,7142,https://psl.org.pk/dictionary/65-sentences/7142-operation-in-young-age,operation in young age,chhoti umr mein operation,young; age; operation,,,training
+26,7150,https://psl.org.pk/dictionary/65-sentences/7150-the-retina-is-weak,The retina is weak,parda-e-basaarat kamzor hai,retina; weak,,,test (unseen sentence)
+27,7158,https://psl.org.pk/dictionary/65-sentences/7158-visit-reference,Visit reference,Mulaqaat ka hawala.,visit; reference,,,test (unseen sentence)
+28,7164,https://psl.org.pk/dictionary/65-sentences/7164-what-is-the-condition-of-your-current-glasses,What is the condition of your current glasses?,Aapke maujooda chashme ke sheeshon ki haalat kya hai?,you; current [adjectives]; glasses; condition; what,,,training
+29,7167,https://psl.org.pk/dictionary/65-sentences/7167-what-is-your-job,What is your job?,Aap kya kaam karte hain?,you; what; job,,,training
+30,7816,https://psl.org.pk/dictionary/65-sentences/7816-your-language,your language,Aapki zabaan,you; language,,,test (unseen sentence)
