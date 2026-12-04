@@ -2097,3 +2097,35 @@ one whole signer)**. Base lines (Addendum 26): K0 (from scratch) 64.49 %, K1 (fr
 L5 is reported. Nothing is chosen on test clips; no setting is tuned.
 **Limits:** 52 single signs, 5 signers, one seed per run (except the seeds of L4); the ideas are tested in our
 model, not in the papers' own models; nothing here is about sentences.
+
+## Addendum 30: stage L built and frozen (5 Dec 2026, about 04:17 PKT; before any stage L GPU run)
+
+**Built** by a helper (Opus 5.5 high) from 29.4 on top of the frozen stage K code (no existing file changed;
+unit tests of stages L and K: 26 pass). **Checked by Claude by reading the core code** (gap filling, smoothing
+and differences, group masking, the run without variation, the guarded pack); **no second helper reviewed it**
+(stage K's data path, splits and guard, which the blind review of Addendum 22 covered, are reused unchanged).
+The helper decoded the five stage K base-line models on the laptop for the votes of L4: the top answer from
+the 52 scores equals the stored stage K answer on all 1,279 clips (mean 64.49 %).
+
+**Choices where 29.4 was open (as built):**
+- L2: all 182 coordinate inputs get a difference channel (input 191 to 373 numbers); smoothing after the
+  training variation, right before the features.
+- L3: filling on the clip before the variation; body points one by one, each hand as a whole.
+- L4: points hidden after the variation; the three group models use the fold's stage K seed (the same examples
+  as the base-line model); the seed models use that seed + 100, + 200, + 300.
+- L5: the signs drawn with seed 20261205: unknown = afraid, autumn, brother, calm, cold, complete, early, future,
+  happy, night; "other" = appreciate, ask, baby, come, fail, knock, pass, say, scissors, see. On random split 0:
+  828 training clips; test 206 known and 50 unknown clips (L5b: 157 known, 49 "other", 50 unknown). Training can
+  read no clip of the unknown signs. In L5b "other" is drawn as often as one sign. The 95 % threshold is set on
+  the known TEST clips themselves (a description of how well the score separates, not a tuned setting).
+- No model files are saved (57 runs); every run stores its 52 scores per test clip.
+
+**Frozen (sha256):**
+  - `rumooz_ml/psl_sent/l_data.py` `83cc1f7e852398206b2982f0308785d5c47524fe1cf48a9c1792414d20e53cb6`
+  - `scripts/psl_sent/l_train_run.py` `abd08aa8b44bbbd10617281a51d8eee4cc0775aa4dd38aa1912be763b923c8cb`
+  - `scripts/psl_sent/l_run_grid.py` `3cb4b566063622fceb418712a7195f4d98108bca8ee79c55c04c7ea9df0ee5d3`
+  - `scripts/psl_sent/l_kaggle_driver.py` `5a5f2c719dc594063367c6a3e56680eca2e075839faeec5cd585de25e1660846`
+  - `scripts/psl_sent/l_score_runs.py` `6015f8d6b3a4a6728ac16a02cec1739f437f52209c9bdad688bbe0377d99feee`
+  - `scripts/psl_sent/l_pack.py` `f1acfb6dc24bd1d3e2852ba111315b280c63f523d4454832d668ffa31ab240d0`
+  - `tests/test_psl_sent_l_core.py` `112398c0d6d5aeff76982e45bbeb0df345ce7000d526656a6919931b1b4ab59c`
+  - `kaggle_upload/psl_sent_l/psl_sent_l_code.bin` `4b5a6b6ae433b59a276a9c86c5a914f81f204cd5442fd337698e5d7d949fa9da`
