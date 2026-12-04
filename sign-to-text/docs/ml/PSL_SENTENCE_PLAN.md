@@ -2169,3 +2169,54 @@ What already stands (Addendum 26): on PakSign's own kind of split 97.81 % agains
   exact comparison needs them from Dr. Neelma Naz.
 - Publishing results on other people's data needs each owner's word for that use (PakSign: Dr. Neelma Naz; W34
   and WLPSL: their owners; psl.org.pk; HFAD). That is Ali's and the supervisor's call, not decided here.
+
+## Addendum 32: stage W built and frozen (5 Dec 2026, about 04:38 PKT; before any stage W GPU run)
+
+**Built** by a helper (Opus 5.5 high) from Addendum 31 on top of the frozen stage K and L code (no existing
+file changed; unit tests of stages W, K and L: 40 pass). **Checked by Claude:** the training-signer sets of
+the curve with separate code (no test signer in any set; the sets of one order are nested). No second helper
+reviewed it. The guards refuse every clip that is not on a run's allowed list, in all three packs.
+
+**W.1, the signer orders (first signers of each order) and what each run trains on (VERIFIED on
+`configs/psl_sent/w_curve.json`):**
+| n | order 0: clips, words | order 1 | order 2 |
+|---|---|---|---|
+| 1 | 61, 30 | 36, 18 | 72, 36 |
+| 2 | 133, 66 | 96, 30 | 125, 63 |
+| 4 | 246, 77 | 1,329, 79 | 419, 79 |
+| 8 | 436, 77 | 1,621, 79 | 600, 79 |
+| 16 | 2,349, 81 | | |
+| 26 | 3,234, 81 | | |
+Order 1 holds `Person_009` (1,185 clips) from n = 4 on, so its runs have far more clips than the others of the
+same n. With all 26 signers every tested word has 8 to 12 training signers (median 11); the lower bins of the
+"signers per word" table are filled by the small-n runs only. Test: 853 clips of 79 words.
+
+**W.2, the added clips (VERIFIED on `configs/psl_sent/w_paksign_plus.json`):** 46 of the 52 PakSign words have
+clips from our other sources: 89 dictionary + 72 HFAD + 434 W34 = 595 clips (42 words from the dictionary, 17
+with three HFAD signers, 11 from W34). None for afraid, home, nice, scissors, turn off, turn on. About 44 % of
+the training examples come from the other sources.
+
+**Choices where Addendum 31 was open (as built):** W.1 has one output per W34 word (81); a word is drawn evenly,
+then one of its clips; the training seed is the order seed. W.2 uses stage K's seed of the fold; clips are
+used whole; a word is matched to the sign list by its exact name; the scorer also reports a fall of 3 points
+or more.
+
+**To be stated with the results:** one seed per run; most of W.2's added clips are of 11 words; no signer has
+checked that the sources sign a word the same way; W34's frame rate and picture shape are assumed.
+
+**Frozen (sha256):**
+  - `rumooz_ml/psl_sent/w_data.py` `1c7ec1ec2d729c9ee4f2ac93d95663d286c71d778083f37fbfbab8b7dd4a6b3a`
+  - `scripts/psl_sent/w_train_run.py` `fc95b058e6b4b038f9cc8f65073943f0b65ad2fd5fd6e3c01fca6ac787f75b97`
+  - `scripts/psl_sent/w_run_grid.py` `0952632bd8961859ef091d7094594aa96c401c2ea7e883569c8624ddd0816e09`
+  - `scripts/psl_sent/w_kaggle_driver.py` `3627de0bcfa02ba3c6cf54837b9c6b8dadb25b2565e61341b396ff1c7ce3674f`
+  - `scripts/psl_sent/w_score_runs.py` `0ca54d279f8ac873d5477b59444fb34faefc0e901d909c4d85005a144f409676`
+  - `scripts/psl_sent/w_pack.py` `3c5078371bae0b0987bc31036b8e7e9d8068f92128ae830fc893ccd3657ae36e`
+  - `tests/test_psl_sent_w_core.py` `0347f959ba717944aed6f6de32f1f752b8367ef040b07107f5d1c40890fae6a4`
+  - `configs/psl_sent/w_curve.json` `f637bf63fccd43e9b72ade6a48bde24338558f986cb74426780a3bb04827a2f0`
+  - `configs/psl_sent/w_paksign_plus.json` `e3c592904a897140080054dfc04803c9adb8065e6acfd69daf2049995be50b48`
+  - `kaggle_upload/psl_sent_w/psl_sent_w_code.bin` `8521d7e0e5aec542a4250576a3d7d7ecc0c8b325a577683bb02b4ba160ad8548`
+  - `results/kaggle_alifsayali_rumooz-psl-sent-c/psl_sent_c_runs/C1_ALL_seed0/model.pt` `121521d18f7dd1257ae983a8c18dfe491b4f7f940348f583d26b9fa72a35c855`
+
+Kaggle: private dataset `alifsayali/rumooz-psl-sent-w-data` (code archive, the C1 start model); GPU kernel
+`alifsayali/rumooz-psl-sent-w`; inputs also `rumooz-psl-sent-b-data`, `rumooz-psl-sent-k-data`,
+`rumooz-psl-sent-l-code`.

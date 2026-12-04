@@ -1,0 +1,1463 @@
+{
+ "version": 1,
+ "plan": "docs/ml/PSL_SENTENCE_PLAN.md, Addendum 31, W.2",
+ "made_by": "rumooz_ml/psl_sent/w_data.py plus_doc",
+ "rule": "other-source clips of a PakSign word: stage-B pack clips of sources dict / hfad whose sign-list entry equals the PakSign label in lower case exactly, and W34 clips of the 26 training signers whose word equals it; W34 test signers never. With probability 0.5 per example (one coin) an example of a word that has such clips takes one of them, drawn evenly among all of them.",
+ "share": 0.5,
+ "sources": {
+  "points_sha256": "3f8f5db0c21f35c4e98c5f506aa24e19db0bd5cbeedeea78407c36b1e3955ed5",
+  "extra_pack_sha256": "c7c0f34ba63d37eada18e7d08e3af10608d70571b55cbc7660526e135c5023ba",
+  "k_splits_sha256": "5a9781ecf157ed60b38318fc583ad59850be46416a0e3246d826bc68b6452cef"
+ },
+ "test_signers_never": [
+  "Person_001",
+  "Person_007",
+  "Person_013",
+  "Person_017",
+  "Person_020",
+  "Person_021",
+  "Person_026",
+  "Person_032"
+ ],
+ "summary": {
+  "paksign_words": 52,
+  "words_with_other_clips": 46,
+  "words_with_dict_or_hfad": 44,
+  "words_with_dict": 42,
+  "words_with_hfad": 17,
+  "words_with_three_hfad_signers": 17,
+  "words_with_w34": 11,
+  "w34_words": [
+   "brother",
+   "cold",
+   "come",
+   "difficult",
+   "father",
+   "happy",
+   "open",
+   "sad",
+   "say",
+   "see",
+   "you"
+  ],
+  "words_without_other_clips": [
+   "afraid",
+   "home",
+   "nice",
+   "scissors",
+   "turn off",
+   "turn on"
+  ],
+  "words_without_sign_list_entry": [
+   "afraid",
+   "home",
+   "nice",
+   "open",
+   "say",
+   "scissors",
+   "turn off",
+   "turn on"
+  ],
+  "clips": {
+   "dict": 89,
+   "hfad": 72,
+   "w34": 434,
+   "total": 595
+  }
+ },
+ "words": {
+  "afraid": {
+   "sign_list_entry": null,
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 0,
+    "total": 0
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": []
+  },
+  "allow": {
+   "sign_list_entry": "allow",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 1,
+    "hfad": 0,
+    "w34": 0,
+    "total": 1
+   },
+   "dict": [
+    "dict/72-verbs/4797-allow#r0"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "angry": {
+   "sign_list_entry": "angry",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 0,
+    "hfad": 3,
+    "w34": 0,
+    "total": 3
+   },
+   "dict": [],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_angry(displeased)",
+    "person205/pk-hfad-1_angry(displeased)",
+    "person255/pk-hfad-1_angry(displeased)"
+   ],
+   "w34": []
+  },
+  "appreciate": {
+   "sign_list_entry": "appreciate",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/4811-appreciate#r1",
+    "dict/72-verbs/4811-appreciate#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "ask": {
+   "sign_list_entry": "ask",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/4819-ask#r1",
+    "dict/72-verbs/4819-ask#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "autumn": {
+   "sign_list_entry": "autumn",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 4,
+    "hfad": 3,
+    "w34": 0,
+    "total": 7
+   },
+   "dict": [
+    "dict/73-weather/5328-autumn_v1#r1",
+    "dict/73-weather/5328-autumn_v1#r2",
+    "dict/73-weather/5328-autumn_v2#r1",
+    "dict/73-weather/5328-autumn_v2#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_autumn",
+    "person205/pk-hfad-1_autumn",
+    "person255/pk-hfad-1_autumn"
+   ],
+   "w34": []
+  },
+  "baby": {
+   "sign_list_entry": "baby",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/32-family-marriage/1601-baby#r1",
+    "dict/32-family-marriage/1601-baby#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "bank": {
+   "sign_list_entry": "bank",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/20-buildings-places/963-bank#r1",
+    "dict/20-buildings-places/963-bank#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_bank(institution)",
+    "person205/pk-hfad-1_bank(institution)",
+    "person255/pk-hfad-1_bank(institution)"
+   ],
+   "w34": []
+  },
+  "book": {
+   "sign_list_entry": "book",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/24-classroom/1273-book#r1",
+    "dict/24-classroom/1273-book#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_book",
+    "person205/pk-hfad-1_book",
+    "person255/pk-hfad-1_book"
+   ],
+   "w34": []
+  },
+  "broken": {
+   "sign_list_entry": "broken",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/1-adjectives/5476-broken#r1",
+    "dict/1-adjectives/5476-broken#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "brother": {
+   "sign_list_entry": "brother",
+   "w34_word": "brother",
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 40,
+    "total": 45
+   },
+   "dict": [
+    "dict/32-family-marriage/1608-brother#r1",
+    "dict/32-family-marriage/1608-brother#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_brother",
+    "person205/pk-hfad-1_brother",
+    "person255/pk-hfad-1_brother"
+   ],
+   "w34": [
+    "w34/brother/Person_002_sample_01",
+    "w34/brother/Person_009_sample_01",
+    "w34/brother/Person_009_sample_02",
+    "w34/brother/Person_009_sample_03",
+    "w34/brother/Person_009_sample_04",
+    "w34/brother/Person_009_sample_05",
+    "w34/brother/Person_009_sample_06",
+    "w34/brother/Person_009_sample_07",
+    "w34/brother/Person_009_sample_08",
+    "w34/brother/Person_009_sample_09",
+    "w34/brother/Person_009_sample_10",
+    "w34/brother/Person_009_sample_11",
+    "w34/brother/Person_009_sample_12",
+    "w34/brother/Person_009_sample_13",
+    "w34/brother/Person_009_sample_14",
+    "w34/brother/Person_009_sample_15",
+    "w34/brother/Person_009_sample_16",
+    "w34/brother/Person_012_sample_01",
+    "w34/brother/Person_012_sample_02",
+    "w34/brother/Person_012_sample_03",
+    "w34/brother/Person_012_sample_04",
+    "w34/brother/Person_012_sample_05",
+    "w34/brother/Person_012_sample_06",
+    "w34/brother/Person_012_sample_07",
+    "w34/brother/Person_012_sample_08",
+    "w34/brother/Person_012_sample_09",
+    "w34/brother/Person_012_sample_10",
+    "w34/brother/Person_012_sample_11",
+    "w34/brother/Person_012_sample_12",
+    "w34/brother/Person_019_sample_01",
+    "w34/brother/Person_019_sample_02",
+    "w34/brother/Person_023_sample_01",
+    "w34/brother/Person_023_sample_02",
+    "w34/brother/Person_024_sample_01",
+    "w34/brother/Person_025_sample_01",
+    "w34/brother/Person_025_sample_02",
+    "w34/brother/Person_025_sample_03",
+    "w34/brother/Person_025_sample_04",
+    "w34/brother/Person_027_sample_01",
+    "w34/brother/Person_027_sample_02"
+   ]
+  },
+  "calm": {
+   "sign_list_entry": "calm",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/73-weather/7289-calm-weather#r1",
+    "dict/73-weather/7289-calm-weather#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_calm",
+    "person205/pk-hfad-1_calm",
+    "person255/pk-hfad-1_calm"
+   ],
+   "w34": []
+  },
+  "child": {
+   "sign_list_entry": "child",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/32-family-marriage/1615-child#r1",
+    "dict/32-family-marriage/1615-child#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "children": {
+   "sign_list_entry": "children",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/32-family-marriage/1617-children#r1",
+    "dict/32-family-marriage/1617-children#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "climb": {
+   "sign_list_entry": "climb",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/4903-climb#r1",
+    "dict/72-verbs/4903-climb#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "cloud": {
+   "sign_list_entry": "cloud",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/73-weather/5333-cloud#r1",
+    "dict/73-weather/5333-cloud#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "cold": {
+   "sign_list_entry": "cold",
+   "w34_word": "cold",
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 35,
+    "total": 40
+   },
+   "dict": [
+    "dict/73-weather/5335-cold-weather#r1",
+    "dict/73-weather/5335-cold-weather#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_cold",
+    "person205/pk-hfad-1_cold",
+    "person255/pk-hfad-1_cold"
+   ],
+   "w34": [
+    "w34/cold/Person_002_sample_01",
+    "w34/cold/Person_003_sample_01",
+    "w34/cold/Person_003_sample_02",
+    "w34/cold/Person_009_sample_01",
+    "w34/cold/Person_009_sample_02",
+    "w34/cold/Person_009_sample_03",
+    "w34/cold/Person_009_sample_04",
+    "w34/cold/Person_009_sample_05",
+    "w34/cold/Person_009_sample_06",
+    "w34/cold/Person_009_sample_07",
+    "w34/cold/Person_009_sample_08",
+    "w34/cold/Person_009_sample_09",
+    "w34/cold/Person_009_sample_10",
+    "w34/cold/Person_009_sample_11",
+    "w34/cold/Person_009_sample_12",
+    "w34/cold/Person_009_sample_13",
+    "w34/cold/Person_009_sample_14",
+    "w34/cold/Person_009_sample_15",
+    "w34/cold/Person_015_sample_01",
+    "w34/cold/Person_015_sample_02",
+    "w34/cold/Person_019_sample_01",
+    "w34/cold/Person_019_sample_02",
+    "w34/cold/Person_023_sample_01",
+    "w34/cold/Person_023_sample_02",
+    "w34/cold/Person_024_sample_01",
+    "w34/cold/Person_025_sample_01",
+    "w34/cold/Person_025_sample_02",
+    "w34/cold/Person_025_sample_03",
+    "w34/cold/Person_025_sample_04",
+    "w34/cold/Person_025_sample_05",
+    "w34/cold/Person_025_sample_06",
+    "w34/cold/Person_031_sample_01",
+    "w34/cold/Person_031_sample_02",
+    "w34/cold/Person_033_sample_01",
+    "w34/cold/Person_033_sample_02"
+   ]
+  },
+  "comb": {
+   "sign_list_entry": "comb",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/13-bathroom/551-comb#r1",
+    "dict/13-bathroom/551-comb#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "come": {
+   "sign_list_entry": "come",
+   "w34_word": "come",
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 9,
+    "w34": 42,
+    "total": 53
+   },
+   "dict": [
+    "dict/72-verbs/4909-come#r1",
+    "dict/72-verbs/4909-come#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_aaein",
+    "hfad_m1/pk-hfad-1_aao",
+    "hfad_m1/pk-hfad-1_aaun",
+    "person205/pk-hfad-1_aaein",
+    "person205/pk-hfad-1_aao",
+    "person205/pk-hfad-1_aaun",
+    "person255/pk-hfad-1_aaein",
+    "person255/pk-hfad-1_aao",
+    "person255/pk-hfad-1_aaun"
+   ],
+   "w34": [
+    "w34/come/Person_004_sample_01",
+    "w34/come/Person_004_sample_02",
+    "w34/come/Person_005_sample_01",
+    "w34/come/Person_005_sample_02",
+    "w34/come/Person_006_sample_01",
+    "w34/come/Person_006_sample_02",
+    "w34/come/Person_008_sample_01",
+    "w34/come/Person_008_sample_02",
+    "w34/come/Person_009_sample_01",
+    "w34/come/Person_009_sample_02",
+    "w34/come/Person_009_sample_03",
+    "w34/come/Person_009_sample_04",
+    "w34/come/Person_009_sample_05",
+    "w34/come/Person_009_sample_06",
+    "w34/come/Person_009_sample_07",
+    "w34/come/Person_009_sample_08",
+    "w34/come/Person_009_sample_09",
+    "w34/come/Person_009_sample_10",
+    "w34/come/Person_009_sample_11",
+    "w34/come/Person_009_sample_12",
+    "w34/come/Person_009_sample_13",
+    "w34/come/Person_009_sample_14",
+    "w34/come/Person_009_sample_15",
+    "w34/come/Person_009_sample_16",
+    "w34/come/Person_011_sample_01",
+    "w34/come/Person_011_sample_02",
+    "w34/come/Person_011_sample_03",
+    "w34/come/Person_011_sample_04",
+    "w34/come/Person_011_sample_05",
+    "w34/come/Person_011_sample_06",
+    "w34/come/Person_016_sample_01",
+    "w34/come/Person_016_sample_02",
+    "w34/come/Person_022_sample_01",
+    "w34/come/Person_022_sample_02",
+    "w34/come/Person_028_sample_01",
+    "w34/come/Person_028_sample_02",
+    "w34/come/Person_029_sample_01",
+    "w34/come/Person_029_sample_02",
+    "w34/come/Person_030_sample_01",
+    "w34/come/Person_030_sample_02",
+    "w34/come/Person_034_sample_01",
+    "w34/come/Person_034_sample_02"
+   ]
+  },
+  "complete": {
+   "sign_list_entry": "complete",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 0,
+    "hfad": 3,
+    "w34": 0,
+    "total": 3
+   },
+   "dict": [],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_complete",
+    "person205/pk-hfad-1_complete",
+    "person255/pk-hfad-1_complete"
+   ],
+   "w34": []
+  },
+  "computer": {
+   "sign_list_entry": "computer",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/28-computer/1459-computer#r1",
+    "dict/28-computer/1459-computer#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "daily": {
+   "sign_list_entry": "daily",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/1-adjectives/5522-daily#r1",
+    "dict/1-adjectives/5522-daily#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "difficult": {
+   "sign_list_entry": "difficult",
+   "w34_word": "difficult",
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 34,
+    "total": 39
+   },
+   "dict": [
+    "dict/1-adjectives/5539-difficult#r1",
+    "dict/1-adjectives/5539-difficult#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_difficult",
+    "person205/pk-hfad-1_difficult",
+    "person255/pk-hfad-1_difficult"
+   ],
+   "w34": [
+    "w34/difficult/Person_002_sample_01",
+    "w34/difficult/Person_003_sample_01",
+    "w34/difficult/Person_003_sample_02",
+    "w34/difficult/Person_009_sample_01",
+    "w34/difficult/Person_009_sample_02",
+    "w34/difficult/Person_009_sample_03",
+    "w34/difficult/Person_009_sample_04",
+    "w34/difficult/Person_009_sample_05",
+    "w34/difficult/Person_009_sample_06",
+    "w34/difficult/Person_009_sample_07",
+    "w34/difficult/Person_009_sample_08",
+    "w34/difficult/Person_009_sample_09",
+    "w34/difficult/Person_009_sample_10",
+    "w34/difficult/Person_009_sample_11",
+    "w34/difficult/Person_009_sample_12",
+    "w34/difficult/Person_009_sample_13",
+    "w34/difficult/Person_009_sample_14",
+    "w34/difficult/Person_009_sample_15",
+    "w34/difficult/Person_009_sample_16",
+    "w34/difficult/Person_015_sample_01",
+    "w34/difficult/Person_015_sample_02",
+    "w34/difficult/Person_019_sample_01",
+    "w34/difficult/Person_019_sample_02",
+    "w34/difficult/Person_023_sample_01",
+    "w34/difficult/Person_023_sample_02",
+    "w34/difficult/Person_024_sample_01",
+    "w34/difficult/Person_025_sample_01",
+    "w34/difficult/Person_025_sample_02",
+    "w34/difficult/Person_025_sample_03",
+    "w34/difficult/Person_025_sample_04",
+    "w34/difficult/Person_025_sample_05",
+    "w34/difficult/Person_025_sample_06",
+    "w34/difficult/Person_033_sample_01",
+    "w34/difficult/Person_033_sample_02"
+   ]
+  },
+  "doctor": {
+   "sign_list_entry": "doctor",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/62-professions/3957-doctor#r1",
+    "dict/62-professions/3957-doctor#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_doctor(physician)",
+    "person205/pk-hfad-1_doctor(physician)",
+    "person255/pk-hfad-1_doctor(physician)"
+   ],
+   "w34": []
+  },
+  "door": {
+   "sign_list_entry": "door",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/10-around-the-house/412-door#r1",
+    "dict/10-around-the-house/412-door#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "drink": {
+   "sign_list_entry": "drink",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/4990-drink#r1",
+    "dict/72-verbs/4990-drink#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "early": {
+   "sign_list_entry": "early",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/1-adjectives/5557-early#r1",
+    "dict/1-adjectives/5557-early#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "eat": {
+   "sign_list_entry": "eat",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/8070-eat#r1",
+    "dict/72-verbs/8070-eat#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "fail": {
+   "sign_list_entry": "fail",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/24-classroom/1289-fail#r1",
+    "dict/24-classroom/1289-fail#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_fail",
+    "person205/pk-hfad-1_fail",
+    "person255/pk-hfad-1_fail"
+   ],
+   "w34": []
+  },
+  "fan": {
+   "sign_list_entry": "fan",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/10-around-the-house/415-fan#r1",
+    "dict/10-around-the-house/415-fan#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "father": {
+   "sign_list_entry": "father",
+   "w34_word": "father",
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 42,
+    "total": 44
+   },
+   "dict": [
+    "dict/32-family-marriage/1642-father#r1",
+    "dict/32-family-marriage/1642-father#r2"
+   ],
+   "hfad": [],
+   "w34": [
+    "w34/father/Person_002_sample_01",
+    "w34/father/Person_009_sample_01",
+    "w34/father/Person_009_sample_02",
+    "w34/father/Person_009_sample_03",
+    "w34/father/Person_009_sample_04",
+    "w34/father/Person_009_sample_05",
+    "w34/father/Person_009_sample_06",
+    "w34/father/Person_009_sample_07",
+    "w34/father/Person_009_sample_08",
+    "w34/father/Person_009_sample_09",
+    "w34/father/Person_009_sample_10",
+    "w34/father/Person_009_sample_11",
+    "w34/father/Person_009_sample_12",
+    "w34/father/Person_009_sample_13",
+    "w34/father/Person_009_sample_14",
+    "w34/father/Person_009_sample_15",
+    "w34/father/Person_009_sample_16",
+    "w34/father/Person_012_sample_01",
+    "w34/father/Person_012_sample_02",
+    "w34/father/Person_012_sample_03",
+    "w34/father/Person_012_sample_04",
+    "w34/father/Person_012_sample_05",
+    "w34/father/Person_012_sample_06",
+    "w34/father/Person_012_sample_07",
+    "w34/father/Person_012_sample_08",
+    "w34/father/Person_012_sample_09",
+    "w34/father/Person_012_sample_10",
+    "w34/father/Person_012_sample_11",
+    "w34/father/Person_012_sample_12",
+    "w34/father/Person_019_sample_01",
+    "w34/father/Person_019_sample_02",
+    "w34/father/Person_023_sample_01",
+    "w34/father/Person_023_sample_02",
+    "w34/father/Person_024_sample_01",
+    "w34/father/Person_025_sample_01",
+    "w34/father/Person_025_sample_02",
+    "w34/father/Person_025_sample_03",
+    "w34/father/Person_025_sample_04",
+    "w34/father/Person_027_sample_01",
+    "w34/father/Person_027_sample_02",
+    "w34/father/Person_031_sample_01",
+    "w34/father/Person_031_sample_02"
+   ]
+  },
+  "fight": {
+   "sign_list_entry": "fight",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 4,
+    "hfad": 0,
+    "w34": 0,
+    "total": 4
+   },
+   "dict": [
+    "dict/72-verbs/5040-fight_v1#r1",
+    "dict/72-verbs/5040-fight_v1#r2",
+    "dict/72-verbs/5040-fight_v2#r1",
+    "dict/72-verbs/5040-fight_v2#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "future": {
+   "sign_list_entry": "future",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 4,
+    "hfad": 0,
+    "w34": 0,
+    "total": 4
+   },
+   "dict": [
+    "dict/22-calendar-time/1163-future_v1#r1",
+    "dict/22-calendar-time/1163-future_v1#r2",
+    "dict/22-calendar-time/1163-future_v2#r1",
+    "dict/22-calendar-time/1163-future_v2#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "happy": {
+   "sign_list_entry": "happy",
+   "w34_word": "happy",
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 42,
+    "total": 44
+   },
+   "dict": [
+    "dict/1-adjectives/5644-happy#r1",
+    "dict/1-adjectives/5644-happy#r2"
+   ],
+   "hfad": [],
+   "w34": [
+    "w34/happy/Person_004_sample_01",
+    "w34/happy/Person_004_sample_02",
+    "w34/happy/Person_005_sample_01",
+    "w34/happy/Person_005_sample_02",
+    "w34/happy/Person_006_sample_01",
+    "w34/happy/Person_006_sample_02",
+    "w34/happy/Person_008_sample_01",
+    "w34/happy/Person_008_sample_02",
+    "w34/happy/Person_009_sample_01",
+    "w34/happy/Person_009_sample_02",
+    "w34/happy/Person_009_sample_03",
+    "w34/happy/Person_009_sample_04",
+    "w34/happy/Person_009_sample_05",
+    "w34/happy/Person_009_sample_06",
+    "w34/happy/Person_009_sample_07",
+    "w34/happy/Person_009_sample_08",
+    "w34/happy/Person_009_sample_09",
+    "w34/happy/Person_009_sample_10",
+    "w34/happy/Person_009_sample_11",
+    "w34/happy/Person_009_sample_12",
+    "w34/happy/Person_009_sample_13",
+    "w34/happy/Person_009_sample_14",
+    "w34/happy/Person_009_sample_15",
+    "w34/happy/Person_009_sample_16",
+    "w34/happy/Person_011_sample_01",
+    "w34/happy/Person_011_sample_02",
+    "w34/happy/Person_011_sample_03",
+    "w34/happy/Person_011_sample_04",
+    "w34/happy/Person_011_sample_05",
+    "w34/happy/Person_011_sample_06",
+    "w34/happy/Person_016_sample_01",
+    "w34/happy/Person_016_sample_02",
+    "w34/happy/Person_022_sample_01",
+    "w34/happy/Person_022_sample_02",
+    "w34/happy/Person_028_sample_01",
+    "w34/happy/Person_028_sample_02",
+    "w34/happy/Person_029_sample_01",
+    "w34/happy/Person_029_sample_02",
+    "w34/happy/Person_030_sample_01",
+    "w34/happy/Person_030_sample_02",
+    "w34/happy/Person_034_sample_01",
+    "w34/happy/Person_034_sample_02"
+   ]
+  },
+  "home": {
+   "sign_list_entry": null,
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 0,
+    "total": 0
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": []
+  },
+  "knock": {
+   "sign_list_entry": "knock",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/5105-knock#r1",
+    "dict/72-verbs/5105-knock#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "nice": {
+   "sign_list_entry": null,
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 0,
+    "total": 0
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": []
+  },
+  "night": {
+   "sign_list_entry": "night",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/22-calendar-time/1178-night#r1",
+    "dict/22-calendar-time/1178-night#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_night",
+    "person205/pk-hfad-1_night",
+    "person255/pk-hfad-1_night"
+   ],
+   "w34": []
+  },
+  "open": {
+   "sign_list_entry": null,
+   "w34_word": "open",
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 36,
+    "total": 36
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": [
+    "w34/open/Person_002_sample_01",
+    "w34/open/Person_003_sample_01",
+    "w34/open/Person_003_sample_02",
+    "w34/open/Person_009_sample_01",
+    "w34/open/Person_009_sample_02",
+    "w34/open/Person_009_sample_03",
+    "w34/open/Person_009_sample_04",
+    "w34/open/Person_009_sample_05",
+    "w34/open/Person_009_sample_06",
+    "w34/open/Person_009_sample_07",
+    "w34/open/Person_009_sample_08",
+    "w34/open/Person_009_sample_09",
+    "w34/open/Person_009_sample_10",
+    "w34/open/Person_009_sample_11",
+    "w34/open/Person_009_sample_12",
+    "w34/open/Person_009_sample_13",
+    "w34/open/Person_009_sample_14",
+    "w34/open/Person_009_sample_15",
+    "w34/open/Person_009_sample_16",
+    "w34/open/Person_015_sample_01",
+    "w34/open/Person_015_sample_02",
+    "w34/open/Person_019_sample_01",
+    "w34/open/Person_019_sample_02",
+    "w34/open/Person_023_sample_01",
+    "w34/open/Person_023_sample_02",
+    "w34/open/Person_024_sample_01",
+    "w34/open/Person_025_sample_01",
+    "w34/open/Person_025_sample_02",
+    "w34/open/Person_025_sample_03",
+    "w34/open/Person_025_sample_04",
+    "w34/open/Person_025_sample_05",
+    "w34/open/Person_025_sample_06",
+    "w34/open/Person_031_sample_01",
+    "w34/open/Person_031_sample_02",
+    "w34/open/Person_033_sample_01",
+    "w34/open/Person_033_sample_02"
+   ]
+  },
+  "order": {
+   "sign_list_entry": "order",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/5145-order#r1",
+    "dict/72-verbs/5145-order#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "pass": {
+   "sign_list_entry": "pass",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/72-verbs/5149-pass#r1",
+    "dict/72-verbs/5149-pass#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_pass(succeed)",
+    "person205/pk-hfad-1_pass(succeed)",
+    "person255/pk-hfad-1_pass(succeed)"
+   ],
+   "w34": []
+  },
+  "read": {
+   "sign_list_entry": "read",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/5180-read#r1",
+    "dict/72-verbs/5180-read#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "sad": {
+   "sign_list_entry": "sad",
+   "w34_word": "sad",
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 37,
+    "total": 39
+   },
+   "dict": [
+    "dict/1-adjectives/5845-sad#r1",
+    "dict/1-adjectives/5845-sad#r2"
+   ],
+   "hfad": [],
+   "w34": [
+    "w34/sad/Person_002_sample_01",
+    "w34/sad/Person_003_sample_01",
+    "w34/sad/Person_003_sample_02",
+    "w34/sad/Person_009_sample_01",
+    "w34/sad/Person_009_sample_02",
+    "w34/sad/Person_009_sample_03",
+    "w34/sad/Person_009_sample_04",
+    "w34/sad/Person_009_sample_05",
+    "w34/sad/Person_009_sample_06",
+    "w34/sad/Person_009_sample_07",
+    "w34/sad/Person_009_sample_08",
+    "w34/sad/Person_009_sample_09",
+    "w34/sad/Person_009_sample_10",
+    "w34/sad/Person_009_sample_11",
+    "w34/sad/Person_009_sample_12",
+    "w34/sad/Person_009_sample_13",
+    "w34/sad/Person_009_sample_14",
+    "w34/sad/Person_009_sample_15",
+    "w34/sad/Person_009_sample_16",
+    "w34/sad/Person_015_sample_01",
+    "w34/sad/Person_015_sample_02",
+    "w34/sad/Person_019_sample_01",
+    "w34/sad/Person_019_sample_02",
+    "w34/sad/Person_023_sample_01",
+    "w34/sad/Person_023_sample_02",
+    "w34/sad/Person_024_sample_01",
+    "w34/sad/Person_025_sample_01",
+    "w34/sad/Person_025_sample_02",
+    "w34/sad/Person_025_sample_03",
+    "w34/sad/Person_025_sample_04",
+    "w34/sad/Person_025_sample_05",
+    "w34/sad/Person_025_sample_06",
+    "w34/sad/Person_031_sample_01",
+    "w34/sad/Person_031_sample_02",
+    "w34/sad/Person_033_sample_01",
+    "w34/sad/Person_033_sample_02",
+    "w34/sad/Person_033_sample_03"
+   ]
+  },
+  "say": {
+   "sign_list_entry": null,
+   "w34_word": "say",
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 42,
+    "total": 42
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": [
+    "w34/say/Person_004_sample_01",
+    "w34/say/Person_004_sample_02",
+    "w34/say/Person_005_sample_01",
+    "w34/say/Person_005_sample_02",
+    "w34/say/Person_006_sample_01",
+    "w34/say/Person_006_sample_02",
+    "w34/say/Person_008_sample_01",
+    "w34/say/Person_008_sample_02",
+    "w34/say/Person_009_sample_01",
+    "w34/say/Person_009_sample_02",
+    "w34/say/Person_009_sample_03",
+    "w34/say/Person_009_sample_04",
+    "w34/say/Person_009_sample_05",
+    "w34/say/Person_009_sample_06",
+    "w34/say/Person_009_sample_07",
+    "w34/say/Person_009_sample_08",
+    "w34/say/Person_009_sample_09",
+    "w34/say/Person_009_sample_10",
+    "w34/say/Person_009_sample_11",
+    "w34/say/Person_009_sample_12",
+    "w34/say/Person_009_sample_13",
+    "w34/say/Person_009_sample_14",
+    "w34/say/Person_009_sample_15",
+    "w34/say/Person_009_sample_16",
+    "w34/say/Person_011_sample_01",
+    "w34/say/Person_011_sample_02",
+    "w34/say/Person_011_sample_03",
+    "w34/say/Person_011_sample_04",
+    "w34/say/Person_011_sample_05",
+    "w34/say/Person_011_sample_06",
+    "w34/say/Person_016_sample_01",
+    "w34/say/Person_016_sample_02",
+    "w34/say/Person_022_sample_01",
+    "w34/say/Person_022_sample_02",
+    "w34/say/Person_028_sample_01",
+    "w34/say/Person_028_sample_02",
+    "w34/say/Person_029_sample_01",
+    "w34/say/Person_029_sample_02",
+    "w34/say/Person_030_sample_01",
+    "w34/say/Person_030_sample_02",
+    "w34/say/Person_034_sample_01",
+    "w34/say/Person_034_sample_02"
+   ]
+  },
+  "scissors": {
+   "sign_list_entry": null,
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 0,
+    "total": 0
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": []
+  },
+  "see": {
+   "sign_list_entry": "see",
+   "w34_word": "see",
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 12,
+    "w34": 42,
+    "total": 56
+   },
+   "dict": [
+    "dict/72-verbs/8102-see#r1",
+    "dict/72-verbs/8102-see#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_dekhein",
+    "hfad_m1/pk-hfad-1_dekho",
+    "hfad_m1/pk-hfad-1_dekhun",
+    "hfad_m1/pk-hfad-1_dekhy",
+    "person205/pk-hfad-1_dekhein",
+    "person205/pk-hfad-1_dekho",
+    "person205/pk-hfad-1_dekhun",
+    "person205/pk-hfad-1_dekhy",
+    "person255/pk-hfad-1_dekhein",
+    "person255/pk-hfad-1_dekho",
+    "person255/pk-hfad-1_dekhun",
+    "person255/pk-hfad-1_dekhy"
+   ],
+   "w34": [
+    "w34/see/Person_004_sample_01",
+    "w34/see/Person_004_sample_02",
+    "w34/see/Person_005_sample_01",
+    "w34/see/Person_005_sample_02",
+    "w34/see/Person_006_sample_01",
+    "w34/see/Person_006_sample_02",
+    "w34/see/Person_008_sample_01",
+    "w34/see/Person_008_sample_02",
+    "w34/see/Person_009_sample_01",
+    "w34/see/Person_009_sample_02",
+    "w34/see/Person_009_sample_03",
+    "w34/see/Person_009_sample_04",
+    "w34/see/Person_009_sample_05",
+    "w34/see/Person_009_sample_06",
+    "w34/see/Person_009_sample_07",
+    "w34/see/Person_009_sample_08",
+    "w34/see/Person_009_sample_09",
+    "w34/see/Person_009_sample_10",
+    "w34/see/Person_009_sample_11",
+    "w34/see/Person_009_sample_12",
+    "w34/see/Person_009_sample_13",
+    "w34/see/Person_009_sample_14",
+    "w34/see/Person_009_sample_15",
+    "w34/see/Person_009_sample_16",
+    "w34/see/Person_011_sample_01",
+    "w34/see/Person_011_sample_02",
+    "w34/see/Person_011_sample_03",
+    "w34/see/Person_011_sample_04",
+    "w34/see/Person_011_sample_05",
+    "w34/see/Person_011_sample_06",
+    "w34/see/Person_016_sample_01",
+    "w34/see/Person_016_sample_02",
+    "w34/see/Person_022_sample_01",
+    "w34/see/Person_022_sample_02",
+    "w34/see/Person_028_sample_01",
+    "w34/see/Person_028_sample_02",
+    "w34/see/Person_029_sample_01",
+    "w34/see/Person_029_sample_02",
+    "w34/see/Person_030_sample_01",
+    "w34/see/Person_030_sample_02",
+    "w34/see/Person_034_sample_01",
+    "w34/see/Person_034_sample_02"
+   ]
+  },
+  "sleep": {
+   "sign_list_entry": "sleep",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/8110-sleep#r1",
+    "dict/72-verbs/8110-sleep#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "smile": {
+   "sign_list_entry": "smile",
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 2,
+    "hfad": 0,
+    "w34": 0,
+    "total": 2
+   },
+   "dict": [
+    "dict/72-verbs/5253-smile#r1",
+    "dict/72-verbs/5253-smile#r2"
+   ],
+   "hfad": [],
+   "w34": []
+  },
+  "tomorrow": {
+   "sign_list_entry": "tomorrow",
+   "w34_word": null,
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 3,
+    "w34": 0,
+    "total": 5
+   },
+   "dict": [
+    "dict/22-calendar-time/8043-tomorrow#r1",
+    "dict/22-calendar-time/8043-tomorrow#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_tomorrow",
+    "person205/pk-hfad-1_tomorrow",
+    "person255/pk-hfad-1_tomorrow"
+   ],
+   "w34": []
+  },
+  "turn off": {
+   "sign_list_entry": null,
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 0,
+    "total": 0
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": []
+  },
+  "turn on": {
+   "sign_list_entry": null,
+   "w34_word": null,
+   "hfad_signers": 0,
+   "counts": {
+    "dict": 0,
+    "hfad": 0,
+    "w34": 0,
+    "total": 0
+   },
+   "dict": [],
+   "hfad": [],
+   "w34": []
+  },
+  "you": {
+   "sign_list_entry": "you",
+   "w34_word": "you",
+   "hfad_signers": 3,
+   "counts": {
+    "dict": 2,
+    "hfad": 9,
+    "w34": 42,
+    "total": 53
+   },
+   "dict": [
+    "dict/63-pronouns/4124-you#r1",
+    "dict/63-pronouns/4124-you#r2"
+   ],
+   "hfad": [
+    "hfad_m1/pk-hfad-1_aap",
+    "hfad_m1/pk-hfad-1_tm",
+    "hfad_m1/pk-hfad-1_tmhein",
+    "person205/pk-hfad-1_aap",
+    "person205/pk-hfad-1_tm",
+    "person205/pk-hfad-1_tmhein",
+    "person255/pk-hfad-1_aap",
+    "person255/pk-hfad-1_tm",
+    "person255/pk-hfad-1_tmhein"
+   ],
+   "w34": [
+    "w34/you/Person_004_sample_01",
+    "w34/you/Person_004_sample_02",
+    "w34/you/Person_005_sample_01",
+    "w34/you/Person_005_sample_02",
+    "w34/you/Person_006_sample_01",
+    "w34/you/Person_006_sample_02",
+    "w34/you/Person_008_sample_01",
+    "w34/you/Person_008_sample_02",
+    "w34/you/Person_009_sample_01",
+    "w34/you/Person_009_sample_02",
+    "w34/you/Person_009_sample_03",
+    "w34/you/Person_009_sample_04",
+    "w34/you/Person_009_sample_05",
+    "w34/you/Person_009_sample_06",
+    "w34/you/Person_009_sample_07",
+    "w34/you/Person_009_sample_08",
+    "w34/you/Person_009_sample_09",
+    "w34/you/Person_009_sample_10",
+    "w34/you/Person_009_sample_11",
+    "w34/you/Person_009_sample_12",
+    "w34/you/Person_009_sample_13",
+    "w34/you/Person_009_sample_14",
+    "w34/you/Person_009_sample_15",
+    "w34/you/Person_009_sample_16",
+    "w34/you/Person_011_sample_01",
+    "w34/you/Person_011_sample_02",
+    "w34/you/Person_011_sample_03",
+    "w34/you/Person_011_sample_04",
+    "w34/you/Person_011_sample_05",
+    "w34/you/Person_011_sample_06",
+    "w34/you/Person_016_sample_01",
+    "w34/you/Person_016_sample_02",
+    "w34/you/Person_022_sample_01",
+    "w34/you/Person_022_sample_02",
+    "w34/you/Person_028_sample_01",
+    "w34/you/Person_028_sample_02",
+    "w34/you/Person_029_sample_01",
+    "w34/you/Person_029_sample_02",
+    "w34/you/Person_030_sample_01",
+    "w34/you/Person_030_sample_02",
+    "w34/you/Person_034_sample_01",
+    "w34/you/Person_034_sample_02"
+   ]
+  }
+ }
+}
