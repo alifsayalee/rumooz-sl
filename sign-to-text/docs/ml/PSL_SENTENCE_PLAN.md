@@ -1874,3 +1874,71 @@ were P1 gives a gap of 0.0.
   - `configs/psl_sent/p_outputs.json` `fb9bba1c18417cbacea4073f623fc946feecd55d3cdb2e4ba868f58d649b9a30`
   - `kaggle_upload/psl_sent_p/psl_sent_p_include_v1.npz` `cb2ca9a6aed1c41bf50028c7e77edbb917f910dcd023c6974d2b3bbd00cbfe04`
   - `kaggle_upload/psl_sent_p/psl_sent_p_code.bin` `ca0818dd6da1c3b55a0851a4797f49707331b9145646ac44df3d8310a8187a17`
+
+## Addendum 26: the PakSign baseline, results (4 Dec 2026, about 19:28 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-k` version 1 (private) waited 72 minutes for a GPU, then ran
+0.89 hours on two Tesla T4: 26 of 26 runs at the first attempt, exit code 0. Scored with the frozen
+`k_score_runs.py` (`results/psl_sent/stage_k/RESULTS.md`, `results.json`); every accuracy counted again by
+Claude with a separate script (`scripts/analysis/psl_sent_k_hand_check.py`): same numbers.
+
+**Choosing the length (validation quarter of split 0's training part, 256 clips):** K0 81.25 % / 86.33 % /
+84.77 % at 1,500 / 3,000 / 6,000 steps; K1 96.09 % / 96.88 % / 96.09 %. Both arms: 3,000 steps.
+
+**Protocol R, as the paper (five random 80:20 splits, 256 test clips each), top-1:**
+| model | split 0 | 1 | 2 | 3 | 4 | mean +- SD |
+|---|---|---|---|---|---|---|
+| PakSign paper, Efficient-Sign_B4 (its own split) | | | | | | **90.49 +- 0.72** |
+| K0, our model from scratch | 225 | 235 | 229 | 227 | 230 | **89.53 +- 1.47** |
+| K1, our model started from `D1_ALL_seed0_8N` | 249 | 251 | 249 | 249 | 254 | **97.81 +- 0.86** |
+
+**Protocol S, a signer the model never saw (five runs, each tested on one whole signer), top-1:**
+| model | P1 (260) | P2 (259) | P3 (260) | P4 (243) | P5 (257) | mean |
+|---|---|---|---|---|---|---|
+| K0 | 166 | 181 | 182 | 141 | 156 | **64.49 %** |
+| K1 | 219 | 197 | 219 | 175 | 192 | **78.25 %** |
+Top-5: K0 99.2 % (R) and 92.2 % (S); K1 99.8 % (R) and 95.2 % (S).
+
+**Read by the rule of 20.2 (written before the run):**
+- **K1 is "above":** its mean minus its standard deviation is 96.96 %, over the mark of 91.21 %. 7.3 points
+  above the paper's number.
+- **K0 is "not reached":** 89.53 % against the mark of 89.77 % (the paper's mean minus its standard deviation):
+  0.24 points short, less than one test clip (0.39 points). From scratch our model is at the paper's level
+  within the spread of the splits, but by the rule it is not counted as reached.
+- **K1 against K0: 8.28 points, a difference** (mark: 2). Starting from the PSL model is worth 8 points on the
+  random split and 13.8 points on an unseen signer.
+
+**What must be said with these numbers (Addendum 22):**
+- Under the random split 1,277 of the 1,280 test clips have a clip of the same person and the same sign in
+  training. **The same models read a person they never saw far worse: 64.5 % and 78.3 %.** The paper gives no
+  such number; its split is not published.
+- K1's start model already had 44 of the 52 words as outputs, from other people. It never saw a PakSign clip.
+- Not the paper's split, not its model selection; the five accuracies share test clips, so the standard
+  deviations are optimistic; one architecture, no search.
+- For an unseen signer the weakest signs of K1 are `turn on` (5 of 25; 11 times read as `turn off`), `you` (6 of
+  25), `difficult` (7), `early` and `future` (10 each); 11 of the 52 signs are right in every clip. P4, whose
+  points are the weakest, is the weakest test signer in both arms.
+
+**What it says.**
+1. On PakSign's own kind of test our sentence model, used as a single-sign reader, matches the published model
+   from scratch and passes it clearly once it starts from our PSL training.
+2. The honest number for a new person on these 52 signs is 78 %, not 98 %. The step from "a person in the
+   training data" to "a new person" costs about 20 points here, as in stage D.
+3. This is single signs. Nothing here reads a sentence.
+
+**Kept:** all 26 models in `results/kaggle_alifsayali_rumooz-psl-sent-k/psl_sent_k_runs` (509 MB, local, not
+in git). PakSign stays private and is trained on in these models only. GPU quota after the run: 17.18 of 30
+hours used.
+
+### 26.1 Finding dictionary signs in the sentence videos by direct comparison (report; Ali, 4 Dec about 18:15)
+Ali asked whether the sentences can be labelled by comparing them with the dictionary signs. Tried without any
+trained model (`scripts/analysis/fesf_dict_spotting.py`): each draft sign's dictionary clip, cut to the sign and
+tried at four speeds, is slid over the sentence clip with time warping on hand place and hand shape, and ranked
+against 120 random other dictionary signs on the same clip. **All 224 sentences: 198 of 1,122 draft signs rank
+in the best 5 % (17.6 %); the same signs on a wrong sentence clip 8.6 %; chance 5 %.** The median rank of a
+draft sign is 15.0 % (wrong clip 18.3 %; no information would be 50 % for both, so draft signs are simply
+"easier" signs than random ones). Found reliably: `eye` 18 of 18, `use` 9 of 16; nearly never: `you` 9 of 182,
+`i (me)` 0 of 74 (short pointing signs). Where two or more signs are found in a clip (32 clips), their places
+follow the draft's order in 19. **It is not a labeller:** about four signs in five are not found, and a label
+error of 15 % to 20 % is out of reach this way. The signs inside a sentence are too far from their dictionary
+form (shorter, joined), which is the same thing test 3 measures.
