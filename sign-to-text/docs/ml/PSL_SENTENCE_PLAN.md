@@ -1393,3 +1393,92 @@ file equals the rule; no clip is in both packs; tests 2 to 6 are untouched. Its 
 
 The code archive on Kaggle is built from these files after this note; a rehearsal kernel without GPU runs the
 final code before the GPU session starts.
+
+## Addendum 18: stage D results (4 Dec 2026, about 15:41 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-d` version 1 (private), started 09:15:36 PKT, one session of
+6.33 hours on two Tesla T4: 5 of 5 runs done at the first attempt, exit code 0 (the long run at 5.62 steps a
+second). Scored on the laptop with the frozen `d_score_runs.py` (`results/psl_sent/stage_d/RESULTS.md`,
+`results.json`). Tests 4 to 9 of all five runs were counted again by Claude with a separate script
+(`scripts/analysis/psl_sent_d_hand_check.py`): same numbers. GPU quota after the run: 15.34 of 30 hours used.
+
+| run | steps | test 7: new signers, trained words (853 clips) | of them shared outputs (687) | test 8: dictionary-only words (168) | test 9: word error / exactly right (300) | test 3: word error vs label (434) |
+|---|---|---|---|---|---|---|
+| base line `C1_ALL_seed0` | 27,658 | 2.3 % (20) | 2.9 % (20) | 3.6 % (6) | 96.1 % / 0 | 99.3 % |
+| `D0_ALL_seed0_2N` | 27,658 | 47.6 % (406) | 52.5 % (361) | 3.6 % (6) | 63.2 % / 23 | 98.8 % |
+| `D1_ALL_seed0_2N` | 27,658 | 44.8 % (382) | 48.9 % (336) | 3.0 % (5) | 66.2 % / 21 | 98.3 % |
+| `D2_ALL_seed0_2N` | 27,658 | 50.4 % (430) | 53.7 % (369) | 4.8 % (8) | 69.4 % / 15 | 98.6 % |
+| `D0_ALL_seed0_4N` | 55,316 | 62.6 % (534) | 64.0 % (440) | 7.7 % (13) | 52.7 % / 40 | 98.0 % |
+| **`D1_ALL_seed0_8N`** | 110,632 | **74.3 % (634)** | **72.9 % (501)** | 6.5 % (11) | 45.6 % / 59 | 98.0 % |
+
+| run | test 2: exactly right (130) | test 5: right (300) | test 6: word error / exactly right | test 4: word error (78 words) |
+|---|---|---|---|---|
+| base line `C1_ALL_seed0` | 80.8 % | 88.3 % (265) | 18.3 % / 50.7 % | 59.0 % |
+| `D0_ALL_seed0_2N` | 81.5 % | 87.0 % (261) | 16.4 % / 52.7 % | 62.8 % |
+| `D1_ALL_seed0_2N` | 80.8 % | 85.3 % (256) | 17.9 % / 52.7 % | 64.1 % |
+| `D2_ALL_seed0_2N` | 83.1 % | 89.3 % (268) | 16.5 % / 52.7 % | 60.3 % |
+| `D0_ALL_seed0_4N` | 82.3 % | 91.7 % (275) | 16.1 % / 54.3 % | 65.4 % |
+| **`D1_ALL_seed0_8N`** | 82.3 % | **96.3 % (289)** | **15.2 % / 58.3 %** | **52.6 %** |
+
+**Read against D.7 and Addenda 16 and 17 (all written before the run):**
+- **Test 7, the mark is met.** "Works on new signers for trained words" was set at 50 % exactly right. The long
+  run reads **634 of the 853 clips of 8 people it never saw (74.3 %)**; the same model family read 20 (2.3 %)
+  before. On the shared-output words alone it is 501 of 687 (72.9 %), on the 14 own outputs 133 of 166. Every
+  one of the 8 test signers is above 65 % (65.3 % to 87.5 %). Above the mark on all words: `D1_8N`, `D0_4N`,
+  `D2_2N`; `D0_2N` is above it on the shared words only; `D1_2N` is below on both (44.8 % / 48.9 %). No run is
+  near the 20 % failure mark.
+- **Longer training helps, and has not flattened** (read within an arm only): D0 47.6 % at 2N, 62.6 % at 4N;
+  D1 44.8 % at 2N, 74.3 % at 8N.
+- **The strong variation (D1) shows no gain at equal length:** against D0 at 2N it is 2.8 points lower on
+  test 7 and equal on test 8.
+- **Test 8: no difference.** Words that training has from the dictionary signer only are still not read from
+  new people: 5 to 13 of 168 clips against 6 for the base line; the largest gap is 7 clips, below the 8 that
+  Addendum 17 set. Learning 67 words from many people does not carry over to the other words. (The five WLPSL
+  words that stage D also trains from other people: 16 of 40 for the long run, 10 of 40 for the base line.)
+- **Test 9, read only against test 7:** single words of a test signer are right in 74 % of the clips, but only
+  59 of 300 joined sequences are right as a whole (2 words 33 of 95, 3 words 21 of 114, 4 words 5 of 91). That
+  is less than the single-word rate alone would give, so joining still costs.
+- **The three limits are kept by all five runs:** test 2 80.8 % to 83.1 % (limit 75.8 %), test 5 85.3 % to
+  96.3 % (limit 83.3 %), test 6 word error 15.2 % to 17.9 % (limit 23.3 %). Nothing was lost; the long run is
+  the best on tests 5 and 6 so far.
+- **D2 (sign speed) against D1 at 2N, as Addendum 16 said to read it:** test 3 98.6 % against 98.3 %, test 4
+  60.3 % against 64.1 % (3.8 points): **both gaps are below 5 points, so no difference is read.** Tests 5 and 7
+  did not fall (they rose: 89.3 % against 85.3 %, 50.4 % against 44.8 %), so the speed change costs nothing. It
+  did not do what it was built for. No long D2 run follows from the rule.
+- **Test 3: real sentences are still not read.** 98.0 % to 98.8 % of the words wrong on the psl.org.pk sentences
+  (0 to 4 of 434 exactly right). The long run answers one word on average (1.03) where the labels hold 2.6; it
+  takes a whole fast sentence for one sign.
+- **Test 4** (30 HFAD clips, 78 words): 52.6 % for the long run, the lowest so far (5 words fewer wrong than
+  the base line; a small set).
+
+**Also looked at (report only, not a planned test): the 1,405 lesson-video sentence clips**
+(`lesson_sentences_spot.py`, stage D sign list): the long run finds 280 of 2,168 expected words (12.9 %), the
+base line 304 (14.0 %). **No gain on real sentences of a new person on video.** Still mostly `i` and `you`.
+
+**Where the long run still fails in test 7:** `free` 0 of 16 (answers: fun, understand, know), `go` 1 of 14,
+`see` 3 of 14 (8 times `pink`), `roti` 5 of 14, `happy` 7 of 14 (4 times `sad`). 23 of the 79 words are right
+in every clip. Of 219 wrong answers 104 are another W34 word.
+
+**What stage D says.**
+1. **The new-signer problem is a data problem and many signers solve it, for the words that have them:** 2.3 %
+   to 74.3 % on unseen people, with nothing lost elsewhere.
+2. **It does not spread to other words.** A word seen from one person only is still not read from a new person.
+   Every word of the demonstration needs clips of several people.
+3. **Real sentences are a separate problem and are not solved.** Neither more signers nor shorter signs made
+   the model read a real sentence whose words it knows as single signs only.
+4. More steps still help on new signers.
+
+**The model for a demonstration is `D1_ALL_seed0_8N`** (highest test 7 among the runs that keep the limits, as
+D.7 says): new signers on trained words 74.3 %, dictionary signs 96.3 %, known real sentences from new clips
+82.3 % exactly right, new orders of the real word pieces 84.8 % of the words right. The file stays in
+`results/kaggle_alifsayali_rumooz-psl-sent-d/psl_sent_d_runs/D1_ALL_seed0_8N` (not in git).
+
+**Limits.** One seed, no statistical range. The test signers are of the same collection as the training
+signers (same set-up, same source normalisation); a person on another phone is harder, and test 8, the nearer
+test of that, shows nothing for untrained words. Frame rate and picture shape of W34 are assumed. No signer has
+checked the word mapping or the sign variants. Test 9 is stitched. The lesson-clip number is rough (no sign
+order, uncorrected on-screen text).
+
+**Not decided here (new dated plan needed):** real sentence examples for the demonstration words (the team's
+own recordings, the lesson videos, UET's annotated sentences if they answer); more people for the words of the
+demonstration; fine-tuning on the presenter; limiting the outputs to the demonstration words.
