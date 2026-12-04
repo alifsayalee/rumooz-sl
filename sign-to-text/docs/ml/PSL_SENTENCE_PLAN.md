@@ -1612,3 +1612,54 @@ needs the same clips and the same split, and PakSign is test-only here (a dated 
 - **Limits known before the run:** not the paper's split and not its model selection; one architecture, no
   search; P4's points are the weakest (99 clips with the body found in under 80 % of the frames); 256 test
   clips per split, so one clip is 0.4 points.
+
+## Addendum 21: stage S plan, psl.org.pk sentences in training (4 Dec 2026, about 16:44 PKT; written before it is built; NOT frozen)
+
+**Why.** Stage D left one thing unsolved: a real sentence whose words the model knows as single signs only
+(test 3: 98 % of the words wrong). Ali allowed on 1 Dec that the psl.org.pk sentence videos may be split into
+training and test, and asked on 4 Dec for their glosses. Addendum 20.1 made draft glosses. This stage asks one
+question: **does training on real sentences of the dictionary's signers make the model read real sentences it
+has NOT seen?**
+
+### S.1 Data and split (fixed by rule before any training; file `configs/psl_sent/s_split.json`)
+- Only sentences whose draft (Addendum 20.1) has two or more signs, all of them in the sign list: 107 of the
+  224. The label of a clip is the draft's signs without the optional ones.
+- **X, twins:** the sentences that `configs/psl_sent/fesf_cslr_twins.csv` lists as twins of the 14 CSLRPSL2024
+  sentences. Test only, reported on a line of their own (the model knows these sentences from other people).
+- **U, unseen sentences:** 30 % of the remaining sentences, drawn within each draft length with seed 20261204;
+  sentences with the same draft stay together. Test only: neither repetition of a U sentence is ever trained.
+- **T, training sentences:** the rest (about 70 sentences, both repetitions, about 140 clips).
+- The other 117 sentences (one sign, or a sign missing from the list) are not trained and not part of the new
+  test; test 3 as before is still printed for them.
+
+### S.2 Runs (one Kaggle session, two GPUs, alifsayali, private)
+Both runs start from the demo model `D1_ALL_seed0_8N` and train 27,658 more steps (2N), seed 0, with stage D's
+schedule shape and the peak learning rate at one third of stage D's (the model is already trained).
+| run | recipe |
+|---|---|
+| `S0_ALL_seed0_2N` (control) | arm D1 unchanged |
+| `S1_ALL_seed0_2N` | arm D1 with one more kind, `sent_real`, share 0.10 taken from the kind `written`: one T clip, whole, with its draft label, varied like the other real clips (Addendum 10, probability 0.5) |
+The control exists so that "more training" is not mistaken for "real sentences".
+
+### S.3 Tests
+- **Test 10, unseen sentences (U):** word error against the draft label; sentences exactly right; share of the
+  label's signs that appear in the answer in any place; average answer length against label length.
+- **Test 11, twins (X):** the same numbers.
+- **Tests 2, 5, 6 and 7** with the stage D limits, read against `D1_ALL_seed0_8N`.
+
+### S.4 How it is read (fixed now)
+- **S1 against S0 on test 10:** word error lower by 10 points or more = training on real sentences helps
+  unseen sentences; a gap below 5 points = no difference; between = unclear. The share of signs found is read
+  beside it with the same marks.
+- The limits of D.7 on tests 2, 5 and 6 hold for S1; test 7 must not fall more than 5 points below 74.3 %.
+- Whatever comes out, the demo model changes only by a new dated decision.
+
+### S.5 Limits known before the run
+- **The labels are Claude's guesses from the text, in training and in the test.** A wrong label in training
+  teaches a wrong thing; a wrong label in the test counts a right answer as wrong. The numbers compare S1 with
+  S0 under the same labels; they are not accuracy.
+- Little data: about 140 training clips of about 70 sentences; U has about 30 sentences, 60 clips, about 100
+  signs, so one sign is about one point. 117 of the 163 different signs occur in one sentence only, so most
+  signs of a U sentence have no real-sentence example in T.
+- Same signers and studio as the dictionary. Nothing here says anything about a new person or a phone.
+- One seed.
