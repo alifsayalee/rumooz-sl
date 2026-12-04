@@ -1756,3 +1756,67 @@ test 2 80.8 %, test 6 17.9 %, test 3 98.3 %, test 9 66.2 %).
 - Earlier single-sign work (October): the joint ASL + ISL model helped new signers with 1 or 2 examples per
   word; adding the Indian FDMSE set made PakSign worse.
 - Neither set contains sentences; nothing is expected on test 3.
+
+## Addendum 24: stage S built, reviewed and frozen (4 Dec 2026, about 17:15 PKT; before any stage S GPU run)
+
+**Built** by a helper (Opus 5.5 high) from Addendum 21; reviewed blind by a second helper. Unit tests: 21 pass
+(10 of stage S, 11 of stage D). No existing file was changed.
+
+**The split (VERIFIED by the builder and, with separate code, by the reviewer):**
+| group | sentences | clips | label signs (different) |
+|---|---|---|---|
+| T, training | 66 | 132 | 211 (112) |
+| U, unseen sentences, test 10 | 29 | 58 | 94 (58) |
+| X, twins, test 11 | 12 | 24 | 34 (24) |
+| other (test 3 only) | 117 | 238 | |
+107 sentences are usable (a sentence with an optional sign that is missing from the list is not). T clips are
+104 to 345 frames long.
+
+**Base line, the unchanged demo model `D1_ALL_seed0_8N` (builder's run on the laptop; its 82 answers equal the
+stored answers of the GPU run):** test 10: 97.9 % of the words wrong, 0 of 58 clips right, 4 of 188 label signs
+found, answer 1.03 signs long against 3.24; test 11: 95.6 %, 0 of 24, 3 of 68.
+
+**Blind review: no leak, no code fault.** Its checks: the split re-derived with its own code (identical);
+training can read only the 132 T clips of psl.org.pk (the other 320 stay forbidden); no video file in two
+groups; the dictionary outputs that carry "[sentences]" are trained from HFAD clips, not from these videos;
+every sentence with the same English text as a CSLRPSL2024 sentence is in X or "other"; the two repetitions are
+cut in the rest between them; over 400,000 simulated draws the new kind has a share of 0.0999 and every example
+that is not `written` is the same in S0 and S1.
+
+**Three decisions the review asked for, fixed now, before the run:**
+1. **Three unseen sentences lie inside training sentences** (their labels appear, in order, inside a T label):
+   4271 "can I help you" and 4310 "how are you" inside T's "how can I help you", 4384 "what is your name"
+   inside T's "what is your husband's name" (6 of 58 clips, 16 of 188 label signs). **The rule of S.4 is read on
+   test 10 WITHOUT these three sentences** (26 sentences, 52 clips); the number with them is printed beside it.
+2. **The optional question sign.** The draft labels leave out `what` at the start of yes/no questions, while
+   the CSLRPSL2024 training labels have it. **For tests 10 and 11 a `what` at the start of an answer is
+   ignored** in the line the rule is read on (the plain line is printed beside it). If test 2 falls in S1
+   because `what` is left out there, that is reported as a cost of the unchecked labels.
+3. **Variation of the new kind:** as built: the usual variation always and the strong variation of Addendum 10
+   with probability 0.5 (stage D's own real-clip kinds always get the strong one). Each T clip is seen about
+   670 times in the run.
+The four lines are computed by `scripts/analysis/psl_sent_s_strict.py`, written before the run. S1 worse than
+S0 by 5 points or more is called "worse" (the builder's scorer says "unclear" there).
+
+**To be stated with the results:** 53 of the 94 label signs of U occur in some T label (20 of 58 different
+signs); S0 sees again the first quarter of the examples the demo model was trained on, S1 the same except where
+the new kind replaces them, both with a fresh optimiser; the 2,000,000 written sentences may contain a U
+label as a stitched sentence (the same in both runs; not measured); "within each draft length" means the
+label length without the optional signs.
+
+**Frozen (sha256):**
+  - `rumooz_ml/psl_sent/s_data.py` `05489b1dc5fc8eb7ca4f4ca48a44f217fe7ba600dd2a1a8d928370f0b89971ec`
+  - `rumooz_ml/psl_sent/s_compose.py` `2dd3a59160e14f2a25f4d7476bd3d41a507f72bbe1b9b6bac7fe17389170e0d6`
+  - `scripts/psl_sent/s_prepare.py` `7cdbc4d3ba42c13bf7067c3cd5a60921d4e6adc4b1fa8869d5e9873a3180588d`
+  - `scripts/psl_sent/s_train_run.py` `7dfcb3fa379b6ae66c23befc3598c387164acbeebeb9d5919c641c1dee544e51`
+  - `scripts/psl_sent/s_run_grid.py` `d368f29b05343264b631439003b645a6c8fc0e69475af7c34380ac9a9820a5d4`
+  - `scripts/psl_sent/s_kaggle_driver.py` `d4cab5c4f9af91199dc632a236fd86fd9713a7f204774692bf2c6874e103099e`
+  - `scripts/psl_sent/s_eval_saved.py` `3bf71a40ff8b16354931b7c2c319321277bba115d69c4a0367a71759aeab3c98`
+  - `scripts/psl_sent/s_score_runs.py` `14c0befea051ac52358b251361b508e42e30ed8292cd489457027d17484a854b`
+  - `scripts/analysis/psl_sent_s_strict.py` `2a22262c4cb0b4803f2976a4601656df1fbebbdd24f14115dea7ac3758b73c45`
+  - `tests/test_psl_sent_s_core.py` `dd856c66f69c9a2c6b105be6ebc03a64c619f967d400629a451707a343af444b`
+  - `configs/psl_sent/s_split.json` `3f2468ebc872720c635fcb8dafcd7e34c696bc2f6496cf7257551dc35e0a0ca7`
+  - `data/manifests/fesf_sentence_gloss_draft_v1.tsv` `bbca68ced736cfa925c30cae6cc9cd6c15291f061377d999bd4d7cef332e18e0`
+  - `configs/psl_sent/fesf_cslr_twins.csv` `1250398126a482d186dd3a0557e499f0ef052ec9913db89fac25e11b68376bd9`
+  - `results/psl_sent/stage_s/baseline_D1_ALL_seed0_8N.json` `6ff08a6f07b900370ccabb701805259a8c6b5b64fbb6c5b1f4e8a68a4b634b1e`
+  - `results/kaggle_alifsayali_rumooz-psl-sent-d/psl_sent_d_runs/D1_ALL_seed0_8N/model.pt` `69dda0de2e4f1feec2c60f22aa50d581bbf67acf5f671b202d2cb7a468924e59`

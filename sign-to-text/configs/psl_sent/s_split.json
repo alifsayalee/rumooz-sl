@@ -1,0 +1,4603 @@
+{
+ "rule": "PSL_SENTENCE_PLAN.md Addendum 21, S.1 (rumooz_ml/psl_sent/s_data.py make_split)",
+ "seed": 20261204,
+ "u_share": 0.3,
+ "u_per_length": {
+  "2": {
+   "sentences": 30,
+   "target_u": 9,
+   "u": 9
+  },
+  "3": {
+   "sentences": 30,
+   "target_u": 9,
+   "u": 9
+  },
+  "4": {
+   "sentences": 23,
+   "target_u": 7,
+   "u": 7
+  },
+  "5": {
+   "sentences": 9,
+   "target_u": 3,
+   "u": 3
+  },
+  "6": {
+   "sentences": 3,
+   "target_u": 1,
+   "u": 1
+  }
+ },
+ "x_by_same_draft": [],
+ "sentences": [
+  {
+   "id": "4265",
+   "group": "other",
+   "label": [
+    "you",
+    "~deaf"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~deaf",
+   "clips": [
+    "fesf/4265-are-you-deaf#r1",
+    "fesf/4265-are-you-deaf#r2"
+   ],
+   "frames_25fps": [
+    85,
+    131
+   ]
+  },
+  {
+   "id": "4266",
+   "group": "X",
+   "label": [
+    "you",
+    "hungry"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; hungry",
+   "clips": [
+    "fesf/4266-are-you-hungry#r1",
+    "fesf/4266-are-you-hungry#r2"
+   ],
+   "frames_25fps": [
+    88,
+    164
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4267",
+   "group": "X",
+   "label": [
+    "you",
+    "ready"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; ready",
+   "clips": [
+    "fesf/4267-are-you-ready#r1",
+    "fesf/4267-are-you-ready#r2"
+   ],
+   "frames_25fps": [
+    112,
+    119
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4268",
+   "group": "other",
+   "label": [
+    "~assalam o alaikum"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~assalam o alaikum",
+   "clips": [
+    "fesf/4268-assalam-o-alaikum#r1",
+    "fesf/4268-assalam-o-alaikum#r2"
+   ],
+   "frames_25fps": [
+    127,
+    122
+   ]
+  },
+  {
+   "id": "4269",
+   "group": "other",
+   "label": [
+    "~beware"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~beware",
+   "clips": [
+    "fesf/4269-beware#r1",
+    "fesf/4269-beware#r2"
+   ],
+   "frames_25fps": [
+    83,
+    104
+   ]
+  },
+  {
+   "id": "4270",
+   "group": "T",
+   "label": [
+    "ambulance",
+    "call"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "ambulance; call",
+   "clips": [
+    "fesf/4270-call-the-ambulance#r1",
+    "fesf/4270-call-the-ambulance#r2"
+   ],
+   "frames_25fps": [
+    184,
+    184
+   ]
+  },
+  {
+   "id": "4271",
+   "group": "U",
+   "label": [
+    "i (me)",
+    "you",
+    "help"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; i (me); you; help",
+   "clips": [
+    "fesf/4271-can-i-help-you#r1",
+    "fesf/4271-can-i-help-you#r2"
+   ],
+   "frames_25fps": [
+    161,
+    183
+   ]
+  },
+  {
+   "id": "4272",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "you",
+    "order",
+    "take"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; i (me); you; order; take",
+   "clips": [
+    "fesf/4272-can-i-take-your-order#r1",
+    "fesf/4272-can-i-take-your-order#r2"
+   ],
+   "frames_25fps": [
+    160,
+    162
+   ]
+  },
+  {
+   "id": "4273",
+   "group": "other",
+   "label": [
+    "i (me)",
+    "~toilet",
+    "use"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; i (me); ~toilet; use",
+   "clips": [
+    "fesf/4273-can-i-use-the-toilet#r1",
+    "fesf/4273-can-i-use-the-toilet#r2"
+   ],
+   "frames_25fps": [
+    121,
+    181
+   ]
+  },
+  {
+   "id": "4274",
+   "group": "X",
+   "label": [
+    "door",
+    "shut"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "door; shut",
+   "clips": [
+    "fesf/4274-close-the-door#r1",
+    "fesf/4274-close-the-door#r2"
+   ],
+   "frames_25fps": [
+    201,
+    207
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4275",
+   "group": "other",
+   "label": [
+    "~window",
+    "shut"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~window; shut",
+   "clips": [
+    "fesf/4275-close-the-window#r1",
+    "fesf/4275-close-the-window#r2"
+   ],
+   "frames_25fps": [
+    140,
+    166
+   ]
+  },
+  {
+   "id": "4276",
+   "group": "T",
+   "label": [
+    "here",
+    "come"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "here; come",
+   "clips": [
+    "fesf/4276-come-here!#r1",
+    "fesf/4276-come-here!#r2"
+   ],
+   "frames_25fps": [
+    104,
+    149
+   ]
+  },
+  {
+   "id": "4277",
+   "group": "X",
+   "label": [
+    "sometimes",
+    "i (me)",
+    "visit",
+    "come"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "sometimes; i (me); visit; come",
+   "clips": [
+    "fesf/4277-come-visit-me-sometime#r1",
+    "fesf/4277-come-visit-me-sometime#r2"
+   ],
+   "frames_25fps": [
+    172,
+    141
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4278",
+   "group": "other",
+   "label": [
+    "~congratulations"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~congratulations",
+   "clips": [
+    "fesf/4278-congratulations!#r1",
+    "fesf/4278-congratulations!#r2"
+   ],
+   "frames_25fps": [
+    137,
+    123
+   ]
+  },
+  {
+   "id": "4279",
+   "group": "U",
+   "label": [
+    "you",
+    "that",
+    "ask"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; that; ask",
+   "clips": [
+    "fesf/4279-did-you-ask-him#r1",
+    "fesf/4279-did-you-ask-him#r2"
+   ],
+   "frames_25fps": [
+    152,
+    173
+   ]
+  },
+  {
+   "id": "4280",
+   "group": "X",
+   "label": [
+    "you",
+    "eat"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; eat",
+   "clips": [
+    "fesf/4280-did-you-eat#r1",
+    "fesf/4280-did-you-eat#r2"
+   ],
+   "frames_25fps": [
+    168,
+    183
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4281",
+   "group": "other",
+   "label": [
+    "you",
+    "pass",
+    "~or",
+    "fail"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; pass; ~or; fail",
+   "clips": [
+    "fesf/4281-did-you-pass-or-fail#r1",
+    "fesf/4281-did-you-pass-or-fail#r2"
+   ],
+   "frames_25fps": [
+    179,
+    201
+   ]
+  },
+  {
+   "id": "4282",
+   "group": "X",
+   "label": [
+    "you",
+    "understand"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; understand",
+   "clips": [
+    "fesf/4282-did-you-understand#r1",
+    "fesf/4282-did-you-understand#r2"
+   ],
+   "frames_25fps": [
+    114,
+    120
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4283",
+   "group": "other",
+   "label": [
+    "you",
+    "~animal",
+    "allow"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~animal; allow",
+   "clips": [
+    "fesf/4283-do-you-allow-animals#r1",
+    "fesf/4283-do-you-allow-animals#r2"
+   ],
+   "frames_25fps": [
+    187,
+    263
+   ]
+  },
+  {
+   "id": "4284",
+   "group": "T",
+   "label": [
+    "you",
+    "fine",
+    "feel"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; fine; feel",
+   "clips": [
+    "fesf/4284-do-you-feel-all-right#r1",
+    "fesf/4284-do-you-feel-all-right#r2"
+   ],
+   "frames_25fps": [
+    179,
+    233
+   ]
+  },
+  {
+   "id": "4285",
+   "group": "X",
+   "label": [
+    "you",
+    "school",
+    "go"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; school; go",
+   "clips": [
+    "fesf/4285-do-you-go-to-school#r1",
+    "fesf/4285-do-you-go-to-school#r2"
+   ],
+   "frames_25fps": [
+    180,
+    129
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4286",
+   "group": "other",
+   "label": [
+    "you",
+    "~pet"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~pet",
+   "clips": [
+    "fesf/4286-do-you-have-a-pet#r1",
+    "fesf/4286-do-you-have-a-pet#r2"
+   ],
+   "frames_25fps": [
+    171,
+    175
+   ]
+  },
+  {
+   "id": "4287",
+   "group": "T",
+   "label": [
+    "you",
+    "aspirin"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; aspirin",
+   "clips": [
+    "fesf/4287-do-you-have-any-aspirin#r1",
+    "fesf/4287-do-you-have-any-aspirin#r2"
+   ],
+   "frames_25fps": [
+    204,
+    240
+   ]
+  },
+  {
+   "id": "4288",
+   "group": "U",
+   "label": [
+    "you",
+    "this",
+    "more"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; this; more",
+   "clips": [
+    "fesf/4288-do-you-have-more-of-this#r1",
+    "fesf/4288-do-you-have-more-of-this#r2"
+   ],
+   "frames_25fps": [
+    191,
+    253
+   ]
+  },
+  {
+   "id": "4289",
+   "group": "other",
+   "label": [
+    "you",
+    "know",
+    "i (me)",
+    "here",
+    "~room",
+    "~where",
+    "find"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; know; i (me); here; ~room; ~where; find",
+   "clips": [
+    "fesf/4289-do-you-know-where-i-can-find-a-room-here#r1",
+    "fesf/4289-do-you-know-where-i-can-find-a-room-here#r2"
+   ],
+   "frames_25fps": [
+    511,
+    518
+   ]
+  },
+  {
+   "id": "4290",
+   "group": "X",
+   "label": [
+    "you",
+    "tv",
+    "watch",
+    "like"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; tv; watch; like",
+   "clips": [
+    "fesf/4290-do-you-like-to-watch-tv#r1",
+    "fesf/4290-do-you-like-to-watch-tv#r2"
+   ],
+   "frames_25fps": [
+    167,
+    211
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4291",
+   "group": "X",
+   "label": [
+    "you",
+    "english",
+    "speak"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; english; speak",
+   "clips": [
+    "fesf/4291-do-you-speak-english#r1",
+    "fesf/4291-do-you-speak-english#r2"
+   ],
+   "frames_25fps": [
+    177,
+    177
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4292",
+   "group": "X",
+   "label": [
+    "you",
+    "hearing",
+    "aid",
+    "use"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; hearing; aid; use",
+   "clips": [
+    "fesf/4292-do-you-use-a-hearing-aid#r1",
+    "fesf/4292-do-you-use-a-hearing-aid#r2"
+   ],
+   "frames_25fps": [
+    197,
+    170
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4293",
+   "group": "X",
+   "label": [
+    "you",
+    "cold drink",
+    "drink",
+    "want"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; cold drink; drink; want",
+   "clips": [
+    "fesf/4293-do-you-want-a-soft-drink#r1",
+    "fesf/4293-do-you-want-a-soft-drink#r2"
+   ],
+   "frames_25fps": [
+    157,
+    210
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4294",
+   "group": "T",
+   "label": [
+    "you",
+    "milk",
+    "sugar",
+    "want"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; milk; sugar; want",
+   "clips": [
+    "fesf/4294-do-you-want-milk-and-sugar#r1",
+    "fesf/4294-do-you-want-milk-and-sugar#r2"
+   ],
+   "frames_25fps": [
+    156,
+    156
+   ]
+  },
+  {
+   "id": "4295",
+   "group": "U",
+   "label": [
+    "you",
+    "movie",
+    "go",
+    "want"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; movie; go; want",
+   "clips": [
+    "fesf/4295-do-you-want-to-go-to-the-movies#r1",
+    "fesf/4295-do-you-want-to-go-to-the-movies#r2"
+   ],
+   "frames_25fps": [
+    204,
+    174
+   ]
+  },
+  {
+   "id": "4296",
+   "group": "other",
+   "label": [
+    "~matter",
+    "no"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~matter; no",
+   "clips": [
+    "fesf/4296-doesn-t-matter#r1",
+    "fesf/4296-doesn-t-matter#r2"
+   ],
+   "frames_25fps": [
+    111,
+    111
+   ]
+  },
+  {
+   "id": "4297",
+   "group": "T",
+   "label": [
+    "touch",
+    "no"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "touch; no",
+   "clips": [
+    "fesf/4297-don-t-touch#r1",
+    "fesf/4297-don-t-touch#r2"
+   ],
+   "frames_25fps": [
+    137,
+    144
+   ]
+  },
+  {
+   "id": "4298",
+   "group": "other",
+   "label": [
+    "~eid",
+    "~congratulations"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~eid; ~congratulations",
+   "clips": [
+    "fesf/4298-eid-mubarak#r1",
+    "fesf/4298-eid-mubarak#r2"
+   ],
+   "frames_25fps": [
+    164,
+    163
+   ]
+  },
+  {
+   "id": "4299",
+   "group": "other",
+   "label": [
+    "excuse"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "excuse; ?i (me)",
+   "clips": [
+    "fesf/4299-excuse-me#r1",
+    "fesf/4299-excuse-me#r2"
+   ],
+   "frames_25fps": [
+    110,
+    163
+   ]
+  },
+  {
+   "id": "4300",
+   "group": "other",
+   "label": [
+    "go"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "go; ?away",
+   "clips": [
+    "fesf/4300-go-away!#r1",
+    "fesf/4300-go-away!#r2"
+   ],
+   "frames_25fps": [
+    112,
+    122
+   ]
+  },
+  {
+   "id": "4301",
+   "group": "U",
+   "label": [
+    "afternoon",
+    "good"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "afternoon; good",
+   "clips": [
+    "fesf/4301-good-afternoon#r1",
+    "fesf/4301-good-afternoon#r2"
+   ],
+   "frames_25fps": [
+    145,
+    135
+   ]
+  },
+  {
+   "id": "4302",
+   "group": "T",
+   "label": [
+    "evening",
+    "good"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "evening; good",
+   "clips": [
+    "fesf/4302-good-evening#r1",
+    "fesf/4302-good-evening#r2"
+   ],
+   "frames_25fps": [
+    146,
+    131
+   ]
+  },
+  {
+   "id": "4303",
+   "group": "T",
+   "label": [
+    "morning",
+    "good"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "morning; good",
+   "clips": [
+    "fesf/4303-good-morning#r1",
+    "fesf/4303-good-morning#r2"
+   ],
+   "frames_25fps": [
+    146,
+    133
+   ]
+  },
+  {
+   "id": "4304",
+   "group": "U",
+   "label": [
+    "night",
+    "good"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "night; good",
+   "clips": [
+    "fesf/4304-good-night#r1",
+    "fesf/4304-good-night#r2"
+   ],
+   "frames_25fps": [
+    159,
+    139
+   ]
+  },
+  {
+   "id": "4305",
+   "group": "other",
+   "label": [
+    "~goodbye"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~goodbye",
+   "clips": [
+    "fesf/4305-goodbye#r1",
+    "fesf/4305-goodbye#r2"
+   ],
+   "frames_25fps": [
+    135,
+    119
+   ]
+  },
+  {
+   "id": "4306",
+   "group": "U",
+   "label": [
+    "new",
+    "year",
+    "happy"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "new; year; happy",
+   "clips": [
+    "fesf/4306-happy-new-year!#r1",
+    "fesf/4306-happy-new-year!#r2"
+   ],
+   "frames_25fps": [
+    242,
+    186
+   ]
+  },
+  {
+   "id": "4307",
+   "group": "U",
+   "label": [
+    "good",
+    "day"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "good; day",
+   "clips": [
+    "fesf/4307-have-a-nice-day!#r1",
+    "fesf/4307-have-a-nice-day!#r2"
+   ],
+   "frames_25fps": [
+    176,
+    135
+   ]
+  },
+  {
+   "id": "4308",
+   "group": "X",
+   "label": [
+    "you",
+    "eat"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; eat",
+   "clips": [
+    "fesf/4308-have-you-eaten#r1",
+    "fesf/4308-have-you-eaten#r2"
+   ],
+   "frames_25fps": [
+    131,
+    149
+   ],
+   "x_why": "twin"
+  },
+  {
+   "id": "4309",
+   "group": "other",
+   "label": [
+    "~hello"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~hello",
+   "clips": [
+    "fesf/4309-hello_v1#r1",
+    "fesf/4309-hello_v1#r2",
+    "fesf/4309-hello_v2#r1",
+    "fesf/4309-hello_v2#r2"
+   ],
+   "frames_25fps": [
+    112,
+    112,
+    81,
+    89
+   ]
+  },
+  {
+   "id": "4310",
+   "group": "U",
+   "label": [
+    "you",
+    "how [sentences] #4324"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; how [sentences] #4324",
+   "clips": [
+    "fesf/4310-how-are-you#r1",
+    "fesf/4310-how-are-you#r2"
+   ],
+   "frames_25fps": [
+    127,
+    128
+   ]
+  },
+  {
+   "id": "4311",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "you",
+    "how [sentences] #4324",
+    "help"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); you; how [sentences] #4324; help",
+   "clips": [
+    "fesf/4311-how-can-i-help-you#r1",
+    "fesf/4311-how-can-i-help-you#r2"
+   ],
+   "frames_25fps": [
+    191,
+    220
+   ]
+  },
+  {
+   "id": "4312",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "there",
+    "how [sentences] #4324",
+    "go"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); there; how [sentences] #4324; go",
+   "clips": [
+    "fesf/4312-how-do-i-get-there#r1",
+    "fesf/4312-how-do-i-get-there#r2"
+   ],
+   "frames_25fps": [
+    218,
+    230
+   ]
+  },
+  {
+   "id": "4313",
+   "group": "U",
+   "label": [
+    "you",
+    "how [sentences] #4324",
+    "feel"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; how [sentences] #4324; feel",
+   "clips": [
+    "fesf/4313-how-do-you-feel#r1",
+    "fesf/4313-how-do-you-feel#r2"
+   ],
+   "frames_25fps": [
+    226,
+    181
+   ]
+  },
+  {
+   "id": "4314",
+   "group": "other",
+   "label": [
+    "far",
+    "~how much"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "far; ~how much",
+   "clips": [
+    "fesf/4314-how-far-is-it#r1",
+    "fesf/4314-how-far-is-it#r2"
+   ],
+   "frames_25fps": [
+    198,
+    184
+   ]
+  },
+  {
+   "id": "4315",
+   "group": "other",
+   "label": [
+    "far",
+    "~how much"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "far; ~how much",
+   "clips": [
+    "fesf/4315-how-far#r1",
+    "fesf/4315-how-far#r2"
+   ],
+   "frames_25fps": [
+    127,
+    118
+   ]
+  },
+  {
+   "id": "4316",
+   "group": "other",
+   "label": [
+    "you",
+    "~how long",
+    "stay"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; ~how long; stay",
+   "clips": [
+    "fesf/4316-how-long-are-you-staying#r1",
+    "fesf/4316-how-long-are-you-staying#r2"
+   ],
+   "frames_25fps": [
+    232,
+    248
+   ]
+  },
+  {
+   "id": "4317",
+   "group": "other",
+   "label": [
+    "~how long"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~how long",
+   "clips": [
+    "fesf/4317-how-long#r1",
+    "fesf/4317-how-long#r2"
+   ],
+   "frames_25fps": [
+    131,
+    128
+   ]
+  },
+  {
+   "id": "4318",
+   "group": "other",
+   "label": [
+    "you",
+    "children",
+    "~how many"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; children; ~how many",
+   "clips": [
+    "fesf/4318-how-many-children-do-you-have#r1",
+    "fesf/4318-how-many-children-do-you-have#r2"
+   ],
+   "frames_25fps": [
+    256,
+    224
+   ]
+  },
+  {
+   "id": "4319",
+   "group": "other",
+   "label": [
+    "~how many"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~how many",
+   "clips": [
+    "fesf/4319-how-many#r1",
+    "fesf/4319-how-many#r2"
+   ],
+   "frames_25fps": [
+    111,
+    134
+   ]
+  },
+  {
+   "id": "4320",
+   "group": "T",
+   "label": [
+    "this",
+    "cost",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "this; cost; what",
+   "clips": [
+    "fesf/4320-how-much-does-it-cost#r1",
+    "fesf/4320-how-much-does-it-cost#r2"
+   ],
+   "frames_25fps": [
+    207,
+    156
+   ]
+  },
+  {
+   "id": "4321",
+   "group": "other",
+   "label": [
+    "~how much"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~how much",
+   "clips": [
+    "fesf/4321-how-much#r1",
+    "fesf/4321-how-much#r2"
+   ],
+   "frames_25fps": [
+    125,
+    125
+   ]
+  },
+  {
+   "id": "4322",
+   "group": "other",
+   "label": [
+    "~how many",
+    "time"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~how many; time",
+   "clips": [
+    "fesf/4322-how-often#r1",
+    "fesf/4322-how-often#r2"
+   ],
+   "frames_25fps": [
+    135,
+    152
+   ]
+  },
+  {
+   "id": "4323",
+   "group": "other",
+   "label": [
+    "you",
+    "age",
+    "~how many"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; age; ~how many",
+   "clips": [
+    "fesf/4323-how-old-are-you#r1",
+    "fesf/4323-how-old-are-you#r2"
+   ],
+   "frames_25fps": [
+    161,
+    162
+   ]
+  },
+  {
+   "id": "4324",
+   "group": "other",
+   "label": [
+    "how [sentences] #4324"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "how [sentences] #4324",
+   "clips": [
+    "fesf/4324-how-question#r1",
+    "fesf/4324-how-question#r2"
+   ],
+   "frames_25fps": [
+    112,
+    130
+   ]
+  },
+  {
+   "id": "4325",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "student"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); student",
+   "clips": [
+    "fesf/4325-i-am-a-student#r1",
+    "fesf/4325-i-am-a-student#r2"
+   ],
+   "frames_25fps": [
+    197,
+    237
+   ]
+  },
+  {
+   "id": "4326",
+   "group": "U",
+   "label": [
+    "i (me)",
+    "sign (language)",
+    "learn"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); sign (language); learn",
+   "clips": [
+    "fesf/4326-i-am-learning-sign-language#r1",
+    "fesf/4326-i-am-learning-sign-language#r2"
+   ],
+   "frames_25fps": [
+    226,
+    239
+   ]
+  },
+  {
+   "id": "4327",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "interpreter",
+    "study"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); interpreter; study",
+   "clips": [
+    "fesf/4327-i-am-studying-to-be-an-interpreter#r1",
+    "fesf/4327-i-am-studying-to-be-an-interpreter#r2"
+   ],
+   "frames_25fps": [
+    216,
+    205
+   ]
+  },
+  {
+   "id": "4328",
+   "group": "other",
+   "label": [
+    "i (me)",
+    "you",
+    "~believe",
+    "no"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "i (me); you; ~believe; no",
+   "clips": [
+    "fesf/4328-i-do-not-believe-you#r1",
+    "fesf/4328-i-do-not-believe-you#r2"
+   ],
+   "frames_25fps": [
+    155,
+    181
+   ]
+  },
+  {
+   "id": "4329",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "this",
+    "like",
+    "no"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); this; like; no",
+   "clips": [
+    "fesf/4329-i-do-not-like-this#r1",
+    "fesf/4329-i-do-not-like-this#r2"
+   ],
+   "frames_25fps": [
+    189,
+    151
+   ]
+  },
+  {
+   "id": "4330",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "understand",
+    "no"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); understand; no",
+   "clips": [
+    "fesf/4330-i-do-not-understand#r1",
+    "fesf/4330-i-do-not-understand#r2"
+   ],
+   "frames_25fps": [
+    177,
+    179
+   ]
+  },
+  {
+   "id": "4331",
+   "group": "T",
+   "label": [
+    "mine [pronouns]",
+    "question"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "mine [pronouns]; question",
+   "clips": [
+    "fesf/4331-i-have-a-question#r1",
+    "fesf/4331-i-have-a-question#r2"
+   ],
+   "frames_25fps": [
+    222,
+    199
+   ]
+  },
+  {
+   "id": "4332",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "some",
+    "medicine",
+    "buy"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); some; medicine; buy",
+   "clips": [
+    "fesf/4332-i-have-to-buy-some-medicine#r1",
+    "fesf/4332-i-have-to-buy-some-medicine#r2"
+   ],
+   "frames_25fps": [
+    185,
+    185
+   ]
+  },
+  {
+   "id": "4333",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "shopping",
+    "go"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); shopping; go",
+   "clips": [
+    "fesf/4333-i-have-to-go-shopping#r1",
+    "fesf/4333-i-have-to-go-shopping#r2"
+   ],
+   "frames_25fps": [
+    177,
+    192
+   ]
+  },
+  {
+   "id": "4334",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "mine [pronouns]",
+    "work",
+    "early",
+    "complete",
+    "like"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); mine [pronouns]; work; early; complete; like",
+   "clips": [
+    "fesf/4334-i-like-to-complete-my-work-early#r1",
+    "fesf/4334-i-like-to-complete-my-work-early#r2"
+   ],
+   "frames_25fps": [
+    204,
+    186
+   ]
+  },
+  {
+   "id": "4335",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "bank",
+    "go",
+    "need"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); bank; go; need",
+   "clips": [
+    "fesf/4335-i-need-to-go-to-the-bank#r1",
+    "fesf/4335-i-need-to-go-to-the-bank#r2"
+   ],
+   "frames_25fps": [
+    198,
+    207
+   ]
+  },
+  {
+   "id": "4336",
+   "group": "U",
+   "label": [
+    "i (me)",
+    "mine [pronouns]",
+    "shirt",
+    "wash (clothes)",
+    "need"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); mine [pronouns]; shirt; wash (clothes); need",
+   "clips": [
+    "fesf/4336-i-need-to-wash-my-shirt#r1",
+    "fesf/4336-i-need-to-wash-my-shirt#r2"
+   ],
+   "frames_25fps": [
+    197,
+    228
+   ]
+  },
+  {
+   "id": "4337",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "bit",
+    "speak"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); bit; speak",
+   "clips": [
+    "fesf/4337-i-speak-a-little-bit#r1",
+    "fesf/4337-i-speak-a-little-bit#r2"
+   ],
+   "frames_25fps": [
+    193,
+    199
+   ]
+  },
+  {
+   "id": "4338",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "today",
+    "computer",
+    "class",
+    "start"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); today; computer; class; start",
+   "clips": [
+    "fesf/4338-i-started-a-computer-class-today#r1",
+    "fesf/4338-i-started-a-computer-class-today#r2"
+   ],
+   "frames_25fps": [
+    248,
+    229
+   ]
+  },
+  {
+   "id": "4339",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "all",
+    "night",
+    "study"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); all; night; study",
+   "clips": [
+    "fesf/4339-i-studied-all-night#r1",
+    "fesf/4339-i-studied-all-night#r2"
+   ],
+   "frames_25fps": [
+    236,
+    232
+   ]
+  },
+  {
+   "id": "4340",
+   "group": "other",
+   "label": [
+    "i (me)",
+    "~deaf",
+    "club",
+    "visit",
+    "want"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "i (me); ~deaf; club; visit; want",
+   "clips": [
+    "fesf/4340-i-want-to-visit-the-deaf-club#r1",
+    "fesf/4340-i-want-to-visit-the-deaf-club#r2"
+   ],
+   "frames_25fps": [
+    177,
+    211
+   ]
+  },
+  {
+   "id": "4341",
+   "group": "other",
+   "label": [
+    "i (me)",
+    "~deaf",
+    "born"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "i (me); ~deaf; born",
+   "clips": [
+    "fesf/4341-i-was-born-deaf#r1",
+    "fesf/4341-i-was-born-deaf#r2"
+   ],
+   "frames_25fps": [
+    191,
+    195
+   ]
+  },
+  {
+   "id": "4342",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "hearing",
+    "children",
+    "school",
+    "go"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); hearing; children; school; go",
+   "clips": [
+    "fesf/4342-i-went-to-a-school-for-hearing-children#r1",
+    "fesf/4342-i-went-to-a-school-for-hearing-children#r2"
+   ],
+   "frames_25fps": [
+    240,
+    233
+   ]
+  },
+  {
+   "id": "4343",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "soon",
+    "back",
+    "come"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); soon; back; come",
+   "clips": [
+    "fesf/4343-i-will-be-back-soon#r1",
+    "fesf/4343-i-will-be-back-soon#r2"
+   ],
+   "frames_25fps": [
+    174,
+    185
+   ]
+  },
+  {
+   "id": "4344",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "this",
+    "job",
+    "interview",
+    "like"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); this; job; interview; like",
+   "clips": [
+    "fesf/4344-i-would-like-to-interview-for-this-job#r1",
+    "fesf/4344-i-would-like-to-interview-for-this-job#r2"
+   ],
+   "frames_25fps": [
+    221,
+    229
+   ]
+  },
+  {
+   "id": "4345",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "you",
+    "later",
+    "see"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); you; later; see",
+   "clips": [
+    "fesf/4345-i-ll-see-you-later#r1",
+    "fesf/4345-i-ll-see-you-later#r2"
+   ],
+   "frames_25fps": [
+    138,
+    183
+   ]
+  },
+  {
+   "id": "4346",
+   "group": "T",
+   "label": [
+    "this",
+    "broken"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; this; broken",
+   "clips": [
+    "fesf/4346-is-it-broken#r1",
+    "fesf/4346-is-it-broken#r2"
+   ],
+   "frames_25fps": [
+    212,
+    222
+   ]
+  },
+  {
+   "id": "4347",
+   "group": "U",
+   "label": [
+    "this",
+    "here",
+    "from",
+    "far"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; this; here; from; far",
+   "clips": [
+    "fesf/4347-is-it-far-from-here#r1",
+    "fesf/4347-is-it-far-from-here#r2"
+   ],
+   "frames_25fps": [
+    221,
+    240
+   ]
+  },
+  {
+   "id": "4348",
+   "group": "T",
+   "label": [
+    "this",
+    "true"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; this; true",
+   "clips": [
+    "fesf/4348-is-it-true#r1",
+    "fesf/4348-is-it-true#r2"
+   ],
+   "frames_25fps": [
+    207,
+    152
+   ]
+  },
+  {
+   "id": "4349",
+   "group": "other",
+   "label": [
+    "~somebody",
+    "you",
+    "meeting"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; ~somebody; you; meeting",
+   "clips": [
+    "fesf/4349-is-somebody-meeting-you#r1",
+    "fesf/4349-is-somebody-meeting-you#r2"
+   ],
+   "frames_25fps": [
+    241,
+    191
+   ]
+  },
+  {
+   "id": "4350",
+   "group": "other",
+   "label": [
+    "this",
+    "you",
+    "~enough"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; this; you; ~enough",
+   "clips": [
+    "fesf/4350-is-that-enough-for-you#r1",
+    "fesf/4350-is-that-enough-for-you#r2"
+   ],
+   "frames_25fps": [
+    220,
+    166
+   ]
+  },
+  {
+   "id": "4351",
+   "group": "T",
+   "label": [
+    "today",
+    "morning",
+    "cold"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "today; morning; cold",
+   "clips": [
+    "fesf/4351-it-was-cold-this-morning#r1",
+    "fesf/4351-it-was-cold-this-morning#r2"
+   ],
+   "frames_25fps": [
+    176,
+    147
+   ]
+  },
+  {
+   "id": "4352",
+   "group": "T",
+   "label": [
+    "restaurant",
+    "go"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "restaurant; go",
+   "clips": [
+    "fesf/4352-let-s-go-to-a-restaurant#r1",
+    "fesf/4352-let-s-go-to-a-restaurant#r2"
+   ],
+   "frames_25fps": [
+    153,
+    162
+   ]
+  },
+  {
+   "id": "4353",
+   "group": "other",
+   "label": [
+    "math",
+    "i (me)",
+    "difficult",
+    "~subject"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "math; i (me); difficult; ~subject",
+   "clips": [
+    "fesf/4353-math-is-a-difficult-subject-for-me#r1",
+    "fesf/4353-math-is-a-difficult-subject-for-me#r2"
+   ],
+   "frames_25fps": [
+    218,
+    182
+   ]
+  },
+  {
+   "id": "4354",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "you",
+    "business card",
+    "take"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; i (me); you; business card; take",
+   "clips": [
+    "fesf/4354-may-i-have-your-business-card#r1",
+    "fesf/4354-may-i-have-your-business-card#r2"
+   ],
+   "frames_25fps": [
+    161,
+    179
+   ]
+  },
+  {
+   "id": "4355",
+   "group": "other",
+   "label": [
+    "~maybe"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~maybe",
+   "clips": [
+    "fesf/4355-maybe#r1",
+    "fesf/4355-maybe#r2"
+   ],
+   "frames_25fps": [
+    136,
+    122
+   ]
+  },
+  {
+   "id": "4356",
+   "group": "other",
+   "label": [
+    "~maybe",
+    "tomorrow",
+    "rain"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~maybe; tomorrow; rain",
+   "clips": [
+    "fesf/4356-maybe-it-will-rain-tomorrow#r1",
+    "fesf/4356-maybe-it-will-rain-tomorrow#r2"
+   ],
+   "frames_25fps": [
+    165,
+    175
+   ]
+  },
+  {
+   "id": "4357",
+   "group": "U",
+   "label": [
+    "mine [pronouns]",
+    "brother",
+    "i (me)",
+    "young"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "mine [pronouns]; brother; i (me); young",
+   "clips": [
+    "fesf/4357-my-brother-is-younger-than-me#r1",
+    "fesf/4357-my-brother-is-younger-than-me#r2"
+   ],
+   "frames_25fps": [
+    157,
+    110
+   ]
+  },
+  {
+   "id": "4358",
+   "group": "other",
+   "label": [
+    "mine [pronouns]",
+    "internet",
+    "~connection",
+    "slow"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "mine [pronouns]; internet; ~connection; slow",
+   "clips": [
+    "fesf/4358-my-internet-connection-is-slow#r1",
+    "fesf/4358-my-internet-connection-is-slow#r2"
+   ],
+   "frames_25fps": [
+    201,
+    143
+   ]
+  },
+  {
+   "id": "4359",
+   "group": "T",
+   "label": [
+    "mine [pronouns]",
+    "name"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "mine [pronouns]; name",
+   "clips": [
+    "fesf/4359-my-name-is..#r1",
+    "fesf/4359-my-name-is..#r2"
+   ],
+   "frames_25fps": [
+    132,
+    140
+   ]
+  },
+  {
+   "id": "4360",
+   "group": "other",
+   "label": [
+    "mine [pronouns]",
+    "sign (language)",
+    "~already",
+    "improve"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "mine [pronouns]; sign (language); ~already; improve",
+   "clips": [
+    "fesf/4360-my-sign-language-has-already-improved#r1",
+    "fesf/4360-my-sign-language-has-already-improved#r2"
+   ],
+   "frames_25fps": [
+    201,
+    183
+   ]
+  },
+  {
+   "id": "4361",
+   "group": "U",
+   "label": [
+    "you",
+    "meet",
+    "happy"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; meet; happy",
+   "clips": [
+    "fesf/4361-nice-to-meet-you#r1",
+    "fesf/4361-nice-to-meet-you#r2"
+   ],
+   "frames_25fps": [
+    163,
+    152
+   ]
+  },
+  {
+   "id": "4363",
+   "group": "other",
+   "label": [
+    "~test",
+    "talk",
+    "no"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~test; talk; no",
+   "clips": [
+    "fesf/4363-no-talking-during-the-test#r1",
+    "fesf/4363-no-talking-during-the-test#r2"
+   ],
+   "frames_25fps": [
+    131,
+    157
+   ]
+  },
+  {
+   "id": "4364",
+   "group": "other",
+   "label": [
+    "~please"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~please",
+   "clips": [
+    "fesf/4364-please#r1",
+    "fesf/4364-please#r2"
+   ],
+   "frames_25fps": [
+    135,
+    128
+   ]
+  },
+  {
+   "id": "4365",
+   "group": "T",
+   "label": [
+    "later",
+    "see"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "later; see",
+   "clips": [
+    "fesf/4365-see-you-later!#r1",
+    "fesf/4365-see-you-later!#r2"
+   ],
+   "frames_25fps": [
+    142,
+    123
+   ]
+  },
+  {
+   "id": "4366",
+   "group": "other",
+   "label": [
+    "slow",
+    "sign (language)"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "slow; sign (language); ?~please",
+   "clips": [
+    "fesf/4366-sign-slowly-please#r1",
+    "fesf/4366-sign-slowly-please#r2"
+   ],
+   "frames_25fps": [
+    209,
+    123
+   ]
+  },
+  {
+   "id": "4367",
+   "group": "U",
+   "label": [
+    "mine [pronouns]",
+    "city",
+    "60",
+    "one thousand",
+    "people",
+    "live"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "mine [pronouns]; city; 60; one thousand; people; live",
+   "clips": [
+    "fesf/4367-sixty-thousand-people-live-in-my-city#r1",
+    "fesf/4367-sixty-thousand-people-live-in-my-city#r2"
+   ],
+   "frames_25fps": [
+    198,
+    177
+   ]
+  },
+  {
+   "id": "4368",
+   "group": "T",
+   "label": [
+    "smoking",
+    "allow",
+    "no"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "smoking; allow; no",
+   "clips": [
+    "fesf/4368-smoking-is-not-allowed#r1",
+    "fesf/4368-smoking-is-not-allowed#r2"
+   ],
+   "frames_25fps": [
+    184,
+    129
+   ]
+  },
+  {
+   "id": "4369",
+   "group": "other",
+   "label": [
+    "~thank you"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~thank you",
+   "clips": [
+    "fesf/4369-thank-you_v1#r1",
+    "fesf/4369-thank-you_v1#r2",
+    "fesf/4369-thank-you_v2#r1",
+    "fesf/4369-thank-you_v2#r2"
+   ],
+   "frames_25fps": [
+    127,
+    125,
+    98,
+    113
+   ]
+  },
+  {
+   "id": "4370",
+   "group": "other",
+   "label": [
+    "we",
+    "with",
+    "eat",
+    "~thank you"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "we; with; eat; ~thank you",
+   "clips": [
+    "fesf/4370-thank-you-for-dining-with-us.#r1",
+    "fesf/4370-thank-you-for-dining-with-us.#r2"
+   ],
+   "frames_25fps": [
+    121,
+    127
+   ]
+  },
+  {
+   "id": "4371",
+   "group": "T",
+   "label": [
+    "cake",
+    "oven"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "cake; oven",
+   "clips": [
+    "fesf/4371-the-cake-is-in-the-oven.#r1",
+    "fesf/4371-the-cake-is-in-the-oven.#r2"
+   ],
+   "frames_25fps": [
+    108,
+    140
+   ]
+  },
+  {
+   "id": "4372",
+   "group": "other",
+   "label": [
+    "~flight",
+    "hour",
+    "delay"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~flight; hour; delay",
+   "clips": [
+    "fesf/4372-the-flight-has-been-delayed-an-hour.#r1",
+    "fesf/4372-the-flight-has-been-delayed-an-hour.#r2"
+   ],
+   "frames_25fps": [
+    131,
+    138
+   ]
+  },
+  {
+   "id": "4373",
+   "group": "other",
+   "label": [
+    "~garbage",
+    "truck",
+    "week",
+    "once",
+    "come"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~garbage; truck; week; once; come",
+   "clips": [
+    "fesf/4373-the-garbage-truck-comes-once-a-week.#r1",
+    "fesf/4373-the-garbage-truck-comes-once-a-week.#r2"
+   ],
+   "frames_25fps": [
+    129,
+    174
+   ]
+  },
+  {
+   "id": "4374",
+   "group": "other",
+   "label": [
+    "police station",
+    "two",
+    "~block",
+    "far"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "police station; two; ~block; far",
+   "clips": [
+    "fesf/4374-the-police-station-is-two-blocks-away.#r1",
+    "fesf/4374-the-police-station-is-two-blocks-away.#r2"
+   ],
+   "frames_25fps": [
+    141,
+    195
+   ]
+  },
+  {
+   "id": "4375",
+   "group": "other",
+   "label": [
+    "teacher",
+    "i (me)",
+    "~lot",
+    "question",
+    "ask"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "teacher; i (me); ~lot; question; ask",
+   "clips": [
+    "fesf/4375-the-teacher-asked-me-a-lot-of-questions.#r1",
+    "fesf/4375-the-teacher-asked-me-a-lot-of-questions.#r2"
+   ],
+   "frames_25fps": [
+    163,
+    173
+   ]
+  },
+  {
+   "id": "4376",
+   "group": "other",
+   "label": [
+    "~accident"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~accident",
+   "clips": [
+    "fesf/4376-there-has-been-an-accident#r1",
+    "fesf/4376-there-has-been-an-accident#r2"
+   ],
+   "frames_25fps": [
+    168,
+    157
+   ]
+  },
+  {
+   "id": "4377",
+   "group": "other",
+   "label": [
+    "this",
+    "sign (language)",
+    "no",
+    "you",
+    "~fingerspell"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "this; sign (language); no; you; ~fingerspell",
+   "clips": [
+    "fesf/4377-there-is-no-sign-for-that-you-have-to-fingerspell-it.#r1",
+    "fesf/4377-there-is-no-sign-for-that-you-have-to-fingerspell-it.#r2"
+   ],
+   "frames_25fps": [
+    246,
+    194
+   ]
+  },
+  {
+   "id": "4378",
+   "group": "other",
+   "label": [
+    "this",
+    "very",
+    "~important"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "this; very; ~important",
+   "clips": [
+    "fesf/4378-this-is-very-important.#r1",
+    "fesf/4378-this-is-very-important.#r2"
+   ],
+   "frames_25fps": [
+    136,
+    148
+   ]
+  },
+  {
+   "id": "4379",
+   "group": "other",
+   "label": [
+    "~walaikum assalam"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~walaikum assalam",
+   "clips": [
+    "fesf/4379-walaikum-as-salaam#r1",
+    "fesf/4379-walaikum-as-salaam#r2"
+   ],
+   "frames_25fps": [
+    138,
+    133
+   ]
+  },
+  {
+   "id": "4380",
+   "group": "other",
+   "label": [
+    "welcome"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "welcome",
+   "clips": [
+    "fesf/4380-welcome#r1",
+    "fesf/4380-welcome#r2"
+   ],
+   "frames_25fps": [
+    158,
+    156
+   ]
+  },
+  {
+   "id": "4381",
+   "group": "T",
+   "label": [
+    "very",
+    "good"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "very; good",
+   "clips": [
+    "fesf/4381-well-done!#r1",
+    "fesf/4381-well-done!#r2"
+   ],
+   "frames_25fps": [
+    117,
+    105
+   ]
+  },
+  {
+   "id": "4382",
+   "group": "other",
+   "label": [
+    "what"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "what; ?for",
+   "clips": [
+    "fesf/4382-what-for#r1",
+    "fesf/4382-what-for#r2"
+   ],
+   "frames_25fps": [
+    123,
+    124
+   ]
+  },
+  {
+   "id": "4383",
+   "group": "U",
+   "label": [
+    "you",
+    "e mail",
+    "address",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; e mail; address; what",
+   "clips": [
+    "fesf/4383-what-is-your-email-address#r1",
+    "fesf/4383-what-is-your-email-address#r2"
+   ],
+   "frames_25fps": [
+    190,
+    172
+   ]
+  },
+  {
+   "id": "4384",
+   "group": "U",
+   "label": [
+    "you",
+    "name",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; name; what",
+   "clips": [
+    "fesf/4384-what-is-your-name#r1",
+    "fesf/4384-what-is-your-name#r2"
+   ],
+   "frames_25fps": [
+    215,
+    175
+   ]
+  },
+  {
+   "id": "4385",
+   "group": "U",
+   "label": [
+    "you",
+    "telephone number",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; telephone number; what",
+   "clips": [
+    "fesf/4385-what-is-your-telephone-number#r1",
+    "fesf/4385-what-is-your-telephone-number#r2"
+   ],
+   "frames_25fps": [
+    204,
+    199
+   ]
+  },
+  {
+   "id": "4386",
+   "group": "other",
+   "label": [
+    "what"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "what",
+   "clips": [
+    "fesf/4386-what#r1",
+    "fesf/4386-what#r2"
+   ],
+   "frames_25fps": [
+    122,
+    112
+   ]
+  },
+  {
+   "id": "4387",
+   "group": "other",
+   "label": [
+    "when"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "when",
+   "clips": [
+    "fesf/4387-when#r1",
+    "fesf/4387-when#r2"
+   ],
+   "frames_25fps": [
+    117,
+    116
+   ]
+  },
+  {
+   "id": "4388",
+   "group": "other",
+   "label": [
+    "you",
+    "~where",
+    "live"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; ~where; live",
+   "clips": [
+    "fesf/4388-where-do-you-live#r1",
+    "fesf/4388-where-do-you-live#r2"
+   ],
+   "frames_25fps": [
+    180,
+    161
+   ]
+  },
+  {
+   "id": "4389",
+   "group": "other",
+   "label": [
+    "~where"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~where",
+   "clips": [
+    "fesf/4389-where#r1",
+    "fesf/4389-where#r2"
+   ],
+   "frames_25fps": [
+    113,
+    109
+   ]
+  },
+  {
+   "id": "4390",
+   "group": "other",
+   "label": [
+    "~which"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~which",
+   "clips": [
+    "fesf/4390-which#r1",
+    "fesf/4390-which#r2"
+   ],
+   "frames_25fps": [
+    145,
+    151
+   ]
+  },
+  {
+   "id": "4391",
+   "group": "other",
+   "label": [
+    "who [sentences]"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "who [sentences]",
+   "clips": [
+    "fesf/4391-who#r1",
+    "fesf/4391-who#r2"
+   ],
+   "frames_25fps": [
+    143,
+    127
+   ]
+  },
+  {
+   "id": "4392",
+   "group": "other",
+   "label": [
+    "~whose"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~whose",
+   "clips": [
+    "fesf/4392-whose#r1",
+    "fesf/4392-whose#r2"
+   ],
+   "frames_25fps": [
+    141,
+    136
+   ]
+  },
+  {
+   "id": "4393",
+   "group": "other",
+   "label": [
+    "~why"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~why",
+   "clips": [
+    "fesf/4393-why#r1",
+    "fesf/4393-why#r2"
+   ],
+   "frames_25fps": [
+    117,
+    115
+   ]
+  },
+  {
+   "id": "4394",
+   "group": "other",
+   "label": [
+    "whom"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "whom; ?with",
+   "clips": [
+    "fesf/4394-with-whom#r1",
+    "fesf/4394-with-whom#r2"
+   ],
+   "frames_25fps": [
+    160,
+    149
+   ]
+  },
+  {
+   "id": "4395",
+   "group": "other",
+   "label": [
+    "~wow"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~wow",
+   "clips": [
+    "fesf/4395-wow-excitement#r1",
+    "fesf/4395-wow-excitement#r2"
+   ],
+   "frames_25fps": [
+    122,
+    114
+   ]
+  },
+  {
+   "id": "4396",
+   "group": "other",
+   "label": [
+    "~yes"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~yes",
+   "clips": [
+    "fesf/4396-yes#r1",
+    "fesf/4396-yes#r2"
+   ],
+   "frames_25fps": [
+    87,
+    92
+   ]
+  },
+  {
+   "id": "7054",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "sick"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); sick",
+   "clips": [
+    "fesf/7054-i-am-sick#r1",
+    "fesf/7054-i-am-sick#r2"
+   ],
+   "frames_25fps": [
+    105,
+    111
+   ]
+  },
+  {
+   "id": "7055",
+   "group": "U",
+   "label": [
+    "i (me)",
+    "leave",
+    "apply",
+    "need"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); leave; apply; need",
+   "clips": [
+    "fesf/7055-i-need-to-apply-for-leave.#r1",
+    "fesf/7055-i-need-to-apply-for-leave.#r2"
+   ],
+   "frames_25fps": [
+    138,
+    132
+   ]
+  },
+  {
+   "id": "7056",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "late"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); late",
+   "clips": [
+    "fesf/7056-i-will-be-late#r1",
+    "fesf/7056-i-will-be-late#r2"
+   ],
+   "frames_25fps": [
+    109,
+    107
+   ]
+  },
+  {
+   "id": "7083",
+   "group": "T",
+   "label": [
+    "three",
+    "month",
+    "after",
+    "again",
+    "visit"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "three; month; after; again; visit",
+   "clips": [
+    "fesf/7083-after-3-months-visit-again#r1",
+    "fesf/7083-after-3-months-visit-again#r2"
+   ],
+   "frames_25fps": [
+    273,
+    199
+   ]
+  },
+  {
+   "id": "7084",
+   "group": "U",
+   "label": [
+    "eye",
+    "numb"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "eye; numb",
+   "clips": [
+    "fesf/7084-anesthesia-of-eye-numbness-of-eye#r1",
+    "fesf/7084-anesthesia-of-eye-numbness-of-eye#r2"
+   ],
+   "frames_25fps": [
+    187,
+    139
+   ]
+  },
+  {
+   "id": "7085",
+   "group": "other",
+   "label": [
+    "you",
+    "muslim",
+    "~or",
+    "~non",
+    "muslim"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; muslim; ~or; ~non; muslim",
+   "clips": [
+    "fesf/7085-are-you-muslim-or-non-muslim#r1",
+    "fesf/7085-are-you-muslim-or-non-muslim#r2"
+   ],
+   "frames_25fps": [
+    339,
+    283
+   ]
+  },
+  {
+   "id": "7088",
+   "group": "other",
+   "label": [
+    "you",
+    "~other",
+    "doctor",
+    "~or",
+    "hospital",
+    "treatment",
+    "receive"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~other; doctor; ~or; hospital; treatment; receive",
+   "clips": [
+    "fesf/7088-are-you-receiving-treatment-from-any-other-doctor-or-hospital#r1",
+    "fesf/7088-are-you-receiving-treatment-from-any-other-doctor-or-hospital#r2"
+   ],
+   "frames_25fps": [
+    383,
+    300
+   ]
+  },
+  {
+   "id": "7097",
+   "group": "other",
+   "label": [
+    "you",
+    "hire (rent)",
+    "~or",
+    "you",
+    "~own",
+    "house"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; hire (rent); ~or; you; ~own; house",
+   "clips": [
+    "fesf/7097-are-you-renting-or-do-you-own-your-house#r1",
+    "fesf/7097-are-you-renting-or-do-you-own-your-house#r2"
+   ],
+   "frames_25fps": [
+    318,
+    267
+   ]
+  },
+  {
+   "id": "7098",
+   "group": "other",
+   "label": [
+    "you",
+    "~another",
+    "doctor",
+    "~consultation",
+    "take"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~another; doctor; ~consultation; take",
+   "clips": [
+    "fesf/7098-are-you-taking-consultation-from-another-doctor#r1",
+    "fesf/7098-are-you-taking-consultation-from-another-doctor#r2"
+   ],
+   "frames_25fps": [
+    292,
+    232
+   ]
+  },
+  {
+   "id": "7099",
+   "group": "T",
+   "label": [
+    "you",
+    "first",
+    "time",
+    "glasses",
+    "wear"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; first; time; glasses; wear",
+   "clips": [
+    "fesf/7099-are-you-wearing-glasses-for-the-first-time#r1",
+    "fesf/7099-are-you-wearing-glasses-for-the-first-time#r2"
+   ],
+   "frames_25fps": [
+    250,
+    196
+   ]
+  },
+  {
+   "id": "7100",
+   "group": "U",
+   "label": [
+    "you",
+    "foot",
+    "daily",
+    "check"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; foot; daily; check",
+   "clips": [
+    "fesf/7100-check-your-feet-daily#r1",
+    "fesf/7100-check-your-feet-daily#r2"
+   ],
+   "frames_25fps": [
+    276,
+    236
+   ]
+  },
+  {
+   "id": "7101",
+   "group": "T",
+   "label": [
+    "you",
+    "eye",
+    "check"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; eye; check",
+   "clips": [
+    "fesf/7101-checkup-of-your-eye-sight#r1",
+    "fesf/7101-checkup-of-your-eye-sight#r2"
+   ],
+   "frames_25fps": [
+    254,
+    231
+   ]
+  },
+  {
+   "id": "7102",
+   "group": "other",
+   "label": [
+    "~chemical",
+    "eye",
+    "~injury"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~chemical; eye; ~injury",
+   "clips": [
+    "fesf/7102-chemical-injury-of-eyes#r1",
+    "fesf/7102-chemical-injury-of-eyes#r2"
+   ],
+   "frames_25fps": [
+    229,
+    177
+   ]
+  },
+  {
+   "id": "7103",
+   "group": "T",
+   "label": [
+    "surgery",
+    "tomorrow",
+    "come"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "surgery; tomorrow; come",
+   "clips": [
+    "fesf/7103-come-tomorrow-for-surgery#r1",
+    "fesf/7103-come-tomorrow-for-surgery#r2"
+   ],
+   "frames_25fps": [
+    252,
+    194
+   ]
+  },
+  {
+   "id": "7104",
+   "group": "other",
+   "label": [
+    "~bath",
+    "after",
+    "you",
+    "nail",
+    "cut",
+    "~corner",
+    "cut",
+    "no"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~bath; after; you; nail; cut; ~corner; cut; no",
+   "clips": [
+    "fesf/7104-cut-your-nails-after-bath-and-don-t-cut-corners#r1",
+    "fesf/7104-cut-your-nails-after-bath-and-don-t-cut-corners#r2"
+   ],
+   "frames_25fps": [
+    351,
+    299
+   ]
+  },
+  {
+   "id": "7105",
+   "group": "T",
+   "label": [
+    "you",
+    "dizzy",
+    "feel"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; dizzy; feel",
+   "clips": [
+    "fesf/7105-do-you-feel-dizzy#r1",
+    "fesf/7105-do-you-feel-dizzy#r2"
+   ],
+   "frames_25fps": [
+    215,
+    167
+   ]
+  },
+  {
+   "id": "7106",
+   "group": "other",
+   "label": [
+    "you",
+    "~itch",
+    "feel"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~itch; feel",
+   "clips": [
+    "fesf/7106-do-you-feel-itching#r1",
+    "fesf/7106-do-you-feel-itching#r2"
+   ],
+   "frames_25fps": [
+    222,
+    198
+   ]
+  },
+  {
+   "id": "7107",
+   "group": "T",
+   "label": [
+    "you",
+    "debt"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; debt",
+   "clips": [
+    "fesf/7107-do-you-have-any-debts#r1",
+    "fesf/7107-do-you-have-any-debts#r2"
+   ],
+   "frames_25fps": [
+    262,
+    210
+   ]
+  },
+  {
+   "id": "7108",
+   "group": "other",
+   "label": [
+    "you",
+    "~asset"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~asset",
+   "clips": [
+    "fesf/7108-do-you-have-any-assets#r1",
+    "fesf/7108-do-you-have-any-assets#r2"
+   ],
+   "frames_25fps": [
+    276,
+    225
+   ]
+  },
+  {
+   "id": "7109",
+   "group": "other",
+   "label": [
+    "you",
+    "foot",
+    "bruise",
+    "~or",
+    "irritate"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; foot; bruise; ~or; irritate",
+   "clips": [
+    "fesf/7109-do-you-have-bruise-or-irritation-in-your-feet#r1",
+    "fesf/7109-do-you-have-bruise-or-irritation-in-your-feet#r2"
+   ],
+   "frames_25fps": [
+    378,
+    353
+   ]
+  },
+  {
+   "id": "7110",
+   "group": "T",
+   "label": [
+    "you",
+    "diabetes"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; diabetes",
+   "clips": [
+    "fesf/7110-do-you-have-diabetes#r1",
+    "fesf/7110-do-you-have-diabetes#r2"
+   ],
+   "frames_25fps": [
+    221,
+    186
+   ]
+  },
+  {
+   "id": "7111",
+   "group": "other",
+   "label": [
+    "you",
+    "gold",
+    "~or",
+    "silver"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; gold; ~or; silver",
+   "clips": [
+    "fesf/7111-do-you-have-gold-silver#r1",
+    "fesf/7111-do-you-have-gold-silver#r2"
+   ],
+   "frames_25fps": [
+    285,
+    253
+   ]
+  },
+  {
+   "id": "7112",
+   "group": "other",
+   "label": [
+    "you",
+    "trade",
+    "~item"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; trade; ~item",
+   "clips": [
+    "fesf/7112-do-you-have-trade-items#r1",
+    "fesf/7112-do-you-have-trade-items#r2"
+   ],
+   "frames_25fps": [
+    282,
+    217
+   ]
+  },
+  {
+   "id": "7113",
+   "group": "other",
+   "label": [
+    "you",
+    "hand",
+    "~or",
+    "foot",
+    "numb"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; hand; ~or; foot; numb",
+   "clips": [
+    "fesf/7113-do-your-hands-feet-get-numb#r1",
+    "fesf/7113-do-your-hands-feet-get-numb#r2"
+   ],
+   "frames_25fps": [
+    341,
+    301
+   ]
+  },
+  {
+   "id": "7114",
+   "group": "other",
+   "label": [
+    "you",
+    "family",
+    "~anyone",
+    "diabetes"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; family; ~anyone; diabetes",
+   "clips": [
+    "fesf/7114-does-anyone-in-your-family-have-diabetes#r1",
+    "fesf/7114-does-anyone-in-your-family-have-diabetes#r2"
+   ],
+   "frames_25fps": [
+    295,
+    230
+   ]
+  },
+  {
+   "id": "7115",
+   "group": "other",
+   "label": [
+    "you",
+    "eye",
+    "~itch",
+    "feel"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; eye; ~itch; feel",
+   "clips": [
+    "fesf/7115-does-your-eye-feel-itchy#r1",
+    "fesf/7115-does-your-eye-feel-itchy#r2"
+   ],
+   "frames_25fps": [
+    248,
+    214
+   ]
+  },
+  {
+   "id": "7116",
+   "group": "other",
+   "label": [
+    "~afraid",
+    "no"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~afraid; no",
+   "clips": [
+    "fesf/7116-don-t-be-afraid#r1",
+    "fesf/7116-don-t-be-afraid#r2"
+   ],
+   "frames_25fps": [
+    174,
+    146
+   ]
+  },
+  {
+   "id": "7117",
+   "group": "T",
+   "label": [
+    "you",
+    "eye",
+    "pressure",
+    "no"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; eye; pressure; no",
+   "clips": [
+    "fesf/7117-don-t-put-pressure-on-your-eye#r1",
+    "fesf/7117-don-t-put-pressure-on-your-eye#r2"
+   ],
+   "frames_25fps": [
+    212,
+    166
+   ]
+  },
+  {
+   "id": "7118",
+   "group": "other",
+   "label": [
+    "grass",
+    "~bare",
+    "foot",
+    "walk",
+    "no"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "grass; ~bare; foot; walk; no",
+   "clips": [
+    "fesf/7118-don-t-walk-with-bare-feet-on-grass#r1",
+    "fesf/7118-don-t-walk-with-bare-feet-on-grass#r2"
+   ],
+   "frames_25fps": [
+    262,
+    227
+   ]
+  },
+  {
+   "id": "7119",
+   "group": "other",
+   "label": [
+    "study",
+    "you",
+    "~vision",
+    "weak"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; study; you; ~vision; weak",
+   "clips": [
+    "fesf/7119-during-studies-is-your-vision-weak#r1",
+    "fesf/7119-during-studies-is-your-vision-weak#r2"
+   ],
+   "frames_25fps": [
+    395,
+    276
+   ]
+  },
+  {
+   "id": "7120",
+   "group": "T",
+   "label": [
+    "eye",
+    "red"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "eye; red",
+   "clips": [
+    "fesf/7120-eye-is-red#r1",
+    "fesf/7120-eye-is-red#r2"
+   ],
+   "frames_25fps": [
+    175,
+    165
+   ]
+  },
+  {
+   "id": "7121",
+   "group": "T",
+   "label": [
+    "family",
+    "medical",
+    "history"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "family; medical; history",
+   "clips": [
+    "fesf/7121-family-medical-history#r1",
+    "fesf/7121-family-medical-history#r2"
+   ],
+   "frames_25fps": [
+    256,
+    212
+   ]
+  },
+  {
+   "id": "7122",
+   "group": "other",
+   "label": [
+    "hot",
+    "~or",
+    "cold",
+    "feel"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "hot; ~or; cold; feel",
+   "clips": [
+    "fesf/7122-feeling-of-hotness-or-coldness#r1",
+    "fesf/7122-feeling-of-hotness-or-coldness#r2"
+   ],
+   "frames_25fps": [
+    282,
+    226
+   ]
+  },
+  {
+   "id": "7123",
+   "group": "T",
+   "label": [
+    "you",
+    "when",
+    "diabetes"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; when; diabetes",
+   "clips": [
+    "fesf/7123-how-long-have-you-been-diabetic#r1",
+    "fesf/7123-how-long-have-you-been-diabetic#r2"
+   ],
+   "frames_25fps": [
+    282,
+    244
+   ]
+  },
+  {
+   "id": "7124",
+   "group": "other",
+   "label": [
+    "you",
+    "this",
+    "~problem",
+    "when"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; this; ~problem; when",
+   "clips": [
+    "fesf/7124-how-long-have-you-been-facing-this-problem#r1",
+    "fesf/7124-how-long-have-you-been-facing-this-problem#r2"
+   ],
+   "frames_25fps": [
+    274,
+    232
+   ]
+  },
+  {
+   "id": "7125",
+   "group": "U",
+   "label": [
+    "you",
+    "when",
+    "this",
+    "disease",
+    "suffer"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; when; this; disease; suffer",
+   "clips": [
+    "fesf/7125-how-long-have-you-been-suffering-with-this-disease#r1",
+    "fesf/7125-how-long-have-you-been-suffering-with-this-disease#r2"
+   ],
+   "frames_25fps": [
+    303,
+    267
+   ]
+  },
+  {
+   "id": "7126",
+   "group": "T",
+   "label": [
+    "you",
+    "when",
+    "glasses",
+    "wear"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; when; glasses; wear",
+   "clips": [
+    "fesf/7126-how-long-have-you-been-wearing-glasses#r1",
+    "fesf/7126-how-long-have-you-been-wearing-glasses#r2"
+   ],
+   "frames_25fps": [
+    267,
+    219
+   ]
+  },
+  {
+   "id": "7127",
+   "group": "other",
+   "label": [
+    "you",
+    "child",
+    "~how many"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; child; ~how many",
+   "clips": [
+    "fesf/7127-how-many-kids-do-you-have#r1",
+    "fesf/7127-how-many-kids-do-you-have#r2"
+   ],
+   "frames_25fps": [
+    199,
+    173
+   ]
+  },
+  {
+   "id": "7128",
+   "group": "other",
+   "label": [
+    "night",
+    "you",
+    "~how many",
+    "time",
+    "~urine"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "night; you; ~how many; time; ~urine",
+   "clips": [
+    "fesf/7128-how-many-times-do-you-pass-urine-at-night#r1",
+    "fesf/7128-how-many-times-do-you-pass-urine-at-night#r2"
+   ],
+   "frames_25fps": [
+    269,
+    223
+   ]
+  },
+  {
+   "id": "7129",
+   "group": "other",
+   "label": [
+    "i (me)",
+    "mine [pronouns]",
+    "~registration",
+    "card",
+    "bring",
+    "forget"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "i (me); mine [pronouns]; ~registration; card; bring; forget",
+   "clips": [
+    "fesf/7129-i-forgot-to-bring-my-registration-card.#r1",
+    "fesf/7129-i-forgot-to-bring-my-registration-card.#r2"
+   ],
+   "frames_25fps": [
+    242,
+    203
+   ]
+  },
+  {
+   "id": "7130",
+   "group": "other",
+   "label": [
+    "blood pressure",
+    "high",
+    "~or",
+    "low"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "blood pressure; high; ~or; low",
+   "clips": [
+    "fesf/7130-is-blood-pressure-high-or-low#r1",
+    "fesf/7130-is-blood-pressure-high-or-low#r2"
+   ],
+   "frames_25fps": [
+    301,
+    228
+   ]
+  },
+  {
+   "id": "7131",
+   "group": "other",
+   "label": [
+    "that",
+    "zakat",
+    "~or",
+    "donation",
+    "~eligible"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; that; zakat; ~or; donation; ~eligible",
+   "clips": [
+    "fesf/7131-is-he-eligible-for-zakat-or-donation-support#r1",
+    "fesf/7131-is-he-eligible-for-zakat-or-donation-support#r2"
+   ],
+   "frames_25fps": [
+    421,
+    324
+   ]
+  },
+  {
+   "id": "7132",
+   "group": "other",
+   "label": [
+    "line",
+    "straight",
+    "~or",
+    "crooked"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "line; straight; ~or; crooked",
+   "clips": [
+    "fesf/7132-is-the-line-straight-or-crooked#r1",
+    "fesf/7132-is-the-line-straight-or-crooked#r2"
+   ],
+   "frames_25fps": [
+    330,
+    287
+   ]
+  },
+  {
+   "id": "7133",
+   "group": "T",
+   "label": [
+    "you",
+    "first",
+    "visit"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; first; visit",
+   "clips": [
+    "fesf/7133-is-this-your-first-visit#r1",
+    "fesf/7133-is-this-your-first-visit#r2"
+   ],
+   "frames_25fps": [
+    227,
+    172
+   ]
+  },
+  {
+   "id": "7134",
+   "group": "T",
+   "label": [
+    "you",
+    "follow",
+    "visit"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "?what; you; follow; visit",
+   "clips": [
+    "fesf/7134-is-this-your-follow-up-visit#r1",
+    "fesf/7134-is-this-your-follow-up-visit#r2"
+   ],
+   "frames_25fps": [
+    265,
+    213
+   ]
+  },
+  {
+   "id": "7137",
+   "group": "other",
+   "label": [
+    "you",
+    "~vision",
+    "fine"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "?what; you; ~vision; fine",
+   "clips": [
+    "fesf/7137-is-your-vision-clear#r1",
+    "fesf/7137-is-your-vision-clear#r2"
+   ],
+   "frames_25fps": [
+    257,
+    220
+   ]
+  },
+  {
+   "id": "7138",
+   "group": "other",
+   "label": [
+    "you",
+    "foot",
+    "~moist",
+    "~keep"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; foot; ~moist; ~keep",
+   "clips": [
+    "fesf/7138-keep-your-feet-moisturized#r1",
+    "fesf/7138-keep-your-feet-moisturized#r2"
+   ],
+   "frames_25fps": [
+    259,
+    222
+   ]
+  },
+  {
+   "id": "7139",
+   "group": "other",
+   "label": [
+    "~cash",
+    "~payment",
+    "need"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~cash; ~payment; need",
+   "clips": [
+    "fesf/7139-need-cash-payment#r1",
+    "fesf/7139-need-cash-payment#r2"
+   ],
+   "frames_25fps": [
+    208,
+    168
+   ]
+  },
+  {
+   "id": "7140",
+   "group": "T",
+   "label": [
+    "next",
+    "time",
+    "you",
+    "with",
+    "card",
+    "bring"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "next; time; you; with; card; bring",
+   "clips": [
+    "fesf/7140-next-time-bring-card-with-you#r1",
+    "fesf/7140-next-time-bring-card-with-you#r2"
+   ],
+   "frames_25fps": [
+    315,
+    244
+   ]
+  },
+  {
+   "id": "7141",
+   "group": "other",
+   "label": [
+    "~opd",
+    "~refraction",
+    "department"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~opd; ~refraction; department",
+   "clips": [
+    "fesf/7141-opd-refraction-department#r1",
+    "fesf/7141-opd-refraction-department#r2"
+   ],
+   "frames_25fps": [
+    333,
+    252
+   ]
+  },
+  {
+   "id": "7142",
+   "group": "T",
+   "label": [
+    "young",
+    "age",
+    "operation"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "young; age; operation",
+   "clips": [
+    "fesf/7142-operation-in-young-age#r1",
+    "fesf/7142-operation-in-young-age#r2"
+   ],
+   "frames_25fps": [
+    184,
+    160
+   ]
+  },
+  {
+   "id": "7143",
+   "group": "other",
+   "label": [
+    "blood test",
+    "~payment"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "blood test; ~payment",
+   "clips": [
+    "fesf/7143-payment-for-blood-test#r1",
+    "fesf/7143-payment-for-blood-test#r2"
+   ],
+   "frames_25fps": [
+    225,
+    197
+   ]
+  },
+  {
+   "id": "7144",
+   "group": "other",
+   "label": [
+    "~pediatric",
+    "department"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~pediatric; department",
+   "clips": [
+    "fesf/7144-pediatric-department#r1",
+    "fesf/7144-pediatric-department#r2"
+   ],
+   "frames_25fps": [
+    192,
+    156
+   ]
+  },
+  {
+   "id": "7145",
+   "group": "other",
+   "label": [
+    "~room",
+    "~registration"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~room; ~registration",
+   "clips": [
+    "fesf/7145-registration-room#r1",
+    "fesf/7145-registration-room#r2"
+   ],
+   "frames_25fps": [
+    197,
+    151
+   ]
+  },
+  {
+   "id": "7146",
+   "group": "other",
+   "label": [
+    "~regular",
+    "~checkup"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~regular; ~checkup",
+   "clips": [
+    "fesf/7146-regular-checkup#r1",
+    "fesf/7146-regular-checkup#r2"
+   ],
+   "frames_25fps": [
+    253,
+    185
+   ]
+  },
+  {
+   "id": "7147",
+   "group": "other",
+   "label": [
+    "here",
+    "~test",
+    "cheap"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "here; ~test; cheap",
+   "clips": [
+    "fesf/7147-tests-are-cheap-here#r1",
+    "fesf/7147-tests-are-cheap-here#r2"
+   ],
+   "frames_25fps": [
+    225,
+    182
+   ]
+  },
+  {
+   "id": "7148",
+   "group": "other",
+   "label": [
+    "~other",
+    "laboratory",
+    "~test",
+    "expensive"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~other; laboratory; ~test; expensive",
+   "clips": [
+    "fesf/7148-tests-are-expensive-in-other-laboratories#r1",
+    "fesf/7148-tests-are-expensive-in-other-laboratories#r2"
+   ],
+   "frames_25fps": [
+    270,
+    220
+   ]
+  },
+  {
+   "id": "7149",
+   "group": "other",
+   "label": [
+    "eye",
+    "membrane",
+    "~clean",
+    "need"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "eye; membrane; ~clean; need",
+   "clips": [
+    "fesf/7149-the-eye-s-membrane-needs-to-be-clear#r1",
+    "fesf/7149-the-eye-s-membrane-needs-to-be-clear#r2"
+   ],
+   "frames_25fps": [
+    297,
+    233
+   ]
+  },
+  {
+   "id": "7150",
+   "group": "U",
+   "label": [
+    "retina",
+    "weak"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "retina; weak",
+   "clips": [
+    "fesf/7150-the-retina-is-weak#r1",
+    "fesf/7150-the-retina-is-weak#r2"
+   ],
+   "frames_25fps": [
+    227,
+    189
+   ]
+  },
+  {
+   "id": "7151",
+   "group": "other",
+   "label": [
+    "~cotton",
+    "socks",
+    "use"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~cotton; socks; use",
+   "clips": [
+    "fesf/7151-use-cotton-socks#r1",
+    "fesf/7151-use-cotton-socks#r2"
+   ],
+   "frames_25fps": [
+    228,
+    182
+   ]
+  },
+  {
+   "id": "7152",
+   "group": "other",
+   "label": [
+    "socks",
+    "wear",
+    "before",
+    "~cream",
+    "use"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "socks; wear; before; ~cream; use",
+   "clips": [
+    "fesf/7152-use-cream-before-wearing-socks#r1",
+    "fesf/7152-use-cream-before-wearing-socks#r2"
+   ],
+   "frames_25fps": [
+    282,
+    212
+   ]
+  },
+  {
+   "id": "7153",
+   "group": "other",
+   "label": [
+    "~food",
+    "chart",
+    "use"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~food; chart; use",
+   "clips": [
+    "fesf/7153-use-food-chart#r1",
+    "fesf/7153-use-food-chart#r2"
+   ],
+   "frames_25fps": [
+    245,
+    200
+   ]
+  },
+  {
+   "id": "7154",
+   "group": "other",
+   "label": [
+    "half",
+    "inch",
+    "~sole",
+    "simple",
+    "shoe",
+    "use"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "half; inch; ~sole; simple; shoe; use",
+   "clips": [
+    "fesf/7154-use-simple-shoe-with-half-inch-sole#r1",
+    "fesf/7154-use-simple-shoe-with-half-inch-sole#r2"
+   ],
+   "frames_25fps": [
+    344,
+    277
+   ]
+  },
+  {
+   "id": "7155",
+   "group": "other",
+   "label": [
+    "~self",
+    "~management",
+    "blood",
+    "glucose",
+    "use"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~self; ~management; blood; glucose; use",
+   "clips": [
+    "fesf/7155-use-smbg-self-management-blood-glucose#r1",
+    "fesf/7155-use-smbg-self-management-blood-glucose#r2"
+   ],
+   "frames_25fps": [
+    326,
+    257
+   ]
+  },
+  {
+   "id": "7158",
+   "group": "U",
+   "label": [
+    "visit",
+    "reference"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "visit; reference",
+   "clips": [
+    "fesf/7158-visit-reference#r1",
+    "fesf/7158-visit-reference#r2"
+   ],
+   "frames_25fps": [
+    201,
+    172
+   ]
+  },
+  {
+   "id": "7159",
+   "group": "other",
+   "label": [
+    "we",
+    "you",
+    "all",
+    "~expense",
+    "bearing"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "we; you; all; ~expense; bearing",
+   "clips": [
+    "fesf/7159-we-are-bearing-all-your-expenses#r1",
+    "fesf/7159-we-are-bearing-all-your-expenses#r2"
+   ],
+   "frames_25fps": [
+    261,
+    214
+   ]
+  },
+  {
+   "id": "7160",
+   "group": "other",
+   "label": [
+    "we",
+    "you",
+    "some",
+    "~amount",
+    "help"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "we; you; some; ~amount; help",
+   "clips": [
+    "fesf/7160-we-are-supporting-you-with-some-amount#r1",
+    "fesf/7160-we-are-supporting-you-with-some-amount#r2"
+   ],
+   "frames_25fps": [
+    277,
+    212
+   ]
+  },
+  {
+   "id": "7161",
+   "group": "T",
+   "label": [
+    "we",
+    "operation",
+    "no"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "we; operation; no",
+   "clips": [
+    "fesf/7161-we-can-t-operate#r1",
+    "fesf/7161-we-can-t-operate#r2"
+   ],
+   "frames_25fps": [
+    201,
+    165
+   ]
+  },
+  {
+   "id": "7162",
+   "group": "other",
+   "label": [
+    "welfare",
+    "~support",
+    "~amount"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "welfare; ~support; ~amount",
+   "clips": [
+    "fesf/7162-welfare-support-amount#r1",
+    "fesf/7162-welfare-support-amount#r2"
+   ],
+   "frames_25fps": [
+    246,
+    204
+   ]
+  },
+  {
+   "id": "7163",
+   "group": "other",
+   "label": [
+    "you",
+    "~expense",
+    "what"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; ~expense; what",
+   "clips": [
+    "fesf/7163-what-are-your-expenses#r1",
+    "fesf/7163-what-are-your-expenses#r2"
+   ],
+   "frames_25fps": [
+    222,
+    192
+   ]
+  },
+  {
+   "id": "7164",
+   "group": "T",
+   "label": [
+    "you",
+    "current [adjectives]",
+    "glasses",
+    "condition",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; current [adjectives]; glasses; condition; what",
+   "clips": [
+    "fesf/7164-what-is-the-condition-of-your-current-glasses#r1",
+    "fesf/7164-what-is-the-condition-of-your-current-glasses#r2"
+   ],
+   "frames_25fps": [
+    345,
+    262
+   ]
+  },
+  {
+   "id": "7165",
+   "group": "T",
+   "label": [
+    "you",
+    "father's name",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; father's name; what",
+   "clips": [
+    "fesf/7165-what-is-your-father-s-name#r1",
+    "fesf/7165-what-is-your-father-s-name#r2"
+   ],
+   "frames_25fps": [
+    217,
+    175
+   ]
+  },
+  {
+   "id": "7166",
+   "group": "T",
+   "label": [
+    "you",
+    "husband",
+    "name",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; husband; name; what",
+   "clips": [
+    "fesf/7166-what-is-your-husband-s-name#r1",
+    "fesf/7166-what-is-your-husband-s-name#r2"
+   ],
+   "frames_25fps": [
+    230,
+    192
+   ]
+  },
+  {
+   "id": "7167",
+   "group": "T",
+   "label": [
+    "you",
+    "what",
+    "job"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; what; job",
+   "clips": [
+    "fesf/7167-what-is-your-job#r1",
+    "fesf/7167-what-is-your-job#r2"
+   ],
+   "frames_25fps": [
+    190,
+    172
+   ]
+  },
+  {
+   "id": "7168",
+   "group": "T",
+   "label": [
+    "you",
+    "monthly",
+    "earn",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; monthly; earn; what",
+   "clips": [
+    "fesf/7168-what-is-your-monthly-earning#r1",
+    "fesf/7168-what-is-your-monthly-earning#r2"
+   ],
+   "frames_25fps": [
+    235,
+    211
+   ]
+  },
+  {
+   "id": "7169",
+   "group": "T",
+   "label": [
+    "you",
+    "monthly",
+    "salary",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; monthly; salary; what",
+   "clips": [
+    "fesf/7169-what-is-your-monthly-salary#r1",
+    "fesf/7169-what-is-your-monthly-salary#r2"
+   ],
+   "frames_25fps": [
+    219,
+    188
+   ]
+  },
+  {
+   "id": "7170",
+   "group": "T",
+   "label": [
+    "you",
+    "surgery",
+    "when"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; surgery; when",
+   "clips": [
+    "fesf/7170-when-did-you-have-surgery#r1",
+    "fesf/7170-when-did-you-have-surgery#r2"
+   ],
+   "frames_25fps": [
+    259,
+    227
+   ]
+  },
+  {
+   "id": "7171",
+   "group": "U",
+   "label": [
+    "you",
+    "this",
+    "report",
+    "need",
+    "when"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; this; report; need; when",
+   "clips": [
+    "fesf/7171-when-do-you-need-this-report#r1",
+    "fesf/7171-when-do-you-need-this-report#r2"
+   ],
+   "frames_25fps": [
+    239,
+    201
+   ]
+  },
+  {
+   "id": "7172",
+   "group": "other",
+   "label": [
+    "you",
+    "~which",
+    "medicine",
+    "use"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; ~which; medicine; use",
+   "clips": [
+    "fesf/7172-which-medicine-are-you-using#r1",
+    "fesf/7172-which-medicine-are-you-using#r2"
+   ],
+   "frames_25fps": [
+    294,
+    248
+   ]
+  },
+  {
+   "id": "7173",
+   "group": "U",
+   "label": [
+    "you",
+    "eye cataract"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; eye cataract",
+   "clips": [
+    "fesf/7173-you-have-cataract-disease#r1",
+    "fesf/7173-you-have-cataract-disease#r2"
+   ],
+   "frames_25fps": [
+    255,
+    212
+   ]
+  },
+  {
+   "id": "7174",
+   "group": "other",
+   "label": [
+    "you",
+    "eye",
+    "~normal",
+    "size",
+    "big"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; eye; ~normal; size; big",
+   "clips": [
+    "fesf/7174-your-eye-is-larger-than-normal-size#r1",
+    "fesf/7174-your-eye-is-larger-than-normal-size#r2"
+   ],
+   "frames_25fps": [
+    291,
+    232
+   ]
+  },
+  {
+   "id": "7175",
+   "group": "other",
+   "label": [
+    "you",
+    "eye",
+    "~normal",
+    "size",
+    "~small"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; eye; ~normal; size; ~small",
+   "clips": [
+    "fesf/7175-your-eye-is-smaller-than-normal-size#r1",
+    "fesf/7175-your-eye-is-smaller-than-normal-size#r2"
+   ],
+   "frames_25fps": [
+    272,
+    222
+   ]
+  },
+  {
+   "id": "7176",
+   "group": "other",
+   "label": [
+    "~bath",
+    "after",
+    "you",
+    "foot",
+    "properly",
+    "dry"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~bath; after; you; foot; properly; dry",
+   "clips": [
+    "fesf/7176-dry-your-feet-properly-after-taking-a-bath#r1",
+    "fesf/7176-dry-your-feet-properly-after-taking-a-bath#r2"
+   ],
+   "frames_25fps": [
+    294,
+    257
+   ]
+  },
+  {
+   "id": "7377",
+   "group": "other",
+   "label": [
+    "~eid"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~eid",
+   "clips": [
+    "fesf/7377-eid#r1",
+    "fesf/7377-eid#r2"
+   ],
+   "frames_25fps": [
+    139,
+    133
+   ]
+  },
+  {
+   "id": "7493",
+   "group": "other",
+   "label": [
+    "how [sentences] #4324"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "how [sentences] #4324",
+   "clips": [
+    "fesf/7493-how#r1",
+    "fesf/7493-how#r2"
+   ],
+   "frames_25fps": [
+    113,
+    111
+   ]
+  },
+  {
+   "id": "7514",
+   "group": "other",
+   "label": [
+    "fine"
+   ],
+   "usable": false,
+   "reason": "1 sign(s) after dropping the optional ones",
+   "draft": "fine",
+   "clips": [
+    "fesf/7514-it-is-fine.#r1",
+    "fesf/7514-it-is-fine.#r2"
+   ],
+   "frames_25fps": [
+    144,
+    118
+   ]
+  },
+  {
+   "id": "7515",
+   "group": "other",
+   "label": [
+    "you",
+    "~wish"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "you; ~wish",
+   "clips": [
+    "fesf/7515-it-s-up-to-you#r1",
+    "fesf/7515-it-s-up-to-you#r2"
+   ],
+   "frames_25fps": [
+    197,
+    161
+   ]
+  },
+  {
+   "id": "7743",
+   "group": "T",
+   "label": [
+    "today",
+    "here",
+    "stay"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "today; here; stay",
+   "clips": [
+    "fesf/7743-stay-here-today#r1",
+    "fesf/7743-stay-here-today#r2"
+   ],
+   "frames_25fps": [
+    182,
+    153
+   ]
+  },
+  {
+   "id": "7798",
+   "group": "U",
+   "label": [
+    "you",
+    "e mail",
+    "address",
+    "what"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; e mail; address; what",
+   "clips": [
+    "fesf/7798-what-is-your-e-mail-address#r1",
+    "fesf/7798-what-is-your-e-mail-address#r2"
+   ],
+   "frames_25fps": [
+    255,
+    216
+   ]
+  },
+  {
+   "id": "7816",
+   "group": "U",
+   "label": [
+    "you",
+    "language"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "you; language",
+   "clips": [
+    "fesf/7816-your-language#r1",
+    "fesf/7816-your-language#r2"
+   ],
+   "frames_25fps": [
+    178,
+    137
+   ]
+  },
+  {
+   "id": "8105",
+   "group": "other",
+   "label": [
+    "i (me)",
+    "fine",
+    "~thank you"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "i (me); fine; ~thank you",
+   "clips": [
+    "fesf/8105-i-am-fine-thank-you#r1",
+    "fesf/8105-i-am-fine-thank-you#r2"
+   ],
+   "frames_25fps": [
+    117,
+    128
+   ]
+  },
+  {
+   "id": "8106",
+   "group": "T",
+   "label": [
+    "i (me)",
+    "sorry"
+   ],
+   "usable": true,
+   "reason": "usable",
+   "draft": "i (me); sorry",
+   "clips": [
+    "fesf/8106-i-am-sorry#r1",
+    "fesf/8106-i-am-sorry#r2"
+   ],
+   "frames_25fps": [
+    117,
+    127
+   ]
+  },
+  {
+   "id": "8108",
+   "group": "other",
+   "label": [
+    "~walaikum assalam"
+   ],
+   "usable": false,
+   "reason": "a sign missing from the sign list",
+   "draft": "~walaikum assalam",
+   "clips": [
+    "fesf/8108-walaikum-assalam#r1",
+    "fesf/8108-walaikum-assalam#r2"
+   ],
+   "frames_25fps": [
+    118,
+    110
+   ]
+  }
+ ],
+ "counts": {
+  "T": {
+   "sentences": 66,
+   "clips": 132,
+   "label_signs": 211,
+   "different_signs": 112,
+   "label_signs_x_clips": 422
+  },
+  "U": {
+   "sentences": 29,
+   "clips": 58,
+   "label_signs": 94,
+   "different_signs": 58,
+   "label_signs_x_clips": 188
+  },
+  "X": {
+   "sentences": 12,
+   "clips": 24,
+   "label_signs": 34,
+   "different_signs": 24,
+   "label_signs_x_clips": 68
+  },
+  "other": {
+   "sentences": 117,
+   "clips": 238,
+   "label_signs": null,
+   "different_signs": null,
+   "label_signs_x_clips": null
+  },
+  "U_signs_also_in_a_T_label": 20,
+  "X_signs_also_in_a_T_label": 11,
+  "usable": 107
+ },
+ "inputs": {
+  "gloss": {
+   "file": "fesf_sentence_gloss_draft_v1.tsv",
+   "sha256": "bbca68ced736cfa925c30cae6cc9cd6c15291f061377d999bd4d7cef332e18e0"
+  },
+  "twins": {
+   "file": "fesf_cslr_twins.csv",
+   "sha256": "1250398126a482d186dd3a0557e499f0ef052ec9913db89fac25e11b68376bd9"
+  },
+  "sign_list": {
+   "file": "d_vocab.json",
+   "sha256": "af1e8cd6d10ac6a6c3f31fde52dc795f5b95565d6f11edd88002e7e579fedf0c",
+   "n_tokens": 6420
+  },
+  "points": {
+   "file": "psl_sent_b_points_v1.npz",
+   "sha256": "3f8f5db0c21f35c4e98c5f506aa24e19db0bd5cbeedeea78407c36b1e3955ed5"
+  }
+ }
+}
