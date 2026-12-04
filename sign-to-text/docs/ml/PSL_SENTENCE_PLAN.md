@@ -1714,3 +1714,45 @@ sign; training seed = the split's seed (signer Pk: k - 1); variation exactly wha
 
 Kaggle: private dataset `alifsayali/rumooz-psl-sent-k-data` (pack, code archive, the stage D model file); GPU
 kernel `alifsayali/rumooz-psl-sent-k`. The PakSign pack and the code archive are not in git.
+
+## Addendum 23: stage P plan, starting from American and Indian single signs (4 Dec 2026, about 17:12 PKT; written before it is built; NOT frozen)
+
+**Why.** Ali, 4 Dec: "add asl isl side test" (E.3 of Addendum 19). Stage D showed that many signers help only
+the words they sign (test 8: nothing for words trained from one person). **Question: does a model that first
+learned single signs from many people in two other sign languages read new PSL signers better?** It is a side
+test: Dr. Aimal's direction of 30 Nov is a PSL-only model, so the result is reported apart.
+
+### P.1 Data (prepared again; the October files hold 10 points per hand and cannot be used)
+- **ASL:** GISLR (Kaggle competition `asl-signs`, CC BY 4.0): about 94,477 clips of 250 signs by 21 signers,
+  full MediaPipe points, read on Kaggle and brought to this model's input (25 frames a second, the 49 points,
+  x and y, the frame taken as in the October preparation).
+- **ISL:** INCLUDE (CC BY 4.0), OpenHands' pose files on the laptop: 4,284 clips of 263 signs, 75 points,
+  frame 1920 x 1080.
+- Every clip whole, one sign as its label, outputs of their own (`asl:<sign>`, `isl:<sign>`). No PSL clip.
+- Checked before any training: counts, the share of frames with each hand, and skeleton pictures of some
+  clips of each set beside a PSL dictionary clip (same side, upright, same scale).
+
+### P.2 Runs (one Kaggle session, alifsayali, private; one GPU is enough)
+| run | what |
+|---|---|
+| `P0_pre` | the stage D model from scratch on the ASL + ISL single signs: 27,658 steps, batch and schedule as stage D; each example: a sign drawn evenly over the 513 signs, then one of its clips; variation as arm D1 gives the kind `single` |
+| `P1_ALL_seed0_2N` | arm D1 exactly as `D1_ALL_seed0_2N` (27,658 steps, seed 0, stage D's schedule), except that the encoder starts from `P0_pre`; the output layer for the 6,420 PSL outputs is new |
+The comparison run exists: `D1_ALL_seed0_2N` (Addendum 18: test 7 44.8 %, test 8 5 of 168, test 5 85.3 %,
+test 2 80.8 %, test 6 17.9 %, test 3 98.3 %, test 9 66.2 %).
+
+### P.3 How it is read (fixed now)
+- **Test 8** (168 clips, words trained from the dictionary signer only) and **test 7** (853 clips), `P1`
+  against `D1_ALL_seed0_2N`: a gap below 5 points is not a difference (test 8: 8 clips); 5 points or more
+  either way is reported as a gain or a loss.
+- Tests 2, 5 and 6 with the limits of D.7; tests 3, 4 and 9 are printed.
+- `P0_pre`'s own accuracy on held-out ASL / ISL signers is printed only to show that the first step learned
+  something (3 GISLR signers and INCLUDE's own test list are kept out of it); it is not a result.
+
+### P.4 Limits known before the run
+- `P1` has seen twice as many training steps as `D1_ALL_seed0_2N` (the first half on other languages). A gain
+  cannot be told apart from "more steps" by this pair alone; `D1_ALL_seed0_8N` (four times the steps, PSL
+  only: test 7 74.3 %, test 8 11 of 168) is the other reference.
+- One seed. Other languages, other cameras; GISLR clips are short and often show one hand only.
+- Earlier single-sign work (October): the joint ASL + ISL model helped new signers with 1 or 2 examples per
+  word; adding the Indian FDMSE set made PakSign worse.
+- Neither set contains sentences; nothing is expected on test 3.
