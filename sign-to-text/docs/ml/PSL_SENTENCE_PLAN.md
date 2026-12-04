@@ -1820,3 +1820,57 @@ label length without the optional signs.
   - `configs/psl_sent/fesf_cslr_twins.csv` `1250398126a482d186dd3a0557e499f0ef052ec9913db89fac25e11b68376bd9`
   - `results/psl_sent/stage_s/baseline_D1_ALL_seed0_8N.json` `6ff08a6f07b900370ccabb701805259a8c6b5b64fbb6c5b1f4e8a68a4b634b1e`
   - `results/kaggle_alifsayali_rumooz-psl-sent-d/psl_sent_d_runs/D1_ALL_seed0_8N/model.pt` `69dda0de2e4f1feec2c60f22aa50d581bbf67acf5f671b202d2cb7a468924e59`
+
+## Addendum 25: stage P built, reviewed and frozen (4 Dec 2026, about 17:48 PKT; before any stage P GPU run)
+
+**Built** by a helper (Opus 5.5 high) from Addendum 23; reviewed blind by a second helper; Claude looked at the
+skeleton sheets (`data/qc/stage_p/include_vs_paksign.png`, `gislr_sample_vs_paksign.png`: upright, the same
+way round as the PakSign clips beside them; the ASL clips are close-ups with one hand, elbows often outside
+the picture). Unit tests: 6 pass. No existing file was changed.
+
+**Data (VERIFIED by builder and reviewer with separate code):**
+- **ISL:** 4,284 clips of **262** signs (the 263rd sign of the lists, "Second (Number)", has no pose file), 275,335
+  frames, 33 to 154 per clip; left hand found in 84.1 % of the frames, right hand in 78.3 %; 816 clips on
+  INCLUDE's own test list are kept out of the first step. Pack 34.7 MB.
+- **ASL:** a probe on Kaggle converted every 100th clip (945 clips, 0 errors, 35 clips a second; hands found
+  in about 30 % of the frames each; 2 to 257 frames per clip, median 19). The full conversion of 94,477 clips
+  runs as kernel `rumooz-psl-sent-p-gislr-prep` (no GPU). Three signers are kept out of the first step (30680,
+  4718, 18796: 10,339 clips).
+- **Outputs of the first step: 512** (250 `asl:` and 262 `isl:`), not the 513 of Addendum 23.
+
+**Blind review: the comparison is honest and the conversions are right.** `P1` calls stage D's own training
+with arm D1, set ALL, seed 0, 27,658 steps; only the encoder's start weights differ, and its new output layer
+is the very one D1 drew; the first step can read only ASL and ISL clips; body proportions and hand sides of
+both sets were checked with the reviewer's own conversion; scoring a copy of D1's stored answers as if it
+were P1 gives a gap of 0.0.
+
+**Fixed now, before the run:**
+1. The GPU run is started only if the conversion's own record shows **94,477 clips and 0 errors** (a failed
+   clip is otherwise dropped silently).
+2. **The ASL clips are used as recorded** (9 of the 21 signers sign mainly with the left hand, October's
+   count); the variation mirrors one example in four anyway. This can lower the gain, not create one; a result
+   of "no difference" does not rule out a start with all signers turned to one hand.
+3. **Signs are drawn evenly, so about half of the first step's examples are ISL** (3,468 training clips, each
+   seen about 131 times; an ASL clip about 5 times). As built.
+4. **The first step's own check:** top-1 on the three held-out ASL signers. Chance is 0.4 % (1 of 250 ASL
+   signs). Below 4 % the first step is called "did not learn" and `P1` is reported under that heading. The ISL
+   number is printed only (INCLUDE's test list shares signers with its training list).
+5. **After the run, before reading:** `P1`'s recorded inputs (packs, lists, sign list, sentence lists) and its
+   example kinds must equal those of `D1_ALL_seed0_2N`; if not, no reading.
+6. On test 8 a difference needs 9 of 168 clips (8 clips = 4.8 points = no difference).
+7. The pictures compare with PakSign clips, not with a dictionary clip as P.1 said. The ASL data comes through
+   the public Kaggle mirror `carolineyyy/merged-islr-data` (the competition data is CC BY 4.0).
+
+**Frozen (sha256):**
+  - `rumooz_ml/psl_sent/p_data.py` `a6e0405e9c404d319b9cb931946f93e36b2c280c5bee131eeed6f2137dfc9838`
+  - `scripts/psl_sent/p_pack_include.py` `33ee2dff155d5310750c70ab7d51ef4d09e75c3d7aa163f9e6fd36caba6da240`
+  - `scripts/psl_sent/p_pack_gislr.py` `4497dd48627b4c0bbed042eeb1ea257511c5c1831ca4e0afc14d343a10033cd9`
+  - `scripts/psl_sent/p_kaggle_prep_driver.py` `86ce0e6ee216d17e03f05e7ce74f0049fa49841e84f51563f82bc9ea56634082`
+  - `scripts/psl_sent/p_train_run.py` `9a0e99e49784b220674fdfa0dcbd705527c97e244ad3633d73696aaec13073dd`
+  - `scripts/psl_sent/p_kaggle_driver.py` `68c2549a169963d7f2f6c923315b449e492b4881da1f380aeb98bb8cfe437a01`
+  - `scripts/psl_sent/p_score_runs.py` `64da0498d841a9aafa3afd026eff902a70ea7ece949bde8c4e9f8e63a21b213c`
+  - `scripts/analysis/p_skeleton_sheet.py` `abd8903a7b3c971b9cebc883f3c5af94fb10c8f599fc51a4fd06eb8f491af2c3`
+  - `tests/test_psl_sent_p_core.py` `11625a434326bb55d50ae14d66d16193631f37e6e339db4430a60e7d69baaa55`
+  - `configs/psl_sent/p_outputs.json` `fb9bba1c18417cbacea4073f623fc946feecd55d3cdb2e4ba868f58d649b9a30`
+  - `kaggle_upload/psl_sent_p/psl_sent_p_include_v1.npz` `cb2ca9a6aed1c41bf50028c7e77edbb917f910dcd023c6974d2b3bbd00cbfe04`
+  - `kaggle_upload/psl_sent_p/psl_sent_p_code.bin` `ca0818dd6da1c3b55a0851a4797f49707331b9145646ac44df3d8310a8187a17`
