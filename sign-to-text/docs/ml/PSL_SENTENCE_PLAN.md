@@ -2533,3 +2533,81 @@ after training on four PakSign signers the fifth is read at 78.25 % (52 outputs,
 
 **Cost:** X.1 7 runs of about 35 minutes, X.2 10 runs of about 12 minutes on a T4: about 6 GPU hours, 3 hours
 on two. The Kaggle GPU queue has not started a session since 5 Dec 21:15 (stage V is still queued).
+
+## Addendum 38: stage X built, one run added, and frozen (6 Dec 2026, 02:07 PKT)
+
+**Built** by a helper (Opus 5.5 high) from Addendum 37, then checked by Claude: the guard code was read
+(`x_data.points_forbidden`, `x1_plan`, `x2_plan`, `check_tests_apart`, `XMixComposer`; `x_train_run.load_whole`
+loads `D1_ALL_seed0_8N` whole and strict, SHA-256 checked), and a second count written apart from `x_data.py`
+(`scripts/analysis/psl_sent_x_plan_check.py`) agrees on every training and test set (104 checks). Unit tests: 64
+pass (X 19, V 23, W 14, K 8). Local smokes by the helper on the full data (short runs). No Kaggle run yet.
+
+### One run added before freezing: `X1_p0_HFAD3_27658` (18 runs, not 17)
+- **Why.** The second count showed that in the three one-signer-held-out runs EVERY test word still has two or
+  more training people (the other two HFAD signers, often the dictionary signer too): 299 words with two, 422
+  with three or more, none with one. But 5,619 of our 6,420 words have ONE signer (the dictionary). X.1 as
+  written in Addendum 37 does not test that case, which is the main one for "can we do 7,000 words".
+- **What.** Arm `p0`, all three HFAD signers held out at once (their word clips and their sentence clips are
+  refused by the pack guard). Training: 15,276 clips (dictionary 12,042 + W34 3,234), 6,116 words with a clip,
+  27 people. Test `heldout`: the 2,301 word clips of the three signers (721 words), scored per signer and by
+  the training people of the word: **1 person (the dictionary signer only): 375 words, 1,218 clips** (the
+  question); 0 people (the word has no training clip at all, cannot be right): 299 words, 906 clips; 2: 2 words,
+  12 clips; 3 or more (W34 words): 45 words, 165 clips. Other tests as every X.1 run. Seed 0, 27,658 steps, no
+  model saved.
+- **Read as:** a description, no pass mark: top-1 and top-5 among 6,420 on the 1-person words, per signer and
+  together, next to the 2-person and 3-or-more-person words of the one-signer-held-out runs (same arm).
+  The means and the `p0` against `scratch` reading of Addendum 37 are unchanged (the three one-signer runs).
+
+### Data, as counted twice
+| run(s) | training clips | words with a clip | test of the question |
+|---|---|---|---|
+| X.1 `ALL` (p0, model saved) | 17,577 (dict 12,042, HFAD 2,301, W34 3,234) | 6,415 | no held-out signer |
+| X.1 one HFAD signer held out (p0, scratch; 6 runs) | 16,810 | 6,415 | 767 clips, 721 words (299 words with 2 training people, 422 with 3+) |
+| X.1 `HFAD3` (p0) | 15,276 | 6,116 | 2,301 clips, 721 words (see above) |
+| X.2 fold Pk, half A or B (10 runs) | 17,577 own + 425 to 439 PakSign clips (22 words, 4 signers) | | T1 98 to 110 clips, T2 98 to 110, T3 425 to 439 |
+
+Other tests of every X.1 run: W34 test 853, PakSign 1,081, WLPSL 208, test 5 300. X.2 also decodes the W34 test.
+Halves (seed 20261206): A = daily, allow, cold, book, eat, difficult, read, climb, sad, children, brother, you,
+pass, knock, drink, angry, calm, broken, early, fail, smile, happy; B = bank, ask, door, father, night, fan,
+sleep, future, complete, baby, comb, autumn, tomorrow, doctor, cloud, computer, fight, see, come, child, order,
+appreciate.
+
+### Choices as built (where Addendum 37 left room)
+- Seeds: X.1 all seed 0; X.2 fold Pk seed k - 1 (stage K's).
+- X.2: one coin (0.5) per example, PakSign or own; closed answer among the 44 PakSign words (also among the
+  22 of the clip's own half, `half_top1`).
+- Test 5 = the 300 items of `b_test5.json`. WLPSL = all 208 clips matched to the sign list (the earlier
+  "11 of 168" used a 168-clip subset; the two numbers are not the same test).
+- The code archive is self-contained with a manifest; the driver checks it and the packs' SHA-256.
+- Kaggle rehearsal (no GPU): 20 steps of `x1:p0:person255`, `x1:p0:HFAD3`, `x1:p0:ALL`, `x2:P1:A`, first 40
+  clips per test, with all the training data loaded. Never scored.
+
+### Notes for reading the results
+- The "before" number of X.2 on the W34 test is the one-sign score, 645 of 853 = 75.62 % in the helper's local
+  check; stage D's 74.3 % used another decoding. Compare after with before, not with 74.3 %.
+- The halves start uneven for the start model: half A's words are read better before training (helper's local
+  "before" counts). The reading is after minus before per run, mean of the 10 runs, so both halves count
+  equally.
+- Limits as Addendum 37, X.3. Added: `HFAD3` holds out three people filmed in three ways; a dictionary sign and
+  an HFAD sign for the same word can be different signs (not checked), which lowers the 1-person number.
+
+### Frozen (SHA-256)
+| file | sha256 |
+|---|---|
+| `rumooz_ml/psl_sent/x_data.py` | `afa7c2137f0e3f93e067b3578aabcbeeb2e9f067c9e2c83c66305378b6a276bb` |
+| `scripts/psl_sent/x_train_run.py` | `0619f2e21167f89b5a6c21b3f6a64aecfb07edea55c62ed18eaf99a1794c8990` |
+| `scripts/psl_sent/x_run_grid.py` | `af2157ab6246f763e3b0e79c098fee87844f68776da9df802ecf0fbcccd5cd40` |
+| `scripts/psl_sent/x_score_runs.py` | `6319342427ff0b82e3fd7aa150fd0f916e8cd85f19ddeaafdfa9b0e5d4b8814c` |
+| `scripts/psl_sent/x_kaggle_driver.py` | `b85abd183f63a8108a4e2967ebfeba9e0c33b0f52c1b2fc026707132ebdb00ae` |
+| `scripts/psl_sent/x_pack.py` | `b924bac441d39661b567d3af55748a7f1838f7193171136526a3ecaa7a879b8a` |
+| `configs/psl_sent/x_halves.json` | `60d649f2785f0bfdc3eeb3d5a2412c8874fc06c49ac582de36d4907d7a7d1a4f` |
+| `tests/test_psl_sent_x_core.py` | `974ac1bcedf4fcc4cf902195c0c71108a2b893de6470aee5e45fff00cb924ff7` |
+| `scripts/analysis/psl_sent_x_plan_check.py` | `96f56dba0baf038701a91864efd4c7951651e6938425c69491677baf1c3b54be` |
+| `kaggle_upload/psl_sent_x/psl_sent_x_code.bin` | `639ca2cbd6b25bb7311fd6b6e8978716fce6bc99f794f19b8250642f80d2ba8c` |
+
+Inputs (unchanged, checked by the driver): `psl_sent_b_points_v1.npz` `3f8f5db0...55ed5`,
+`psl_sent_d_extra_v1.npz` `c7c0f34b...023ba`, `D1_ALL_seed0_8N/model.pt` `69dda0de...24e59`,
+`P0_pre/model.pt` `66b83df6...ab9f2`. Kaggle: private dataset `alifsayali/rumooz-psl-sent-x-data` (code archive
++ `P0_pre_model.bin`), kernels `rumooz-psl-sent-x-cpu` (rehearsal) and `rumooz-psl-sent-x` (GPU), all private.
+The model file of `X1_p0_ALL_27658` is trained on W34 clips: private Kaggle output and local only, never in git.
+**Cost:** 8 X.1 runs of about 35 minutes and 10 X.2 runs of about 12 minutes on a T4: about 6.7 GPU hours.
