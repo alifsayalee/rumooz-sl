@@ -2220,3 +2220,72 @@ checked that the sources sign a word the same way; W34's frame rate and picture 
 Kaggle: private dataset `alifsayali/rumooz-psl-sent-w-data` (code archive, the C1 start model); GPU kernel
 `alifsayali/rumooz-psl-sent-w`; inputs also `rumooz-psl-sent-b-data`, `rumooz-psl-sent-k-data`,
 `rumooz-psl-sent-l-code`.
+
+## Addendum 33: stage W results, the word model (5 Dec 2026, about 05:49 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-w` version 1 (private), 1.00 hour on two Tesla T4: 33 of 33
+runs at the first attempt, exit code 0. Scored with the frozen `w_score_runs.py`
+(`results/psl_sent/stage_w/RESULTS.md`, `results.json`, `curve.csv`); every number counted again by Claude with a
+separate script (`scripts/analysis/psl_sent_w_hand_check.py`): same numbers.
+
+### W.1 How many people does a word need? (853 clips of 8 people never seen, 79 words)
+**Top-1 against the number of training signers (three random orders for n up to 8):**
+| training signers | from scratch | started from the PSL model `C1_ALL_seed0` |
+|---|---|---|
+| 1 | 25.9 / 26.0 / 44.3 (mean 32.1 %) | 29.4 / 27.1 / 48.9 (mean 35.1 %) |
+| 2 | 53.2 / 28.5 / 54.2 (45.3 %) | 66.0 / 32.8 / 63.0 (53.9 %) |
+| 4 | 58.7 / 65.2 / 68.8 (64.2 %) | 68.7 / 80.7 / 80.0 (76.4 %) |
+| 8 | 70.2 / 70.8 / 75.0 (72.0 %) | 82.4 / 88.5 / 86.8 (85.9 %) |
+| 16 | 74.6 % | 89.9 % |
+| 26 | 82.7 % (705 of 853) | **93.1 % (794 of 853)** |
+With few signers many test words have no training clip at all, which is why the first rows are low.
+
+**The same runs, counted by how many of the run's training signers signed THAT word (pooled over the 14
+runs of an arm):**
+| people who signed the word in training | clips | from scratch | from the PSL model |
+|---|---|---|---|
+| 0 | 2,188 | 0 % | 0 % |
+| 1 | 3,882 | 63.5 % | 74.0 % |
+| 2 | 1,244 | 69.6 % | 83.4 % |
+| 3 to 4 | 2,790 | 72.7 % | 86.1 % |
+| 5 to 8 | 987 | 76.0 % | 90.1 % |
+| 9 or more | 851 | 82.1 % | 93.2 % |
+
+**What it shows.**
+1. **A word model for these 81 words reads people it never saw at 93.1 %** (26 training signers, start from the
+   PSL model). Every one of the 8 test signers is at 88 % or above; 45 of the 79 words are right in every clip.
+   The sentence model `D1_ALL_seed0_8N` has 74.3 % on the same clips (it must choose among 6,420 outputs and
+   also read sentences; the word model chooses among 81).
+2. **Each further person helps, with shrinking steps:** one person who signed the word gives 74 %, two give
+   83 %, three to four 86 %, five to eight 90 %, nine or more 93 %.
+3. **Starting from the PSL model is worth about 10 points at every size** (93.1 % against 82.7 % with 26
+   signers; 74 % against 64 % with one signer of the word), although that model never saw these signers.
+4. The three orders differ by up to 20 points at one and two signers (which person it is, and how many words
+   that person signed, matters); from four signers on the spread is at most 12 points.
+
+**Use for the demonstration:** a word that three or more teammates record should be read from a fourth person
+in roughly 85 of 100 tries by a word model of this kind; one recording person gives about 74.
+
+### W.2 PakSign, unseen signer, with the rest of our PSL word data
+| run | P1 | P2 | P3 | P4 | P5 | mean |
+|---|---|---|---|---|---|---|
+| K1 (stage K) | 84.2 | 76.1 | 84.2 | 72.0 | 74.7 | 78.25 % |
+| K1 + clips of the same words from our other sources | 83.5 | 76.4 | 83.1 | 74.9 | 80.5 | **79.69 %** |
+**+1.44 points: not shown to help** (mark: 3). 595 added clips for 46 of the 52 words, 434 of them for only 11
+words; 44 % of the training examples came from them.
+
+### Where the word results stand against the PakSign paper
+| | paper (Efficient-Sign_B4) | ours |
+|---|---|---|
+| PakSign, 52 signs, random 80:20 split | 90.49 % | 97.81 % (our own split) |
+| PakSign, a signer never seen | not reported | 78.25 %; 79.69 % with our other data |
+| 34-signer set, 79 words, 8 people never seen | - | 93.08 % |
+| signers per word against accuracy | - | the table above |
+
+**Limits.** One seed per run (three orders up to n = 8); the test signers are of the same collection as the
+training signers (same set-up); frame rate and picture shape of the 34-signer set are assumed; no signer has
+checked the words; 81 single words; the random-split comparison with the paper is on our own split. Nothing
+here reads a sentence.
+
+**Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-w/psl_sent_w_runs` (answers and scores of all runs, 32 MB,
+local; no model files were saved).
