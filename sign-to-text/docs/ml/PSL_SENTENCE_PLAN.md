@@ -2752,3 +2752,79 @@ coin per example); rich words are never changed.
   model with made-up signers for the dictionary-only words, tested like `X1_p0_HFAD3` (new people on words that
   one person signed). If none passes, that is the result.
 - Nothing of a test signer is used: no offset, no path, no choice.
+
+## Addendum 42: stage Y built and frozen (6 Dec 2026, 03:24 PKT; before any stage Y run)
+
+**Built** by a helper (Opus 5.5 high) from Addendum 41; no existing file was changed. **Checked by Claude:**
+the plan, statistics, transform and composer code of `y_data.py` was read; a second count written apart from it
+(`scripts/analysis/psl_sent_y_plan_check.py`) agrees on the run table, the cut, every drawn signer and every
+training and test set (66 checks); unit tests 69 pass (Y 36, W 14, X 19). The helper ran one short local run
+of every arm (5 steps) and the code archive from an unpacked copy. No Kaggle run yet.
+
+### Data, as counted twice (W34; test = the 853 clips of the 8 test signers in every run)
+| cut, seed | training clips `base` / `real2` | of them poor-word clips | poor / rich words | test clips on poor / rich words |
+|---|---|---|---|---|
+| A s0 | 1,763 / 1,946 | 91 / 274 | 40 / 39 | 437 / 416 |
+| A s1 | 1,802 / 1,925 | 130 / 253 | 40 / 39 | 437 / 416 |
+| A s2 | 1,850 / 1,988 | 178 / 316 | 40 / 39 | 437 / 416 |
+| B s0 | 1,843 / 1,993 | 177 / 327 | 39 / 40 | 416 / 437 |
+| B s1 | 1,810 / 1,943 | 144 / 277 | 39 / 40 | 416 / 437 |
+| B s2 | 1,817 / 2,038 | 151 / 372 | 39 / 40 | 416 / 437 |
+The six made-up arms have the real clips of `base`. A poor word has on average only 2 to 5 real clips; signers gave
+different numbers of clips, so `base` differs between seeds (the reading is arm minus `base` on the same seed).
+
+### One thing that differs from Addendum 41 (accepted, with the reason)
+**A signer enters the statistics only with 3 or more rich words** (`MIN_RICH_WORDS = 3`). It leaves out
+`Person_014` (2 rich words in cut A, 1 in cut B), whose points are on another scale (helper's finding: a
+portrait video whose arm and hand offsets come out near 190 % of shoulder width); with him the made-up changes
+were about 1.7 times the real difference between people, and one or two words cannot tell a constant offset
+from a word shift. His clips stay training clips. 24 signers give made-up signers in every run; no poor
+word's one signer is without statistics. (Not checked by Claude beyond the counts: the 190 % figure.)
+
+### Size of the made-up changes (helper's eyeball on 3 poor-word clips, 30 made-up versions each; mean absolute change in % of shoulder width or hand size)
+| arm | body | hand place | hand shape |
+|---|---|---|---|
+| `offset` | 7.8 | 13.4 | 6.3 |
+| `shift` | 8.4 | 15.6 | 9.3 |
+| `path` | 9.3 | 17.5 | 11.2 |
+| `noise` | 10.8 | 20.0 | 16.9 |
+| `warp` | 2.1 | 4.7 | 6.2 |
+| real difference between two people (log §82) | 14.4 | 24.8 / 29.9 | 14.7 / 22.4 |
+`path` is 0.6 to 0.75 of the real difference: the same order, not larger. `noise` is somewhat larger than
+`path` (it always gives a value, also where a real donor's is unknown); stated with the result.
+
+### Choices as built (where Addendum 41 left room)
+- Signer draw: `default_rng([20261207, 0 for A / 1 for B, s])`, per poor word (sorted) the one signer, then the
+  second from the same generator.
+- Sign part = the clip's cut when it exists and has 8 frames or more, else the whole clip; 32 steps.
+- A word's mean path needs 3 signers at a time step; an offset or shift needs 8 values; unknown = no change.
+- The offset and shift move every frame of the clip; the shape part only the sign part, faded over 15 % at
+  each end. The hand is rebuilt around its own wrist, then moved as a whole.
+- `all` = `path`, then `warp`. `noise`: constant part with the spread of offset differences and shifts
+  together, shape part from the three slowest cosine waves with the real shapes' size per point.
+- One coin per poor-word example; all made-up arms of a seed draw the same donor and word for the same example.
+- Grid order: seed by seed, cut A then B, all 8 arms, so a session that is cut off leaves whole groups.
+- The scorer: `noise` against `path`: if `path` helps and `noise` is not 3 points below it, it says "the gain
+  is from any variation, not from real signers".
+- Kaggle rehearsal (no GPU): 20 steps, batch 8, of one run per arm over both cuts and all seeds, 10 test clips
+  per kind. Never scored.
+
+### Frozen (SHA-256)
+| file | sha256 |
+|---|---|
+| `rumooz_ml/psl_sent/y_data.py` | `9b729b6cc43b0c2e37c43df1603518c3079b6844ca29a8011e9be8104a705694` |
+| `scripts/psl_sent/y_train_run.py` | `4b29eb2d01a963464169fdadc5c4c8377954686530064cd7d927868e2eafddad` |
+| `scripts/psl_sent/y_run_grid.py` | `a5ae68887989c6c57d793baa9510ff1d1d9be2a4a523b7aa15cc8f07295e46a3` |
+| `scripts/psl_sent/y_score_runs.py` | `adf1298b253e1d88c7fdef695de8374b45767816cd50d447d6fe3e11d156617d` |
+| `scripts/psl_sent/y_kaggle_driver.py` | `61bbba0fec636f11b3086b0436c101e63f5fa66434add87781a561a1014da999` |
+| `scripts/psl_sent/y_pack.py` | `0be68599360d538e619dffd19539ac2eb16716ab78654dd0442fd8a18b6d51f6` |
+| `configs/psl_sent/y_cut.json` | `b828469f693f4f1e07b78cf7c6b3c347c5d61856ec64f360ef4eb3b6d56180ef` |
+| `tests/test_psl_sent_y_core.py` | `ce269b7964f15504126fccb5dc4a575727283bf2624c735dfb42c54556819d7c` |
+| `scripts/analysis/psl_sent_y_plan_check.py` | `73f8b1ef15aa73729fbccadb521986110b14af588dd1e4437244e1c9b2d95e5d` |
+| `kaggle_upload/psl_sent_y/psl_sent_y_code.bin` | `2771208f124a3ab81caebecae9fd601e16fb2466242fb92d68e8fe6ec9243c6d` |
+| `kaggle_upload/psl_sent_y/kernel_y_cpu/driver.py` | `045cb7b8e479cfc0f8392d1f9d7c412b18bdbcef1abf843f320b33d03059eb6e` |
+
+The GPU kernel's `driver.py` is `y_kaggle_driver.py` byte for byte. Inputs checked by the driver: the extra
+pack `c7c0f34b...023ba`, `C1_ALL_seed0/model.pt` `121521d1...a855` (found in `rumooz-psl-sent-w-data`).
+Kaggle: private dataset `alifsayali/rumooz-psl-sent-y-data` (the code archive), kernels
+`rumooz-psl-sent-y-cpu` (rehearsal) and `rumooz-psl-sent-y` (GPU), all private. No model file is saved.
