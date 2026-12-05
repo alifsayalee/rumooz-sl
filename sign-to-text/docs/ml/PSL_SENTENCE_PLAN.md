@@ -2366,3 +2366,104 @@ it happened only with this wider input.
 
 **Stage L, closed:** of the five ideas, gap filling and voting over groups of points help; a score threshold
 rejects unknown signs usefully; no clip variation and smoothing with differences do not help.
+
+## Addendum 35: stage V plan, gap filling and voting on the word models (5 Dec 2026, about 20:56 PKT; written before it is built; NOT frozen)
+
+**Why.** Ali, 5 Dec about 20:50: yes to both ideas that helped in stage L (Addendum 34); "test voting and lmk
+results". He is also thinking of showing the WORD model at the mid-defence and real sentences at the final
+defence (not decided). Stage L tested voting only from scratch; whether it still adds on top of the PSL start
+was open. Stage V tests gap filling and voting where they would be used: on the word model of stage W (93.08 %
+on 8 signers never seen, Addendum 33) and on PakSign from the PSL start (78.25 %, Addendum 26).
+
+**What a variant changes (the code of stage L, `l_data.py`, unchanged):**
+- **F** gap filling: a point missing for at most 5 frames is filled on a straight line (on the clip before the
+  training variation; the same for test clips).
+- **G1, G2, G3** a model that sees only one group of points: right hand + body, left hand + body, both hands
+  without the body (hidden after the training variation; the same for test clips). Same seed as the base line.
+- **S100, S200, S300** all points, the base line's training seed + 100, + 200, + 300.
+- **FG1, FG2, FG3** gap filling and a group together.
+
+### V.1 The word model (W34, as W.1 of Addendum 31: start from `C1_ALL_seed0`, 3,000 steps, 81 outputs, test = the 853 clips of the 8 test signers)
+- **26 training signers (order 0):** F, G1 to G3, S100 to S300, FG1 to FG3, and **B**, a repeat of the stage W
+  run with the same seed. 11 runs, **each saves its model file** (the candidates for a word demonstration; a
+  model trained on W34 clips stays private: Kaggle private output and local, never in git).
+- **8 training signers (orders 0, 1, 2):** F, G1 to G3, S100 to S300. 21 runs, no model files. Base lines: the
+  three stage W runs (82.42, 88.51, 86.75 %; mean 85.89 %).
+
+### V.2 PakSign from the PSL model (arm K1 of stage K, protocol S: five runs, each tested on one whole signer)
+- G1 to G3, S100 to S300, FG1 to FG3: 45 runs. Base lines: the five saved K1 models of stage K (their 52 scores
+  per test clip are written out on the laptop, as stage L did for K0; top answer checked against the stored
+  one) and, for filling, the five `L3_K1` runs of stage L (80.83 %).
+
+### V.3 The votes and how they are read (fixed now)
+A vote adds the one-sign log-scores of its four models per test clip; the highest sum is the answer (as L4).
+- **seeds vote** = base line + S100 + S200 + S300.
+- **groups vote** = base line + G1 + G2 + G3.
+- **filled groups vote** = F + FG1 + FG2 + FG3 (V.1 with 26 signers and V.2 only).
+Read in three settings: W34 with 26 signers (one run; base line = the stage W run, 93.08 %, 794 of 853), W34
+with 8 signers (mean of the three orders), PakSign K1 (mean of the five signers).
+- **Filling:** F against the base line: 3 points or more up = helps, 3 or more down = hurts, between = no
+  difference (the rule of 29.4). PakSign K1 is already known: +2.58, no difference.
+- **Voting:** each vote against the single base line by the same 3-point rule; **groups vote against seeds
+  vote: 2 points or more = the groups add something beyond voting** (the mark of 29.4).
+- **Both together:** filled groups vote against the groups vote and against F alone, 3-point rule.
+- B (the repeat) is reported next to 93.08 % as it comes; the vote with B in place of the stage W run is
+  reported too, because B is the run with a model file.
+- Also reported, no mark: every single model's top-1, and for every vote how many clips it turned right and
+  how many it turned wrong against the base line.
+**Nothing is adopted by this stage and nothing is tuned.** The results go to Ali with the cost: a vote of four
+models needs four times the computing on the phone.
+
+### V.4 Limits (to be stated with the results)
+- With 26 signers the base line has only 59 wrong clips of 853: 3 points are 26 clips, so only a large gain
+  can show there. That is why the 8-signer runs and PakSign are in the stage.
+- One seed per run. The 8 test signers have been the test since stage D; they are used again here.
+- Single signs only, from the W34 and PakSign clips, not from a phone held by one of us. Nothing here is about
+  sentences. Gap filling in the SENTENCE model is not tested here; it goes with the next sentence stage.
+
+**Cost:** 77 runs of 3,000 steps, about 3.5 minutes each on a T4: about 2.3 hours on two.
+
+## Addendum 36: stage V built and frozen (5 Dec 2026, about 21:11 PKT; before any stage V GPU run)
+
+**Built** by a helper (Opus 5.5 high) from Addendum 35 on top of the frozen stage K, L and W code (no existing
+file changed; unit tests of stages V, W, L and K: 63 pass). **Checked by Claude:** the run table and the
+single-run script read in full (the guards and the start-model checks of stages K and W are called unchanged;
+variant B builds the same examples as the stage W run, which a unit test confirms on the real W34 pack); the
+run list counted with separate code: 77 runs with different names, 11 + 21 + 45, seeds as planned, 11 saved
+models. No second helper reviewed it (the data paths, splits and guards are those of stages K and W).
+
+**The K1 base lines for the PakSign votes** (the five saved stage K models decoded on the laptop, 52 scores per
+test clip): the top answer equals the stored stage K answer on all 1,279 clips; 219/260, 197/259, 219/260,
+175/243, 192/257, mean 78.25 %.
+
+**Local trial runs** (4 steps): a W34 run with 8 signers and a group (853 test clips decoded, 81 scores each)
+and a PakSign run with filling and a group (260 test clips, 52 scores). **No run with 26 signers was tried on
+the laptop** (memory); the rehearsal on Kaggle without GPU is its first run.
+
+**Choices where Addendum 35 was open (as built):**
+- Grid order: W34 with 26 signers, then with 8 (order by order), then PakSign (signer by signer).
+- The votes with B in place of the stage W run are counted against B; B and its votes get no mark.
+- Means are plain means of the runs' percentages; clips turned right / wrong are summed over the runs.
+- A vote is refused when its members differ in sign list, test clips or references.
+- The code archive holds all reused stage K, L and W files; the packer refuses if one differs from its frozen
+  copy. A saved model file also stores its pipeline (filling, group), so a demonstration applies the same.
+- As in stage W, a run that has written its model file is not started again if it fails after that.
+
+**Frozen (sha256):**
+  - `rumooz_ml/psl_sent/v_data.py` `df40b585cdbdd8c7c44222dd3e3f2686dcc643a6684951ef7e99914581d23799`
+  - `scripts/psl_sent/v_train_run.py` `e4f7b5ae6ce66800ceb676b1ff21e9d18bb5609542a425b79e92e58c1553d0cb`
+  - `scripts/psl_sent/v_run_grid.py` `bb29a01419f3ae342414e8e1b76445e178881b849a15e9a6b8853a69332e5e33`
+  - `scripts/psl_sent/v_kaggle_driver.py` `b079040e1802a7b03fe58b126d1e2105922033c4c949af963e9dfd9ac91ebead`
+  - `scripts/psl_sent/v_score_runs.py` `a8edf8b974d4f37914c4d28a2d0ec9d1b854bec9910c22d7d60b0fec66f6e78a`
+  - `scripts/psl_sent/v_pack.py` `75ebedb7c4b6ce1a031017a0d7051c2b704d771c9dead091f5bfa2474139249e`
+  - `tests/test_psl_sent_v_core.py` `530abedee9a7e104035b1f5097168eee58128688c450b2fd3d2357d2ac4b1ba8`
+  - `kaggle_upload/psl_sent_v/psl_sent_v_code.bin` `cb05c9b375a3a32931451b557b349ddd8c6ffcad9bf8aed37ebfdbc11b812ea0`
+  - `results/psl_sent/stage_v/k1_base_scores/P1.jsonl` `a1fb64f68f564522f7b32d7b30fe2f4c296dfd512fc378e67575032bbca0c74d`
+  - `results/psl_sent/stage_v/k1_base_scores/P2.jsonl` `0f553a3b60242587b13ae37e452bf85f2baa5f893519d15a3ad243adc00ddeef`
+  - `results/psl_sent/stage_v/k1_base_scores/P3.jsonl` `d254e0282eb7e65f6150d470c2ad785e64ef34704dd38dfa7fef7976b0537eb8`
+  - `results/psl_sent/stage_v/k1_base_scores/P4.jsonl` `c824bc40dbc66bc1ea4bb3c0516ff55079bfb84040926edb10169325bdaaef82`
+  - `results/psl_sent/stage_v/k1_base_scores/P5.jsonl` `fa52b3ecca05788dbe598ba1310a6e413dfb9a279386ed8faad9d9bd0a80fc20`
+
+Kaggle: private dataset `alifsayali/rumooz-psl-sent-v-code` (the code archive); rehearsal kernel
+`alifsayali/rumooz-psl-sent-v-cpu` (no GPU, 4 runs of 20 steps); GPU kernel `alifsayali/rumooz-psl-sent-v`;
+inputs also `rumooz-psl-sent-b-data`, `rumooz-psl-sent-k-data`, `rumooz-psl-sent-w-data`.
