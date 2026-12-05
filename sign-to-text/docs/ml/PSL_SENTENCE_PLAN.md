@@ -2467,3 +2467,69 @@ the laptop** (memory); the rehearsal on Kaggle without GPU is its first run.
 Kaggle: private dataset `alifsayali/rumooz-psl-sent-v-code` (the code archive); rehearsal kernel
 `alifsayali/rumooz-psl-sent-v-cpu` (no GPU, 4 runs of 20 steps); GPU kernel `alifsayali/rumooz-psl-sent-v`;
 inputs also `rumooz-psl-sent-b-data`, `rumooz-psl-sent-k-data`, `rumooz-psl-sent-w-data`.
+
+## Addendum 37: stage X plan, how many words can a new person get right? (6 Dec 2026, about 01:36 PKT; written before it is built; NOT frozen)
+
+**Why.** Ali, 6 Dec about 01:10: the word model must go far beyond 81 words ("can we do 7000 words? if so ok, if
+no, why?"); the product is a phone in front of the signer. Asked whether to build this test, he answered "Yes,
+build it" (about 01:30).
+
+**What is known (6 Dec, VERIFIED; log §81).** The sign list has 6,420 words and 20,019 word clips, but 5,619
+words have one signer (the dictionary), 779 have three or more, 79 have ten or more. The 6,420-word model
+`D1_ALL_seed0_8N` reads single signs at 96.3 % for the dictionary signer (test 5), 74.3 % for new W34 people
+(79 words), 11 of 168 on WLPSL and **37 of 1,081 (3.4 %) on PakSign's five signers** without PakSign training;
+after training on four PakSign signers the fifth is read at 78.25 % (52 outputs, Addendum 26).
+**Two things are not known** and decide how a large vocabulary can be reached:
+1. how well a new person is read on the many words that only two or three people signed;
+2. whether getting used to new people and their camera on SOME words carries over to words they never recorded.
+
+### X.1 The big word model, tested on a person it never saw (721 words)
+- **Model:** a single-sign reader over ALL 6,420 outputs of the sign list (the stage K / W kind: one sign per
+  example, stage K's training variation, CTC with the one sign as label, batch 32, stage D's schedule).
+  **27,658 steps** (the length of `D1_ALL_seed0_2N` and `P0_pre`; not tuned).
+- **Training clips:** every single-sign clip that `D1_ALL` may read (dictionary, HFAD, the 26 W34 training
+  signers; the stage D guard for its test clips stays: the kept-out second repetitions of test 5, the 8 W34 test
+  signers, WLPSL), **minus every clip of the held-out HFAD signer**. No PakSign clip. No sentence clip. A word
+  is drawn evenly over the words that have a clip, then one of its clips.
+- **Arms:** `p0` = the encoder starts from `P0_pre` (the ASL + ISL model of Addendum 28, which never saw a PSL
+  clip; new output layer); `scratch`.
+- **Runs:** each of the three HFAD signers held out (`hfad_m1`, who is filmed differently, `person205`,
+  `person255`) x 2 arms = 6 runs; and `ALL` with arm `p0` (no HFAD signer held out, model file saved: the big
+  word model itself). 7 runs.
+- **Tests of every run** (the answer = the sign with the highest one-sign score; top-1 and top-5 among all
+  6,420, and top-1 when it may choose only among the words of that test set):
+  - **the held-out HFAD signer: 767 clips, 721 words** (the question of X.1), also by how many training people
+    signed the word in this run;
+  - the 8 W34 test signers (853 clips, 79 words); PakSign as it is (1,081 clips, 44 words, 5 signers); WLPSL
+    (the clips matched to the sign list); test 5 (the dictionary signer's kept-out second repetition).
+- **Read as:** a description, no pass mark: mean of the three held-out signers, each shown. `p0` against
+  `scratch`: 3 points or more = the ASL + ISL start helps a new person here.
+
+### X.2 Does getting used to new people carry over to words they did not record? (PakSign as the new recording)
+- The 44 PakSign words that are in the sign list are cut once into two halves of 22 (seed 20261206).
+- **Runs:** PakSign signer Pk held out (k = 1..5) x the half that is trained (A or B) = 10 runs of 3,000 steps.
+- **Model:** `D1_ALL_seed0_8N` whole (encoder AND its 6,420 outputs; nothing new). Trained on: half of the
+  examples = PakSign clips of the TRAINED half from the four training signers; the other half = our own word
+  clips as in X.1 (all of `D1_ALL`'s single-sign clips, a word drawn evenly), so that the other words are not
+  forgotten. Stage K's variation, learning rate and schedule.
+- **Never trained on:** any clip of the held-out signer; any PakSign clip of the other half (from anybody).
+- **Tests, each BEFORE (the start model) and AFTER training, on the same clips:**
+  - T1 new person, recorded words: signer Pk, the trained half;
+  - **T2 new person, unrecorded words: signer Pk, the other half;**
+  - **T3 same people, unrecorded words: the four training signers, the other half** (clips never trained);
+  - the 8 W34 test signers (853 clips), to see what the training costs elsewhere (before: 74.3 %).
+  Top-1 and top-5 among all 6,420; top-1 among the 44 PakSign words.
+- **Read as (fixed now):** mean over the 10 runs, AFTER minus BEFORE, top-1 among 6,420: 3 points or more up =
+  it carries over (T2: to a new person; T3: for the same people). Next to it, as a description: the gain on T2
+  and T3 as a share of the gain on T1, and the top-5 numbers. W34: a fall of 3 points or more is named.
+
+### X.3 Limits (to be stated with the results)
+- X.1: three HFAD people, one clip per word and person; the three are filmed differently; an earlier look found
+  that the people do not always use the same sign for a word (about 77 of 100, not re-checked).
+- X.2: 44 words, 5 signers, one seed per run; PakSign stands in for "our phone", it is not our phone. Nobody
+  has checked that PakSign and the dictionary use the same sign for a word, so T2 and T3 can stay low for that
+  reason alone. PakSign is used here as agreed on 4 Dec: only in models of its own, never public.
+- Nothing is tuned on a test clip. No model of this stage is the demo model unless Ali says so.
+
+**Cost:** X.1 7 runs of about 35 minutes, X.2 10 runs of about 12 minutes on a T4: about 6 GPU hours, 3 hours
+on two. The Kaggle GPU queue has not started a session since 5 Dec 21:15 (stage V is still queued).

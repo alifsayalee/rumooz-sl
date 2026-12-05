@@ -1,0 +1,82 @@
+{
+ "clips": 3234,
+ "signers": 26,
+ "words": 81,
+ "time_steps": 32,
+ "word_signer_pairs": 839,
+ "signers_per_word_median": 11.0,
+ "groups": [
+  {
+   "group": "body",
+   "points": 5,
+   "drift_mean": 14.429807202898223,
+   "drift_median": 11.86437918833326,
+   "drift_mode": 9.4,
+   "repeat_mean": 7.83280758857727,
+   "words_mean": 24.997791862487794,
+   "share_signer": 0.473102742433548,
+   "share_word_shift": 0.3054527223110199,
+   "share_shape": 0.22147584483027458
+  },
+  {
+   "group": "left hand, position",
+   "points": 21,
+   "drift_mean": 24.800923377337707,
+   "drift_median": 21.188169132227124,
+   "drift_mode": 19.0,
+   "repeat_mean": 11.175287927900042,
+   "words_mean": 77.02595574515206,
+   "share_signer": 0.2459518469515301,
+   "share_word_shift": 0.38375593650908696,
+   "share_shape": 0.3702927047298068
+  },
+  {
+   "group": "right hand, position",
+   "points": 21,
+   "drift_mean": 29.906809593524354,
+   "drift_median": 25.759839912749925,
+   "drift_mode": 20.428571428571427,
+   "repeat_mean": 17.527695201692126,
+   "words_mean": 50.65193830217634,
+   "share_signer": 0.12331384633268629,
+   "share_word_shift": 0.2686969424997057,
+   "share_shape": 0.6079885505494618
+  },
+  {
+   "group": "left hand, shape",
+   "points": 21,
+   "drift_mean": 14.687935621298628,
+   "drift_median": 11.231466937011827,
+   "drift_mode": 6.142857142857143,
+   "repeat_mean": 8.267061494645619,
+   "words_mean": 42.83590480259487,
+   "share_signer": 0.1029597733169794,
+   "share_word_shift": 0.3551395609974861,
+   "share_shape": 0.5418940976262092
+  },
+  {
+   "group": "right hand, shape",
+   "points": 21,
+   "drift_mean": 22.369926447356608,
+   "drift_median": 19.97843201841243,
+   "drift_mode": 17.0,
+   "repeat_mean": 14.99845652353196,
+   "words_mean": 35.2842443102882,
+   "share_signer": 0.048522375896573065,
+   "share_word_shift": 0.27351952344179153,
+   "share_shape": 0.6779596865177154
+  }
+ ],
+ "nearest_mean": {
+  "as_is": {
+   "right": 594,
+   "of": 837
+  },
+  "offset_removed": {
+   "right": 613,
+   "of": 837
+  }
+ },
+ "left_arm_signers": [],
+ "unit_note": "percent of shoulder width (positions) or of hand size (shapes)"
+}
