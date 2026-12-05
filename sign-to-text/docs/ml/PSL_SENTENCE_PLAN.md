@@ -2662,3 +2662,36 @@ minus `base` is itself below 3 points, the set-up cannot tell and that is said.
 - Hand slots are as MediaPipe gives them; no left-handed training signer exists (log §82).
 - If neither arm helps, the honest answer to "can augmentation replace signers" stays no, and the ways to a
   large vocabulary are real recordings and what stage X.2 measures (getting used to people on some words).
+
+## Addendum 40: stage X rehearsal passed; 11 of the 18 runs go on sessions without GPU (6 Dec 2026, 02:14 PKT; before any stage X run)
+
+**Rehearsal (VERIFIED from the log).** Kernel `alifsayali/rumooz-psl-sent-x-cpu` version 1 (private, no GPU),
+pushed 02:08: `X1_p0_person255_20`, `X1_p0_HFAD3_20`, `X1_p0_ALL_20`, `X2_D1_P1_A_20` all exit code 0 at the
+first attempt (37 to 43 s each), the scorer ran (rc 0), the manifest and the packs' SHA-256 were checked by the
+driver, the two start models were found by SHA-256, the rehearsal's one model file was listed and deleted.
+
+**Why not the GPU now.** The push of the GPU kernel was refused at 02:11: "Maximum batch GPU session count of 2
+reached". Both places are held by the stage V kernel, versions 1 (pushed 5 Dec 21:15) and 2 (6 Dec 01:12); both
+are still QUEUED, and no GPU session of this account has started since 21:15. The Kaggle tool cannot cancel a
+session (no session id is given out), so a place opens only when Kaggle starts one or Ali cancels one in the
+browser. Sessions without GPU start at once.
+
+**Decision (as the L2 rerun of Addendum 34): the frozen code, the driver's rehearsal mode with its constants set
+to the full run.** Only the kernel's copy of the driver differs from the frozen `x_kaggle_driver.py`, in four
+lines: `REHEARSAL = True`; steps, batch 32 and test clips 0 (= every test clip); the run list; log every 100.
+| kernel (private, no GPU) | runs | steps | driver sha256 |
+|---|---|---|---|
+| `rumooz-psl-sent-x2-cpu-a` | X.2: P1 A, P1 B, P2 A, P2 B, P3 A | 3,000 | `f649999dbe9d80ea26e76801d41879906dd9c324f7791814420ccd82d33eeb85` |
+| `rumooz-psl-sent-x2-cpu-b` | X.2: P3 B, P4 A, P4 B, P5 A, P5 B | 3,000 | `ee7741e97cfeeb9b6a8e70cd3be808b2b86937f84de4ae3724ca1d4b78ee710e` |
+| `rumooz-psl-sent-x1-cpu-hfad3` | X.1: `X1_p0_HFAD3_27658` | 27,658 | `8f4af4f6b217a07ca9b7e57b5d2c11e42cb4036ef2c17d0a9324c5af69da0eac` |
+- Expected time: a 3,000-step run took about 63 minutes without GPU in the L2 rerun, so about 5.3 hours for
+  each X.2 kernel and about 9.8 hours for the HFAD3 run (Kaggle's limit is 12 hours; if it is cut off, the run
+  goes to the GPU instead and that is said).
+- The output folder is named `psl_sent_x_rehearsal` (the driver's name for this mode); the runs in it are full
+  runs and count. Their seeds, data, guards and scoring are the frozen ones.
+- **The other 7 runs** (`X1_p0_ALL` with its model file, and the six one-signer-held-out runs of arms `p0` and
+  `scratch`) wait for a GPU place and run together on the GPU, so that the `p0` against `scratch` reading
+  compares runs made on the same kind of machine. A run is never made twice: the GPU kernel's `RUNS` list will
+  name only those 7.
+- CPU and GPU give slightly different numbers for the same seed (different arithmetic order); far below the
+  3 points of the readings. Stated with the results.
