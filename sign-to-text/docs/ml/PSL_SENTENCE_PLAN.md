@@ -2289,3 +2289,60 @@ here reads a sentence.
 
 **Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-w/psl_sent_w_runs` (answers and scores of all runs, 32 MB,
 local; no model files were saved).
+
+## Addendum 34: stage L results, five ideas from the papers on PakSign (5 Dec 2026, about 06:06 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-l` version 1 (private), 1.60 hours on two Tesla T4. **52 of
+the 57 runs finished (exit code 0); the five L2 runs failed** three times each with a GPU error ("CUDA error:
+an illegal memory access was encountered") after some hundred steps; the same code ran on CPU in the
+rehearsal. No cause is known. The five L2 runs were started again on a Kaggle session WITHOUT GPU (kernel
+`rumooz-psl-sent-l2-cpu`: the frozen code, the driver's rehearsal mode set to 3,000 steps, batch 32 and the
+five L2 runs); their result is added below when it exists. Scored with the frozen `l_score_runs.py`
+(`results/psl_sent/stage_l/RESULTS.md`, `results.json`); L1, L3 and both votes of L4 counted again by Claude
+with a separate script (`scripts/analysis/psl_sent_l_hand_check.py`): same numbers.
+
+**Protocol S: a signer never seen, mean of the five signers (base lines of stage K: K0 64.49 %, K1 78.25 %):**
+| idea | from scratch (K0) | from the PSL model (K1) | read by the rule of 29.4 (3 points) |
+|---|---|---|---|
+| base line | 64.49 % | 78.25 % | |
+| **L1** no variation of the training clips | 63.15 % (-1.34) | 74.82 % (-3.43) | K0: no difference; K1: hurts, so our variation is worth 3.4 points there |
+| **L2** smoothing and frame differences | not run (GPU error) | not possible | withheld |
+| **L3** gap filling (up to 5 frames) | **69.08 % (+4.59)** | 80.83 % (+2.58) | K0: helps; K1: no difference (2.6 points, in the same direction) |
+
+**L4, voting (from scratch):**
+| | P1 | P2 | P3 | P4 | P5 | mean |
+|---|---|---|---|---|---|---|
+| one model, all points (base line) | 63.85 | 69.88 | 70.00 | 58.02 | 60.70 | 64.49 % |
+| one model, right hand + body | 71.92 | 71.43 | 75.00 | 67.90 | 66.15 | 70.48 % |
+| one model, left hand + body | 39.62 | 55.21 | 61.54 | 40.33 | 46.69 | 48.68 % |
+| one model, both hands, no body | 62.69 | 69.11 | 68.46 | 57.20 | 60.70 | 63.63 % |
+| vote of four models on all points (other seeds) | 69.23 | 71.81 | 74.23 | 65.84 | 64.59 | 69.14 % |
+| **vote over the groups of points** | 71.54 | 78.76 | 78.46 | 66.67 | 71.98 | **73.48 %** |
+Groups against seeds: **+4.34 points, a difference** (mark: 2). Voting itself gives +4.7 over one model; voting
+over different groups of points gives 9.0. Not planned and so only noted: the model that never sees the left
+hand is 6 points better than the model on all points.
+
+**L5, signs the model was never taught (from the PSL model, random split 0):**
+- **A threshold on the model's top score:** trained on 42 signs, 97.6 % right on their 206 test clips. Its top
+  score separates them from the 50 clips of 10 unknown signs with an area under the curve of 0.945; **keeping
+  95 % of the known clips rejects 74 % of the unknown ones.**
+- **An "other" class** (32 signs, plus 10 other signs trained as one class): 96 % of the test clips of those 10
+  trained "other" signs are answered "other", but only **32 % of the clips of signs it never saw**; 96.2 % on
+  the 32 known signs.
+
+**What it says, idea by idea.**
+1. **Clip variation (Hamza and Wali 2023):** on a signer never seen it is worth 1 to 3 points, not the 27 the
+   paper reports on a signer it trained on. Ours stays on.
+2. **Filling lost points (Leiva 2025; Hamza and Wali 2025 found it hurt in their picture method):** helps here,
+   +4.6 from scratch and +2.6 from the PSL model. Worth carrying into the main model as a dated change.
+3. **Voting over groups of points (Hamza and Wali 2025):** real, +9 points from scratch and clearly more than
+   voting over seeds. It costs four models; whether it still adds on top of the PSL start is not tested.
+4. **Unknown signs:** a threshold on the score works usefully (3 of 4 unknown signs rejected at a cost of 1 in
+   20 known ones); an "other" class does not generalise to signs it never saw.
+5. Smoothing and frame differences (Nawaz 2025): not answered yet.
+
+**Limits.** 52 single signs, 5 signers, one seed per run; the ideas were tested inside our model, not in the
+papers' own models; L5's threshold is described on the test clips, not tuned on separate ones; all single
+signs.
+
+**Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-l/psl_sent_l_runs` (answers and scores, local).

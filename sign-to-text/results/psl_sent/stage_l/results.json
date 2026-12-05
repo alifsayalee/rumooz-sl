@@ -1,0 +1,624 @@
+{
+ "runs_dir": "results\\kaggle_alifsayali_rumooz-psl-sent-l\\psl_sent_l_runs",
+ "k_results": "D:\\rumooz\\sign-to-text\\results\\psl_sent\\stage_k\\results.json",
+ "base_scores": "D:\\rumooz\\sign-to-text\\results\\psl_sent\\stage_l\\k0_base_scores",
+ "steps": 3000,
+ "constants": {
+  "help_points": 3.0,
+  "l4_points": 2.0,
+  "keep_known": 0.95
+ },
+ "L1_L3": {
+  "L1": {
+   "K0": {
+    "per_signer": {
+     "P1": {
+      "n": 260,
+      "top1": 63.84615384615385,
+      "top1_correct": 166
+     },
+     "P2": {
+      "n": 259,
+      "top1": 56.75675675675676,
+      "top1_correct": 147
+     },
+     "P3": {
+      "n": 260,
+      "top1": 71.53846153846153,
+      "top1_correct": 186
+     },
+     "P4": {
+      "n": 243,
+      "top1": 61.72839506172839,
+      "top1_correct": 150
+     },
+     "P5": {
+      "n": 257,
+      "top1": 61.86770428015564,
+      "top1_correct": 159
+     }
+    },
+    "mean": 63.14749429665123,
+    "partial_mean": 63.14749429665123,
+    "n_runs": 5,
+    "base_per_signer": {
+     "P1": 63.84615384615385,
+     "P2": 69.88416988416988,
+     "P3": 70.0,
+     "P4": 58.02469135802469,
+     "P5": 60.70038910505836
+    },
+    "base_mean": 64.49108083868136,
+    "diff": -1.343586542030124,
+    "reading": "no difference",
+    "missing": []
+   },
+   "K1": {
+    "per_signer": {
+     "P1": {
+      "n": 260,
+      "top1": 75.76923076923077,
+      "top1_correct": 197
+     },
+     "P2": {
+      "n": 259,
+      "top1": 75.2895752895753,
+      "top1_correct": 195
+     },
+     "P3": {
+      "n": 260,
+      "top1": 80.38461538461539,
+      "top1_correct": 209
+     },
+     "P4": {
+      "n": 243,
+      "top1": 68.3127572016461,
+      "top1_correct": 166
+     },
+     "P5": {
+      "n": 257,
+      "top1": 74.31906614785993,
+      "top1_correct": 191
+     }
+    },
+    "mean": 74.81504895858549,
+    "partial_mean": 74.81504895858549,
+    "n_runs": 5,
+    "base_per_signer": {
+     "P1": 84.23076923076923,
+     "P2": 76.06177606177606,
+     "P3": 84.23076923076923,
+     "P4": 72.01646090534979,
+     "P5": 74.70817120622569
+    },
+    "base_mean": 78.249589326978,
+    "diff": -3.434540368392504,
+    "reading": "hurts",
+    "missing": []
+   }
+  },
+  "L2": {
+   "K0": {
+    "per_signer": {
+     "P1": null,
+     "P2": null,
+     "P3": null,
+     "P4": null,
+     "P5": null
+    },
+    "mean": null,
+    "partial_mean": null,
+    "n_runs": 0,
+    "base_per_signer": {
+     "P1": 63.84615384615385,
+     "P2": 69.88416988416988,
+     "P3": 70.0,
+     "P4": 58.02469135802469,
+     "P5": 60.70038910505836
+    },
+    "base_mean": 64.49108083868136,
+    "diff": null,
+    "reading": null,
+    "missing": [
+     "L2_K0_S_P1_3000",
+     "L2_K0_S_P2_3000",
+     "L2_K0_S_P3_3000",
+     "L2_K0_S_P4_3000",
+     "L2_K0_S_P5_3000"
+    ]
+   }
+  },
+  "L3": {
+   "K0": {
+    "per_signer": {
+     "P1": {
+      "n": 260,
+      "top1": 70.38461538461539,
+      "top1_correct": 183
+     },
+     "P2": {
+      "n": 259,
+      "top1": 71.04247104247104,
+      "top1_correct": 184
+     },
+     "P3": {
+      "n": 260,
+      "top1": 76.15384615384616,
+      "top1_correct": 198
+     },
+     "P4": {
+      "n": 243,
+      "top1": 60.49382716049383,
+      "top1_correct": 147
+     },
+     "P5": {
+      "n": 257,
+      "top1": 67.31517509727627,
+      "top1_correct": 173
+     }
+    },
+    "mean": 69.07798696774054,
+    "partial_mean": 69.07798696774054,
+    "n_runs": 5,
+    "base_per_signer": {
+     "P1": 63.84615384615385,
+     "P2": 69.88416988416988,
+     "P3": 70.0,
+     "P4": 58.02469135802469,
+     "P5": 60.70038910505836
+    },
+    "base_mean": 64.49108083868136,
+    "diff": 4.586906129059187,
+    "reading": "helps",
+    "missing": []
+   },
+   "K1": {
+    "per_signer": {
+     "P1": {
+      "n": 260,
+      "top1": 83.84615384615384,
+      "top1_correct": 218
+     },
+     "P2": {
+      "n": 259,
+      "top1": 77.22007722007721,
+      "top1_correct": 200
+     },
+     "P3": {
+      "n": 260,
+      "top1": 86.53846153846153,
+      "top1_correct": 225
+     },
+     "P4": {
+      "n": 243,
+      "top1": 74.07407407407408,
+      "top1_correct": 180
+     },
+     "P5": {
+      "n": 257,
+      "top1": 82.49027237354086,
+      "top1_correct": 212
+     }
+    },
+    "mean": 80.83380781046151,
+    "partial_mean": 80.83380781046151,
+    "n_runs": 5,
+    "base_per_signer": {
+     "P1": 84.23076923076923,
+     "P2": 76.06177606177606,
+     "P3": 84.23076923076923,
+     "P4": 72.01646090534979,
+     "P5": 74.70817120622569
+    },
+    "base_mean": 78.249589326978,
+    "diff": 2.584218483483511,
+    "reading": "no difference",
+    "missing": []
+   }
+  }
+ },
+ "L4": {
+  "folds": {
+   "P1": {
+    "base": {
+     "n": 260,
+     "top1": 63.84615384615385
+    },
+    "single": {
+     "L4G1": {
+      "n": 260,
+      "top1": 71.92307692307692
+     },
+     "L4G2": {
+      "n": 260,
+      "top1": 39.61538461538461
+     },
+     "L4G3": {
+      "n": 260,
+      "top1": 62.69230769230769
+     },
+     "L4S100": {
+      "n": 260,
+      "top1": 67.3076923076923
+     },
+     "L4S200": {
+      "n": 260,
+      "top1": 66.92307692307692
+     },
+     "L4S300": {
+      "n": 260,
+      "top1": 66.53846153846153
+     }
+    },
+    "groups": {
+     "n": 260,
+     "top1": 71.53846153846153,
+     "top1_correct": 186
+    },
+    "seeds": {
+     "n": 260,
+     "top1": 69.23076923076923,
+     "top1_correct": 180
+    },
+    "missing": []
+   },
+   "P2": {
+    "base": {
+     "n": 259,
+     "top1": 69.88416988416988
+    },
+    "single": {
+     "L4G1": {
+      "n": 259,
+      "top1": 71.42857142857143
+     },
+     "L4G2": {
+      "n": 259,
+      "top1": 55.21235521235521
+     },
+     "L4G3": {
+      "n": 259,
+      "top1": 69.11196911196912
+     },
+     "L4S100": {
+      "n": 259,
+      "top1": 71.81467181467181
+     },
+     "L4S200": {
+      "n": 259,
+      "top1": 70.27027027027027
+     },
+     "L4S300": {
+      "n": 259,
+      "top1": 68.33976833976834
+     }
+    },
+    "groups": {
+     "n": 259,
+     "top1": 78.76447876447877,
+     "top1_correct": 204
+    },
+    "seeds": {
+     "n": 259,
+     "top1": 71.81467181467181,
+     "top1_correct": 186
+    },
+    "missing": []
+   },
+   "P3": {
+    "base": {
+     "n": 260,
+     "top1": 70.0
+    },
+    "single": {
+     "L4G1": {
+      "n": 260,
+      "top1": 75.0
+     },
+     "L4G2": {
+      "n": 260,
+      "top1": 61.53846153846154
+     },
+     "L4G3": {
+      "n": 260,
+      "top1": 68.46153846153847
+     },
+     "L4S100": {
+      "n": 260,
+      "top1": 71.92307692307692
+     },
+     "L4S200": {
+      "n": 260,
+      "top1": 73.84615384615384
+     },
+     "L4S300": {
+      "n": 260,
+      "top1": 71.15384615384616
+     }
+    },
+    "groups": {
+     "n": 260,
+     "top1": 78.46153846153847,
+     "top1_correct": 204
+    },
+    "seeds": {
+     "n": 260,
+     "top1": 74.23076923076923,
+     "top1_correct": 193
+    },
+    "missing": []
+   },
+   "P4": {
+    "base": {
+     "n": 243,
+     "top1": 58.02469135802469
+    },
+    "single": {
+     "L4G1": {
+      "n": 243,
+      "top1": 67.90123456790124
+     },
+     "L4G2": {
+      "n": 243,
+      "top1": 40.32921810699588
+     },
+     "L4G3": {
+      "n": 243,
+      "top1": 57.20164609053498
+     },
+     "L4S100": {
+      "n": 243,
+      "top1": 64.60905349794238
+     },
+     "L4S200": {
+      "n": 243,
+      "top1": 59.25925925925926
+     },
+     "L4S300": {
+      "n": 243,
+      "top1": 62.13991769547325
+     }
+    },
+    "groups": {
+     "n": 243,
+     "top1": 66.66666666666667,
+     "top1_correct": 162
+    },
+    "seeds": {
+     "n": 243,
+     "top1": 65.84362139917695,
+     "top1_correct": 160
+    },
+    "missing": []
+   },
+   "P5": {
+    "base": {
+     "n": 257,
+     "top1": 60.70038910505836
+    },
+    "single": {
+     "L4G1": {
+      "n": 257,
+      "top1": 66.147859922179
+     },
+     "L4G2": {
+      "n": 257,
+      "top1": 46.69260700389105
+     },
+     "L4G3": {
+      "n": 257,
+      "top1": 60.70038910505836
+     },
+     "L4S100": {
+      "n": 257,
+      "top1": 59.92217898832685
+     },
+     "L4S200": {
+      "n": 257,
+      "top1": 65.75875486381322
+     },
+     "L4S300": {
+      "n": 257,
+      "top1": 62.2568093385214
+     }
+    },
+    "groups": {
+     "n": 257,
+     "top1": 71.98443579766537,
+     "top1_correct": 185
+    },
+    "seeds": {
+     "n": 257,
+     "top1": 64.59143968871595,
+     "top1_correct": 166
+    },
+    "missing": []
+   }
+  },
+  "groups_mean": 73.48311624576216,
+  "seeds_mean": 69.14225427282064,
+  "base_mean": 64.49108083868136,
+  "single_means": {
+   "L4G1": 70.48014856834571,
+   "L4G2": 48.677605295417656,
+   "L4G3": 63.63357009228172,
+   "L4S100": 67.11533470634205,
+   "L4S200": 67.2115030325147,
+   "L4S300": 66.08576061321413
+  },
+  "groups_minus_seeds": 4.340861972941525,
+  "reading": "groups above seeds",
+  "base_mean_stage_k": 64.49108083868136
+ },
+ "L5a": {
+  "n_known": 206,
+  "n_unknown": 50,
+  "n_outputs": 42,
+  "known_top1": 97.57281553398059,
+  "known_top1_correct": 201,
+  "auc_top_score": 0.9451456310679611,
+  "auc_top_score_per_frame": 0.9429126213592233,
+  "reject_top_score": {
+   "threshold": -0.022912,
+   "known_kept": 0.9514563106796117,
+   "unknown_rejected": 0.74
+  },
+  "reject_top_score_per_frame": {
+   "threshold": -0.00035249230769230765,
+   "known_kept": 0.9514563106796117,
+   "unknown_rejected": 0.72
+  },
+  "sets": {
+   "U": [
+    "afraid",
+    "autumn",
+    "brother",
+    "calm",
+    "cold",
+    "complete",
+    "early",
+    "future",
+    "happy",
+    "night"
+   ],
+   "O": [
+    "appreciate",
+    "ask",
+    "baby",
+    "come",
+    "fail",
+    "knock",
+    "pass",
+    "say",
+    "scissors",
+    "see"
+   ],
+   "B": [
+    "allow",
+    "angry",
+    "bank",
+    "book",
+    "broken",
+    "child",
+    "children",
+    "climb",
+    "cloud",
+    "comb",
+    "computer",
+    "daily",
+    "difficult",
+    "doctor",
+    "door",
+    "drink",
+    "eat",
+    "fan",
+    "father",
+    "fight",
+    "home",
+    "nice",
+    "open",
+    "order",
+    "read",
+    "sad",
+    "sleep",
+    "smile",
+    "tomorrow",
+    "turn off",
+    "turn on",
+    "you"
+   ]
+  }
+ },
+ "L5b": {
+  "n_outputs": 33,
+  "sets": {
+   "U": [
+    "afraid",
+    "autumn",
+    "brother",
+    "calm",
+    "cold",
+    "complete",
+    "early",
+    "future",
+    "happy",
+    "night"
+   ],
+   "O": [
+    "appreciate",
+    "ask",
+    "baby",
+    "come",
+    "fail",
+    "knock",
+    "pass",
+    "say",
+    "scissors",
+    "see"
+   ],
+   "B": [
+    "allow",
+    "angry",
+    "bank",
+    "book",
+    "broken",
+    "child",
+    "children",
+    "climb",
+    "cloud",
+    "comb",
+    "computer",
+    "daily",
+    "difficult",
+    "doctor",
+    "door",
+    "drink",
+    "eat",
+    "fan",
+    "father",
+    "fight",
+    "home",
+    "nice",
+    "open",
+    "order",
+    "read",
+    "sad",
+    "sleep",
+    "smile",
+    "tomorrow",
+    "turn off",
+    "turn on",
+    "you"
+   ]
+  },
+  "groups": {
+   "B": {
+    "n": 157,
+    "answered_other": 0.6369426751592356,
+    "answered_other_count": 1
+   },
+   "O": {
+    "n": 49,
+    "answered_other": 95.91836734693878,
+    "answered_other_count": 47
+   },
+   "U": {
+    "n": 50,
+    "answered_other": 32.0,
+    "answered_other_count": 16
+   }
+  },
+  "B_top1": 96.17834394904459,
+  "B_top1_correct": 151
+ },
+ "missing_runs": [
+  "L2_K0_S_P1_3000",
+  "L2_K0_S_P2_3000",
+  "L2_K0_S_P3_3000",
+  "L2_K0_S_P4_3000",
+  "L2_K0_S_P5_3000"
+ ],
+ "problems": [],
+ "n_runs_found_done": 52,
+ "n_runs_expected": 57
+}
