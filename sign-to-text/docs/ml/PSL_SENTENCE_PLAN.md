@@ -2346,3 +2346,23 @@ papers' own models; L5's threshold is described on the test clips, not tuned on 
 signs.
 
 **Kept:** `results/kaggle_alifsayali_rumooz-psl-sent-l/psl_sent_l_runs` (answers and scores, local).
+
+**Note of 5 Dec 2026, about 11:22 PKT: the L2 result (added after the table above; the table is left as written).**
+The five L2 runs finished on a Kaggle session without GPU: kernel `alifsayali/rumooz-psl-sent-l2-cpu` version 1
+(private), 5.23 hours, all five exit code 0 at the first attempt. Same frozen code and settings as the other
+stage L runs (3,000 steps, batch 32, seed 0, the same training variation); only the device differs (CPU, torch
+2.11.0+cpu). The five run folders were copied beside the others (each old `failed.json` kept as
+`failed_on_gpu.json`) and the frozen `l_score_runs.py` was run again: **57 of 57 runs done, nothing missing.**
+Counted again by Claude with `scripts/analysis/psl_sent_l_hand_check.py`: same numbers.
+
+| idea | P1 | P2 | P3 | P4 | P5 | mean | base line K0 | read by the rule of 29.4 |
+|---|---|---|---|---|---|---|---|---|
+| **L2** smoothing and frame differences, from scratch | 67.31 (175/260) | 66.80 (173/259) | 72.69 (189/260) | 54.73 (133/243) | 61.09 (157/257) | **64.52 %** | 64.49 % | **no difference (+0.03)** |
+
+**What it says.** Smoothing the points over three frames and adding the frame-to-frame differences (Nawaz 2025)
+changes nothing on a signer never seen: three signers a little up, two down, mean the same. It doubles the input
+(373 numbers against 191) for no gain, so it is not carried over. The cause of the GPU error is still unknown;
+it happened only with this wider input.
+
+**Stage L, closed:** of the five ideas, gap filling and voting over groups of points help; a score threshold
+rejects unknown signs usefully; no clip variation and smoothing with differences do not help.

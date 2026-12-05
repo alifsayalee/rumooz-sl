@@ -1,8 +1,6 @@
 # Stage L: five ideas from the papers on PakSign (PSL_SENTENCE_PLAN.md, Addendum 29.4): results
 
-Made by scripts/psl_sent/l_score_runs.py from `results\kaggle_alifsayali_rumooz-psl-sent-l\psl_sent_l_runs` (52 of 57 runs done, 3000 steps), the stage-K results `D:\rumooz\sign-to-text\results\psl_sent\stage_k\results.json` and the K0 base-line scores `D:\rumooz\sign-to-text\results\psl_sent\stage_l\k0_base_scores`. Top-1 in percent of the test clips.
-
-**Missing runs (5); the readings that need them are withheld:** L2_K0_S_P1_3000, L2_K0_S_P2_3000, L2_K0_S_P3_3000, L2_K0_S_P4_3000, L2_K0_S_P5_3000
+Made by scripts/psl_sent/l_score_runs.py from `results\kaggle_alifsayali_rumooz-psl-sent-l\psl_sent_l_runs` (57 of 57 runs done, 3000 steps), the stage-K results `D:\rumooz\sign-to-text\results\psl_sent\stage_k\results.json` and the K0 base-line scores `D:\rumooz\sign-to-text\results\psl_sent\stage_l\k0_base_scores`. Top-1 in percent of the test clips.
 
 ## L1 no variation, L2 smoothing and speed, L3 gap filling (protocol S)
 
@@ -12,7 +10,7 @@ Reading (29.4): mean of the five signers minus the stage-K base line of the same
 |---|---|---|---|---|---|---|---|---|---|---|
 | L1 | K0 | 63.85 | 56.76 | 71.54 | 61.73 | 61.87 | 63.15 | 64.49 | -1.34 | no difference |
 | L1 | K1 | 75.77 | 75.29 | 80.38 | 68.31 | 74.32 | 74.82 | 78.25 | -3.43 | hurts |
-| L2 | K0 | - | - | - | - | - | - | 64.49 | - | withheld |
+| L2 | K0 | 67.31 | 66.80 | 72.69 | 54.73 | 61.09 | 64.52 | 64.49 | 0.03 | no difference |
 | L3 | K0 | 70.38 | 71.04 | 76.15 | 60.49 | 67.32 | 69.08 | 64.49 | 4.59 | helps |
 | L3 | K1 | 83.85 | 77.22 | 86.54 | 74.07 | 82.49 | 80.83 | 78.25 | 2.58 | no difference |
 

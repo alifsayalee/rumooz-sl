@@ -100,15 +100,35 @@
   "L2": {
    "K0": {
     "per_signer": {
-     "P1": null,
-     "P2": null,
-     "P3": null,
-     "P4": null,
-     "P5": null
+     "P1": {
+      "n": 260,
+      "top1": 67.3076923076923,
+      "top1_correct": 175
+     },
+     "P2": {
+      "n": 259,
+      "top1": 66.79536679536679,
+      "top1_correct": 173
+     },
+     "P3": {
+      "n": 260,
+      "top1": 72.6923076923077,
+      "top1_correct": 189
+     },
+     "P4": {
+      "n": 243,
+      "top1": 54.732510288065846,
+      "top1_correct": 133
+     },
+     "P5": {
+      "n": 257,
+      "top1": 61.08949416342413,
+      "top1_correct": 157
+     }
     },
-    "mean": null,
-    "partial_mean": null,
-    "n_runs": 0,
+    "mean": 64.52347424937135,
+    "partial_mean": 64.52347424937135,
+    "n_runs": 5,
     "base_per_signer": {
      "P1": 63.84615384615385,
      "P2": 69.88416988416988,
@@ -117,15 +137,9 @@
      "P5": 60.70038910505836
     },
     "base_mean": 64.49108083868136,
-    "diff": null,
-    "reading": null,
-    "missing": [
-     "L2_K0_S_P1_3000",
-     "L2_K0_S_P2_3000",
-     "L2_K0_S_P3_3000",
-     "L2_K0_S_P4_3000",
-     "L2_K0_S_P5_3000"
-    ]
+    "diff": 0.03239341068999124,
+    "reading": "no difference",
+    "missing": []
    }
   },
   "L3": {
@@ -611,14 +625,8 @@
   "B_top1": 96.17834394904459,
   "B_top1_correct": 151
  },
- "missing_runs": [
-  "L2_K0_S_P1_3000",
-  "L2_K0_S_P2_3000",
-  "L2_K0_S_P3_3000",
-  "L2_K0_S_P4_3000",
-  "L2_K0_S_P5_3000"
- ],
+ "missing_runs": [],
  "problems": [],
- "n_runs_found_done": 52,
+ "n_runs_found_done": 57,
  "n_runs_expected": 57
 }
