@@ -2695,3 +2695,60 @@ lines: `REHEARSAL = True`; steps, batch 32 and test clips 0 (= every test clip);
   name only those 7.
 - CPU and GPU give slightly different numbers for the same seed (different arithmetic order); far below the
   3 points of the readings. Stated with the results.
+
+## Addendum 41: stage Y goes ahead with more variations (6 Dec 2026, 02:59 PKT; replaces Y.2 and Y.3 of Addendum 39; written before it is built; NOT frozen)
+
+**Ali, 6 Dec about 02:50:** "this is good, try out multiple variations, if one suceeds, try out more". He also
+cancelled the older of the two queued stage V sessions; the stage X GPU kernel (`alifsayali/rumooz-psl-sent-x`
+version 1, the 7 runs of Addendum 40, driver sha256 `9faa2c3b...afbf5`) was pushed at 02:57 and started at once.
+
+Y.1 (the set-up), Y.4 (the reading: 3 points on the poor words, mean of the runs, arm minus `base`; share of
+`real2` minus `base`) and Y.5 (limits) of Addendum 39 stand. Fixed here:
+
+### The cut and the one signer
+- The 79 words with 8 to 12 training signers, sorted, permuted once with `default_rng(20261207)`: the first 40
+  = half A, the other 39 = half B. Cut A: half A is poor, half B rich; cut B the other way round.
+- Seed s = 0, 1, 2: for every poor word (sorted) the ONE real signer is drawn evenly among the training signers
+  who have a clip of it, with `default_rng([20261207, cut, s])`; the second real signer of arm `real2` is drawn
+  next from the others. "j" and "z" keep their clips in every arm and are in neither half.
+- Every arm of a (cut, s) pair has the same real clips, the same training seed (s) and 3,000 steps, start
+  `C1_ALL_seed0`, 81 outputs, stage K's variation on every example (as stage W arm `c1`).
+
+### How a made-up signer is made (only from RICH words, only from the 26 training signers)
+A clip is prepared as for the model; its sign part is brought to 32 time steps (straight-line in between).
+It is described by three parts: the 7 body points (unit shoulder width), where each hand is (its wrist point),
+and each hand's shape (hand minus wrist, divided by hand size). For every rich word: the mean path of each
+signer and the mean over its signers. A signer's **difference** on a word = his path minus the word's mean.
+- **offset** of a signer = the mean of his differences over all his rich words and all time steps (a constant).
+- **shift** of a signer in a word = the time-mean of his difference in that word, minus his offset.
+- **shape** of a signer in a word = what is left (changes over time; mean zero).
+To make a signer for a poor-word clip of real signer s0: draw a donor d (another training signer, evenly), and
+for the arms that need it one of d's rich words w. Body points move point by point, a hand moves as a whole by
+its wrist's value, the hand shape changes point by point and the hand is built again. Points the tracker did
+not give stay missing; a part the donor never showed gets no change.
+
+### Arms (8)
+| arm | a poor word's made-up half |
+|---|---|
+| `base` | none (the one real signer only) |
+| `offset` | minus s0's offset, plus d's offset |
+| `shift` | `offset`, plus d's shift in w |
+| `path` | `shift`, plus d's shape in w, stretched over the clip's sign part and faded in and out (15 % each end) |
+| `warp` | timing only: the sign part is replayed along a bent time line, u + (a / 2 pi) sin(2 pi u), a drawn evenly in -0.6 .. 0.6 |
+| `all` | `path` and `warp` |
+| `noise` | the control: like `path`, but the offset, shift and shape are random numbers of the same size per point (the shape from the three slowest cosine waves), not taken from a real person |
+| `real2` | no made-up signer; a SECOND real signer for every poor word (the ceiling) |
+In the six made-up arms half of a poor word's examples are the real clip as it is and half are made-up (one
+coin per example); rich words are never changed.
+
+### Runs, tests, reading
+- 8 arms x 2 cuts x 3 seeds = **48 runs of 3,000 steps** (stage W: 33 such runs in 1.0 hour on two T4).
+- Test: the clips of the 8 test signers; top-1 among 81 outputs **on the poor words of the run** (the number
+  that is read), and on the rich words beside it.
+- Reading as Y.4. `noise` is read against `path`: if random differences of the same size do as well as real
+  ones, the gain is from "any variation", not from real signers, and that is said.
+- **If an arm passes (3 points or more above `base`), a second round is planned in a new addendum before it
+  runs:** its strength (half, double), the share of made-up examples, and then the real target: the 6,420-word
+  model with made-up signers for the dictionary-only words, tested like `X1_p0_HFAD3` (new people on words that
+  one person signed). If none passes, that is the result.
+- Nothing of a test signer is used: no offset, no path, no choice.
