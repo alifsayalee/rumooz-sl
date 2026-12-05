@@ -2611,3 +2611,54 @@ Inputs (unchanged, checked by the driver): `psl_sent_b_points_v1.npz` `3f8f5db0.
 + `P0_pre_model.bin`), kernels `rumooz-psl-sent-x-cpu` (rehearsal) and `rumooz-psl-sent-x` (GPU), all private.
 The model file of `X1_p0_ALL_27658` is trained on W34 clips: private Kaggle output and local only, never in git.
 **Cost:** 8 X.1 runs of about 35 minutes and 10 X.2 runs of about 12 minutes on a T4: about 6.7 GPU hours.
+
+## Addendum 39: stage Y plan, can made-up signers stand in for real ones? (6 Dec 2026, about 02:10 PKT; a plan only; NOT built, NOT frozen; waits for Ali's go)
+
+**Why.** Ali, 6 Dec about 01:50: measure how much signers differ per landmark, "so we know if we can create
+synthetic data for signs we have less signers on". The measurement (log §82) says: for the signing hand only 5
+to 12 % of the difference between two people is a constant offset per person (what a shift or a scale can
+imitate); 61 to 68 % is in the shape and timing of the path. That is a description. This stage is the direct
+test: train with made-up signers and count what a new person gets.
+
+**What is known (stage W, Addendum 33, 81 words, 8 unseen people).** A word that ONE training person signed
+is read at 74.0 %, two people 83.4 %, three to four 86.1 %, nine or more 93.2 % (start from `C1_ALL_seed0`).
+So one more real person is worth about 9 points. The question: how much of those 9 points do made-up signers
+give?
+
+### Y.1 The set-up (W34 only: 26 training signers, 8 test signers, as stage W)
+- 79 of the 81 words have 8 to 12 training signers (`w_curve.json`; "j" and "z" have one and stay as they are,
+  outside the count). The 79 are cut once into two halves by a seed: **poor** words and **rich** words.
+- **Rich words** keep all their training signers. **Poor words** keep the clips of ONE real signer each (drawn
+  by the run's seed among the training signers who signed the word). This is our real situation in small:
+  some words with many people, most words with one.
+- Model and training as stage W arm `c1`: 81 outputs, start from `C1_ALL_seed0`, 3,000 steps, stage K's
+  variation (which already shifts, scales and changes speed a little) in EVERY arm.
+
+### Y.2 Arms
+| arm | poor words are trained on |
+|---|---|
+| `base` | the one real signer |
+| `offset` | + made-up signers: the real signer's constant offset per landmark point is taken out and another training signer's is put in. Offsets are measured on RICH words only (a signer's mean distance from the other signers' mean path, per point; body and hand position in shoulder widths, hand shape in hand sizes) |
+| `path` | as `offset`, + a borrowed path difference: (another signer's path of a rich word) minus (the mean path of that word), stretched to the clip's sign and faded in and out, added to the clip. Real differences between people, but from another word |
+| `real2` | a SECOND real signer for every poor word (the ceiling: what one more real person gives) |
+Half of a poor word's examples are the real clips as they are, half are made-up (arms `offset`, `path`).
+
+### Y.3 Runs and tests
+- 2 cuts (the halves swapped) x 3 seeds for the choice of the one signer = 6 runs per arm, 24 runs of 3,000
+  steps (stage W's 33 runs took 1.0 hour on two T4).
+- **Test: the 8 test signers' clips of the POOR words** (top-1 among 81 outputs). Beside it: their clips of
+  the rich words (must not fall).
+- Nothing about a test signer is used anywhere: offsets and path differences come from the 26 training
+  signers on rich words only.
+
+### Y.4 Read as (fixed now)
+Mean over the 6 runs, top-1 on poor words, arm minus `base`: **3 points or more up = made-up signers help**;
+within 3 = no difference; 3 down = hurts. Next to it: the gain as a share of `real2` minus `base`. If `real2`
+minus `base` is itself below 3 points, the set-up cannot tell and that is said.
+
+### Y.5 Limits
+- 79 words, one data set, one camera style; the result says whether the idea works here, not on 6,420 words.
+- `path` adds another word's differences, so it is closer to realistic noise than to a real second signer.
+- Hand slots are as MediaPipe gives them; no left-handed training signer exists (log §82).
+- If neither arm helps, the honest answer to "can augmentation replace signers" stays no, and the ways to a
+  large vocabulary are real recordings and what stage X.2 measures (getting used to people on some words).
