@@ -3324,3 +3324,39 @@ every line. Getting used to people on some words does not teach the model their 
 
 **Stage X is complete** (X.1 in Addenda 43 and 47, X.2 here). The no-GPU run of `X1_p0_HFAD3` is still running
 and will be cut at about 14:15; it does not count (Addendum 44).
+
+## Addendum 54: stage Y2.1 also on sessions without GPU; which set counts (6 Dec 2026, 17:23 PKT; before any Y2.1 number exists)
+
+**Why.** The three GPU sessions pushed at 10:29 (Y2.1 on `alifsayali` and `wania1`, the Y2.2 copy on `wania1`)
+were still queued at 17:21, almost 7 hours; no Y2.1 run has started anywhere. They stay queued (not pushed
+again, not cancelled). Ali, 6 Dec about 17:20: "continue max throttle".
+
+**What.** The same 36 runs on **ten sessions without GPU**, as stage X in Addendum 40: the rehearsed driver
+(`8c38ee83...c3a1`) with only its rehearsal constants changed to the full run (3,000 steps, batch 32, every
+test clip), a log line every 100 steps, and an empty part skipped. Same code archive (`fb8b9377...e2a7`), same
+run names, same seeds. One run after another in a session, 3 or 4 runs each; expected 1 to 2 hours a run, so no
+session is near the 12-hour limit.
+
+| kernel | runs (arm:cut:seed) | driver SHA-256 |
+|---|---|---|
+| `alifsayali/rumooz-psl-sent-y2a-c1` | path_s05:A:0 path_s20:A:0 path_q25:A:0 path_q75:A:0 | `a19b80374e54f2a71b1c446a2b9bcf9b62c62a0bfe73ef97316dbd6564a8053f` |
+| `alifsayali/rumooz-psl-sent-y2a-c2` | mix:A:0 path_noise:A:0 path_s05:B:0 path_s20:B:0 | `12685a98eaacb9b91fe1cfe3131388525142114bdb23f9c6df68925aa4302e12` |
+| `alifsayali/rumooz-psl-sent-y2a-c3` | path_q25:B:0 path_q75:B:0 mix:B:0 path_noise:B:0 | `61e738105db9961e1bedae2bb183be54fd027e34263e850f3c46a4abb269abb1` |
+| `alifsayali/rumooz-psl-sent-y2a-c4` | path_s05:A:1 path_s20:A:1 path_q25:A:1 path_q75:A:1 | `2a3b6d11460844679f917fc8d20f17210e8fed1e0936cfd3adaca640f9afed4b` |
+| `alifsayali/rumooz-psl-sent-y2a-c5` | mix:A:1 path_noise:A:1 path_s05:B:1 path_s20:B:1 | `51194d76465428003a0b254f571d593e292c8f582f814dff76062924bca05400` |
+| `wania1/rumooz-psl-sent-y2a-c6` | path_q25:B:1 path_q75:B:1 mix:B:1 path_noise:B:1 | `7fe23f1d588b877da9cf11b090c2bed763effa0d29464bc424c8d3f233d6a569` |
+| `wania1/rumooz-psl-sent-y2a-c7` | path_s05:A:2 path_s20:A:2 path_q25:A:2 | `ca635768356abbd84423a7b7252c4e2b2fbed0262271e9be7b2bca52b8cda0fa` |
+| `wania1/rumooz-psl-sent-y2a-c8` | path_q75:A:2 mix:A:2 path_noise:A:2 | `c5887aa5680e9dcbe32b5607d6eb710e1b96d283c108f15a156a456dfb9fa3da` |
+| `wania1/rumooz-psl-sent-y2a-c9` | path_s05:B:2 path_s20:B:2 path_q25:B:2 | `4eb74519cf534edfe73ece2d08bf1819c6ef2c4c18830c7a5bd24e4b9dd0d79e` |
+| `wania1/rumooz-psl-sent-y2a-c10` | path_q75:B:2 mix:B:2 path_noise:B:2 | `9d11095aa7954d90867dfefdf1a083f1f2c9fee35276e694491b8f69bc511681` |
+
+**Which set counts (this replaces the Y2.1 line of Addendum 50; Y2.2 is not touched).** A set is all 36 runs
+from one kind of machine: (a) one GPU session that ends by itself, or (b) the ten no-GPU sessions, complete when
+the last of them has ended by itself. **The set that is complete first counts; a later complete set is the
+check.** Runs of two sets are never mixed in one mean. If a no-GPU session fails, its runs are run again without
+GPU and set (b) is complete when they end.
+
+**Stated with the result.** Round 1's `base`, `path` and `real2` (the comparison lines) are GPU runs; a no-GPU
+run is the same code and seeds on other hardware. Addendum 51 measured that even two GPU sessions differ by up
+to 1.4 points on an arm's mean, and Addendum 53 found the no-GPU and GPU runs of X.2 within 0.8 points on every
+line. So a reading within about 1.5 points of a 3-point line is called "on the line", not decided.
