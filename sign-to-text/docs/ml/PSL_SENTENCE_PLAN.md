@@ -2878,3 +2878,15 @@ W34 clips) is kept local and in Kaggle's private output only.
 **Limits.** One seed per run; three held-out people, one clip per word and person; nobody has checked that the
 sources use the same sign for a word; `hfad_m1` is read far better than the other two and the reason is not
 known. Nothing was tuned on a test clip. No model here is the demo model unless Ali says so.
+
+## Addendum 44: `X1_p0_HFAD3` goes to the GPU; which result counts (6 Dec 2026, 06:06 PKT; before any HFAD3 result exists)
+
+**Why.** The runs without GPU are about twice as slow as Addendum 40 expected: the first X.2 run of each
+session took 7,455 s and 7,772 s (expected about 3,800 s; the examples with our own word clips are longer than
+PakSign's). The two X.2 sessions should still end inside Kaggle's 12 hours (5 runs, about 10.6 hours, near
+12:50). **The HFAD3 run (27,658 steps) will very likely not**: by the same slow-down it needs 12 to 20 hours.
+
+**Decision (fixed before any HFAD3 number is seen):** `X1_p0_HFAD3_27658` is run on the GPU as soon as a place
+is free, in its own private kernel `alifsayali/rumooz-psl-sent-x-hfad3` (the frozen code; only `RUNS` set in
+the kernel's driver copy, sha256 `0d70fd93a80db422afe06ddb406273d86e2c15c211fe62826ecfc9672e68a8a4`). **The GPU run is the one that counts**, like every other X.1 run. If
+the session without GPU finishes after all, its numbers are shown beside it as a check and are not scored.
