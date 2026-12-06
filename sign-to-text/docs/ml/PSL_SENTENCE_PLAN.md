@@ -3409,3 +3409,57 @@ is crude; the three HFAD signers may share a teacher and a recording set-up, whi
 (but `hfad_m1`, framed close like the dictionary, still matches the dictionary least); the word groups are
 chosen by the same kind of likeness the model uses, so the table shows agreement of the two, not a cause. A
 signer has to judge; asked of Ali once.
+
+## Addendum 56: stage Y2.1 result, six more versions of made-up signers on the 81-word set (6 Dec 2026, 21:22 PKT)
+
+**Which set counts (Addendum 54).** The ten no-GPU sessions: all ten ended by themselves (`COMPLETE`), the
+first at 19:44, the last at 21:18. The two GPU sessions of Y2.1 were still queued at 21:22 (pushed 10:29), so
+the no-GPU set is complete first and counts. If a GPU session ever ends, it is the check.
+
+**Checks on the 36 runs (VERIFIED, own script).** 36 of 36 run folders, each once; every run: 3,000 steps,
+batch 32, `device cpu` (torch 2.11.0+cpu), every test clip decoded (poor 437 / rich 416 on cut A, 416 / 437 on
+cut B), 81 possible answers, the same start model (`121521d1...`), and the same code, cut and data hashes as
+the rehearsal. 0.78 to 0.98 hours a run, 31.8 hours in all. Combined folder `results/psl_sent_y2a_cpu`
+(untracked). Scored by the frozen `y2_score_runs.py`; recounted by `scripts/analysis/psl_sent_y2_hand_check.py
+y21`: all six means agree to 0.01.
+
+**Result.** Top-1 on the poor words (words cut to ONE training signer), 8 test people never seen, 81 possible
+answers, plain mean of 6 runs (2 cuts x 3 seeds). Base lines are round 1's GPU runs (Addendum 48): `base`
+61.22, `path` 68.80, `real2` (a second real signer) 77.86.
+
+| arm | what changes against round 1's `path` | poor words | minus base | minus `path` | share of real2's gain | rich words minus base |
+|---|---|---|---|---|---|---|
+| `path_s05` | borrowed differences at half size | 66.17 | +4.95 | -2.62 | 0.30 | -0.70 |
+| `path_s20` | at double size | 68.06 | +6.84 | -0.73 | 0.41 | -0.79 |
+| `path_q25` | 25 % of a poor word's examples made-up (round 1: 50 %) | 67.77 | +6.54 | -1.03 | 0.39 | -1.02 |
+| `path_q75` | 75 % | **70.41** | **+9.19** | +1.61 | 0.55 | -0.86 |
+| `mix` | offset, shift and shape each from its own donor | 69.08 | +7.86 | +0.29 | 0.47 | -0.72 |
+| `path_noise` | `path` plus random changes at half size | 68.17 | +6.95 | -0.62 | 0.42 | -1.13 |
+
+`path_q75` minus `path` per (cut, seed): +4.3, +1.6, +2.5, +0.5, 0.0, +0.7 (5 up, 1 equal).
+
+**Readings (3 points; within about 1.5 points of a 3-point line = "on the line", Addendum 54).**
+
+- **All six arms help against one real signer only** (+4.95 to +9.19; the smallest, `path_s05`, is 1.95 above
+  the line).
+- **None is better than round 1's `path` by 3 points.** `path_q75` (+1.61) and `path_s05` (-2.62) are on the
+  line, not decided; the other four are no difference.
+- No arm costs 3 points on the rich words (-0.70 to -1.13).
+- Description, not a claim: more made-up share goes with a little more (25 % 67.77, 50 % 68.80, 75 % 70.41);
+  half-size differences give less than full size, double size gives no more.
+
+**Limits.** The base lines are GPU runs and these are no-GPU runs of the same code and seeds; two GPU sessions
+already differ by up to 1.4 points on an arm's mean (Addendum 51). Choosing the best of six arms on the same 8
+test people flatters the winner (Addendum 49): `path_q75` is not carried into a claim. All of this is inside
+one data set (the 34-signer set).
+
+**With Y2.2 and Addendum 55, description only** (`scripts/analysis/psl_same_sign_vs_y22.py`): on the 6,420-word
+model made-up signers did not help even on the 49 words where the plain comparison finds the dictionary's clip
+(153 clips: base 29 right = 18.95 %, `path` 17 = 11.11 %, `noise` 17 = 11.11 %); on the other 326 words
+(1,065 clips) 27 / 22 / 19 right.
+
+**Where stage Y2 stands.** Complete. Made-up signers work where the donors and the test people come from the
+same data set (81 words: 61 -> 66 to 70, about half of a second real signer's gain) and not on the 6,420-word
+model with test people from another data set (4.60 -> 3.20). By Ali's rule ("if one succeeds, try out more")
+no version has clearly beaten round 1, so no third round is started; a larger made-up share (90 %, 100 %) is
+the one open variation, to run only if Ali wants it.
