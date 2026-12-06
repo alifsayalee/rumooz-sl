@@ -3360,3 +3360,52 @@ GPU and set (b) is complete when they end.
 run is the same code and seeds on other hardware. Addendum 51 measured that even two GPU sessions differ by up
 to 1.4 points on an arm's mean, and Addendum 53 found the no-GPU and GPU runs of X.2 within 0.8 points on every
 line. So a reading within about 1.5 points of a 3-point line is called "on the line", not decided.
+
+## Addendum 55: an unplanned check, "same word, same sign?" (6 Dec 2026, 18:14 PKT; written after the numbers)
+
+**What this is.** Not a planned test and not a stage: a look at the open limit of Addenda 49 and 52 (made-up
+signers do not help the 375 words that only the dictionary signer signed). No training. Scripts:
+`scripts/analysis/psl_same_sign_check.py` and `scripts/analysis/psl_same_sign_vs_model.py`; numbers in
+`results/analysis_same_sign/same_sign.json`.
+
+**Method.** For the 375 one-signer held-out words: one clip per HFAD signer per word (1,125 questions) against
+the dictionary's 786 clips of those words (1 to 4 a word) and against the other two HFAD signers' clips. The
+sign range is cut to 24 frames; likeness is arm places plus hand shapes, time-warped, plain or mirrored
+(whichever is closer). "Place" is where the right word comes among the 375.
+
+**Numbers (VERIFIED from the script's output).**
+
+| question -> answers | right word first | in the first five | median place |
+|---|---|---|---|
+| `hfad_m1` -> dictionary | 4.5 % | 11.5 % | 115 of 375 |
+| `person205` -> dictionary | 6.4 % | 16.8 % | 67 |
+| `person255` -> dictionary | 8.3 % | 20.8 % | 41 |
+| **all HFAD -> dictionary** | **6.4 %** | **16.4 %** | |
+| **all HFAD -> another HFAD signer** (6 pairs, 23.2 % to 56.0 %) | **38.4 %** | **61.2 %** | 1 to 24 |
+
+Words by group ("HFAD agree" = at least 4 of the 6 signer pairs find each other in the first five; "dictionary
+found" = at least 2 of the 3 HFAD signers have the dictionary's clip in the first five), with the 6,420-word
+model's own answers on the same clips (base run `X1_p0_HFAD3_27658`, 56 of 1,218 = 4.60 %):
+
+| group | words | clips | model right | in first five |
+|---|---|---|---|---|
+| HFAD agree, dictionary found | 31 | 93 | 23 = 24.73 % | 39.78 % |
+| HFAD agree, dictionary NOT found | 174 | 540 | 7 = 1.30 % | 4.81 % |
+| HFAD disagree, dictionary found | 18 | 60 | 6 = 10.00 % | 18.33 % |
+| HFAD disagree, dictionary not found | 152 | 525 | 20 = 3.81 % | 8.38 % |
+| dictionary found (49 words) / not found (326 words) | | 153 / 1,065 | 18.95 % / 2.54 % | |
+
+**My own look at 24 skeleton sheets** (random words; dictionary row above the three HFAD rows, 8 frames each;
+`data/qc/same_sign/`, local only). A non-signer's eye on stick figures, so NOT VERIFIED: 9 look like the same
+sign (car, drama, egg, english, g, medicine, rickshaw, servant, y); 5 look like the same core with an added
+part or one hand against two (cartoon, continent, frock, june, rain); 8 look like a different sign (book,
+decent, doctor, pigeon, radish, shadow, sin, sports); 2 unclear (anxious, search).
+
+**Reading.** The three HFAD signers sign these words much more like each other than like the dictionary, and
+the trained model fails on the same words where the plain comparison fails. So a good part of "5 in 100 on
+dictionary-only words" may be that the dictionary shows a different sign (or a different form) for the word
+than these signers use, which no made-up signer can repair. **Not shown:** how many of the 375. The comparison
+is crude; the three HFAD signers may share a teacher and a recording set-up, which alone makes them more alike
+(but `hfad_m1`, framed close like the dictionary, still matches the dictionary least); the word groups are
+chosen by the same kind of likeness the model uses, so the table shows agreement of the two, not a cause. A
+signer has to judge; asked of Ali once.
