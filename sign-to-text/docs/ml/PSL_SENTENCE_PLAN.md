@@ -2828,3 +2828,53 @@ The GPU kernel's `driver.py` is `y_kaggle_driver.py` byte for byte. Inputs check
 pack `c7c0f34b...023ba`, `C1_ALL_seed0/model.pt` `121521d1...a855` (found in `rumooz-psl-sent-w-data`).
 Kaggle: private dataset `alifsayali/rumooz-psl-sent-y-data` (the code archive), kernels
 `rumooz-psl-sent-y-cpu` (rehearsal) and `rumooz-psl-sent-y` (GPU), all private. No model file is saved.
+
+## Addendum 43: stage X, first results: the 7 GPU runs of X.1 (6 Dec 2026, 06:03 PKT; 11 of the 18 runs are still running)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-x` version 1 (private), 2.99 hours on two Tesla T4: 7 of 7
+runs at the first attempt, exit code 0 (41 to 48 minutes each). Scored with the frozen `x_score_runs.py`
+(`results/psl_sent/stage_x/partial_gpu/RESULTS.md`; X.2 and `HFAD3` are named missing there) and counted again
+by Claude from the decoded rows with a separate script (`scripts/analysis/psl_sent_x_hand_check.py`: a clip is
+right when the first stored answer is its word): **the same numbers.** Still running on sessions without GPU:
+the 10 X.2 runs and `X1_p0_HFAD3`. The model file of `X1_p0_ALL_27658` (sha256 `54228827...73a9`, trained on
+W34 clips) is kept local and in Kaggle's private output only.
+
+### The big word model: one sign per clip, 6,420 possible answers (top-1; top-5 in brackets)
+| test (who signs) | `X1_p0_ALL` (start: ASL + ISL model) | sentence model `D1_ALL_seed0_8N` (known) |
+|---|---|---|
+| test 5: the dictionary signer, kept-out repetition (300 clips) | 291 = 97.0 % (99.0) | 96.3 % |
+| W34: 8 people never seen, 79 words that 8 to 12 people signed in training (853 clips) | **779 = 91.3 %** (97.1) | 74.3 % (one-sign score 75.6 %) |
+| WLPSL: other people, another recording (208 clips) | 56 = 26.9 % (48.6) | 11 of 168 (another subset) |
+| PakSign: 5 people, another recording, no PakSign training (1,081 clips, 44 words) | 84 = 7.8 % (17.9); among the 44 words 35.5 % | 37 = 3.4 %; among the 44 words 17.7 % |
+
+### A person never seen, on 721 words among 6,420 (each HFAD signer held out; 767 clips each)
+| held out | start: ASL + ISL model (`p0`) | from scratch |
+|---|---|---|
+| `hfad_m1` | 559 = 72.9 % (89.2) | 395 = 51.5 % (71.6) |
+| `person205` | 279 = 36.4 % (65.7) | 98 = 12.8 % (32.6) |
+| `person255` | 295 = 38.5 % (64.8) | 117 = 15.3 % (33.5) |
+| **mean** | **49.2 % (73.2)** | 26.5 % (45.9) |
+- **`p0` minus `scratch`: +22.7 points (rule: 3) = the ASL + ISL start helps a new person.** It also helps on
+  every other test (mean of the three runs): W34 90.3 against 74.9 %, WLPSL 27.4 against 5.3 %, PakSign 8.2
+  against 1.4 %, test 5 97.8 against 89.7 %.
+- By the training people of the word (arm `p0`): words with 2 people 79.5 / 41.1 / 42.7 % (302 clips each),
+  words with 3 or more 68.6 / 33.3 / 35.7 % (465 clips each). More people did NOT read better here. A possible
+  reason (not checked): the 3-or-more words are the ones the dictionary also has, and the dictionary's sign for
+  a word can be another sign than HFAD's.
+
+### What it shows (Claude's reading)
+1. **A word model with 6,420 answers reads new people at 91 % on words that many people signed**, almost what
+   the 81-word model has (93.1 %, Addendum 33): about 2 points less with 6,420 answers instead of 81
+   (the two models start from different models, so this is not a pure comparison). The sentence model had 74 %
+   on the same clips.
+2. **For words that only 2 to 3 people signed, a new person is read at about 49 % (first answer) and 73 %
+   (among five)**, with a wide spread between people (36 to 73 %).
+3. **The start from American and Indian signs is worth about 15 to 23 points for new people**; from scratch
+   the word model is at the sentence model's level on W34 (74.9 %).
+4. Other recordings stay hard (WLPSL 27 %, PakSign 8 %), though both are better than before. What getting used
+   to a recording gives is X.2's question (running).
+5. Not yet known: words that ONE person signed (`X1_p0_HFAD3`, running).
+
+**Limits.** One seed per run; three held-out people, one clip per word and person; nobody has checked that the
+sources use the same sign for a word; `hfad_m1` is read far better than the other two and the reason is not
+known. Nothing was tuned on a test clip. No model here is the demo model unless Ali says so.
