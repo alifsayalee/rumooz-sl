@@ -3298,3 +3298,29 @@ HFAD people, never seen, on the words that only the dictionary signer signed: **
   dictionary and HFAD use the same sign for a word (if many differ, no training trick can lift this number).
 
 **Still running:** Y2.1 (36 runs) was queued on both accounts at 11:24; the copy of Y2.2 on `wania1` too.
+
+## Addendum 53: stage X complete, the counted X.2 runs (6 Dec 2026, 13:11 PKT)
+
+**Which runs count (Addendum 45).** Both no-GPU sessions on `alifsayali` ended by themselves: `rumooz-psl-sent-x2-cpu-a`
+at 12:22 (5 runs, 10.11 hours) and `rumooz-psl-sent-x2-cpu-b` at 13:09 (5 runs, 10.90 hours); every run exit 0,
+3,000 steps, batch 32, all test clips, the frozen code (same code hashes as the GPU copies). **So the ten no-GPU
+runs are the counted X.2 runs;** the GPU copies of Addendum 47 stand beside them as the check. The counted stage
+X is: the 8 X.1 runs on GPU (Addenda 43, 44, 47) and these 10 runs, together in `results/psl_sent_x_official`
+(not in git), scored in `results/psl_sent/stage_x/official/`.
+**VERIFIED:** the frozen scorer and Claude's own count (`psl_sent_x_hand_check.py`) give the same numbers.
+
+**X.2: the model gets used to PakSign people on half of the 44 words (mean of 10 runs, top-1 among 6,420):**
+| test | before | after | after minus before | GPU copies (Addendum 47) |
+|---|---|---|---|---|
+| T1 the same people, the trained words | 3.40 % | 87.02 % | +83.62 | +83.99 |
+| T2 a new person, the other words | 3.40 % | 4.22 % | **+0.82** | +1.22 |
+| T3 the same people, the other words | 3.40 % | 3.96 % | **+0.56** | +0.97 |
+| W34, 8 unseen people (853 clips) | 75.62 % | 74.65 % | -0.96 | -1.74 |
+Top-5: T2 9.26 -> 14.41 %, T3 9.31 -> 15.56 %.
+
+**Read as (the rule of Addendum 37): T2 and T3 are below 3 points: no carry-over shown, to a new person or for
+the same people. W34 does not fall by 3 points.** The counted runs and the GPU copies give the same reading on
+every line. Getting used to people on some words does not teach the model their other words.
+
+**Stage X is complete** (X.1 in Addenda 43 and 47, X.2 here). The no-GPU run of `X1_p0_HFAD3` is still running
+and will be cut at about 14:15; it does not count (Addendum 44).
