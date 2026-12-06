@@ -3031,3 +3031,95 @@ Top-5 on T2 / T3: 9.3 -> 14.0 and 9.3 -> 15.0 %. Share of the T1 gain that reach
 **Limits (X.3 stands).** One seed per run; three HFAD people, one clip per word and person; 44 PakSign words;
 nobody has checked that the sources use the same sign for a word. The X.2 numbers above are the GPU copies.
 Nothing was tuned on a test clip. No model here is the demo model unless Ali says so.
+
+## Addendum 48: stage Y results, made-up signers (6 Dec 2026, 09:49 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-y` version 1 (private): queued 05:58, started 08:09, 1.53
+hours on two Tesla T4, 48 of 48 runs at the first attempt, exit code 0. **It ended first, so it is the session
+that counts (Addendum 45)**; the copy on `wania1` is still running and is set beside it when it ends. Scored
+with the frozen `y_score_runs.py` (`results/psl_sent/stage_y/RESULTS.md`) and counted again by Claude with a
+separate script (`scripts/analysis/psl_sent_y_hand_check.py`: right = the first stored answer is the word; poor
+or rich taken from `y_cut.json`, not from the row): **the same numbers.**
+
+**The set-up in one line.** 81 possible answers; half of the 79 words are made "poor" (ONE real training
+signer each), the other half keep their 8 to 12 signers; test = the 8 W34 people never seen, on the poor words
+(437 or 416 clips per run); 2 cuts x 3 seeds = 6 runs per arm.
+
+| arm (what a poor word gets on top of its one real signer) | poor words, top-1 | minus `base` | reading (3 points) | share of a second real signer's gain | all 6 pairs up? |
+|---|---|---|---|---|---|
+| `base` (nothing) | 61.2 % | | | | |
+| `offset` (another signer's constant offset) | 62.6 % | +1.4 | no difference | 8 % | no |
+| `warp` (timing only) | 62.0 % | +0.7 | no difference | 5 % | no |
+| `noise` (random changes of the same size; the control) | 65.2 % | +4.0 | helps | 24 % | yes (+0.7 to +10.8) |
+| `shift` (offset + where another signer holds the hands in a word) | 66.9 % | +5.7 | **helps** | 34 % | yes (+3.0 to +9.8) |
+| `path` (shift + how another signer's path differs over time) | 68.8 % | +7.6 | **helps** | 46 % | yes (+3.0 to +11.1) |
+| `all` (path + timing) | 69.3 % | +8.1 | **helps** | 49 % | yes (+4.8 to +9.9) |
+| `real2` (a SECOND real signer; the ceiling) | 77.9 % | +16.6 | helps | 100 % | yes (+12.7 to +21.9) |
+
+- **`noise` minus `path`: -3.6 points** = differences taken from real people beat random ones of the same size.
+- The rich words did not fall in any arm (94.4 % in `base`; the lowest is `path`, 93.1 %, -1.3).
+- Top-5 on the poor words: `base` 89.0 %, `all` 91.3 %, `real2` 94.3 %.
+
+### What it shows (Claude's reading)
+1. **Made-up signers help.** Copying how other signers differ (where they hold their hands in a word and how
+   their path bends) onto a one-signer word gives about **+8 points for a new person, half of what a second
+   real signer gives** (+16.6).
+2. A constant offset per person or a change of timing alone gives nothing; this agrees with the measurement of
+   log §82 (only 5 to 12 % of the difference between two people is a constant offset).
+3. A quarter of the gain is "any variation" (`noise` +4.0); the rest needs real people's differences.
+4. **A real signer is still worth twice a made-up one.** Made-up signers do not replace recordings.
+
+**Limits (Y.5 stands).** 79 words, one data set, one camera style: the made-up signers come from the same
+source as the test people. Addendum 47 found that another source is the larger barrier, and this stage does
+not test that. One model seed per pair; the 8 test signers have been the test since stage D.
+**By Addendum 41 the second round is now planned (Addendum 49).**
+
+## Addendum 49: stage Y2 plan, the second round of made-up signers (6 Dec 2026, 09:49 PKT; written before it is built; NOT frozen)
+
+**Why.** Ali, 6 Dec about 02:50: "try out multiple variations, if one suceeds, try out more". Four arms passed
+(Addendum 48). Addendum 41 fixed what the second round holds: the strength, the share of made-up examples, and
+then the real target, the 6,420-word model, tested like `X1_p0_HFAD3`. The two parts run at the same time (two
+Kaggle accounts), so Y2.2 uses round 1's passing arm as it is.
+
+### Y2.1 More variations on W34 (the set-up, cut, seeds and code path of stage Y; 3,000 steps; 81 answers)
+All new arms build on `path` (`all` was not better than `path`: +0.5). Not run again, taken from round 1:
+`base`, `path`, `real2` (same clips, same seeds).
+| arm | what changes against `path` |
+|---|---|
+| `path_s05` | every borrowed difference (offset swap, shift, shape) times 0.5 |
+| `path_s20` | times 2.0 |
+| `path_q25` | 25 % of a poor word's examples are made-up (round 1: 50 %) |
+| `path_q75` | 75 % |
+| `mix` | the offset, the shift and the shape each come from their own draw of a donor (and word): more different made-up people |
+| `path_noise` | `path`, and the random changes of `noise` at half size added on top |
+6 arms x 2 cuts x 3 seeds = **36 runs** (about 1.2 hours on two T4).
+**Read as:** each arm minus `base` on the poor words (3 points, as Y.4) and **minus `path` (68.80 %): 3 points
+or more up = better than round 1**; the rich words beside it. Choosing the best of six arms on the same 8 test
+people flatters the winner; that is said with the result, and the choice is not carried into a claim before it
+is seen again on other people (Y2.2 or later).
+
+### Y2.2 The real target: the 6,420-word model with made-up signers for its one-signer words
+- **Runs as `X1_p0_HFAD3_27658`** (Addenda 37, 38): all 6,420 outputs, start `P0_pre`, 27,658 steps, the three
+  HFAD signers held out, the same training clips, the same seed. That finished run is the base line: **56 of
+  1,218 = 4.60 %** (top-5 9.69 %) on the words that only the dictionary signer signed.
+- **Poor words** = the words with exactly ONE training person in this run. An example of a poor word is made-up
+  with a coin of 0.5, as in stage Y.
+- **Rich words** = the words with 8 or more training people in this run. The signers' offsets, shifts and
+  shapes are measured on them only, from training clips only, with stage Y's code and rules (a signer enters
+  with at least 3 rich words). A poor-word clip of a signer without statistics (it may be the dictionary
+  signer) is changed without the "minus his own offset" step; how many such clips there are is written out.
+- **Arms:** `path` (round 1's arm as it is) and `noise` (the control). 2 runs, about 50 minutes on two T4.
+- **Tests as `X1_p0_HFAD3`.** **Read as (fixed now): arm minus base, top-1 on the one-signer words of the three
+  HFAD people: 3 points or more up = made-up signers help new people on dictionary-only words**; within 3 = no
+  difference; `noise` against `path` as in stage Y. Beside it: top-5, the three signers each, and the other
+  tests (W34 92.2 %, test 5 97.3 %: a fall of 3 points or more is named).
+
+### Limits (to be stated with the results)
+- Y2.2 lends the differences between W34 people to the dictionary signer's clips; the test people are from a
+  third source (HFAD). Addendum 47 says the source is the larger barrier, so a small or zero gain is possible
+  and would be a real answer. Nobody has checked that the dictionary and HFAD use the same sign for a word.
+- One seed per run in Y2.2; three test people, one clip per word and person.
+- Nothing of a test signer is used: no offset, no path, no choice. Nothing is tuned on a test clip.
+
+**Cost:** about 1.2 + 0.9 GPU hours. Built on top of the frozen stage X and Y code, no existing file changed;
+checked, frozen with SHA-256 and rehearsed without GPU before any run.
