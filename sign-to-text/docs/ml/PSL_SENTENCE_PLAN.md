@@ -3541,3 +3541,29 @@ Nothing in Addendum 52 changes.
 
 **Still running:** the 36-run GPU copy of Y2.1 on `wania1` (`rumooz-psl-sent-y2a`) left the queue and is
 `RUNNING` at 00:14; by Addendum 53 the no-GPU set is the one that counts, so its result is a check only.
+
+## Addendum 59: stage Y2.1 repeated on a GPU machine, a check of the no-GPU set (7 Dec 2026, 00:33 PKT)
+
+**What.** The 36-run GPU copy of Y2.1 queued on `wania1` on 6 Dec at 10:29 ran at last: started 23:23,
+`COMPLETE` 00:29 on 7 Dec, 1.09 h, torch 2.11.0+cu130, 2 GPUs, 36 runs finished. Output in
+`results/kaggle_wania1_rumooz-psl-sent-y2a` (14 MB, local, not in git). By Addendum 53 the no-GPU set
+(`results/psl_sent_y2a_cpu`, Addendum 56) is the set that counts; this one is a check only. Compared with
+`scripts/analysis/psl_sent_y2_hand_check.py y21 <no-GPU set> <wania1 GPU runs>`. VERIFIED from both folders.
+
+Poor words (one training signer), 8 unseen people, 81 answers, mean of 6 runs; round 1: base 61.22, `path` 68.80,
+`real2` 77.86.
+
+| version | no-GPU set (counts) | GPU copy (check) | GPU copy minus round 1's `path` |
+|---|---|---|---|
+| `path_s05` | 66.17 | 64.65 | -4.14 |
+| `path_s20` | 68.06 | 67.10 | -1.70 |
+| `path_q25` | 67.77 | 67.54 | -1.26 |
+| `path_q75` | 70.41 | 69.70 | +0.90 |
+| `mix` | 69.08 | 68.94 | +0.15 |
+| `path_noise` | 68.17 | 69.54 | +0.74 |
+
+**Reading.** The two sets differ by 0.1 to 1.5 points per version. The same on both: all six versions help
+(GPU copy +3.4 to +8.5 over the base), none beats round 1's `path` by 3, `path_q75` is the highest. One
+difference: `path_s05` (the smallest made-up share) is 2.6 below `path` in the set that counts and 4.1 below in
+the check, so on the check it is worse than `path` by more than 3. Rich words: +0.06 to -1.07 against the base
+(no fall of 3). Nothing in Addendum 56 changes. No job of stage Y2 is left in any queue.
