@@ -3567,3 +3567,40 @@ Poor words (one training signer), 8 unseen people, 81 answers, mean of 6 runs; r
 difference: `path_s05` (the smallest made-up share) is 2.6 below `path` in the set that counts and 4.1 below in
 the check, so on the check it is worse than `path` by more than 3. Rich words: +0.06 to -1.07 against the base
 (no fall of 3). Nothing in Addendum 56 changes. No job of stage Y2 is left in any queue.
+
+## Addendum 60: "one word, several labels" checked; no retraining, the labels are joined when the answer is shown (7 Dec 2026, 01:50 PKT)
+
+**Why.** After Ali's laptop trial (log sections 103, 104) Claude proposed to retrain the 6,420-word model with
+the labels of one word joined (`papa` / `father`, and the 15 source-marked words of the 34-signer test), and Ali
+said "Yes, start". Before any run the labels were counted. **No run was made**: the count shows a retraining
+would change one pair of labels.
+
+**Counted (VERIFIED from `configs/psl_sent/d_vocab.json`, `d_words.csv` and the decoded rows of
+`X1_p0_ALL_27658`):**
+- 6,420 labels. 20 carry a source mark: 14 `w34:` and 6 `cslr:`. 75 carry a `[category]` mark, in 36 groups of
+  one spelling. Those are the dictionary's own different meanings (cricket the insect / the game, turkey the
+  bird / the country, noon the letter / the time) and are not one word.
+- The 14 `w34:` labels: 9 have no dictionary entry at all (bad, believe, closed, he, open, orange, say, she,
+  small), so there is nothing to join them with; 5 have two or more dictionary entries with different meanings
+  (grandfather, grandmother, i, old, right), so a signer must say which entry is the same word. (Claude's "15
+  other words are split the same way" to Ali was wrong.)
+- Confirmed by a signer as one sign: `papa` = `father` (Ali, 6 Dec). Nothing else.
+- Cost of the split labels in the tests of `X1_p0_ALL_27658`: 34-signer test 74 wrong of 853, none of them an
+  answer with another label of the same spelling, none a `father` / `papa` mix-up; test 5: 9 wrong of 300, none
+  either (two are near names: `gulshan e iqbal` read as `gulishan e iqbal`, `phuleli` as `phuleli canal`).
+
+**What was done instead (laptop test only; no model, pack or frozen file changed).**
+- `configs/demo/same_sign.json`: groups of labels a signer confirmed as one sign (now: father + papa).
+  `scripts/demo/word_predictor.py --groups` adds their shares and shows one name; the raw answers stay in
+  `top_raw`.
+- `scripts/demo/webcam_word_test.py`: a first answer under 40 % of the share is shown as "NOT SURE (best
+  guesses: ...)" and counted as not right when a target word is set.
+- `scripts/demo/rescore_live_log.py` answers the saved points of a live session again. On Ali's session of
+  6 Dec (100 tries; the re-made answers equal the log's): his 48 right tries stay right, share of the first
+  answer median 87 %; at 40 % an answer is shown in 45 of 48 (at 50 %: 42); of his 23 boundary tries 11 become
+  "not sure" (at 50 %: 17); of the 29 tries that were not signs 18 (at 50 %: 19). The 40 % was chosen on this
+  one session of one person; it is a display setting, not a test result.
+- Checked on video files: HFAD `brother` reads brother 96 %; HFAD `apple` (read wrong before) now shows NOT SURE.
+
+**Open for a signer (not blocking):** which dictionary entry the 34-signer set's grandfather, grandmother, i,
+old and right are.

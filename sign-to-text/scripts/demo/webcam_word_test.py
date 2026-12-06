@@ -30,6 +30,8 @@ TASK = ROOT / "models/mediapipe/holistic_landmarker.task"
 TRAIN_PY = ROOT / ".venv/Scripts/python.exe"
 OUT = ROOT / "data/raw/live_test"
 MAX_SECONDS = 8.0
+GROUPS = ROOT / "configs/demo/same_sign.json"   # labels that are one sign (a signer confirmed them): shares are added
+NOT_SURE = 40.0            # first answer under this share (%) = "not sure". Chosen from Ali's first session (6 Dec): keeps 45 of his 48.
 
 
 def options(fast: bool):
@@ -73,6 +75,8 @@ class Predictor:
         cmd = [str(TRAIN_PY), "-I", str(ROOT / "scripts/demo/word_predictor.py"), "--model", str(model)]
         if closed:
             cmd += ["--closed", str(closed)]
+        if GROUPS.exists():
+            cmd += ["--groups", str(GROUPS)]
         self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8")
         self.info = self._read()
         if not self.info.get("ready"):
@@ -117,12 +121,28 @@ def answer_clip(pred: Predictor, frames, t_ms, fps: float, opts, name: str) -> d
     return r
 
 
+def sure(r: dict) -> bool:
+    """The first answer has at least NOT_SURE % of the share."""
+    return bool(r.get("ok") and r.get("top") and float(r["top"][0][1]) >= NOT_SURE)
+
+
+def same_sign_name(word: str) -> str:
+    """'papa' -> 'father' when configs/demo/same_sign.json puts them in one group (the name that is shown)."""
+    if GROUPS.exists():
+        for g in json.loads(GROUPS.read_text(encoding="utf-8"))["groups"]:
+            if word in g["tokens"]:
+                return str(g["show"])
+    return word
+
+
 def show(r: dict) -> str:
     if not r.get("ok"):
         return f"could not answer: {r.get('error')}"
     def nm(w):                      # 'w34:old' -> 'old' (a source mark in the sign list, not part of the word)
         return w.split(":", 1)[1] if w.split(":", 1)[0] in ("w34", "cslr", "hfad", "psl") and ":" in w else w
     s = " | ".join(f"{nm(w)} {p:.0f}%" for w, p in r["top"])
+    if not sure(r):
+        s = "NOT SURE (best guesses: " + s + ")"
     if r.get("closed_top"):
         s += "   [among the 79 best-known words: " + ", ".join(f"{nm(w)} {p:.0f}%" for w, p in r["closed_top"]) + "]"
     return s
@@ -261,7 +281,7 @@ def run_live(a, pred, opts) -> int:
     target, si = "", -1
     rows, signing, hand_run, last_hand_t, seg_start, forced = [], False, 0, 0.0, 0, False
     last, verdict_txt = "Bring your hands up and sign one word. TAB = next suggested word. Esc = end.", ""
-    n_try = n_right = n_five = 0
+    n_try = n_right = n_five = n_unsure = 0
     t0 = time.perf_counter()
     last_ms, fps_show, tick = -1, 0.0, []
     print("live: TAB = next suggested word, type letters for another target, SPACE = start / end by hand, Esc = end", flush=True)
@@ -353,9 +373,11 @@ def run_live(a, pred, opts) -> int:
                 verdict = ""
                 if r.get("ok") and target:
                     names = [base_name(w) for w, _ in r["top"]]
-                    tg = target.strip().lower()
+                    tg = same_sign_name(target.strip().lower())
                     n_try += 1
-                    if names and names[0] == tg:
+                    if not sure(r):
+                        verdict, n_unsure = "NOT SURE", n_unsure + 1
+                    elif names and names[0] == tg:
                         verdict, n_right, n_five = "RIGHT", n_right + 1, n_five + 1
                     elif tg in names:
                         verdict, n_five = "IN FIRST FIVE", n_five + 1
@@ -371,7 +393,8 @@ def run_live(a, pred, opts) -> int:
     cv2.destroyAllWindows()
     lf.close()
     if n_try:
-        print(f"score: right {n_right} of {n_try}; in the first five {n_five} of {n_try}", flush=True)
+        print(f"score: right {n_right} of {n_try}; in the first five {n_five} of {n_try}; "
+              f"not sure {n_unsure} of {n_try} (counted as not right)", flush=True)
     return 0
 
 

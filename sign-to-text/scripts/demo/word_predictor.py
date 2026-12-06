@@ -36,6 +36,8 @@ def main() -> int:
     ap.add_argument("--model", required=True)
     ap.add_argument("--closed", default=None, help="JSON list of words: also give the best answer among these only")
     ap.add_argument("--top", type=int, default=5)
+    ap.add_argument("--groups", default=None, help="JSON {'groups': [{'show', 'tokens'}]}: labels that are one sign; "
+                                                   "their shares are added and shown under 'show'")
     a = ap.parse_args()
     torch.set_num_threads(2)
     d = torch.load(a.model, map_location="cpu", weights_only=True)
@@ -49,7 +51,19 @@ def main() -> int:
     if a.closed:
         words = json.loads(Path(a.closed).read_text(encoding="utf-8"))
         closed = np.array([idx[w] for w in words if w in idx], dtype=np.int64)
-    say({"ready": True, "words": len(tokens), "closed": int(len(closed)) if closed is not None else 0})
+    groups = []                                   # [(name shown, index kept, indices added to it)]
+    if a.groups:
+        seen = set()
+        for g in json.loads(Path(a.groups).read_text(encoding="utf-8"))["groups"]:
+            ix = [idx[t] for t in g["tokens"] if t in idx]
+            if len(ix) < 2:
+                continue
+            if seen & set(ix):
+                raise ValueError(f"a label is in two groups: {g['tokens']}")
+            seen |= set(ix)
+            groups.append((str(g["show"]), ix[0], ix[1:]))
+    say({"ready": True, "words": len(tokens), "closed": int(len(closed)) if closed is not None else 0,
+         "groups": len(groups)})
     for line in sys.stdin:
         path = line.strip()
         if not path:
@@ -76,6 +90,16 @@ def main() -> int:
             share = share / share.sum()
             out = {"ok": True, "frames_in": int(n), "frames_25": int(len(feats)),
                    "top": [[tokens[i], round(float(share[i]) * 100, 1)] for i in order]}
+            if groups:                            # one sign, several labels: add the shares, show one name
+                out["top_raw"] = out["top"]
+                merged = share.copy()
+                shown = {}
+                for name, keep, rest in groups:
+                    merged[keep] = share[keep] + share[rest].sum()
+                    merged[rest] = 0.0
+                    shown[keep] = name
+                mo = np.argsort(-merged, kind="stable")[:a.top]
+                out["top"] = [[shown.get(int(i), tokens[i]), round(float(merged[i]) * 100, 1)] for i in mo]
             if closed is not None and len(closed):
                 cs = sc[closed]
                 co = np.argsort(-cs, kind="stable")[:3]
