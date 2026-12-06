@@ -3244,3 +3244,57 @@ the 3-point line can therefore flip; in stage Y2 both sessions are shown for eve
   `rumooz-psl-sent-y2b` (Y2.2, 2 runs) on `alifsayali` and on `wania1`, a watcher on each. GPU hours left
   before: `alifsayali` 22.99, `wania1` 27.63. For each part the session that ends first by itself counts
   (Addendum 50).
+
+## Addendum 52: stage Y2.2 result, made-up signers on the 6,420-word model (6 Dec 2026, 11:24 PKT)
+
+**Which session counts.** `rumooz-psl-sent-y2b` on `alifsayali` started 10:29 and ended by itself at 11:22 (2 of
+2 runs exit 0, 0.87 hours on two T4). The copy on `wania1` was still queued at 11:24, so the `alifsayali`
+session counts (Addendum 50); the copy is set beside it when it ends. Output in
+`results/kaggle_alifsayali_rumooz-psl-sent-y2b` (not in git).
+**VERIFIED:** the frozen scorer (`y2_score_runs.py`, `results/psl_sent/stage_y2/`) and Claude's own count from
+the decoded rows (`scripts/analysis/psl_sent_y2_hand_check.py`, new: right = first stored answer; one-signer
+words counted from the plan's training rows) give the same numbers.
+
+**Set-up as run (read from the runs' settings):** 6,420 possible answers; 15,276 training clips (the base run's);
+6,035 one-signer words, 79 rich words; 25 signers with statistics, `Person_014` not among them; 436,947 of
+885,056 examples made-up (49.4 %); start `P0_pre`; 27,658 steps; code hashes as frozen. Tested on the three
+HFAD people, never seen, on the words that only the dictionary signer signed: **1,218 clips, 375 words**.
+
+| run | one-signer words, top-1 | top-5 | `hfad_m1` | `person205` | `person255` |
+|---|---|---|---|---|---|
+| base `X1_p0_HFAD3` (no made-up signers) | **56 / 1,218 = 4.60 %** | 118 = 9.69 % | 37 / 406 | 7 / 406 | 12 / 406 |
+| `path` (other signers' paths) | **39 / 1,218 = 3.20 %** | 99 = 8.13 % | 29 / 406 | 4 / 406 | 6 / 406 |
+| `noise` (random changes, the control) | **36 / 1,218 = 2.96 %** | 90 = 7.39 % | 27 / 406 | 5 / 406 | 4 / 406 |
+
+| other tests, top-1 among 6,420 | base | `path` | `noise` |
+|---|---|---|---|
+| W34, 8 unseen people (853 clips) | 92.15 % | 91.91 % | 91.44 % |
+| test 5 (300 clips) | 97.33 % | 96.67 % | 95.67 % |
+| WLPSL (208 clips) | 16.35 % | 19.71 % | 14.42 % |
+| PakSign (1,081 clips) | 7.59 % | 8.42 % | 8.05 % |
+| HFAD people, words with 8 or more training people (165 clips; not a planned reading) | 32.12 % | 29.09 % | 25.45 % |
+
+### Read as (the rule of Addendum 49)
+1. **`path` minus base: -1.40 points; `noise` minus base: -1.64. Within 3 points: no difference. Made-up signers
+   do not help new people on dictionary-only words.** The answer to the real target of the second round is no.
+2. Clip by clip the two runs lean down, not up: with `path` 24 clips that the base had right are lost and 7 are
+   won (32 right in both); with `noise` 25 lost, 5 won. Each of the three people is a little lower. Addendum 51
+   showed that a GPU run does not repeat exactly, so how much of this is the run itself is seen when the copy
+   ends; it is not called "hurts" (under 3 points).
+3. `noise` against `path`: -0.25, no difference. Since `path` does not help, this says nothing about real
+   signers' differences here.
+4. No other test falls by 3 points. WLPSL is 3.4 points up with `path` (7 clips of 208) and 1.9 down with
+   `noise`: not a planned reading and a small set. The HFAD words with many training people are 3.0 (`path`) and
+   6.7 (`noise`) points lower on 165 clips: also not a planned reading; named.
+
+### What this means
+- In stage Y the made-up signers came from the same source as the test people and gave +7.6 points (Addendum
+  48). Here the differences between W34 people were lent to the dictionary signer and the test people are from
+  a third source (HFAD): nothing. This agrees with Addendum 47: **the recording source is the barrier, and
+  variation borrowed from another source does not cross it.**
+- **So the way to more words for new people is still more real signers per word** (and more sources); made-up
+  signers are not a short cut for the 5,619 dictionary-only words of the full sign list.
+- Limits: one seed per run; three test people, one clip per word and person; nobody has checked that the
+  dictionary and HFAD use the same sign for a word (if many differ, no training trick can lift this number).
+
+**Still running:** Y2.1 (36 runs) was queued on both accounts at 11:24; the copy of Y2.2 on `wania1` too.
