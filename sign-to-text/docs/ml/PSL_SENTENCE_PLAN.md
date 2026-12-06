@@ -3463,3 +3463,53 @@ same data set (81 words: 61 -> 66 to 70, about half of a second real signer's ga
 model with test people from another data set (4.60 -> 3.20). By Ali's rule ("if one succeeds, try out more")
 no version has clearly beaten round 1, so no third round is started; a larger made-up share (90 %, 100 %) is
 the one open variation, to run only if Ali wants it.
+
+## Addendum 57: landmark distances, same word against different word, and Ali's judgement of five words (6 Dec 2026, 21:57 PKT; unplanned, written after the numbers)
+
+**Why.** Ali, 6 Dec: "a word that is signed the same by two different signers -- how much does it normally
+differ in landmarks vs one signed by HFAD -- by that we can get confirmation". Script
+`scripts/analysis/psl_same_sign_distances.py` (no training; the distance of Addendum 55), numbers in
+`results/analysis_same_sign/distances.json`.
+
+**Method.** For every question clip: the distance to the same word signed by the other side, and to 8 other
+words drawn at random. Reported: the median distances, and **how often the same word is closer than a different
+word** (50 % = no better than chance). Part 1: the 375 dictionary-only words. Part 2, the control: the 45 words
+that 8 or more people of the 34-signer set signed and HFAD also has (42 of them have a dictionary clip); 6
+people of the 34-signer set per word (14 people in all, `Person_014` left out).
+
+**Numbers (VERIFIED from the script's output).**
+
+| pair | words | same word (median) | different word (median) | same closer than a different word |
+|---|---|---|---|---|
+| inside the 34-signer set (one person against the others) | 45 | 0.202 | 0.380 | **97.2 %** |
+| inside HFAD: `person205`-`person255` / `hfad_m1`-`person255` / `hfad_m1`-`person205` | 375 | 0.240 / 0.322 / 0.358 | 0.416 / 0.469 / 0.476 | **97.5 / 95.4 / 87.1 %** |
+| HFAD to dictionary (`hfad_m1` / `person205` / `person255`) | 375 | 0.319 | 0.386 | **71.0 %** (65.5 / 72.3 / 75.9) |
+| HFAD to dictionary | 42 | 0.309 | 0.370 | 70.6 % |
+| 34-signer set to dictionary | 42 | 0.345 | 0.399 | 65.6 % |
+| 34-signer set to HFAD (`hfad_m1` / `person205` / `person255`) | 45 | 0.421 / 0.258 / 0.347 | 0.476 / 0.350 / 0.421 | 71.0 / 75.2 / 72.7 % |
+| HFAD to one person of the 34-signer set | 45 | 0.336 | 0.411 | 70.5 % |
+
+Arms only, in shoulder widths (mean distance of wrists and elbows after time-warping): inside HFAD
+(`person205`-`person255`) same word 0.223 against different word 0.380; HFAD to dictionary 0.359 against 0.423.
+The script's "line" (one cut-off value for all pairs) is not used: the level of the different-word distance
+changes from pair to pair.
+
+**Reading.**
+
+- **Inside a data set** two people's clips of the same word are closer than a different word in 87 to 98 of 100
+  cases. **Across any two data sets** it is 66 to 75 of 100, whichever two: dictionary, HFAD or the 34-signer
+  set. The dictionary is not special, and the rare words (71.0 %) behave like the common ones (70.6 %).
+- So each data set has its own way for many words. This measure cannot tell a different sign from a different
+  recording style.
+- **Ali (a signer; 6 Dec) on the five words I asked about:** sports different; shadow different; rain two
+  hands in the dictionary, one hand in HFAD; decent different, both correct; sin different, though close.
+  "They are different variations of same signs." These five were picked because they looked different to me,
+  so they are not a random sample: VERIFIED for these five, not a rate.
+- Together with X.2 (Addendum 53: a new PakSign person is read 87.02 % among 6,420 answers on words that four
+  other PakSign people taught, and 4.22 % on PakSign words nobody of that set taught): the model reads a
+  community's sign once a few people of that community have shown it, and does not guess a variant it has
+  never seen.
+
+**What follows (a proposal, nothing run).** Treat a word as having several signs: the variant of each
+community is taught by a few of its signers and all variants map to the same word. For the classroom app that
+means recordings from the target school; the dictionary alone gives the dictionary's variant.
