@@ -3513,3 +3513,31 @@ changes from pair to pair.
 **What follows (a proposal, nothing run).** Treat a word as having several signs: the variant of each
 community is taught by a few of its signers and all variants map to the same word. For the classroom app that
 means recordings from the target school; the dictionary alone gives the dictionary's variant.
+
+## Addendum 58: stage Y2.2 repeated on a second machine, same result (7 Dec 2026, 00:14 PKT)
+
+**What.** The copy of Y2.2 (2 runs on the 6,420-word model, three HFAD signers held out) queued on `wania1`
+on 6 Dec ran at last: started 23:23, `COMPLETE` 00:13 on 7 Dec, 0.82 h, torch 2.11.0+cu130, 2 GPUs (the first
+set on `alifsayali`: the same settings, 0.87 h). Same code, same pack, same seeds. Output in
+`results/kaggle_wania1_rumooz-psl-sent-y2b` (local, not in git). Compared with
+`scripts/analysis/psl_sent_y2_hand_check.py big <alifsayali runs> <wania1 runs>`. VERIFIED from both run folders.
+
+| one-signer words, 1,218 clips, 375 words, 3 held-out HFAD signers | first machine | second machine |
+|---|---|---|
+| base `X1_p0_HFAD3_27658` (no made-up signers) | 56 = 4.60 % | the same model |
+| `path` | 39 = 3.20 % | 37 = 3.04 % |
+| `noise` | 36 = 2.96 % | 38 = 3.12 % |
+
+| other tests, second machine (first machine in brackets) | `path` | `noise` |
+|---|---|---|
+| 34-signer test, 8 unseen people, 853 clips (base 92.15 %) | 91.91 % (91.91) | 91.32 % (91.44) |
+| test 5, 300 dictionary words (base 97.33 %) | 97.33 % (96.67) | 95.33 % (95.67) |
+| WLPSL, 208 clips (base 16.35 %) | 19.23 % (19.71) | 14.42 % (14.42) |
+| PakSign, 1,081 clips (base 7.59 %) | 9.25 % (8.42) | 8.70 % (8.05) |
+
+**Reading.** The two machines agree within 2 clips of 1,218. The result of Addendum 52 stands: made-up signers do
+not help a new person on dictionary-only words in the big model (about 3 in 100 against 4.6 in 100 without them).
+Nothing in Addendum 52 changes.
+
+**Still running:** the 36-run GPU copy of Y2.1 on `wania1` (`rumooz-psl-sent-y2a`) left the queue and is
+`RUNNING` at 00:14; by Addendum 53 the no-GPU set is the one that counts, so its result is a check only.
