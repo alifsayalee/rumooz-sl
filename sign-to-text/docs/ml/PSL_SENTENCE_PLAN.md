@@ -2890,3 +2890,35 @@ PakSign's). The two X.2 sessions should still end inside Kaggle's 12 hours (5 ru
 is free, in its own private kernel `alifsayali/rumooz-psl-sent-x-hfad3` (the frozen code; only `RUNS` set in
 the kernel's driver copy, sha256 `0d70fd93a80db422afe06ddb406273d86e2c15c211fe62826ecfc9672e68a8a4`). **The GPU run is the one that counts**, like every other X.1 run. If
 the session without GPU finishes after all, its numbers are shown beside it as a check and are not scored.
+
+## Addendum 45: backup copies of the open runs on a second Kaggle account; which result counts (6 Dec 2026, 06:45 PKT; before any X.2, HFAD3 or stage Y number exists)
+
+**Why.** Ali (6 Dec, about 06:40): "why not start them in parallel on wania's?" and "do keep watchers on and
+checkpoints so nothing is lost". The account `wania1` (Wania, teammate; used before with Ali's OK) has 30 of 30
+GPU hours and two free GPU places. On `alifsayali` stage Y has waited in the GPU queue since 05:58 and the
+sessions without GPU are close to Kaggle's 12-hour limit (Addendum 44).
+
+**What is protected and what is not (said plainly).** A run writes its files (decoded rows, scores, model) only
+when it ends; the code has no checkpoint inside a run, and adding one would change frozen code. Kaggle hands
+over a session's files only when the session ends by itself; **a session that Kaggle cuts off at 12 hours
+is taken as losing its files (not verified by Claude; treated as true).** So the protection is a second copy
+of every open run on a GPU, where the whole job takes about an hour.
+
+**Data on `wania1` (private; the same file bytes as on `alifsayali`, each checked by SHA-256 in the driver at
+the start):** `rumooz-psl-sent-b-data`, `-k-data`, `-x-data`, `-l-code`, `-w-data`, `-y-data`. The same terms
+hold as on `alifsayali`: private, never public, PakSign for academic use only.
+
+**Kernels on `wania1` (private; a no-GPU rehearsal of each first):**
+- `wania1/rumooz-psl-sent-x-rest` (GPU): `X1_p0_HFAD3_27658` first, then the 10 X.2 runs. The frozen stage X
+  code; only `RUNS` set in the driver copy, sha256 `933e38a5e5587c485fd5155ecda682e4e529ba427e00240ca0914cc30881d0a9`. It replaces the kernel named in Addendum 44
+  (`alifsayali/rumooz-psl-sent-x-hfad3`, never pushed).
+- `wania1/rumooz-psl-sent-y` (GPU): the same 48 runs as `alifsayali/rumooz-psl-sent-y`, the same driver
+  byte for byte (sha256 `61bbba0fec636f11b3086b0436c101e63f5fa66434add87781a561a1014da999`).
+
+**Which result counts (fixed now):**
+- `X1_p0_HFAD3`: the GPU run (Addendum 44).
+- X.2 (10 runs): the run without GPU counts if its session ends by itself (Addendum 40 stands). The GPU copy
+  counts only for a run whose session was cut off. Where both exist, the GPU copy is shown beside it as a
+  check; it may be reported earlier, named as the copy.
+- Stage Y: the two sessions are the same code, seeds and kind of GPU. **The session that ends first counts**;
+  if the other one ends too, it is shown beside it as a check.
