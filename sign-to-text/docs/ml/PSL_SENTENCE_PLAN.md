@@ -3123,3 +3123,80 @@ is seen again on other people (Y2.2 or later).
 
 **Cost:** about 1.2 + 0.9 GPU hours. Built on top of the frozen stage X and Y code, no existing file changed;
 checked, frozen with SHA-256 and rehearsed without GPU before any run.
+
+## Addendum 50: stage Y2 built, checked and frozen; one upside-down signer kept out of the statistics (6 Dec 2026, 10:22 PKT; before any Y2 run)
+
+**Built** by a helper (Opus 5.5 high) as new files only, on top of the frozen stage X and Y code (55 frozen
+files, each byte for byte its archive's copy). **Checked by Claude:** the code read; a second count of his own
+from the plan rows; the made-up clips looked at on real data; 89 tests pass (Y2 34, Y and X 55).
+
+### One change to Addendum 49, made before any run (a data fault, not a result)
+**`Person_014` is kept out of the Y2.2 statistics by name** (`Y22_NO_STATS`, function `y22_stats`).
+- **Finding (VERIFIED by Claude from the pack `psl_sent_d_extra_v1.npz`):** his 10 W34 clips (words `closed`,
+  `hungry`, `late`) are **upside down**. Nose below the shoulders (y 0.59; every other signer 0.40 to 0.42),
+  left shoulder on the picture's left (x 0.38; the others 0.62), hands between y 0.17 and 0.60 (the others 0.40
+  to 0.85): the video is turned by 180 degrees. Addendum 42 said "another scale, about 190 %" (helper's
+  reading); the real fault is the turn.
+- **What it would have done:** in Y2.2 he has 3 rich words, so stage Y's rule (3 or more) lets him in. His body
+  offset is 1.48 shoulder widths (the next largest signer: 0.085); with him the offset difference between two
+  signers is 27 % of shoulder width on the body and 33 % on the hand place, without him 5.3 % and 9.6 %. He
+  would have been 1 donor of 25, and `noise` takes its size from the same numbers.
+- **What stays:** his 10 clips stay training clips, as in the base run `X1_p0_HFAD3_27658`, so the real examples
+  are still that run's examples. Y2.1 is not touched: stage Y's cut gives him 2 or 1 rich words, so he never
+  had statistics there (Addendum 42), and no poor word's one signer is him.
+- **Elsewhere (stated, not changed):** these 10 upside-down clips were training clips in stages D, W, V and X
+  (10 of 3,234 W34 training clips in X.1). The pack lists all 10 as training-signer clips, so he is not one of the 8 test people. No result is
+  taken back; a later W34 training should turn or drop them.
+
+### Y2.2 counts (Claude's second count from the plan rows = the code's own counts = the base run's settings)
+| | |
+|---|---|
+| training clips | 15,276 (dictionary 12,042 + W34 3,234), 27 people; the base run has the same 15,276 |
+| words with a training clip | 6,116 |
+| poor words (one training person) | **6,035**, 11,915 clips, all of the dictionary signer |
+| rich words (8 to 13 people) | 79, 3,251 clips |
+| other words (2 people) | 2, 110 clips |
+| signers with statistics | **25**: the dictionary signer (61 rich words) and 24 W34 signers; `Person_014` out by name |
+| donors of a made-up dictionary clip | the 24 W34 signers |
+| poor clips of a signer without statistics | 0 (that rule of Addendum 49 is never used) |
+| expected share of made-up examples | 49.3 % of all examples (0.5 x 6,035 / 6,116) |
+| test: held-out HFAD clips | 2,301 on 721 words; **one-signer words 1,218 clips on 375 words**; 8 or more people 165 clips on 45 words; no training clip 906 |
+
+**Made-up clips looked at (5 dictionary clips of tested poor words, 30 versions each):** mean absolute change in
+% of shoulder width: `path` body 7.1, hand place 14.0, hand shape 5.3; `noise` 7.1 / 15.3 / 5.8; 24 donors
+seen, never `Person_014`. Same order as stage Y (Addendum 42).
+
+**The 38 runs (second count):** Y2.1 = 6 arms x cuts A, B x seeds 0, 1, 2 = 36 runs of 3,000 steps
+(`Y2_path_s05_cA_s0_3000` ...); Y2.2 = `Y2_big_path_HFAD3_27658`, `Y2_big_noise_HFAD3_27658`; 38 names, all
+different.
+
+### Frozen (SHA-256)
+- `rumooz_ml/psl_sent/y2_data.py` `32036d2415efc92938409a4f7fcc47ec5dea8ada1d22131da76f2453b87723b6`
+- `scripts/psl_sent/y2_train_run.py` `e3f28d67bad8664b6ccd5a637cdff86d84d152409cc8d6b4b55cf5b3e12def0a`
+- `scripts/psl_sent/y2_run_grid.py` `22a41414fb912dfc9e91905859753d4c0e24ac6fc6209fb7671ce2f0d87a9620`
+- `scripts/psl_sent/y2_kaggle_driver.py` `cc56c29a289797c08df21cadc23562ad116b73cb4745a23c43b72eecc77e9b3a`
+- `scripts/psl_sent/y2_pack.py` `705cc675f7db80c3c15304e1dca73f0bfe8ad546302c6a3be6681c2ff7b05efa`
+- `scripts/psl_sent/y2_score_runs.py` `bd437c98938251d888c2944a6f1f9ecba71bbc64f1958ec25dca35230dec6760`
+- `tests/test_psl_sent_y2_core.py` `4e71d438fcb7333a1a4bac1811092d38158347ffdc0c801fc54cb53ee5edfffe`
+- code archive `kaggle_upload/psl_sent_y2/psl_sent_y2_code.bin` (61 files + manifest, not in git)
+  `fb8b9377c3da03416656fd745c41de98beb8c11871a00c9f9b6fbeeac435e2a7`
+- Kaggle drivers (not in git): no-GPU rehearsal `8c38ee831ba1d557010924862f56d842ab82b8ae5f4fdf82f5af1cd6b6d5c3a1`,
+  Y2.1 `a64c29bf40695b5cdd5973d4da35d3da41e8c286098c20e66e92005caf4c0466`,
+  Y2.2 `8cfc4455c605ae070bc3140d2a130fc3109a1f66b6d12cf0e22efdf2fa72e471`
+
+### How it runs, and which session counts (fixed now, before any number)
+- Private data set `rumooz-psl-sent-y2-data` (the code archive only) and private kernels `rumooz-psl-sent-y2-cpu`
+  (rehearsal), `rumooz-psl-sent-y2a` (Y2.1), `rumooz-psl-sent-y2b` (Y2.2), on `alifsayali` and, as byte copies
+  of the drivers, on `wania1` (Addendum 45: nothing lost).
+- **First the no-GPU rehearsal** (20 steps: one run of every Y2.1 arm, both Y2.2 runs with all their training
+  data and statistics). Never scored. A GPU session starts only after it passes.
+- **Both parts run on both accounts. For each part the session that ends first by itself counts; the other is
+  set beside it as a check** (as stage Y in Addendum 45). A run saves only at its end; no session is near the
+  12-hour limit (about 1.2 and 0.9 hours).
+- Scored on the laptop with `y2_score_runs.py` against round 1's runs (`base`, `path`, `real2`) and the base
+  run `X1_p0_HFAD3_27658`, and counted again by Claude from the decoded rows.
+
+### Not checked
+- The Kaggle driver has not run yet (the rehearsal is its first run). No full Y2.2 run was made on the laptop.
+- The "signer without statistics" rule is in the code and its tests but no real clip uses it.
+- Whether the dictionary and HFAD use the same sign for a word (Addendum 49's limit) is still unknown.
