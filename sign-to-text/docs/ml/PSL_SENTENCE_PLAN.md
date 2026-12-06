@@ -3200,3 +3200,47 @@ different.
 - The Kaggle driver has not run yet (the rehearsal is its first run). No full Y2.2 run was made on the laptop.
 - The "signer without statistics" rule is in the code and its tests but no real clip uses it.
 - Whether the dictionary and HFAD use the same sign for a word (Addendum 49's limit) is still unknown.
+
+## Addendum 51: the stage Y copy as a check; stage Y2 rehearsed and started (6 Dec 2026, 10:31 PKT; no Y2 number exists)
+
+### Stage Y: the copy on `wania1` set beside the counted session (Addendum 45)
+The copy ended by itself at 10:22 (48 of 48 runs, exit 0, 1.39 hours on two T4). Same code, data and seeds as the
+counted session on `alifsayali`. **A GPU run does not repeat exactly:** the number of right clips differs in all
+48 runs, on the poor words by 5 clips on average and by 16 of 416 at most (`shift` cut B seed 2: 252 and 236).
+Counted by Claude with `psl_sent_y_hand_check.py` on both folders (VERIFIED).
+
+| arm | counted: poor words, minus `base` | copy: poor words, minus `base` | same reading? |
+|---|---|---|---|
+| `base` | 61.22 % | 61.61 % | |
+| `offset` | +1.38 | +1.84 | yes, no difference |
+| `warp` | +0.74 | +0.61 | yes, no difference |
+| `noise` | **+4.01 helps** | **+2.62 no difference** | **no** |
+| `shift` | +5.66 | +4.56 | yes, helps |
+| `path` | +7.57 | +7.07 | yes, helps |
+| `all` | +8.08 | +6.79 | yes, helps |
+| `real2` | +16.64 | +15.59 | |
+| `noise` minus `path` | -3.57 | -4.45 | yes, real differences beat random ones |
+| `path` as a share of `real2`'s gain | 46 % | 45 % | yes, about half |
+| rich words, lowest arm | 93.11 % | 93.49 % | yes, no fall of 3 |
+
+**Read as.** The counted numbers stay (Addendum 45). The copy confirms `shift`, `path` and `all`, the two arms
+that do nothing, and "about half of a second real signer". **`noise` is not confirmed:** random changes gave
++4.0 in one session and +2.6 in the other, so point 3 of Addendum 48 ("a quarter of the gain is any
+variation") is weaker than written: a sixth to a quarter, and it may be nothing. **The same six runs of an arm
+move by up to 1.4 points between two sessions** ("minus `base`": `noise` 1.39, `all` 1.29). A reading close to
+the 3-point line can therefore flip; in stage Y2 both sessions are shown for every reading.
+
+### Stage Y2: the rehearsal passed, the GPU sessions are started
+- Code and plan committed and pushed (`6114f54`, repo checked private). Data set `rumooz-psl-sent-y2-data`
+  created on both accounts (code archive `fb8b9377...e2a7`, both checked private).
+- **No-GPU rehearsal 10:24 to 10:28 on both accounts: 8 of 8 runs exit 0 on each**, archive manifest checked,
+  scorer ran. Read by Claude from the downloaded `alifsayali` run folders: Y2.2 loaded all 15,276 clips
+  (12,042 + 3,234), 6,116 words, 6,035 poor and 79 rich words, 25 signers with statistics without `Person_014`,
+  0 clips of a signer without statistics, sizes of the statistics as on the laptop (offset between two signers
+  5.3 % body, 9.6 % hand place), start model `66b83df6d73d...` (`P0_pre`), code hashes as frozen; 66 of 160
+  examples made-up, exactly the number of coins below 0.5 in the first 160 draws. Y2.1: 24 signers with
+  statistics, each arm's strength, share, `mix` and noise as in the plan.
+- **GPU sessions pushed 10:29** (version 1 each): `rumooz-psl-sent-y2a` (Y2.1, 36 runs) and
+  `rumooz-psl-sent-y2b` (Y2.2, 2 runs) on `alifsayali` and on `wania1`, a watcher on each. GPU hours left
+  before: `alifsayali` 22.99, `wania1` 27.63. For each part the session that ends first by itself counts
+  (Addendum 50).
