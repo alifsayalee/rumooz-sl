@@ -2922,3 +2922,57 @@ hold as on `alifsayali`: private, never public, PakSign for academic use only.
   check; it may be reported earlier, named as the copy.
 - Stage Y: the two sessions are the same code, seeds and kind of GPU. **The session that ends first counts**;
   if the other one ends too, it is shown beside it as a check.
+
+## Addendum 46: stage V results, gap filling and voting on the word models (6 Dec 2026, 07:36 PKT)
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-v` version 2 (private), 2.49 hours on two Tesla T4: 77 of 77
+runs at the first attempt, exit code 0. Scored with the frozen `v_score_runs.py`
+(`results/psl_sent/stage_v/RESULTS.md`, 0 missing, 0 problems) and counted again by Claude from the saved
+answers with `scripts/analysis/psl_sent_v_hand_check.py` (own vote code): **the same numbers in all three
+settings, clip for clip in the counts.** The 11 model files of the 26-signer runs are local and in Kaggle's
+private output only (trained on W34 clips).
+
+**Every model here answers with one of 81 words (W34) or one of 52 signs (PakSign); single signs only.**
+
+### Top-1, base line against the votes (a vote = four models, their scores added)
+| setting (who is tested) | base line, one model | seeds vote | groups vote | filled groups vote |
+|---|---|---|---|---|
+| W34, 26 training signers; 8 people never seen, 79 words, 853 clips | 93.08 % (794) | 93.90 % (801) | **95.90 % (818)** | 95.43 % (814) |
+| W34, 8 training signers (mean of 3 draws); the same 853 clips | 85.89 % | 87.14 % | **89.64 %** | not run |
+| PakSign from the PSL start; each of 5 signers never seen, 52 signs, 1,279 clips | 78.25 % | 80.06 % | 83.03 % | **84.58 %** |
+
+### The readings fixed in V.3 (3 points; groups against seeds 2 points)
+| comparison | W34, 26 signers | W34, 8 signers | PakSign |
+|---|---|---|---|
+| gap filling alone minus base | -0.23, no difference | -1.52, no difference | +2.58, no difference (known) |
+| seeds vote minus base | +0.82, no difference | +1.25, no difference | +1.81, no difference |
+| groups vote minus base | +2.81, no difference | **+3.75, helps** | **+4.78, helps** |
+| groups vote minus seeds vote | +1.99, no difference | **+2.50, groups add beyond voting** | **+2.97, groups add beyond voting** |
+| filled groups vote minus base | +2.34, no difference | not run | **+6.34, helps** |
+| filled groups vote minus groups vote | -0.47, no difference | not run | +1.56, no difference |
+| filled groups vote minus gap filling alone | +2.58, no difference | not run | **+3.75, helps** |
+
+Clips turned right / wrong by the groups vote against the base line: 28 / 4 (26 signers), 127 / 31 (8 signers,
+three draws), 77 / 16 (PakSign). `B`, the repeat of the stage W run with a model file: 93.32 % (796); the
+votes with `B` in place of the stage W run give the same 93.90 % and 95.90 %.
+
+### What it shows (Claude's reading)
+1. **Voting among models that each see another part of the body helps**: +3.8 and +4.8 points in two settings,
+   and +2.8 (just under the mark) with 26 signers, where the base line leaves only 59 wrong clips. The best word
+   number so far is **95.9 % (818 of 853) for 8 people never seen, on 79 words**.
+2. **Voting among four copies that differ only in the seed does not help by the rule** (+0.8 to +1.8).
+   So the gain comes from the different views, not from the number of models.
+3. **Gap filling alone makes no difference** in any setting; with the groups vote on PakSign it adds +1.6 (no
+   difference by the rule).
+4. Seen in the single models, not a planned reading: the model that sees only the **right hand and body (G1)**
+   is as good as the all-points model (94.37 against 93.08 %; 85.89 against 85.89 %; 80.17 against 78.25 %),
+   and the left-hand model (G2) is far below (72 %, 61 %, 57 %). One seed moved a single model by up to 5.5
+   points (`S100` 87.57 % against 93.08 % with 26 signers).
+
+**Cost.** A vote of four models needs four trainings and four times the computing on the phone.
+
+**Limits (V.4 stands).** One seed per run, and point 4 shows a single run can move by more than the 3-point
+mark, so single-model differences here are weak; the votes are steadier. The 8 test signers have been the test
+since stage D. Single signs from the W34 and PakSign clips, not from a phone held by one of us. Voting was not
+tested on the 6,420-word model (stage X) or on sentences. **Nothing is adopted by this stage**; whether a
+groups vote goes into a demo model is Ali's call.
