@@ -2976,3 +2976,58 @@ mark, so single-model differences here are weak; the votes are steadier. The 8 t
 since stage D. Single signs from the W34 and PakSign clips, not from a phone held by one of us. Voting was not
 tested on the 6,420-word model (stage X) or on sentences. **Nothing is adopted by this stage**; whether a
 groups vote goes into a demo model is Ali's call.
+
+## Addendum 47: stage X, the one-signer run (X.1 complete) and the GPU copies of X.2 (6 Dec 2026, 07:52 PKT)
+
+**How it ran.** Kernel `wania1/rumooz-psl-sent-x-rest` version 1 (private, the second account of Addendum 45),
+0.98 hours on two Tesla T4: 11 of 11 runs at the first attempt, exit code 0 (`X1_p0_HFAD3_27658` 2,841 s; the X.2
+runs 345 to 406 s each). All 18 GPU runs scored together with the frozen `x_score_runs.py`
+(`results/psl_sent/stage_x/gpu_all/RESULTS.md`, 18 of 18 found) and counted again by Claude with
+`scripts/analysis/psl_sent_x_hand_check.py`: **the same numbers.**
+**What counts (Addendum 45):** X.1 is now complete and final (8 runs, all GPU). The 10 X.2 runs here are **the
+GPU copies**; the runs without GPU on `alifsayali` are still running and count if their sessions end by
+themselves. They are scored when they end and set beside these.
+
+### X.1 `X1_p0_HFAD3`: all three HFAD signers held out (6,420 possible answers, start: ASL + ISL model)
+| the 3 HFAD people, never seen, by who signed the word in training | clips | top-1 | top-5 |
+|---|---|---|---|
+| **only the dictionary signer (1 person); 375 words** | 1,218 (406 per signer) | **56 = 4.6 %** | 118 = 9.7 % |
+| 8 or more other people (every one of these clips; the well-covered words) | 165 | 53 = 32.1 % | 82 = 49.7 % |
+| 2 other people | 12 | 5 | 5 |
+| nobody (the word has no training clip left; 299 words) | 906 | 0 | 0 |
+- By signer on the one-signer words: `hfad_m1` 37 of 406 (9.1 %), `person205` 7 (1.7 %), `person255` 12 (3.0 %).
+- The same model on its other tests: W34's 8 unseen people 92.2 % (786 of 853), dictionary signer 97.3 %,
+  WLPSL 16.3 % (26.9 % when the HFAD clips are in training), PakSign 7.6 %.
+
+### X.2, the GPU copies: getting used to PakSign people on half of the 44 words (mean of the 10 runs, top-1 among 6,420)
+| test | before | after | difference | reading (3 points) |
+|---|---|---|---|---|
+| T1 new person, the 22 trained words | 3.4 % | 87.4 % | +84.0 | (the gain to carry over) |
+| **T2 new person, the 22 words not trained** | 3.4 % | 4.6 % | +1.2 | **no carry-over shown** |
+| **T3 the same four people, the 22 words not trained** | 3.4 % | 4.4 % | +1.0 | **no carry-over shown** |
+| W34's 8 unseen people | 75.6 % | 73.9 % | -1.7 | no fall of 3 points |
+Top-5 on T2 / T3: 9.3 -> 14.0 and 9.3 -> 15.0 %. Share of the T1 gain that reaches T2 / T3: 1.5 % and 1.2 %.
+
+### What it shows (Claude's reading)
+1. **A word that only the dictionary signer signed is read for a new person about 5 times in 100** (4.6 %; 10 in
+   100 among five answers), also with the 6,420-word model and the ASL + ISL start. The sentence model had 11
+   of 168. 5,619 of the 6,420 words are such words. **So today a 6,420-word model does not work for new people
+   on most of its words; it works on the few hundred words that several people signed.**
+2. **The barrier is the recording source, not only the head count.** The HFAD people are read at 32 % on words
+   that 8 or more OTHER people signed, while W34's own unseen people are read at 92 % by the same model, and
+   in stage W a word with ONE W34 training signer was read at 74 % for other W34 people (81 answers). A new
+   person from a source in training is read well; a person from another source is not, even for a
+   well-covered word.
+3. **Getting used to a new recording on some words does not carry over to other words** (X.2 copies: +1.2 and
+   +1.0 points on the 22 untrained words, against +84 on the trained ones). Each word has to be seen from the
+   new kind of recording itself.
+4. Two causes fit points 1 to 3 and this stage cannot tell them apart: the sources may use **another sign for
+   the same word** (nobody has checked the dictionary against HFAD or PakSign), or the same sign looks too
+   different across cameras and people. A check of sign agreement between the sources would separate them.
+5. What this means for stage Y (made-up signers): it fakes the one-signer case INSIDE W34, where one signer
+   already gives 74 %. It can show whether made-up signers add inside one source; it cannot show that they
+   close the gap to another source.
+
+**Limits (X.3 stands).** One seed per run; three HFAD people, one clip per word and person; 44 PakSign words;
+nobody has checked that the sources use the same sign for a word. The X.2 numbers above are the GPU copies.
+Nothing was tuned on a test clip. No model here is the demo model unless Ali says so.
