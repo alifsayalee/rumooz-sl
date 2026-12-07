@@ -3823,3 +3823,38 @@ ASL Citizen are research-only (its licence) and stay private.
 
 **Cost.** Kaggle CPU for the points (ten sessions of about 9 hours); GPU: two starting models of about half
 an hour and one or two stage-X runs of about 46 minutes (22 GPU hours are left this week).
+
+---
+
+## Addendum 64: stage Z built and rehearsed; the points are being made; one GPU session for all runs (7 Dec 2026, 14:15 PKT; no stage-Z number exists)
+
+**The points (Addendum 62, part 3), measured.**
+- Trial kernel `rumooz-aslc-extract-smoke`: 40 of 40 videos, pictures of five clips looked at (points only):
+  shoulders and head always there, hands appear while the sign is made, arms often outside the picture at rest.
+  Videos are 640x480 or 960x540, about 30 a second.
+- The split files, counted: train 40,154 clips / 35 signers, validation 10,304 / 6, test 32,941 / 11; 83,399
+  clips, 2,731 glosses, 52 signers; no signer in two lists.
+- Ten parts of 8,339 or 8,340 videos (21 batches of 400). Parts 0 to 4 were pushed at 13:54. First full batch of
+  part 0: 400 of 400 videos, 32,987 frames, 19.2 minutes = **2.88 s per video**, so about 6.7 hours per part and
+  about 13.5 hours for both rounds (the trial's 4.07 s was with batches of 20).
+- `D:\tools\rumooz_night\aslc_queue.sh` keeps five kernels busy and fetches every finished part to
+  `data/raw/asl_citizen/points/` (git-ignored). `aslc_after.sh` then checks that every part has its 21 batch
+  files and builds the pack with the private CPU kernel `rumooz-psl-sent-z-pack`. **The GPU session is not
+  started by a script:** the pack's manifest is read first.
+
+**Code (all rehearsed on the laptop with the 40 trial clips, from the unpacked archive):**
+`rumooz_ml/psl_sent/z_data.py`, `scripts/psl_sent/z_pack_aslc.py` (pack + `z_outputs.json`),
+`z_train_run.py` (arms a and b), `z_code_archive.py` (private data set `alifsayali/rumooz-psl-sent-z-data`),
+`z_kaggle_driver.py` (stages pack / rehearsal / train). A stage-X run started from a stage-Z model with the
+frozen `x_train_run.py` and `--any-init-model`: runs, and writes the starting file's SHA-256 into `inputs.json`.
+`psl_match_test.py` takes further encoders with `--enc NAME=model.pt`; the default run still gives
+`match.json` and `match_enrol.json` byte for byte.
+
+**One change to Addendum 63, made before any number: the GPU session runs all four stage-X runs.** A GPU
+session can wait an hour or more in Kaggle's queue, so `rumooz-psl-sent-z` trains `Z0a` and `Z0b` side by side
+and then `X1_z0a_HFAD3`, `X1_z0b_HFAD3`, `X1_z0a_ALL`, `X1_z0b_ALL` (27,658 steps each, two at a time; about
+2.3 hours in all). **What counts is unchanged:** read 2 is `X1_z0a_HFAD3` against `X1_p0_HFAD3`; the `ALL` runs
+are a candidate for the demo model only if read 2 shows a gain; the `Z0b` runs are shown beside them.
+
+**Not in git:** the split files, `z_outputs.json` (the 2,731 gloss names), the points, the pack, every model
+trained on ASL Citizen. In git: code and counts only.
