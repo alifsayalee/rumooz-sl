@@ -37,3 +37,6 @@ data/logs/
 results/*.log
 /results/dry_small/
 data/m7/
+
+# per-clip rows and vectors of the matching test (PakSign rows inside): local only
+data/qc/match/

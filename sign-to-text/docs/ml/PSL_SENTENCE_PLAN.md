@@ -3649,3 +3649,97 @@ trained on them).
 
 **Files.** `scripts/analysis/psl_match_test.py`; numbers to `results/analysis_match/match.json`; rows per clip
 local only.
+
+---
+
+## Addendum 62: the matching test's result; an enrolment test and the ASL Citizen points planned (7 Dec 2026, 13:51 PKT; the two plans are written before their scripts run)
+
+**Ali, 7 Dec:** "ALL GO'S OK, GO AHEAD, U HAVE FULL AUTONOMY" (the matching test of Addendum 61 and ASL Citizen;
+he read the licence terms I listed and prefers Kaggle to a laptop download).
+
+### 1. Result of Addendum 61 (`scripts/analysis/psl_match_test.py`, `results/analysis_match/match.json`)
+
+No training, CPU, 291 s. Dictionary side: 12,042 dictionary clips of 6,098 words (what `X1_p0_HFAD3` trained
+on). An answer is one of the 6,098 words.
+
+| Questions | Trained output layer | Matching, E1 (`P0_pre`, never saw PSL), main version |
+|---|---|---|
+| **Q1: 1,218 HFAD clips, 375 dictionary-only words, 3 held-out people** | 56 right first (4.60 %), 118 in the first five (9.69 %) | **42 right first (3.45 %)**, 105 in the first five (8.62 %) |
+| PakSign, 1,081 clips, 44 words, 5 people | 84 (7.77 %) | 29 (2.68 %) |
+| the same, words with one training person (589 clips) | 18 | 27 |
+| the same, words with more training people (492 clips) | 66 | 2 |
+| WLPSL, 208 clips, 26 words | 56 (26.92 %) | 37 (17.79 %) |
+| the same, words with one training person (136 clips) | 26 | 29 |
+| the same, words with more training people (72 clips) | 30 | 8 |
+
+(Trained model: `X1_p0_HFAD3_27658` for Q1, `X1_p0_ALL_27658` for the side sets. 48 PakSign clips and 24 WLPSL
+clips are of words without a dictionary clip: matching cannot answer them and they count as wrong.)
+
+**Reading by the rule fixed in Addendum 61:** 3.45 % against 4.60 % = -1.15 points: **no difference.** Matching
+with models we have does not read dictionary-only words better than the trained model.
+
+**The other versions (shown, not read):** whole clip 34; with the mirrored question 42; whole + mirror 35.
+Added in the script before the first run, not in Addendum 61: the mean dictionary vector taken away before the
+cosine ("centred"): 45; with mirror 42. No version is better than the trained model's 56.
+
+**E2 (`X1_p0_ALL`, the demo model's encoder) is the worse matcher:** PakSign 12 of 1,081, WLPSL 33 of 208
+(main version). The encoder that was trained on to classify 6,420 PSL words gives vectors that match worse
+than the encoder that only ever saw ASL and ISL.
+
+**Control, the items of Addendum 55 (one clip per HFAD signer per word, 375 answers), E1, main version:**
+
+| | plain landmark distance (Addendum 55) | E1 vectors | E1, centred |
+|---|---|---|---|
+| HFAD clip to the dictionary's clip | 6.4 % (first five 16.4 %) | 12.44 % (26.76 %) | 11.82 % (26.84 %) |
+| HFAD clip to another HFAD signer's clip | 38.4 % (61.2 %) | 43.87 % (69.69 %) | 48.04 % (76.31 %) |
+
+**What this says.**
+1. A frozen encoder that never saw a PSL clip, with no training at all on our data, reads the dictionary-only
+   words about as well as the model trained for 27,658 steps on the dictionary clips (42 against 56 of 1,218),
+   and better than it on the one-person words of PakSign and WLPSL (27 against 18; 29 against 26). The trained
+   output layer adds little for words that one person showed.
+2. The encoder's vectors are a better measure than the plain landmark distance: about twice as often right
+   against the dictionary (12.4 % against 6.4 %).
+3. **The example matters more than the method.** The same clip finds the same word 44 to 48 times in 100 when
+   the one example is from another HFAD signer, and 12 times in 100 when the one example is the dictionary's
+   (the same finding as Addenda 55 and 57: the dictionary often shows another variant). A matcher is only as
+   good as the example it is given.
+
+**Limits.** One clip set, three HFAD people. E1 knows 512 signs; the paper behind the idea got 8.9 % with 292
+starting signs and 37.4 % with 2,731 (Addendum 61), so this says little about a bigger starting set. Side
+sets: a scored look at PakSign and WLPSL test clips (private; nothing trained on them; rows per clip are
+local only).
+
+### 2. Plan: an enrolment test (the same script, option `--enrol`; fixed before it runs)
+
+**Question.** If one person adds ONE example clip of a word (a teacher at the kiosk), how well is ANOTHER
+person read on that word, with no training? (Bilge et al. 2024: 1 to 5 examples gave 10 to 16 points, among 20
+answers; survey section 9.1.)
+
+- Encoder E1, frozen. Questions: the Q1 clips of HFAD signer A (1,218 clips over the three signers).
+- Examples: the 12,042 dictionary clips of all 6,098 words, **plus** the Q1 clips of one other HFAD signer B
+  ("one teacher"; 6 ordered pairs A, B; every question is scored twice, 2,436 answers), or of both other
+  signers ("two teachers", 1,218 answers). The answer is one of the 6,098 words.
+- Versions: the main version of Addendum 61 ("sign"); "sign, centred" is shown beside it.
+- **Read (fixed now):** one teacher, main version, against matching with the dictionary alone (42 of 1,218 =
+  3.45 %): 3 points or more up = an added example helps.
+- Known before the run: the control above (44 % among 375 answers) makes a clear gain likely; the new number is
+  the one among all 6,098 words with the dictionary clips left in. The three HFAD people may have learnt the
+  signs from the same source, so "another person" here is not "any person". Nothing is trained.
+
+### 3. ASL Citizen points (data step only; no training is planned here)
+
+- **What.** ASL Citizen (Microsoft; 83,399 videos of 2,731 ASL signs by 52 signers (the paper's counts; the signers are counted again from the split files), with train / validation / test
+  lists by signer). Licence: Microsoft Research licence terms, research use only, no sharing of the data or of
+  changed copies, personal data deleted when the research ends; accepted by use. Ali's OK: 7 Dec 2026.
+- **Why.** The matching paper's result depends on the number of different signs the encoder was trained on.
+  Ours saw 512 (250 ASL + 262 ISL). ASL Citizen has 2,731 signs with many signers each.
+- **How.** One zip of 45,924,134,223 bytes on Microsoft's server; the server offers range requests, so the zip
+  is never stored: its directory is read (10.7 MB; checked on the laptop: 83,399 mp4, three split files,
+  `use.txt`), then five private Kaggle CPU kernels (`rumooz-aslc-extract-s0` to `s4`, account `alifsayali`
+  only) each fetch their fifth of the videos a batch at a time, run the team's common extractor (the same
+  model file, mediapipe 1.2.3, opencv 4.11.0.86), keep 75 body and hand points (x, y, float16), pose
+  visibility and time stamps, and delete the videos. Driver: `scripts/psl_sent/aslc_extract_driver.py`; a
+  trial of 40 videos runs first. Nothing of ASL Citizen goes into git, to teammates or to the second account.
+- **After it.** The points become a pack like the INCLUDE pack of stage P. What is trained on it (a bigger
+  starting model; the matching test again with it) gets its own addendum before any run.
