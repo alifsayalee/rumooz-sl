@@ -409,3 +409,85 @@ This is the most relevant part for our 5,619 one-signer words.
 | ASL Citizen licence | https://www.microsoft.com/en-us/research/project/asl-citizen/dataset-license/ | search summary only |
 | RTMPose / RTMW | https://arxiv.org/abs/2303.07399 , https://arxiv.org/abs/2407.08634 | search snippets only |
 | SignGemma status | https://discuss.ai.google.dev/t/how-to-get-access-to-signgemma/106766 | search summary only |
+
+---
+
+## 9. Three papers supplied by the owner (read by Claude in full, 7 Dec 2026, 13:31)
+
+Read as text made from the PDFs in `december downloaded papers` (the reference lists were skipped; figures were
+not seen; in Bilge's Tables 3 and 4 the tick marks were lost, so which row is which input is NOT read).
+All numbers below: VERIFIED (text).
+
+### 9.1 Bilge, Ikizler-Cinbis, Cinbis 2024, "Cross-lingual few-shot sign language recognition" (Pattern Recognition 151:110374)
+- **What it does.** Matching, not classifying: a clip becomes a vector, a sign is the mean vector of its few
+  example clips, the answer is the nearest sign. The model is **trained by practising exactly that** (small
+  matching tasks of 5 or 20 signs, again and again), on 120 ASL signs (MS-ASL).
+- **Input.** Raw video through a ready video network (I3D trained on Kinetics): the whole picture and the hand
+  crops, plus 21 MediaPipe hand points per hand. "using three input modalities ... together leads to highest
+  accuracy". One Quadro RTX 5000.
+- **Same language (ASL signs never trained), choose among 20 signs:** 1 example 52.2 %, 5 examples 72.4 %
+  (choose among 5: 73.9 % and 88.1 %).
+- **Other language, never trained:** German (60 signs, SIGNUM): choose among 20, 1 example 61.8 %, 5 examples
+  77.4 %. Turkish (60 signs, AUTSL): 25.8 % and 40.9 %. The paper: "the detector mostly fails to detect hands
+  in TID".
+- **More examples help fast** (German, choose among 5): 84.3 / 93.8 / 95.7 / 96.8 % with 1 / 5 / 10 / 20 examples.
+- **Words with the same name in ASL are not read better** than other words ("the signs are greatly diversified
+  between different sign languages").
+- **Limits for us.** The choice is among 5 or 20 signs, never thousands, so the numbers do not carry over to
+  6,420 words. Nothing is said about whether the example clip and the question are from different people. The
+  video part needs our raw videos.
+- **What it adds.** (a) A second, independent paper where matching carries over to a language never trained.
+  (b) A training recipe for the matcher: train it on matching tasks, not as a classifier that is frozen later.
+  (c) Numbers for "a teacher adds a few clips of a word": 1 to 5 clips is worth 10 to 16 points here.
+  (d) How well it carries over depends strongly on the target data (62 against 26), and on the hands being found.
+
+### 9.2 Kvanchiani et al. 2025, "Training Strategies for Isolated Sign Language Recognition" (arXiv 2412.11553v2)
+- **What it does.** A training recipe for **video** models (MViTv2-S / B, I3D; RGB only, no points): speed
+  changes (speed up, slow down, random frame drop / add), a random shift of the sign's start and end, picture
+  changes (quality, colour, CutMix and MixUp), a helper output that predicts where the sign starts and ends,
+  and a loss weighted by how much of the sign is in the window. Four H100 GPUs.
+- **Gains of the recipe (MViTv2-S, top-1):** WLASL 49.83 to 56.37; AUTSL 91.69 to 95.62; Slovo 71.45 to 81.57;
+  SlovoExt 81.55 to 87.31. I3D gains 1.72 on average.
+- **Which part matters (SlovoExt, 87.31 with everything):** without all picture changes -4.06 (CutMix and MixUp
+  alone -1.89); without all speed / shift changes -0.54 (slow down alone -0.66); without the start / end helper
+  -0.52; without the weighted loss -0.05.
+- **Best numbers:** WLASL 62.89 % (the same model first trained on the Russian set SlovoExt: 1,001 signs,
+  51,000 videos); Slovo 78.21 % mean accuracy.
+- **Mirror:** on WLASL (video) mirroring every clip made it 1.3 lower; on AUTSL 0.11 higher. Some signs change
+  meaning when mirrored.
+- **Code and trained models are released** (github.com/ai-forever/TrainingStrategiesISLR; licence not checked).
+  The data set is "for research purposes only".
+- **Limits for us.** All its data sets have many signers per sign (Slovo 194 signers). It does not test few
+  examples or few signers. Its best video number on WLASL (62.89) is below the best points number (64.54).
+- **What it adds.** (a) A ready, downloadable video model trained on many signers: a candidate for "big
+  ready-made model, frozen, plus matching", now that the model need not fit on a phone. (b) Starting from
+  another sign language helps a video model too (56.37 to 62.89 on WLASL). (c) We already use speed changes
+  and frame drops; the start / end helper is new for us but worth about half a point there. (d) Our mirror
+  (1 clip in 4) deserves a check with a signer for signs that must not be mirrored.
+
+### 9.3 Sharma, Gupta, Kumar 2021 / 2023, "Continuous sign language recognition using isolated signs data and deep transfer learning" (J. Ambient Intell. Humaniz. Comput. 14:1531-1542)
+- **What it does.** Indian Sign Language with **motion sensors on the forearms** (no camera). 50 single signs
+  (10,000 recordings, 10 people) and 40 sentences of 2 to 5 words (4,000; 11 signed, 29 made by joining the
+  single-sign signals). CNN + two BiLSTM layers + CTC, 17.8 million parameters.
+- **Trained on single signs only, tested on sentences: 4.4 %.** Trained on sentences: 89.9 %.
+- **Words first, then only the last layers retrained on sentences:** 90.1 % (only the output layer: 45.9 %).
+- **With few sentence examples** (3 / 7 / 10 recordings of each sentence): from scratch 38.3 / 75.9 / 83.4 %;
+  words first 74.1 / 83.1 / 83.8 %. Word error with 3 recordings: 65.67 % against 28.93 %.
+- **Limits for us.** Sensors, not video. The test sentences are the same 40 sentences as in training, by the
+  same 10 people (70 / 30 split of recordings), so it shows reading KNOWN sentences from few examples, not new
+  sentences and not new people.
+- **What it adds.** Nothing new on the word problem. It agrees with our own stages: single signs alone do not
+  read sentences (their 4.4 %; our stages A to D), and known sentences are read once a few real examples are
+  in training (their 90 %; our stage B test 2: 91 to 95 % exactly right). For the sentence stage it supports
+  "start from the word model and retrain the last layers" when there are only about 3 examples of a sentence.
+
+### 9.4 Does this change the ranked list of section 5?
+No change of order. Three additions:
+1. **Item 1 (frozen matcher)** is supported by a second paper (Bilge), and gets a better recipe: train the
+   encoder on matching tasks. Its numbers are for a choice among 20 signs, so they say nothing about 6,420.
+2. **A new option under item 1:** a ready video model trained on many signers (Kvanchiani's released models;
+   also Logos from the same group) used frozen with matching. Possible now because the owner said (7 Dec) the
+   model may run on a classroom machine instead of a phone. It needs our raw videos; PakSign has points only.
+3. **Item 5 (teacher adds clips)** gets numbers: 1 to 5 example clips raised matching by 10 to 16 points (Bilge).
+
+Papers of section 7 now received: 1 (Bilge) and 4 (Kvanchiani). Still open: 2, 3, 5.
