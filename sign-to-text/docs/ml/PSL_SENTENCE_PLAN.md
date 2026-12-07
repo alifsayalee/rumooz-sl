@@ -3604,3 +3604,48 @@ would change one pair of labels.
 
 **Open for a signer (not blocking):** which dictionary entry the 34-signer set's grandfather, grandmother, i,
 old and right are.
+
+## Addendum 61: plan of a matching test, "find the nearest dictionary video" with models we already have (7 Dec 2026, 07:24 PKT; written before the script exists and before any number)
+
+**Why.** Ali, 7 Dec: "is there any way better than using mediapipe and points ... some documented better way that we
+could give a shot on?" What the papers say is in log section 109. One documented idea fits our open limit (words
+that only the dictionary signer shows: 56 of 1,218 = 4.60 % for three new people, Addendum 47): Vandendriessche
+et al. 2025 (arXiv 2502.20171) train a points model on many signers of another sign language, freeze it, and
+find the **nearest dictionary video** of a new clip instead of asking a trained output layer (10,235 Flemish
+signs, one video each: 37.4 % right first; their questions were signed to copy the dictionary's sign). Ali said
+"go ahead" to a first try with the models we have. No training, no download, no GPU.
+
+**What is compared.** A clip is turned into one vector by a frozen encoder; the answer is the word of the most
+alike dictionary clip (cosine; a word with several dictionary clips counts with its best one).
+- **Encoders (frozen, files as they are):** E1 = `P0_pre` (trained on 250 ASL and 262 ISL single signs only;
+  it never saw a PSL clip). E2 = `X1_p0_ALL_27658` (the demo model). E2 trained on the HFAD clips, so **E2 is
+  not used for HFAD questions**; it is used on PakSign and WLPSL only, which it never trained on.
+- **The dictionary side:** the dictionary clips that `X1_p0_HFAD3` trained on (stage D's guard unchanged; the
+  kept-out second repetitions of test 5 are not in it).
+- **Questions:** Q1 = the 1,218 HFAD clips of the 375 dictionary-only words (the clips of Addendum 47's
+  number). Side sets: PakSign (1,081 clips) and WLPSL (208 clips), the lists of stage X.1.
+- **Vector of a clip:** the encoder's outputs of the whole clip, averaged over the steps inside the sign range
+  (`y_data.sign_range`) = **the main version**. Also reported, not read by the rule: averaged over the whole
+  clip; and each of the two with the mirrored question tried too (the better of the two counts).
+
+**Read (fixed now).**
+- **Main number:** E1, main version, Q1, right word first among all words that have a dictionary clip, against
+  the trained model's 56 of 1,218 on the same clips: 3 points or more up = matching helps; 3 or more down =
+  worse; between = no difference.
+- **Control, to tell "the method" from "another variant of the sign":** E1 on the items of Addendum 55 (one
+  clip per HFAD signer per word, 375 answers): HFAD to dictionary and HFAD to another HFAD signer, beside the
+  plain landmark distance there (6.4 % and 38.4 % right first; 16.4 % and 61.2 % in the first five).
+- **Side sets:** E1 and E2 against the trained model `X1_p0_ALL_27658` on the same clips (PakSign 84 of 1,081,
+  WLPSL 56 of 208), also split into words whose only teacher was the dictionary signer and the other words
+  (for the other words the trained model had more teachers than the dictionary; matching sees the dictionary
+  only). Reported, not read by the rule.
+
+**Limits, known before the run.** E1 knows 512 signs; the paper's point is that the number of different signs
+in the starting set matters most (2,731 gave 37.4 %, 292 gave 8.9 %), so a weak E1 says little about a model
+trained on ASL Citizen. The HFAD signers often sign another variant than the dictionary (Addenda 55, 57), which
+no matching repairs. One clip set, three HFAD people. The four versions are all shown; a version picked after
+seeing the numbers is not a result. Another scored look at PakSign and WLPSL test clips (private, nothing
+trained on them).
+
+**Files.** `scripts/analysis/psl_match_test.py`; numbers to `results/analysis_match/match.json`; rows per clip
+local only.
