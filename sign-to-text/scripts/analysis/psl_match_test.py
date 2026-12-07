@@ -107,13 +107,20 @@ def encode_cached(folder, tag, models, todo, mirror):
             with np.load(f, allow_pickle=False) as d:
                 if list(d["key"]) == keys:
                     out[e] = dict(zip(keys, d["vec"]))
-    if len(out) == len(models):
-        print(f"   vectors of '{tag}' read from {folder}")
-        return out
-    out = encode_all(models, todo, mirror)
-    for e in models:
-        np.savez(folder / f"vec_{tag}_{e}.npz", key=np.array(keys), vec=np.stack([out[e][k] for k in keys]))
+    if out:
+        print(f"   vectors of '{tag}' read from {folder} for {sorted(out)}")
+    missing = {e: m for e, m in models.items() if e not in out}
+    if missing:
+        new = encode_all(missing, todo, mirror)
+        for e in missing:
+            np.savez(folder / f"vec_{tag}_{e}.npz", key=np.array(keys), vec=np.stack([new[e][k] for k in keys]))
+        out.update(new)
     return out
+
+
+def rel(p) -> str:
+    p = Path(p).resolve()
+    return p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.as_posix()
 
 
 def unit(x):
@@ -149,7 +156,16 @@ def main() -> int:
     ap.add_argument("--rows", default=str(ROOT / "data/qc/match"))
     ap.add_argument("--enrol", action="store_true",
                     help="also the enrolment test of Addendum 62 (-> results/analysis_match/match_enrol.json)")
+    ap.add_argument("--enc", action="append", default=[],
+                    help="NAME=model.pt of another frozen encoder that never saw PSL (stage Z); used on every set. "
+                         "Give another --out with it (the first result file is not rewritten).")
     a = ap.parse_args()
+    enc_paths = dict(ENC)
+    for item in a.enc:
+        n, path = item.split("=", 1)
+        if n in enc_paths or n.startswith("E2"):
+            raise SystemExit(f"encoder name {n!r} is taken")
+        enc_paths[n] = path
     import y2_pack as P
     plan, tests = P.y22_plan_from_columns()
     print("a training row looks like", {k: v for k, v in plan["train"][0].items()})
@@ -178,8 +194,8 @@ def main() -> int:
             base[name][(r["test"], r["id"])] = (int(r["rank"]), int(r.get("n_train_people", -1)))
 
     models = {}
-    for e, p in ENC.items():
-        models[e], n = load_encoder(ROOT / p)
+    for e, p in enc_paths.items():
+        models[e], n = load_encoder(p if Path(p).is_absolute() else ROOT / p)
         print(f"{e}: loaded, {n} outputs (not used: only the encoder)")
     t0 = time.time()
     print("encoding the dictionary side ...", flush=True)
@@ -196,7 +212,7 @@ def main() -> int:
     print(f"encoded in {time.time() - t0:.0f} s")
 
     res = {"dictionary_clips": len(drows), "dictionary_words": len(words), "versions": list(VERSIONS), "main": MAIN,
-           "encoders": ENC, "sets": {}, "control": {}}
+           "encoders": enc_paths, "sets": {}, "control": {}}
     rows_out = []
 
     def scores(e, items, version, g_sel=None, g_starts=None):
@@ -266,6 +282,13 @@ def main() -> int:
     print(f"\nREADING (fixed in Addendum 61): E1, '{MAIN}', Q1: {e1['top1']} of {e1['clips']} = {e1['top1_pct']} % against "
           f"{tm['top1']} of {tm['clips'] if 'clips' in tm else len(q1)} = {tm['top1_pct']} % -> {diff:+.2f} points -> {reading}")
 
+    for e in models:
+        if e in ENC:
+            continue
+        o = res["sets"]["Q1_hfad_dictionary_only"]["matching"][e][MAIN]
+        print(f"   other encoder {e}, '{MAIN}', Q1: {o['top1']} of {o['clips']} = {o['top1_pct']} % "
+              f"(first five {o['top5_pct']} %)")
+
     # control: Addendum 55's items (one clip per HFAD signer per word; 375 answers)
     hf = {sg: {} for sg in HFAD}
     for it in q1:
@@ -277,46 +300,49 @@ def main() -> int:
     order = [words[i] for i in sub_word[sub_starts]]
     assert order == q1_words
     refc = np.arange(len(q1_words))
-    e = "E1_P0_pre"
-    for v in ("sign", "sign+mirror", "sign, centred", "sign+mirror, centred"):
-        col = 0
-        d1 = d5 = h1 = h5 = 0
-        nd = nh = 0
-        for sg in HFAD:
-            items = [hf[sg][w] for w in q1_words]
-            r = ranks_of(scores(e, items, v, sel, sub_starts), refc)
-            d1 += (r == 1).sum(); d5 += (r <= 5).sum(); nd += len(r)
-            Q = np.stack([qv[e][it["id"]][col] for it in items])
-            Qm = np.stack([qv[e][it["id"]][col + 2] for it in items])
-            for sg2 in HFAD:
-                if sg2 == sg:
-                    continue
-                G = np.stack([qv[e][hf[sg2][w]["id"]][col] for w in q1_words])
-                if "centred" in v:
-                    mu = np.stack([gal[e][r_["key"]][col] for r_ in drows]).mean(0)
-                    s = unit(Q - mu) @ unit(G - mu).T
-                    sm = unit(Qm - mu) @ unit(G - mu).T
-                else:
-                    s = unit(Q) @ unit(G).T
-                    sm = unit(Qm) @ unit(G).T
-                if "mirror" in v:
-                    s = np.maximum(s, sm)
-                r2 = ranks_of(s, refc)
-                h1 += (r2 == 1).sum(); h5 += (r2 <= 5).sum(); nh += len(r2)
-        res["control"][v] = {"answers": len(q1_words),
-                             "hfad_to_dictionary": {"n": int(nd), "top1_pct": round(d1 / nd * 100, 2), "top5_pct": round(d5 / nd * 100, 2)},
-                             "hfad_to_other_hfad": {"n": int(nh), "top1_pct": round(h1 / nh * 100, 2), "top5_pct": round(h5 / nh * 100, 2)}}
-        c = res["control"][v]
-        print(f"control, E1, {v:22s} among {len(q1_words)} answers: HFAD -> dictionary {c['hfad_to_dictionary']['top1_pct']} % "
-              f"(first five {c['hfad_to_dictionary']['top5_pct']} %) | HFAD -> another HFAD signer "
-              f"{c['hfad_to_other_hfad']['top1_pct']} % (first five {c['hfad_to_other_hfad']['top5_pct']} %)")
+    for e in [n for n in models if not n.startswith("E2")]:
+        ctl = res["control"] if e == "E1_P0_pre" else res.setdefault("control_other_encoders", {}).setdefault(e, {})
+        for v in ("sign", "sign+mirror", "sign, centred", "sign+mirror, centred"):
+            col = 0
+            d1 = d5 = h1 = h5 = 0
+            nd = nh = 0
+            for sg in HFAD:
+                items = [hf[sg][w] for w in q1_words]
+                r = ranks_of(scores(e, items, v, sel, sub_starts), refc)
+                d1 += (r == 1).sum(); d5 += (r <= 5).sum(); nd += len(r)
+                Q = np.stack([qv[e][it["id"]][col] for it in items])
+                Qm = np.stack([qv[e][it["id"]][col + 2] for it in items])
+                for sg2 in HFAD:
+                    if sg2 == sg:
+                        continue
+                    G = np.stack([qv[e][hf[sg2][w]["id"]][col] for w in q1_words])
+                    if "centred" in v:
+                        mu = np.stack([gal[e][r_["key"]][col] for r_ in drows]).mean(0)
+                        s = unit(Q - mu) @ unit(G - mu).T
+                        sm = unit(Qm - mu) @ unit(G - mu).T
+                    else:
+                        s = unit(Q) @ unit(G).T
+                        sm = unit(Qm) @ unit(G).T
+                    if "mirror" in v:
+                        s = np.maximum(s, sm)
+                    r2 = ranks_of(s, refc)
+                    h1 += (r2 == 1).sum(); h5 += (r2 <= 5).sum(); nh += len(r2)
+            ctl[v] = {"answers": len(q1_words),
+                                 "hfad_to_dictionary": {"n": int(nd), "top1_pct": round(d1 / nd * 100, 2), "top5_pct": round(d5 / nd * 100, 2)},
+                                 "hfad_to_other_hfad": {"n": int(nh), "top1_pct": round(h1 / nh * 100, 2), "top5_pct": round(h5 / nh * 100, 2)}}
+            c = ctl[v]
+            print(f"control, {e}, {v:22s} among {len(q1_words)} answers: HFAD -> dictionary {c['hfad_to_dictionary']['top1_pct']} % "
+                  f"(first five {c['hfad_to_dictionary']['top5_pct']} %) | HFAD -> another HFAD signer "
+                  f"{c['hfad_to_other_hfad']['top1_pct']} % (first five {c['hfad_to_other_hfad']['top5_pct']} %)")
     res["control"]["landmark_distance_addendum_55"] = {"hfad_to_dictionary": {"top1_pct": 6.4, "top5_pct": 16.4},
                                                        "hfad_to_other_hfad": {"top1_pct": 38.4, "top5_pct": 61.2}}
     print("control, plain landmark distance (Addendum 55): HFAD -> dictionary 6.4 % (16.4 %) | HFAD -> another HFAD signer "
           "38.4 % (61.2 %)")
 
     if a.enrol:
-        enrol(res, gal, qv, drows, q1, widx, starts, Path(a.out).with_name("match_enrol.json"))
+        for e in [n for n in models if not n.startswith("E2")]:
+            name = "match_enrol.json" if e == "E1_P0_pre" else f"{Path(a.out).stem}_enrol_{e}.json"
+            enrol(e, gal, qv, drows, q1, widx, starts, Path(a.out).with_name(name))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
@@ -325,14 +351,13 @@ def main() -> int:
     with open(rd / "rows_main.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for r in rows_out:
             f.write(json.dumps(r) + "\n")
-    print("wrote", out.relative_to(ROOT).as_posix(), "and local rows", (rd / "rows_main.jsonl").relative_to(ROOT).as_posix())
+    print("wrote", rel(out), "and local rows", rel(rd / "rows_main.jsonl"))
     return 0
 
 
-def enrol(res, gal, qv, drows, q1, widx, starts, out: Path) -> None:
+def enrol(e, gal, qv, drows, q1, widx, starts, out: Path) -> None:
     """Addendum 62, part 2: the dictionary's clips of all words plus the Q1 clips of one (or two) other HFAD
     signers as examples; questions = the Q1 clips of the remaining signer; answers = all dictionary words."""
-    e = "E1_P0_pre"
     by = {sg: [it for it in q1 if it["signer"] == sg] for sg in HFAD}
     doc = {"encoder": e, "answers": len(widx), "questions": len(q1), "versions": {}}
     for v in ("sign", "sign, centred"):
@@ -371,7 +396,7 @@ def enrol(res, gal, qv, drows, q1, widx, starts, out: Path) -> None:
         for k, c in acc.items():
             c["top1_pct"] = round(c["top1"] / c["n"] * 100, 2)
             c["top5_pct"] = round(c["top5"] / c["n"] * 100, 2)
-            print(f"enrolment, E1, {v:14s} {k:17s}: right first {c['top1']} of {c['n']} ({c['top1_pct']} %), first five "
+            print(f"enrolment, {e}, {v:14s} {k:17s}: right first {c['top1']} of {c['n']} ({c['top1_pct']} %), first five "
                   f"{c['top5']} ({c['top5_pct']} %)")
         for k, c in pairs.items():
             print(f"      question <- teacher {k}: {c['top1']} of {c['n']} right first, {c['top5']} in the first five "
@@ -387,7 +412,7 @@ def enrol(res, gal, qv, drows, q1, widx, starts, out: Path) -> None:
           f"{m['dictionary_alone']['top1_pct']} % -> {diff:+.2f} points -> {doc['reading']['reading']}")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=1), encoding="utf-8")
-    print("wrote", out.relative_to(ROOT).as_posix())
+    print("wrote", rel(out))
 
 
 if __name__ == "__main__":
