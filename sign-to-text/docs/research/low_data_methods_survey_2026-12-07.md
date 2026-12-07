@@ -455,11 +455,13 @@ All numbers below: VERIFIED (text).
   51,000 videos); Slovo 78.21 % mean accuracy.
 - **Mirror:** on WLASL (video) mirroring every clip made it 1.3 lower; on AUTSL 0.11 higher. Some signs change
   meaning when mirrored.
-- **Code and trained models are released** (github.com/ai-forever/TrainingStrategiesISLR; licence not checked).
-  The data set is "for research purposes only".
+- **Code is released, trained sign models are NOT in the repository** (checked 7 Dec 2026, 13:37:
+  github.com/ai-forever/TrainingStrategiesISLR holds code and 16 configs, no model files, no releases, no
+  licence file; the only link in a config is to general Kinetics start weights, not a sign model). The paper
+  says models are released; none was found there. The data set is "for research purposes only".
 - **Limits for us.** All its data sets have many signers per sign (Slovo 194 signers). It does not test few
   examples or few signers. Its best video number on WLASL (62.89) is below the best points number (64.54).
-- **What it adds.** (a) A ready, downloadable video model trained on many signers: a candidate for "big
+- **What it adds.** (a) NOT a ready model (see above): only a recipe; originally noted as a candidate for "big
   ready-made model, frozen, plus matching", now that the model need not fit on a phone. (b) Starting from
   another sign language helps a video model too (56.37 to 62.89 on WLASL). (c) We already use speed changes
   and frame drops; the start / end helper is new for us but worth about half a point there. (d) Our mirror
@@ -485,7 +487,8 @@ All numbers below: VERIFIED (text).
 No change of order. Three additions:
 1. **Item 1 (frozen matcher)** is supported by a second paper (Bilge), and gets a better recipe: train the
    encoder on matching tasks. Its numbers are for a choice among 20 signs, so they say nothing about 6,420.
-2. **A new option under item 1:** a ready video model trained on many signers (Kvanchiani's released models;
+2. **A new option under item 1:** a ready video model trained on many signers (Kvanchiani's repository has no
+   trained sign model, so one with downloadable weights is still to be found;
    also Logos from the same group) used frozen with matching. Possible now because the owner said (7 Dec) the
    model may run on a classroom machine instead of a phone. It needs our raw videos; PakSign has points only.
 3. **Item 5 (teacher adds clips)** gets numbers: 1 to 5 example clips raised matching by 10 to 16 points (Bilge).
