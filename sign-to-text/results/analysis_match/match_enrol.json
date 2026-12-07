@@ -1,0 +1,136 @@
+{
+ "encoder": "E1_P0_pre",
+ "answers": 6098,
+ "questions": 1218,
+ "versions": {
+  "sign": {
+   "dictionary_alone": {
+    "top1": 42,
+    "top5": 105,
+    "n": 1218,
+    "top1_pct": 3.45,
+    "top5_pct": 8.62
+   },
+   "one_teacher": {
+    "top1": 322,
+    "top5": 623,
+    "n": 2436,
+    "top1_pct": 13.22,
+    "top5_pct": 25.57
+   },
+   "two_teachers": {
+    "top1": 244,
+    "top5": 445,
+    "n": 1218,
+    "top1_pct": 20.03,
+    "top5_pct": 36.54
+   },
+   "pairs": {
+    "hfad_m1<-person205": {
+     "top1": 85,
+     "top5": 162,
+     "n": 406,
+     "examples": 406
+    },
+    "hfad_m1<-person255": {
+     "top1": 38,
+     "top5": 89,
+     "n": 406,
+     "examples": 406
+    },
+    "person205<-hfad_m1": {
+     "top1": 60,
+     "top5": 112,
+     "n": 406,
+     "examples": 406
+    },
+    "person205<-person255": {
+     "top1": 24,
+     "top5": 61,
+     "n": 406,
+     "examples": 406
+    },
+    "person255<-hfad_m1": {
+     "top1": 45,
+     "top5": 82,
+     "n": 406,
+     "examples": 406
+    },
+    "person255<-person205": {
+     "top1": 70,
+     "top5": 117,
+     "n": 406,
+     "examples": 406
+    }
+   }
+  },
+  "sign, centred": {
+   "dictionary_alone": {
+    "top1": 45,
+    "top5": 111,
+    "n": 1218,
+    "top1_pct": 3.69,
+    "top5_pct": 9.11
+   },
+   "one_teacher": {
+    "top1": 411,
+    "top5": 854,
+    "n": 2436,
+    "top1_pct": 16.87,
+    "top5_pct": 35.06
+   },
+   "two_teachers": {
+    "top1": 303,
+    "top5": 593,
+    "n": 1218,
+    "top1_pct": 24.88,
+    "top5_pct": 48.69
+   },
+   "pairs": {
+    "hfad_m1<-person205": {
+     "top1": 83,
+     "top5": 179,
+     "n": 406,
+     "examples": 406
+    },
+    "hfad_m1<-person255": {
+     "top1": 50,
+     "top5": 112,
+     "n": 406,
+     "examples": 406
+    },
+    "person205<-hfad_m1": {
+     "top1": 92,
+     "top5": 175,
+     "n": 406,
+     "examples": 406
+    },
+    "person205<-person255": {
+     "top1": 53,
+     "top5": 118,
+     "n": 406,
+     "examples": 406
+    },
+    "person255<-hfad_m1": {
+     "top1": 63,
+     "top5": 127,
+     "n": 406,
+     "examples": 406
+    },
+    "person255<-person205": {
+     "top1": 70,
+     "top5": 143,
+     "n": 406,
+     "examples": 406
+    }
+   }
+  }
+ },
+ "reading": {
+  "one_teacher_top1_pct": 13.22,
+  "dictionary_alone_top1_pct": 3.45,
+  "difference_points": 9.77,
+  "rule": "3 points or more up = an added example helps",
+  "reading": "an added example helps"
+ }
+}

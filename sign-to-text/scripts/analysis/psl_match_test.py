@@ -96,6 +96,26 @@ def encode_all(models, todo, mirror):
     return out
 
 
+def encode_cached(folder, tag, models, todo, mirror):
+    """encode_all with a local file per encoder (data/qc/match, git-ignored); used again when the clip list is the same."""
+    folder.mkdir(parents=True, exist_ok=True)
+    keys = [k for _, k in todo]
+    out = {}
+    for e in models:
+        f = folder / f"vec_{tag}_{e}.npz"
+        if f.exists():
+            with np.load(f, allow_pickle=False) as d:
+                if list(d["key"]) == keys:
+                    out[e] = dict(zip(keys, d["vec"]))
+    if len(out) == len(models):
+        print(f"   vectors of '{tag}' read from {folder}")
+        return out
+    out = encode_all(models, todo, mirror)
+    for e in models:
+        np.savez(folder / f"vec_{tag}_{e}.npz", key=np.array(keys), vec=np.stack([out[e][k] for k in keys]))
+    return out
+
+
 def unit(x):
     return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-12)
 
@@ -127,6 +147,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "results/analysis_match/match.json"))
     ap.add_argument("--rows", default=str(ROOT / "data/qc/match"))
+    ap.add_argument("--enrol", action="store_true",
+                    help="also the enrolment test of Addendum 62 (-> results/analysis_match/match_enrol.json)")
     a = ap.parse_args()
     import y2_pack as P
     plan, tests = P.y22_plan_from_columns()
@@ -161,7 +183,7 @@ def main() -> int:
         print(f"{e}: loaded, {n} outputs (not used: only the encoder)")
     t0 = time.time()
     print("encoding the dictionary side ...", flush=True)
-    gal = encode_all(models, [(r["pack"], r["key"]) for r in drows], mirror=False)
+    gal = encode_cached(Path(a.rows), "dict", models, [(r["pack"], r["key"]) for r in drows], mirror=False)
     print("encoding the questions ...", flush=True)
     qtodo = []
     seen = set()
@@ -170,7 +192,7 @@ def main() -> int:
             if it["id"] not in seen:
                 seen.add(it["id"])
                 qtodo.append((it["pack"], it["id"]))
-    qv = encode_all(models, qtodo, mirror=True)
+    qv = encode_cached(Path(a.rows), "questions", models, qtodo, mirror=True)
     print(f"encoded in {time.time() - t0:.0f} s")
 
     res = {"dictionary_clips": len(drows), "dictionary_words": len(words), "versions": list(VERSIONS), "main": MAIN,
@@ -293,6 +315,8 @@ def main() -> int:
     print("control, plain landmark distance (Addendum 55): HFAD -> dictionary 6.4 % (16.4 %) | HFAD -> another HFAD signer "
           "38.4 % (61.2 %)")
 
+    if a.enrol:
+        enrol(res, gal, qv, drows, q1, widx, starts, Path(a.out).with_name("match_enrol.json"))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
@@ -303,6 +327,67 @@ def main() -> int:
             f.write(json.dumps(r) + "\n")
     print("wrote", out.relative_to(ROOT).as_posix(), "and local rows", (rd / "rows_main.jsonl").relative_to(ROOT).as_posix())
     return 0
+
+
+def enrol(res, gal, qv, drows, q1, widx, starts, out: Path) -> None:
+    """Addendum 62, part 2: the dictionary's clips of all words plus the Q1 clips of one (or two) other HFAD
+    signers as examples; questions = the Q1 clips of the remaining signer; answers = all dictionary words."""
+    e = "E1_P0_pre"
+    by = {sg: [it for it in q1 if it["signer"] == sg] for sg in HFAD}
+    doc = {"encoder": e, "answers": len(widx), "questions": len(q1), "versions": {}}
+    for v in ("sign", "sign, centred"):
+        G = np.stack([gal[e][r["key"]][0] for r in drows])
+        mu = G.mean(0) if "centred" in v else np.zeros(G.shape[1])
+        G = G - mu
+        acc = {k: {"top1": 0, "top5": 0, "n": 0} for k in ("dictionary_alone", "one_teacher", "two_teachers")}
+        pairs = {}
+
+        def add(name, r):
+            acc[name]["top1"] += int((r == 1).sum())
+            acc[name]["top5"] += int((r <= 5).sum())
+            acc[name]["n"] += int(len(r))
+
+        for A in HFAD:
+            QA = np.stack([qv[e][it["id"]][0] for it in by[A]]) - mu
+            ref = np.array([widx[it["ref"]] for it in by[A]])
+            sd = word_scores(QA, G, starts)
+            add("dictionary_alone", ranks_of(sd, ref))
+            with_b = []
+            for B in HFAD:
+                if B == A:
+                    continue
+                GB = np.stack([qv[e][it["id"]][0] for it in by[B]]) - mu
+                wb = np.array([widx[it["ref"]] for it in by[B]])
+                cos = unit(QA) @ unit(GB).T
+                s = sd.copy()
+                for j, w in enumerate(wb):
+                    s[:, w] = np.maximum(s[:, w], cos[:, j])
+                r = ranks_of(s, ref)
+                add("one_teacher", r)
+                pairs[f"{A}<-{B}"] = {"top1": int((r == 1).sum()), "top5": int((r <= 5).sum()), "n": int(len(r)),
+                                      "examples": int(len(wb))}
+                with_b.append(s)
+            add("two_teachers", ranks_of(np.maximum(with_b[0], with_b[1]), ref))
+        for k, c in acc.items():
+            c["top1_pct"] = round(c["top1"] / c["n"] * 100, 2)
+            c["top5_pct"] = round(c["top5"] / c["n"] * 100, 2)
+            print(f"enrolment, E1, {v:14s} {k:17s}: right first {c['top1']} of {c['n']} ({c['top1_pct']} %), first five "
+                  f"{c['top5']} ({c['top5_pct']} %)")
+        for k, c in pairs.items():
+            print(f"      question <- teacher {k}: {c['top1']} of {c['n']} right first, {c['top5']} in the first five "
+                  f"({c['examples']} example clips)")
+        doc["versions"][v] = {**acc, "pairs": pairs}
+    m = doc["versions"]["sign"]
+    diff = m["one_teacher"]["top1_pct"] - m["dictionary_alone"]["top1_pct"]
+    doc["reading"] = {"one_teacher_top1_pct": m["one_teacher"]["top1_pct"],
+                      "dictionary_alone_top1_pct": m["dictionary_alone"]["top1_pct"], "difference_points": round(diff, 2),
+                      "rule": "3 points or more up = an added example helps",
+                      "reading": "an added example helps" if diff >= 3 else "no gain of 3 points"}
+    print(f"READING (fixed in Addendum 62): one teacher {m['one_teacher']['top1_pct']} % against the dictionary alone "
+          f"{m['dictionary_alone']['top1_pct']} % -> {diff:+.2f} points -> {doc['reading']['reading']}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    print("wrote", out.relative_to(ROOT).as_posix())
 
 
 if __name__ == "__main__":

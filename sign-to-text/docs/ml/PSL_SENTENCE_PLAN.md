@@ -3743,3 +3743,83 @@ answers; survey section 9.1.)
   trial of 40 videos runs first. Nothing of ASL Citizen goes into git, to teammates or to the second account.
 - **After it.** The points become a pack like the INCLUDE pack of stage P. What is trained on it (a bigger
   starting model; the matching test again with it) gets its own addendum before any run.
+
+---
+
+## Addendum 63: the enrolment test's result; stage Z planned, a starting model from ASL Citizen (7 Dec 2026, 13:58 PKT; stage Z is written before its data exists; NOT frozen)
+
+### 1. Result of the enrolment test (Addendum 62, part 2; `psl_match_test.py --enrol`, `results/analysis_match/match_enrol.json`)
+
+Encoder E1 (`P0_pre`, frozen, never saw PSL). Questions: the 1,218 HFAD clips of the 375 dictionary-only words.
+An answer is one of 6,098 words. `match.json` of the first run came out identical in this second run.
+
+| Examples the matcher has | right first | in the first five |
+|---|---|---|
+| the dictionary's clips alone | 42 of 1,218 = 3.45 % | 8.62 % |
+| + ONE clip per word from one other HFAD person ("one teacher") | 322 of 2,436 = **13.22 %** | 25.57 % |
+| + one clip per word from both other HFAD people ("two teachers") | 244 of 1,218 = **20.03 %** | 36.54 % |
+
+**Reading by the rule fixed in Addendum 62:** 13.22 % against 3.45 % = +9.77 points: **an added example helps.**
+Shown beside it (not read): "centred" gives 16.87 % with one teacher and 24.88 % with two (first five 35.06 %
+and 48.69 %). The six question / teacher pairs range from 24 to 85 of 406 (main version).
+
+**The same clips with the same two people TRAINED into the model** (counted now from the saved answers of
+`X1_p0_hfad_m1`, `X1_p0_person205`, `X1_p0_person255`, stage X.1: each holds one HFAD person out and trains on
+the dictionary and the two others): 296 + 131 + 132 = **559 of 1,218 = 45.9 %** right first, 854 = 70.1 % in the
+first five.
+
+**What this says.**
+1. One example clip from one other person lifts a dictionary-only word from 3 to 13 in 100, two people to 20,
+   with no training at all. So "a teacher adds a clip and the word works at once" is real, but weak with the
+   encoder we have.
+2. **Training on the same clips is far better than matching with this encoder: 46 against 20 in 100.** A
+   46-minute GPU run beats instant matching by 26 points. Matching does not replace training here.
+3. Both numbers say the same thing as Addenda 55, 57 and 62: the gain comes from examples by people recorded
+   like the new person, not from the method.
+
+**Limits.** Three HFAD people who may have learnt from the same source; one clip per word and person; the
+"teacher" clips are HFAD clips, not kiosk recordings; E1 knows 512 signs. The trained 45.9 % is one seed per
+held-out person.
+
+### 2. Stage Z: a starting model from ASL Citizen (plan; data step of Addendum 62 is running)
+
+**Question.** Does a starting model that saw 2,731 ASL signs by many signers (instead of 250 ASL + 262 ISL)
+(a) make a better matcher and (b) make a better start for our PSL word model?
+
+**Z.0 Data.** The points of Addendum 62, part 3, packed in the format of every pack of this model
+(`b_packing.resample_raw_25`, whole clips, 25 a second, 49 points): `psl_sent_z_aslc_v1.npz`, key
+`aslc/<participant>/<video>`, signer = participant, sign = `aslc:<Gloss>`, flags with the official list.
+Counted from the split files (7 Dec): train 40,154 clips / 35 signers, validation 10,304 / 6, test 32,941 / 11;
+83,399 clips, 2,731 glosses, 52 signers, no signer in two lists. Clips the extractor fails on are listed and
+left out. The pack is built on Kaggle from the ten kernels' outputs (never in git; `rumooz_ml/psl_sent/z_data.py`).
+
+**Z.1 Two starting models** (the stage-D model, 6 layers, width 256, as `P0_pre`; training exactly as
+`P0_pre`: 27,658 steps, batch 32, seed 0, whole clips, the same variation):
+- `Z0a`: outputs = the 2,731 ASL Citizen signs; trained on the official train + validation clips (41 signers).
+- `Z0b`: the same plus stage P's GISLR and INCLUDE training clips; outputs 2,731 + 512.
+- Held out and read after training only: ASL Citizen's official test list (11 unseen signers; `Z0b` also
+  stage P's held-out clips). **This check is not a PSL result.** It shows whether the points and the training
+  work: the ASL Citizen paper's video baseline (I3D) has 63.1 % right first on that list.
+
+**Z.2 Reads (fixed now; every number is top-1; "3 points" as in every stage).**
+1. **Matcher** (`psl_match_test.py --enrol` with the new encoder, nothing trained): `Z0a`, main version, one
+   teacher, against E1's 13.22 %: 3 points or more up = the bigger starting set makes a better matcher.
+   Reported beside it: the dictionary alone (E1 3.45 %; trained model 4.60 %), two teachers (E1 20.03 %), the
+   control among 375 answers (E1 12.44 % and 43.87 %), `Z0b`, PakSign and WLPSL.
+2. **Start for the PSL word model** (`x_train_run.py --part x1 --arm p0 --held-out HFAD3 --p0-model <Z0a>
+   --any-init-model`, the frozen stage-X code and data unchanged; only the starting encoder differs; run
+   `X1_z0a_HFAD3_27658`) against `X1_p0_HFAD3_27658` on its own tests: HFAD people on words that 8 or more
+   other people signed (53 of 165 = 32.1 %), on dictionary-only words (56 of 1,218 = 4.6 %), W34's 8 unseen
+   people (786 of 853 = 92.2 %), PakSign (82 of 1,081), WLPSL (34 of 208). 3 points or more up on a line =
+   helps there; W34 must not fall by 3.
+3. Only if read 2 shows a gain: `X1_z0a_ALL_27658` (all signers in training, model saved) as a candidate for
+   the demo model, against `X1_p0_ALL_27658` (W34 779 of 853, PakSign 84 of 1,081, WLPSL 56 of 208).
+
+**Known before any number.** ASL is another language: stage P's start (512 signs) gave +22.7 points on words
+with 2 to 3 training people and nothing on dictionary-only words. A start model changes how well signs are
+told apart; it cannot change which variant the dictionary shows. One seed per run. `--any-init-model` is the
+frozen code's own switch for another starting file; its SHA-256 goes into the run's inputs. Models trained on
+ASL Citizen are research-only (its licence) and stay private.
+
+**Cost.** Kaggle CPU for the points (ten sessions of about 9 hours); GPU: two starting models of about half
+an hour and one or two stage-X runs of about 46 minutes (22 GPU hours are left this week).
