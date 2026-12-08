@@ -3858,3 +3858,76 @@ are a candidate for the demo model only if read 2 shows a gain; the `Z0b` runs a
 
 **Not in git:** the split files, `z_outputs.json` (the 2,731 gloss names), the points, the pack, every model
 trained on ASL Citizen. In git: code and counts only.
+
+---
+
+## Addendum 65: stage Z result: a bigger ASL starting model does not help the PSL word model (8 Dec 2026, 09:45 PKT)
+
+Every number below is VERIFIED from the files named; top-1 unless said; one seed per run.
+
+**The points and the pack.** Ten kernels `rumooz-aslc-extract-s0` to `s9`, 7 Dec 13:54 to 8 Dec 06:19 (4.6 to
+8.3 hours a part): **83,399 of 83,399 videos, none failed**, 6,901,733 frames. Pack `psl_sent_z_aslc_v1.npz`
+(kernel `rumooz-psl-sent-z-pack`, 5 minutes; SHA-256 `5f745b206a40…`): 83,399 clips, 2,731 signs, train 40,154 /
+35 signers, validation 10,304 / 6, test 32,941 / 11; no video without points; 5,822,863 frames at 25 a second
+(median 64 a clip); 13 to 28 training clips a sign (median 18); a left hand in 28.9 % of frames, a right hand in
+35.6 %; 120 clips without any hand frame; 11 clips under 6 frames. Looked at (eight clips drawn as stick figures,
+points only): head, shoulders and hands right. **The videos are cropped tight:** in one batch of 400 videos the
+elbow is inside the picture in 57 % of the frames that have a hand (wrist 98 %), so by the plan's missing rule
+the elbows are often missing while the sign is made.
+
+**The GPU session** `rumooz-psl-sent-z` (after a no-GPU rehearsal `rumooz-psl-sent-z-rehearsal`, 8 minutes, all
+steps passed): queued 06:45, ran 07:17 to 09:35, 2.27 hours, six runs, every exit code 0.
+
+**Z.1 check of the starting models (ASL Citizen's own test list, 11 unseen signers, 2,731 signs; NOT a PSL
+result).** `Z0a` 20,522 of 32,941 = **62.3 %** (first five 86.6 %); the paper's video baseline has 63.1 %. `Z0b`
+19,246 = 58.4 % (first five 84.4 %); on stage P's held-out clips GISLR 2,733 of 10,339 = 26.4 %, INCLUDE 720 of
+816 = 88.2 %. So the points and the training work.
+
+**Read 2 (the one that decides): `X1_z0a_HFAD3_27658` against `X1_p0_HFAD3_27658`, same clips, among 6,420
+outputs** (`scripts/analysis/psl_z_score.py` -> `results/psl_sent/stage_z/z_scores.json`; the base run's numbers
+are reproduced exactly):
+
+| test | clips | start `P0_pre` (512 signs) | start `Z0a` (2,731) | points | start `Z0b` |
+|---|---|---|---|---|---|
+| HFAD people, words 8 or more other people signed | 165 | 53 = 32.1 % | 52 = 31.5 % | -0.6 | 50 = 30.3 % |
+| HFAD people, dictionary-only words | 1,218 | 56 = 4.6 % | 37 = 3.0 % | -1.6 | 33 = 2.7 % |
+| W34, 8 unseen people | 853 | 786 = 92.2 % | 763 = 89.5 % | -2.7 | 761 = 89.2 % |
+| PakSign | 1,081 | 82 = 7.6 % | 51 = 4.7 % | -2.9 | 62 = 5.7 % |
+| WLPSL | 208 | 34 = 16.3 % | 28 = 13.5 % | -2.9 | 21 = 10.1 % |
+
+**Reading by the rule of Addendum 63: no line is 3 points up; "no difference" on every line, W34 did not fall by
+3.** Named beside it: every line is lower, not one is higher, with both new starts.
+
+**Read 3 is not opened** (it needed a gain in read 2). The `ALL` runs were trained in the same session and are
+shown only as a description: `X1_z0a_ALL` W34 759 of 853 (base 779), PakSign 45 of 1,081 (84), WLPSL 50 of 208
+(56); `X1_z0b_ALL` 752, 55, 30. **The demo model stays `X1_p0_ALL_27658`.**
+
+**Read 1 (matcher, nothing trained; `psl_match_test.py --enrol --enc …` -> `results/analysis_match/match_z.json`,
+`match_z_enrol_E3_Z0a.json`, `match_z_enrol_E4_Z0b.json`; E1's files unchanged). 1,218 clips, 375 dictionary-only
+words, 3 HFAD people, answers among 6,098 words:**
+
+| what the matcher has | E1 `P0_pre` | `Z0a` | `Z0b` |
+|---|---|---|---|
+| dictionary alone | 42 = 3.45 % | 16 = 1.31 % | 33 = 2.71 % |
+| + one teacher (2,436 questions) | 322 = 13.22 % | 239 = 9.81 % | 464 = 19.05 % |
+| + two teachers | 244 = 20.03 % | 220 = 18.06 % | 353 = 28.98 % |
+| two teachers, centred | 303 = 24.88 % | 240 = 19.70 % | 413 = 33.91 % (first five 56.2 %) |
+| PakSign, dictionary alone (1,081) | 29 | 0 | 19 |
+| WLPSL, dictionary alone (208) | 37 | 0 | 23 |
+
+**Reading by the rule: `Z0a` with one teacher is 9.81 % against 13.22 % = -3.4 points: the bigger ASL set alone
+makes a worse matcher.** Beside it: `Z0b` (ASL Citizen + GISLR + INCLUDE) is +5.8 with one teacher and +9.0 with
+two. That gain is not even: it is between person205 and person255 (136 and 163 of 406 against E1's 24 and 70);
+with hfad_m1 as question or teacher `Z0b` is at or below E1 (30, 32, 52, 51 against 85, 38, 60, 45). Training
+on the two teachers stays far ahead (559 of 1,218 = 45.9 %, Addendum 63).
+
+**What this says.**
+1. More ASL signs in the starting model (2,731 against 512) do not carry over to PSL words, on any test.
+2. `Z0a` alone is a poor encoder for clips recorded another way (PakSign 0, WLPSL 0, hfad_m1 as teacher 2 or 3 of
+   406). A possible reason is the tight crop of ASL Citizen (elbows mostly outside the picture); **not tested.**
+3. The limit stays where Addenda 47 and 63 put it: for a word only the dictionary signer shows, a new person is
+   right about 3 to 5 times in 100 whatever the start, and examples from people recorded like the new person
+   are what move the number (20 to 34 in 100 by matching, 46 by training).
+
+**Not in git:** the points, the pack, `z_outputs.json`, the six run folders with the four models
+(`data/raw/asl_citizen/z_runs/`, and Kaggle's private output). In git: `psl_z_score.py` and the three count files.
