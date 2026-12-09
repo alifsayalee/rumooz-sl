@@ -30,7 +30,8 @@ export default function LetterPlayer() {
   const [index, setIndex] = useState<ClipIndex | null>(null)
   const [text, setText] = useState('ali')
   const [variant, setVariant] = useState(1)
-  const [speed, setSpeed] = useState(1)
+  const [speed, setSpeed] = useState(1)               // word signs
+  const [letterSpeed, setLetterSpeed] = useState(1)   // fingerspelled letters
   const [now, setNow] = useState<Clip | null>(null)
   const [error, setError] = useState('')
   const [plan, setPlan] = useState<SignStep[]>([])
@@ -48,6 +49,7 @@ export default function LetterPlayer() {
       : e.message))
   }, [pipeline, loader, avatar])
   useEffect(() => { if (seq) seq.speed = speed }, [seq, speed])
+  useEffect(() => { if (seq) seq.letterSpeed = letterSpeed }, [seq, letterSpeed])
   useEffect(() => {
     if (!seq) return
     seq.onProgress = (_, clip) => setNow(clip)
@@ -147,10 +149,15 @@ export default function LetterPlayer() {
             <label><input type="radio" checked={variant === 1} onChange={() => setVariant(1)} /> one-handed (v1)</label>
             <label><input type="radio" checked={variant === 2} onChange={() => setVariant(2)} /> two-handed (v2)</label>
           </div>
-          <div className="row">
-            <label htmlFor="spd">Speed {speed.toFixed(2)}×</label>
+          <div className="row" title="Speed of whole-word signs">
+            <label htmlFor="spd" className="speed-label">Sign speed {speed.toFixed(2)}×</label>
             <input id="spd" type="range" min={0.25} max={1.5} step={0.05} value={speed}
                    onChange={(e) => setSpeed(Number(e.target.value))} />
+          </div>
+          <div className="row" title="Speed of single letters when a word is fingerspelled (or a letter is played alone)">
+            <label htmlFor="lspd" className="speed-label">Letter speed {letterSpeed.toFixed(2)}×</label>
+            <input id="lspd" type="range" min={0.25} max={2} step={0.05} value={letterSpeed}
+                   onChange={(e) => setLetterSpeed(Number(e.target.value))} />
           </div>
         </section>
         <section>

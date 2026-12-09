@@ -37,3 +37,4 @@ button.rec { background: #b42318; border-color: #b42318; color: #fff; }
 .key-box label { font-size: 13px; font-weight: 600; }
 .key-box input[type=password] { font: inherit; padding: 6px 8px; border: 1px solid #cfd4da; border-radius: 6px; flex: 1; min-width: 0; }
 .key-box p { margin: 0; }
+.speed-label { min-width: 150px; }
