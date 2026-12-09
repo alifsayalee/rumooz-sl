@@ -29,3 +29,11 @@ input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid #cfd4da; b
 .chip.spell { background: #f3f4f6; border-color: #cfd4da; color: #1b1f24; }
 
 .avatar-pick { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+/* speech to sign (src/speech/SpeechInput.tsx) */
+button.rec { background: #b42318; border-color: #b42318; color: #fff; }
+.file-btn { font-size: 13px; color: #1f6f5c; text-decoration: underline; cursor: pointer; }
+.file-btn.off { opacity: .5; cursor: default; pointer-events: none; }
+.key-box { display: flex; flex-direction: column; gap: 6px; padding: 10px; margin-bottom: 8px; border: 1px solid #e3c88a; border-radius: 6px; background: #fffaf0; }
+.key-box label { font-size: 13px; font-weight: 600; }
+.key-box input[type=password] { font: inherit; padding: 6px 8px; border: 1px solid #cfd4da; border-radius: 6px; flex: 1; min-width: 0; }
+.key-box p { margin: 0; }

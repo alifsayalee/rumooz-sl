@@ -26,8 +26,13 @@ frontend/.vite/
 frontend/vite.config.ts.timestamp-*
 npm-debug.log*
 # secrets / local settings
+# frontend/.env.local holds GROQ_API_KEY (saved by the key box on the Sign player page) - never commit it
 .env
 .env.*
+*.local
+!.env.example
+# git bundles (repo backups / transfers, e.g. rumooz-text-to-sign.bundle)
+*.bundle
 # editors / OS
 .vscode/
 .idea/

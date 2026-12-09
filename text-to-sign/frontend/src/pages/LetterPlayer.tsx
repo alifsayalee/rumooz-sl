@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
 import { useAvatarStage } from './useAvatarStage'
 import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
+import SpeechInput from '../speech/SpeechInput'
 
 // Which processed clips to play: the original pipeline (data/clips), v3 = hand fixes (data/clips_v3,
 // backend/pipeline/build_clips_v3.py), v4 = hand fixes + complete signs (data/clips_v4,
@@ -83,10 +84,10 @@ export default function LetterPlayer() {
     playFiles([pickEntry(index[gloss], variant).file])
   }
 
-  /** text box: whole-word signs where available, fingerspelling for the rest */
-  function signText() {
+  /** text box (or speech): whole-word signs where available, fingerspelling for the rest */
+  function signText(source = text) {
     if (!index || !lookup) return
-    const steps = planSigns(text, index, lookup, variant)
+    const steps = planSigns(source, index, lookup, variant)
     setPlan(steps)
     const missing = [...new Set(steps.flatMap((s) => (s.kind === 'spell' ? s.missing : [])))]
     setError(missing.length ? `No sign or letter clip for: ${missing.join(' ')} (skipped)` : '')
@@ -105,12 +106,13 @@ export default function LetterPlayer() {
         )}
       </div>
       <div className="panel">
+        <SpeechInput disabled={!seq || !index} onText={(english) => { setText(english); signText(english) }} />
         <section>
           <h3>Text to sign</h3>
           <div className="row">
             <input type="text" value={text} onChange={(e) => setText(e.target.value)}
                    onKeyDown={(e) => e.key === 'Enter' && signText()} placeholder="type words, e.g. ali able" />
-            <button className="primary" disabled={!seq || !index} onClick={signText}>Sign</button>
+            <button className="primary" disabled={!seq || !index} onClick={() => signText()}>Sign</button>
           </div>
           <p className="muted">Words with a dictionary sign are signed; other words are fingerspelled.</p>
           {plan.length > 0 && (
