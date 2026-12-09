@@ -13,6 +13,20 @@ The sign → text recogniser lives next door in `../sign-to-text/`.
 PSL dictionary videos ─► backend pipeline (MediaPipe + retargeting) ─► data/clips/*.json ─► frontend player (three.js + VRM avatar)
 ```
 
+### How it works
+
+![Text-to-sign diagram: the backend builds one avatar clip per dictionary sign; the browser turns typed text into a list of signs and plays them on the avatar](readme/text-to-sign-diagram.png)
+
+① **Build the sign library (offline, Python).** Dictionary videos go through MediaPipe, then are
+cleaned, turned into avatar bone rotations and checked so the hands don't pass through each
+other. The result is one JSON clip per sign. ② **Play signs (browser).** Typed text is matched to
+the longest dictionary phrase; words without a sign are fingerspelled. The clips are cross-faded
+and played on the VRM avatar. Grey dashed boxes are planned, not built yet.
+
+Diagram source: [`readme/text-to-sign-diagram.mmd`](readme/text-to-sign-diagram.mmd) (Mermaid).
+After editing it, re-render the image with
+`npx -p @mermaid-js/mermaid-cli mmdc -i readme/text-to-sign-diagram.mmd -o readme/text-to-sign-diagram.png -s 2 -b white`.
+
 **Status (Oct 2026):** the English alphabet works (26 letters, one-handed and two-handed variants).
 You can type a word in the browser and the avatar fingerspells it. Whole words are next.
 
@@ -125,6 +139,7 @@ If the page says *"clips_index.json not found"*, you skipped step 4/5 — there 
 
 ```
 text-to-sign/
+├── readme/                    diagram shown in this README (.png + Mermaid source)
 ├── shared/                    contract between backend and frontend
 │   ├── clip_format.md         what a clip file contains (read this first)
 │   ├── clip.schema.json       same, machine-checkable

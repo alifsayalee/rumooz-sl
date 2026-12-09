@@ -1,0 +1,67 @@
+%% Source of readme/text-to-sign-diagram.png (shown in text-to-sign/README.md).
+%% Re-render after editing:
+%%   npx -p @mermaid-js/mermaid-cli mmdc -i readme/text-to-sign-diagram.mmd -o readme/text-to-sign-diagram.png -s 2 -b white
+flowchart TB
+    subgraph BUILD["① Build the sign library — backend/ (Python, run once, offline)"]
+        direction LR
+        SRC1[("psl.org.pk dictionary<br/>FESF videos<br/>each sign shown twice")]
+        SRC2[("HFAD videos<br/>CC BY 4.0<br/>each sign shown once")]
+        SCR["scraper/psl_scraper.py<br/>videos + metadata"]
+        HF["hfad/ scripts<br/>download + manifest"]
+        EXT["pipeline/extract_landmarks.py<br/>MediaPipe: body, hands, face"]
+        LM[("data/landmarks/<br/>cached .npz")]
+        CLN["pipeline/clean_v4.py<br/>drop impossible hand frames,<br/>keep one whole repetition"]
+        CLH["hfad/clean_hfad.py<br/>one performance per video"]
+        RET["pipeline/retarget_v2.py<br/>landmarks → avatar bone rotations,<br/>joint limits, gap filling"]
+        CON["pipeline/contact_v3.py<br/>hands may not pass<br/>through each other"]
+        OUT[("data/clips_v4/, clips_v4_miko/,<br/>hfad/clips/<br/>one JSON clip per sign<br/>+ clips_index.json")]
+
+        SRC1 --> SCR --> EXT
+        SRC2 --> HF --> EXT
+        EXT --> LM
+        LM --> CLN --> RET
+        LM --> CLH --> RET
+        RET --> CON --> OUT
+    end
+
+    CONTRACT{{"shared/clip_format.md<br/>clip contract between<br/>backend and frontend"}}
+    OUT -.-> CONTRACT
+
+    subgraph PLAY["② Play signs — frontend/src/player/ (TypeScript + three.js, in the browser)"]
+        direction LR
+        IN["Text typed by the user<br/>English or Urdu"]
+        T2S["textToSigns.ts<br/>longest dictionary phrase match;<br/>no sign → fingerspell letters"]
+        LOAD["clipLoader.ts<br/>fetch clips listed in<br/>clips_index.json"]
+        SEQ["sequencer.ts<br/>cross-fade signs,<br/>skip rest pose between them"]
+        AV["stage.ts + loadAvatar.ts<br/>VRM avatar: Jensen or Miko"]
+
+        IN --> T2S --> LOAD --> SEQ --> AV
+    end
+
+    CONTRACT -.-> LOAD
+
+    subgraph NEXT["Planned, not built yet"]
+        direction LR
+        P1["Speech → text"]
+        P2["Sentence → PSL gloss<br/>(PSL word order, drop is/am/are)"]
+        P3["FastAPI server<br/>serves clips (today: Vite dev server)"]
+    end
+
+    P1 -.-> P2 -.-> IN
+    P3 -.-> LOAD
+
+    classDef src fill:#FFF4D6,stroke:#C9A227,color:#3B2F00
+    classDef step fill:#E8F1FF,stroke:#3B6FD8,color:#0B2559
+    classDef store fill:#E9F7EF,stroke:#2E9D5B,color:#0E3B22
+    classDef contract fill:#F3E8FF,stroke:#8A4FD8,color:#2D0B59
+    classDef planned fill:#F5F5F5,stroke:#999,color:#555,stroke-dasharray: 5 4
+
+    class SRC1,SRC2 src
+    class SCR,HF,EXT,CLN,CLH,RET,CON,IN,T2S,LOAD,SEQ,AV step
+    class LM,OUT store
+    class CONTRACT contract
+    class P1,P2,P3 planned
+
+    style BUILD fill:#FAFAFA,stroke:#BBB,color:#222
+    style PLAY fill:#FAFAFA,stroke:#BBB,color:#222
+    style NEXT fill:#FFFFFF,stroke:#BBB,color:#555,stroke-dasharray: 5 4
