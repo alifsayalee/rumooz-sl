@@ -3,3 +3,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# PSL v4 landmark exports at the top of the working copy (~2.2 GB folder + ~4.6 GB of zips);
+# too big for git - shared outside the repo (see the "Team data v1" release / team drive)
+/pslv4_landmarks/
+/pslv4_landmarks*.zip

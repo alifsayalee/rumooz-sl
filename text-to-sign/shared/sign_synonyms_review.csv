@@ -1,0 +1,11 @@
+﻿synonym,sign_id,sign_label,category,status,other_options,keep
+ac,air-conditioner,Air Conditioner,Appliances,manual,,yes
+bike,bicycle,bicycle,Transport,manual,,yes
+dad,father,father,Family and Marriage,manual,,yes
+exam,examination,examination,Classroom,manual,,yes
+fridge,refrigerator,Refrigerator,Appliances,manual,,yes
+kid,child,child,Family and Marriage,manual,,yes
+lady,woman,woman,Family and Marriage,manual,,yes
+mom,mother,mother,Family and Marriage,manual,,yes
+mum,mother,mother,Family and Marriage,manual,,yes
+specs,glasses,glasses,Clothes and Accessories,manual,,yes

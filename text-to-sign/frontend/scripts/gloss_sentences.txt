@@ -1,0 +1,49 @@
+# Everyday sentences, written the way Whisper's English output looks.
+# Used by eval_gloss.ts to compare text -> sign mapping before/after changes. One per line.
+Hello, how are you?
+I am fine, thank you.
+What is your name?
+My name is Ali.
+I don't understand.
+Can you help me?
+Where do you live?
+I live in Islamabad.
+I am going to school tomorrow.
+I went to the hospital yesterday.
+The doctor gave me medicine.
+I have to go to the doctor tomorrow.
+My brother is a teacher.
+My mother is cooking food.
+I want to drink water.
+Are you hungry?
+Did you eat?
+I am very happy today.
+She is my best friend.
+He is not feeling well.
+We are studying for the exam.
+Please close the door.
+What time is it?
+Where is the bathroom?
+I need to wash my clothes.
+The children are playing outside.
+I can't come today.
+It's raining outside.
+Thank you very much.
+Please speak slowly.
+I like reading books.
+Do you speak English?
+I am deaf.
+My father works in a bank.
+Let's go home.
+How much does this cost?
+I will call you later.
+Our class starts at nine.
+I lost my phone.
+Congratulations on your wedding!
+Where is the fridge?
+My mom is a doctor.
+My dad bought a new bike.
+The kid is sleeping.
+I have an exam tomorrow.
+Please turn on the AC.
+Where are my specs?

@@ -30,6 +30,7 @@ export default function SpeechInput({ disabled, onText }: Props) {
   const [state, setState] = useState<'idle' | 'recording' | 'sending'>('idle')
   const [secs, setSecs] = useState(0)
   const [heard, setHeard] = useState('')
+  const [original, setOriginal] = useState('')   // what Whisper wrote, when a second step had to translate it
   const [error, setError] = useState('')
   const rec = useRef<MediaRecorder | null>(null)
   const startedAt = useRef(0)
@@ -90,11 +91,14 @@ export default function SpeechInput({ disabled, onText }: Props) {
         headers: { 'Content-Type': audio.type || 'application/octet-stream' },
         body: audio,
       })
-      const data = (await r.json().catch(() => ({ error: `Server error ${r.status}` }))) as { text?: string; error?: string; needKey?: boolean }
+      const data = (await r.json().catch(() => ({ error: `Server error ${r.status}` }))) as
+        { text?: string; error?: string; needKey?: boolean; original?: string; warning?: string }
       if (data.needKey) setHasKey(false)   // no key, or Groq rejected it -> show the key box again
       if (!r.ok || data.error) throw new Error(data.error ?? `Server error ${r.status}`)
       const text = (data.text ?? '').trim()
       setHeard(text)
+      setOriginal(data.original ?? '')
+      if (data.warning) setError(data.warning)
       if (text) onTextRef.current(text)
       else setError('No speech heard - try again, a little closer to the mic.')
     } catch (e) {
@@ -175,7 +179,8 @@ export default function SpeechInput({ disabled, onText }: Props) {
       </div>
       <p className="muted">Speak Urdu, English or a mix. It is turned into English (Whisper large-v3 on Groq),
         then signed like typed text.</p>
-      {heard && <p>Heard: <b>{heard}</b></p>}
+      {heard && <p>Heard: <b>{heard}</b>
+        {original && <span className="muted" title="Whisper wrote this down without translating; it was translated in a second step"> (from: {original})</span>}</p>}
       {error && <p className="warn">{error}</p>}
     </section>
   )

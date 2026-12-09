@@ -136,7 +136,7 @@ export default function HfadTrial() {
 
   async function signText() {
     if (!seq || !mixed || !mixedLookup) return
-    const steps = planSigns(text, mixed, mixedLookup, 1)
+    const steps = planSigns(text, mixed, mixedLookup, 1, { pslOrder: false })
     setPlan(steps)
     const missing = [...new Set(steps.flatMap((s) => (s.kind === 'spell' ? s.missing : [])))]
     setError(missing.length ? `No sign or letter clip for: ${missing.join(' ')} (skipped)` : '')
@@ -236,6 +236,10 @@ export default function HfadTrial() {
                   {plan.map((s, i) => s.kind === 'word'
                     ? <span key={i} className={`chip ${isHfad(s.gloss) ? 'hfad' : 'word'}`}
                             title={isHfad(s.gloss) ? `HFAD: ${s.gloss.slice(TAG.length)}` : `psl.org.pk: ${s.gloss}`}>{s.text}</span>
+                    : s.kind === 'drop'
+                    ? <span key={i} className="chip drop" title="filler word, left out">{s.text}</span>
+                    : s.kind === 'gap'
+                    ? <span key={i} className="chip gap" title="no sign for this pronoun yet - skipped">{s.text}?</span>
                     : <span key={i} className="chip spell" title="fingerspelled">
                         {s.letters.map((l) => l.letter.toUpperCase()).join('-') || s.text}
                       </span>)}

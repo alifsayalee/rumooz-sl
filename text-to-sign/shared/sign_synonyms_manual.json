@@ -1,0 +1,16 @@
+{
+  "_about": "Hand-checked synonyms. Always beats the generated list. 'add': spoken word -> sign id (gloss in clips_index.json). 'remove': generated synonyms that are wrong. Edit by hand, or fill the review CSV and run: node scripts/build_sign_keys.ts --apply-review",
+  "add": {
+    "fridge": "refrigerator",
+    "mom": "mother",
+    "mum": "mother",
+    "dad": "father",
+    "kid": "child",
+    "bike": "bicycle",
+    "exam": "examination",
+    "lady": "woman",
+    "specs": "glasses",
+    "ac": "air-conditioner"
+  },
+  "remove": []
+}
