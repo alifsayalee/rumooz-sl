@@ -3,6 +3,7 @@ import { buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, ty
 import { useAvatarStage } from './useAvatarStage'
 import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
 import SpeechInput from '../speech/SpeechInput'
+import synonyms from '../player/signSynonyms.json'   // "fridge" -> refrigerator (scripts/build_sign_keys.ts)
 
 // Which processed clips to play: the original pipeline (data/clips), v3 = hand fixes (data/clips_v3,
 // backend/pipeline/build_clips_v3.py), v4 = hand fixes + complete signs (data/clips_v4,
@@ -32,6 +33,8 @@ export default function LetterPlayer() {
   const [variant, setVariant] = useState(1)
   const [speed, setSpeed] = useState(1)               // word signs
   const [letterSpeed, setLetterSpeed] = useState(1)   // fingerspelled letters
+  const [dropFillers, setDropFillers] = useState(true) // leave out "the", "is", "to"... when they have no sign
+  const [pslOrder, setPslOrder] = useState(true)       // time first, verb last
   const [now, setNow] = useState<Clip | null>(null)
   const [error, setError] = useState('')
   const [plan, setPlan] = useState<SignStep[]>([])
@@ -68,7 +71,7 @@ export default function LetterPlayer() {
   }, [seq, loader])
 
   const words = useMemo(() => Object.keys(index ?? {}).sort(), [index])
-  const lookup = useMemo(() => (index ? buildLookup(index) : null), [index])
+  const lookup = useMemo(() => (index ? buildLookup(index, synonyms) : null), [index])
 
   async function playFiles(files: string[]) {
     if (!seq || !files.length) return
@@ -89,7 +92,7 @@ export default function LetterPlayer() {
   /** text box (or speech): whole-word signs where available, fingerspelling for the rest */
   function signText(source = text) {
     if (!index || !lookup) return
-    const steps = planSigns(source, index, lookup, variant)
+    const steps = planSigns(source, index, lookup, variant, { dropFillers, pslOrder })
     setPlan(steps)
     const missing = [...new Set(steps.flatMap((s) => (s.kind === 'spell' ? s.missing : [])))]
     setError(missing.length ? `No sign or letter clip for: ${missing.join(' ')} (skipped)` : '')
@@ -116,11 +119,27 @@ export default function LetterPlayer() {
                    onKeyDown={(e) => e.key === 'Enter' && signText()} placeholder="type words, e.g. ali able" />
             <button className="primary" disabled={!seq || !index} onClick={() => signText()}>Sign</button>
           </div>
-          <p className="muted">Words with a dictionary sign are signed; other words are fingerspelled.</p>
+          <p className="muted">Words with a dictionary sign are signed (also as base forms: going → go, books → book);
+            filler words without a sign are left out; other words are fingerspelled.
+            Orange = no sign yet, skipped.</p>
+          <label className="muted" title="PSL has no articles or 'to be'. Untick to fingerspell them instead.">
+            <input type="checkbox" checked={dropFillers} onChange={(e) => setDropFillers(e.target.checked)} />
+            {' '}Leave out filler words (the, is, to…)
+          </label>
+          <label className="muted" title="Each clause: time first, verb last, then want/need/like/can, then NOT, then the question word. Untick for English order.">
+            <input type="checkbox" checked={pslOrder} onChange={(e) => setPslOrder(e.target.checked)} />
+            {' '}PSL word order (time first, verb last)
+          </label>
           {plan.length > 0 && (
             <div className="plan">
               {plan.map((s, i) => s.kind === 'word'
-                ? <span key={i} className="chip word" title="dictionary sign">{s.text}</span>
+                ? <span key={i} className={`chip word${s.via === 'synonym' ? ' syn' : ''}`}
+                        title={`${s.text} → ${s.entry.english ?? s.gloss}${s.via ? ` (${s.via})` : ''}`}>
+                    {s.via === 'synonym' ? `${s.text} → ${(s.entry.english ?? s.gloss).toLowerCase()}` : s.text}</span>
+                : s.kind === 'drop'
+                ? <span key={i} className="chip drop" title="filler word, left out">{s.text}</span>
+                : s.kind === 'gap'
+                ? <span key={i} className="chip gap" title="no sign for this pronoun in the dictionary yet (PSL points) - skipped">{s.text}?</span>
                 : <span key={i} className="chip spell" title="fingerspelled">
                     {s.letters.map((l) => l.letter.toUpperCase()).join('-') || s.text}
                     {s.missing.length > 0 && <s className="bad"> {s.missing.join('')}</s>}
