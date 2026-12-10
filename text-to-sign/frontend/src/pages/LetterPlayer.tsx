@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { buildLookup, pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
+import { pickEntry, planFiles, planSigns, sampleClip, type Clip, type ClipIndex, type SignStep } from '../player'
 import { useAvatarStage } from './useAvatarStage'
 import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
 import SpeechInput from '../speech/SpeechInput'
 import synonyms from '../player/signSynonyms.json'   // "fridge" -> refrigerator (scripts/build_sign_keys.ts)
+// HFAD signs fill words psl.org.pk has no sign for
+import { HFAD_CREDIT, clipSource, initialUseHfad, isHfadClip, isHfadFile, loadHfadIndex, newHfadLoader, saveUseHfad, signLibrary } from '../signSources'
 
 // Which processed clips to play: the original pipeline (data/clips), v3 = hand fixes (data/clips_v3,
 // backend/pipeline/build_clips_v3.py), v4 = hand fixes + complete signs (data/clips_v4,
@@ -41,6 +43,11 @@ export default function LetterPlayer() {
   const [pipeline, setPipeline] = useState<PipelineKey>(initialPipeline)
   const [tuned, setTuned] = useState(true)
   const loader = useMemo(() => clipLoaderFor(avatar, pipeline, PIPELINES[pipeline].url), [avatar, pipeline])
+  const hfadLoader = useMemo(newHfadLoader, [])
+  const [hfadIndex, setHfadIndex] = useState<ClipIndex | null>(null)
+  const [useHfad, setUseHfad] = useState(initialUseHfad)
+  const clipOf = useMemo(() => clipSource(loader, hfadLoader), [loader, hfadLoader])
+  useEffect(() => { loadHfadIndex(hfadLoader).then(setHfadIndex) }, [hfadLoader])
 
   useEffect(() => {
     setIndex(null)
@@ -71,12 +78,14 @@ export default function LetterPlayer() {
   }, [seq, loader])
 
   const words = useMemo(() => Object.keys(index ?? {}).sort(), [index])
-  const lookup = useMemo(() => (index ? buildLookup(index, synonyms) : null), [index])
+  // psl.org.pk signs first; HFAD signs only for words psl.org.pk has no sign for
+  const lib = useMemo(() => (index ? signLibrary(index, useHfad ? hfadIndex : null, synonyms) : null), [index, hfadIndex, useHfad])
+  const lookup = lib?.lookup ?? null
 
   async function playFiles(files: string[]) {
     if (!seq || !files.length) return
     setStatus('loading clips…')
-    const clips = await Promise.all(files.map((f) => loader.clip(f)))
+    const clips = await Promise.all(files.map((f) => clipOf(f)))
     setStatus('')
     seq.play(clips)
   }
@@ -91,8 +100,8 @@ export default function LetterPlayer() {
 
   /** text box (or speech): whole-word signs where available, fingerspelling for the rest */
   function signText(source = text) {
-    if (!index || !lookup) return
-    const steps = planSigns(source, index, lookup, variant, { dropFillers, pslOrder })
+    if (!lib) return
+    const steps = planSigns(source, lib.index, lib.lookup, variant, { dropFillers, pslOrder })
     setPlan(steps)
     const missing = [...new Set(steps.flatMap((s) => (s.kind === 'spell' ? s.missing : [])))]
     setError(missing.length ? `No sign or letter clip for: ${missing.join(' ')} (skipped)` : '')
@@ -106,7 +115,8 @@ export default function LetterPlayer() {
         {(status || now) && (
           <div className="overlay">
             {status || <>Signing: <b>{now?.english ?? now?.gloss}</b> {now?.urdu && <span dir="rtl"> · {now.urdu}</span>}
-              <span className="muted"> (variant {now?.variant}, {PIPELINES[pipeline].label.toLowerCase()} processing)</span></>}
+              {isHfadClip(now) ? <span className="muted"> (HFAD sign)</span>
+                : <span className="muted"> (variant {now?.variant}, {PIPELINES[pipeline].label.toLowerCase()} processing)</span>}</>}
           </div>
         )}
       </div>
@@ -130,11 +140,16 @@ export default function LetterPlayer() {
             <input type="checkbox" checked={pslOrder} onChange={(e) => setPslOrder(e.target.checked)} />
             {' '}PSL word order (time first, verb last)
           </label>
+          <label className="muted" title="Words psl.org.pk has no sign for are signed with HFAD signs (blue) instead of being fingerspelled">
+            <input type="checkbox" checked={useHfad && !!hfadIndex} disabled={!hfadIndex}
+                   onChange={(e) => { saveUseHfad(e.target.checked); setUseHfad(e.target.checked) }} />
+            {' '}Fill gaps with HFAD signs{!hfadIndex ? ' (HFAD clips not built)' : useHfad && lib ? ` (+${lib.hfadAdded} words)` : ''}
+          </label>
           {plan.length > 0 && (
             <div className="plan">
               {plan.map((s, i) => s.kind === 'word'
-                ? <span key={i} className={`chip word${s.via === 'synonym' ? ' syn' : ''}`}
-                        title={`${s.text} → ${s.entry.english ?? s.gloss}${s.via ? ` (${s.via})` : ''}`}>
+                ? <span key={i} className={`chip word${s.via === 'synonym' ? ' syn' : ''}${isHfadFile(s.entry.file) ? ' hfad' : ''}`}
+                        title={`${s.text} → ${s.entry.english ?? s.gloss}${s.via ? ` (${s.via})` : ''}${isHfadFile(s.entry.file) ? ' - HFAD sign' : ''}`}>
                     {s.via === 'synonym' ? `${s.text} → ${(s.entry.english ?? s.gloss).toLowerCase()}` : s.text}</span>
                 : s.kind === 'drop'
                 ? <span key={i} className="chip drop" title="filler word, left out">{s.text}</span>
@@ -146,6 +161,7 @@ export default function LetterPlayer() {
                   </span>)}
             </div>
           )}
+          {plan.some((s) => s.kind === 'word' && isHfadFile(s.entry.file)) && <p className="muted">Blue = {HFAD_CREDIT}</p>}
         </section>
         <section>
           <h3>Options</h3>

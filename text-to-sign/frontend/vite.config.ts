@@ -14,6 +14,9 @@ const CLIPS_V3_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V3_
 const CLIPS_V4_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V4_DIR ?? '../data/clips_v4')
 // v4 clips built for the Miko avatar's bigger hands (backend/pipeline/build_clips_v4_miko.py), served at /clips_v4_miko/
 const CLIPS_V4_MIKO_DIR = path.resolve(import.meta.dirname, process.env.PSL_CLIPS_V4_MIKO_DIR ?? '../data/clips_v4_miko')
+// HFAD signs (backend/hfad/build_clips_hfad.py), served at /clips_hfad/: the Sign player and Document reader use them
+// for words psl.org.pk has no sign for (src/signSources.ts). The HFAD trial page has its own route (vite.hfad.ts).
+const HFAD_CLIPS_DIR = path.resolve(import.meta.dirname, process.env.PSL_HFAD_CLIPS_DIR ?? '../data/hfad/clips')
 // source videos (for the "Video vs avatar" page), served at /videos/<category>/<video>.mp4
 const VIDEOS_DIR = path.resolve(import.meta.dirname, process.env.PSL_VIDEOS_DIR ?? '../data/raw/psl_dictionary/videos')
 
@@ -74,7 +77,7 @@ function serveVideos(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR), serveClips('/clips_v4_miko', CLIPS_V4_MIKO_DIR), serveVideos(),
+  plugins: [react(), serveClips(), serveClips('/clips_v3', CLIPS_V3_DIR), serveClips('/clips_v4', CLIPS_V4_DIR), serveClips('/clips_v4_miko', CLIPS_V4_MIKO_DIR), serveClips('/clips_hfad', HFAD_CLIPS_DIR), serveVideos(),
     ...hfadTrial(),   // HFAD-TRIAL
     speechApi(),   // SPEECH
   ],

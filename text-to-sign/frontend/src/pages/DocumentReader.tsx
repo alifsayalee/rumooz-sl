@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { buildLookup, type Clip, type ClipIndex } from '../player'
+import { type Clip, type ClipIndex } from '../player'
 import { useAvatarStage } from './useAvatarStage'
 import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
 import synonyms from '../player/signSynonyms.json'
+import { HFAD_CREDIT, clipSource, initialUseHfad, isHfadClip, isHfadFile, loadHfadIndex, newHfadLoader, saveUseHfad, signLibrary } from '../signSources'
 import { ACCEPT, extractText, textParagraphs, type ExtractedDoc } from '../document/extractText'
 import { coverage, planSentence, sliceSentence, toSentences, tokenKind, type SentencePlan } from '../document/readAlong'
 import './documentReader.css'
@@ -46,7 +47,13 @@ export default function DocumentReader() {
   const [pipeline, setPipeline] = useState<PipelineKey>(initialPipeline)
   const [tuned, setTuned] = useState(true)
   const loader = useMemo(() => clipLoaderFor(avatar, pipeline, PIPELINES[pipeline].url), [avatar, pipeline])
-  const lookup = useMemo(() => (index ? buildLookup(index, synonyms) : null), [index])
+  const hfadLoader = useMemo(newHfadLoader, [])
+  const [hfadIndex, setHfadIndex] = useState<ClipIndex | null>(null)
+  const [useHfad, setUseHfad] = useState(initialUseHfad)
+  useEffect(() => { loadHfadIndex(hfadLoader).then(setHfadIndex) }, [hfadLoader])
+  const clipOf = useMemo(() => clipSource(loader, hfadLoader), [loader, hfadLoader])
+  // psl.org.pk signs first; HFAD signs only for words psl.org.pk has no sign for
+  const lib = useMemo(() => (index ? signLibrary(index, useHfad ? hfadIndex : null, synonyms) : null), [index, hfadIndex, useHfad])
 
   const [doc, setDoc] = useState<ExtractedDoc | null>(null)
   const [reading, setReading] = useState('')        // "reading page 3 of 10…"
@@ -70,9 +77,9 @@ export default function DocumentReader() {
   const [playPlan, setPlayPlan] = useState<{ sid: number; plan: SentencePlan } | null>(null)
 
   const sentences = useMemo(() => (doc ? toSentences(doc.paragraphs) : []), [doc])
-  const plans = useMemo<SentencePlan[]>(() => (index && lookup
-    ? sentences.map((s) => planSentence(s, index, lookup, { variant, dropFillers, pslOrder })) : []),
-  [sentences, index, lookup, variant, dropFillers, pslOrder])
+  const plans = useMemo<SentencePlan[]>(() => (lib
+    ? sentences.map((s) => planSentence(s, lib.index, lib.lookup, { variant, dropFillers, pslOrder })) : []),
+  [sentences, lib, variant, dropFillers, pslOrder])
   const cov = useMemo(() => coverage(plans), [plans])
   const paragraphs = useMemo(() => {
     const out: number[][] = []
@@ -96,8 +103,8 @@ export default function DocumentReader() {
   // ---- playback: one sentence per Sequencer.play(), then the next one
   const run = useRef(0)                 // bumps on every new play/stop, so stale async work is ignored
   const gapTimer = useRef<number>(0)
-  const latest = useRef({ plans, sentences, index, lookup, opts: { variant, dropFillers, pslOrder } })
-  latest.current = { plans, sentences, index, lookup, opts: { variant, dropFillers, pslOrder } }
+  const latest = useRef({ plans, sentences, lib, opts: { variant, dropFillers, pslOrder } })
+  latest.current = { plans, sentences, lib, opts: { variant, dropFillers, pslOrder } }
 
   const stop = useCallback(() => {
     run.current++
@@ -112,17 +119,17 @@ export default function DocumentReader() {
     if (!seq) return
     const id = ++run.current
     window.clearTimeout(gapTimer.current)
-    const { plans, sentences, index, lookup, opts } = latest.current
+    const { plans, sentences, lib, opts } = latest.current
     if (i >= sentences.length) { setPlaying(false); setStep(-1); setNow(null); return }
     setCur(i)
     setStep(-1)
     setPlaying(true)
     let plan = plans[i]
     const s = sentences[i]
-    if (plan && fromToken > 0 && index && lookup && s.aligned) {
+    if (plan && fromToken > 0 && lib && s.aligned) {
       // re-plan the rest of the sentence; its word ranges are shifted back onto the whole sentence
       const { sub, offset } = sliceSentence(s, fromToken)
-      const p = planSentence(sub, index, lookup, opts)
+      const p = planSentence(sub, lib.index, lib.lookup, opts)
       plan = { ...p, ranges: p.ranges.map(([a, b]) => [a + offset, b + offset] as [number, number]) }
     }
     setPlayPlan(plan ? { sid: i, plan } : null)
@@ -133,7 +140,7 @@ export default function DocumentReader() {
     setStatus('loading signs…')
     let clips: Clip[]
     try {
-      clips = await Promise.all(plan.files.map((f) => loader.clip(f)))
+      clips = await Promise.all(plan.files.map((f) => clipOf(f)))
     } catch (e) {
       if (run.current !== id) return
       setError(`Could not load a sign clip: ${(e as Error).message}`)
@@ -144,7 +151,7 @@ export default function DocumentReader() {
     if (run.current !== id) return
     setStatus('')
     // fetch the next sentence's clips while this one plays
-    plans[i + 1]?.files.forEach((f) => { loader.clip(f).catch(() => {}) })
+    plans[i + 1]?.files.forEach((f) => { clipOf(f).catch(() => {}) })
     seq.onProgress = (k, clip) => { if (run.current === id) { setStep(plan.fileStep[k]); setNow(clip) } }
     seq.onEnd = () => {
       if (run.current !== id) return
@@ -152,7 +159,7 @@ export default function DocumentReader() {
       gapTimer.current = window.setTimeout(() => { if (run.current === id) playFrom(i + 1) }, SENTENCE_GAP * 1000)
     }
     seq.play(clips)
-  }, [seq, loader, setStatus])
+  }, [seq, clipOf, setStatus])
 
   // stop when the document, the options or the page change
   useEffect(() => stop, [stop])
@@ -309,7 +316,7 @@ export default function DocumentReader() {
           <div className="canvas-host" ref={ref} />
           {(status || now) && (
             <div className="overlay">
-              {status || <>Signing: <b>{now?.english ?? now?.gloss}</b>{now?.urdu && <span dir="rtl"> · {now.urdu}</span>}</>}
+              {status || <>Signing: <b>{now?.english ?? now?.gloss}</b>{now?.urdu && <span dir="rtl"> · {now.urdu}</span>}{isHfadClip(now) && <span className="muted"> (HFAD sign)</span>}</>}
             </div>
           )}
         </div>
@@ -329,23 +336,25 @@ export default function DocumentReader() {
           {plan && (
             <div className="plan gloss" title="Signs for this sentence, in the order the avatar signs them">
               {plan.steps.map((st, k) => st.kind === 'drop' || st.kind === 'gap' ? null : (
-                <span key={k} className={`chip ${st.kind === 'word' ? 'word' : 'spell'}${k === step ? ' now' : ''}`}>
-                  {st.kind === 'word' ? (st.entry.english ?? st.gloss).toUpperCase()
+                <span key={k} className={`chip ${st.kind === 'word' ? 'word' : 'spell'}${st.kind === 'word' && isHfadFile(st.entry.file) ? ' hfad' : ''}${k === step ? ' now' : ''}`}>
+                  {st.kind === 'word' ? (isHfadFile(st.entry.file) ? st.text : st.entry.english ?? st.gloss).toUpperCase()
                     : st.letters.map((l) => l.letter.toUpperCase()).join('-') || st.text}
                 </span>
               ))}
               {plan.files.length === 0 && <span className="muted">nothing to sign in this sentence</span>}
             </div>
           )}
+          {plan?.steps.some((st) => st.kind === 'word' && isHfadFile(st.entry.file)) && <p className="muted credit">Blue = {HFAD_CREDIT}</p>}
 
           {doc && index && (
             <div className="coverage" title="Share of the document's words">
               <div className="bar">
                 <span className="b-sign" style={{ width: `${pct(cov.sign)}%` }} />
+                <span className="b-hfad" style={{ width: `${pct(cov.hfad)}%` }} />
                 <span className="b-spell" style={{ width: `${pct(cov.spell)}%` }} />
                 <span className="b-drop" style={{ width: `${pct(cov.drop + cov.gap)}%` }} />
               </div>
-              <span className="muted"><i className="dot b-sign" />{pct(cov.sign)}% signed · <i className="dot b-spell" />{pct(cov.spell)}% fingerspelled
+              <span className="muted"><i className="dot b-sign" />{pct(cov.sign)}% signed{cov.hfad > 0 && <> · <i className="dot b-hfad" />{pct(cov.hfad)}% HFAD signs</>} · <i className="dot b-spell" />{pct(cov.spell)}% fingerspelled
                 · <i className="dot b-drop" />{pct(cov.drop + cov.gap)}% left out</span>
             </div>
           )}
@@ -363,12 +372,16 @@ export default function DocumentReader() {
               </div>
               <label className="muted"><input type="checkbox" checked={showKinds} onChange={(e) => setShowKinds(e.target.checked)} />
                 {' '}Mark words in the document by how they are signed</label>
-              {showKinds && <p className="muted legend">plain = signed · <span className="k-spell">dotted</span> = fingerspelled
+              {showKinds && <p className="muted legend">plain = signed · <span className="k-hfad">blue</span> = HFAD sign · <span className="k-spell">dotted</span> = fingerspelled
                 · <span className="k-drop">grey</span> = left out · <span className="k-gap">wavy</span> = no sign yet (skipped)</p>}
               <label className="muted"><input type="checkbox" checked={dropFillers} onChange={(e) => setDropFillers(e.target.checked)} />
                 {' '}Leave out filler words (the, is, to…)</label>
               <label className="muted"><input type="checkbox" checked={pslOrder} onChange={(e) => setPslOrder(e.target.checked)} />
                 {' '}PSL word order (time first, verb last)</label>
+              <label className="muted" title="Words psl.org.pk has no sign for are signed with HFAD signs (blue) instead of being fingerspelled">
+                <input type="checkbox" checked={useHfad && !!hfadIndex} disabled={!hfadIndex}
+                       onChange={(e) => { saveUseHfad(e.target.checked); setUseHfad(e.target.checked) }} />
+                {' '}Fill gaps with HFAD signs{!hfadIndex ? ' (HFAD clips not built)' : useHfad && lib ? ` (+${lib.hfadAdded} words)` : ''}</label>
               <div className="row">
                 <label><input type="radio" checked={variant === 1} onChange={() => setVariant(1)} /> one-handed (v1)</label>
                 <label><input type="radio" checked={variant === 2} onChange={() => setVariant(2)} /> two-handed (v2)</label>
