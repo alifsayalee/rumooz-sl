@@ -1,4 +1,5 @@
 import { clauseStarts, normalize, planSigns, pslOrder, type ClipIndex, type SignLookup, type SignStep } from '../player'
+import { isHfadFile } from '../signSources'
 
 /**
  * Document text -> sentences the avatar signs one at a time, with a map from every sign back to
@@ -18,7 +19,8 @@ export interface Sentence {
   aligned: boolean
 }
 
-export type WordKind = 'sign' | 'spell' | 'drop' | 'gap'
+/** sign = psl.org.pk sign, hfad = HFAD sign (filling a psl.org.pk gap) */
+export type WordKind = 'sign' | 'hfad' | 'spell' | 'drop' | 'gap'
 
 export interface SentencePlan {
   steps: SignStep[]              // in playing order (PSL order if chosen)
@@ -90,7 +92,7 @@ export function planSentence(s: Sentence, index: ClipIndex, lookup: SignLookup, 
   for (const st of english) {
     const n = Math.max(1, st.text.split(' ').filter(Boolean).length)
     range.set(st, [w, w + n])
-    const kind: WordKind = st.kind === 'word' ? 'sign' : st.kind
+    const kind: WordKind = st.kind === 'word' ? (isHfadFile(st.entry.file) ? 'hfad' : 'sign') : st.kind
     for (let k = 0; k < n; k++) wordKind.push(kind)
     w += n
   }
@@ -104,10 +106,10 @@ export function planSentence(s: Sentence, index: ClipIndex, lookup: SignLookup, 
   return { steps, ranges: steps.map((st) => range.get(st)!), files, fileStep, wordKind }
 }
 
-export interface Coverage { words: number; sign: number; spell: number; drop: number; gap: number }
+export interface Coverage { words: number; sign: number; hfad: number; spell: number; drop: number; gap: number }
 
 export function coverage(plans: SentencePlan[]): Coverage {
-  const c: Coverage = { words: 0, sign: 0, spell: 0, drop: 0, gap: 0 }
+  const c: Coverage = { words: 0, sign: 0, hfad: 0, spell: 0, drop: 0, gap: 0 }
   for (const p of plans) for (const k of p.wordKind) { c.words++; c[k]++ }
   return c
 }
