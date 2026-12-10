@@ -72,6 +72,12 @@ export function toSentences(paragraphs: string[]): Sentence[] {
   return out
 }
 
+/** The sentence from token k onwards, to start signing at a clicked word. offset = normalized words skipped. */
+export function sliceSentence(s: Sentence, k: number): { sub: Sentence; offset: number } {
+  const text = s.tokens.slice(k).map((t) => t.text + t.space).join('').trim()
+  return { sub: { ...s, text, ...tokenize(text) }, offset: s.tokens[k]?.w0 ?? 0 }
+}
+
 export interface PlanOpts { variant: number; dropFillers: boolean; pslOrder: boolean }
 
 /** Plan one sentence. Same result as planSigns(), plus which words each sign came from. */

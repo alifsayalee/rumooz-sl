@@ -24,9 +24,12 @@
 .doc-text { flex: 1; overflow: auto; padding: 8px 28px 40vh; font-size: 17px; line-height: 1.75; max-width: 75ch; }
 .doc-text p { margin: 0 0 1em; }
 .sent { cursor: pointer; border-radius: 4px; transition: background-color .15s; }
-.sent:hover { background: #f0f3f6; }
+/* hover: the sentence under the cursor gets a light tint, the word under it a darker one; click a word = sign from it */
+.sent:hover { background: #eef6f2; box-shadow: 0 0 0 2px #eef6f2; }
 .sent.cur { background: #e6f4ef; box-shadow: 0 0 0 2px #e6f4ef; }
-.tok { border-radius: 3px; transition: background-color .1s, color .1s; }
+.sent.cur:hover { background: #dcefe7; box-shadow: 0 0 0 2px #dcefe7; }
+.tok { border-radius: 3px; cursor: pointer; transition: background-color .1s, color .1s; }
+.tok:hover { background: #b7dccd; box-shadow: 0 0 0 2px #b7dccd; }
 .tok.now { background: #1f6f5c; color: #fff; box-shadow: 0 0 0 2px #1f6f5c; }
 /* "Mark words by how they are signed" */
 .doc-text.kinds .tok.k-spell { text-decoration: underline dotted #6b7480 2px; text-underline-offset: 4px; }

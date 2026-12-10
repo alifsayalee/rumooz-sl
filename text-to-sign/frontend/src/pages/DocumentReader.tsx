@@ -4,7 +4,7 @@ import { useAvatarStage } from './useAvatarStage'
 import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
 import synonyms from '../player/signSynonyms.json'
 import { ACCEPT, extractText, textParagraphs, type ExtractedDoc } from '../document/extractText'
-import { coverage, planSentence, toSentences, tokenKind, type SentencePlan } from '../document/readAlong'
+import { coverage, planSentence, sliceSentence, toSentences, tokenKind, type SentencePlan } from '../document/readAlong'
 import './documentReader.css'
 
 /**
@@ -66,6 +66,8 @@ export default function DocumentReader() {
   const [step, setStep] = useState(-1)               // sign within it
   const [playing, setPlaying] = useState(false)
   const [now, setNow] = useState<Clip | null>(null)
+  // plan being played when it differs from plans[sid] (signing started at a clicked word)
+  const [playPlan, setPlayPlan] = useState<{ sid: number; plan: SentencePlan } | null>(null)
 
   const sentences = useMemo(() => (doc ? toSentences(doc.paragraphs) : []), [doc])
   const plans = useMemo<SentencePlan[]>(() => (index && lookup
@@ -94,8 +96,8 @@ export default function DocumentReader() {
   // ---- playback: one sentence per Sequencer.play(), then the next one
   const run = useRef(0)                 // bumps on every new play/stop, so stale async work is ignored
   const gapTimer = useRef<number>(0)
-  const latest = useRef({ plans, sentences })
-  latest.current = { plans, sentences }
+  const latest = useRef({ plans, sentences, index, lookup, opts: { variant, dropFillers, pslOrder } })
+  latest.current = { plans, sentences, index, lookup, opts: { variant, dropFillers, pslOrder } }
 
   const stop = useCallback(() => {
     run.current++
@@ -105,16 +107,25 @@ export default function DocumentReader() {
     setStatus('')
   }, [seq, setStatus])
 
-  const playFrom = useCallback(async (i: number) => {
+  /** sign sentence i (from its token `fromToken`, when a word was clicked), then go on with the next sentences */
+  const playFrom = useCallback(async (i: number, fromToken = 0) => {
     if (!seq) return
     const id = ++run.current
     window.clearTimeout(gapTimer.current)
-    const { plans, sentences } = latest.current
+    const { plans, sentences, index, lookup, opts } = latest.current
     if (i >= sentences.length) { setPlaying(false); setStep(-1); setNow(null); return }
     setCur(i)
     setStep(-1)
     setPlaying(true)
-    const plan = plans[i]
+    let plan = plans[i]
+    const s = sentences[i]
+    if (plan && fromToken > 0 && index && lookup && s.aligned) {
+      // re-plan the rest of the sentence; its word ranges are shifted back onto the whole sentence
+      const { sub, offset } = sliceSentence(s, fromToken)
+      const p = planSentence(sub, index, lookup, opts)
+      plan = { ...p, ranges: p.ranges.map(([a, b]) => [a + offset, b + offset] as [number, number]) }
+    }
+    setPlayPlan(plan ? { sid: i, plan } : null)
     if (!plan || !plan.files.length) {      // nothing to sign here (only filler words): go on
       gapTimer.current = window.setTimeout(() => { if (run.current === id) playFrom(i + 1) }, 200)
       return
@@ -145,7 +156,7 @@ export default function DocumentReader() {
 
   // stop when the document, the options or the page change
   useEffect(() => stop, [stop])
-  useEffect(() => { stop(); setStep(-1) }, [plans, stop])
+  useEffect(() => { stop(); setStep(-1); setPlayPlan(null) }, [plans, stop])
 
   // keep the sentence being signed in view
   const docRef = useRef<HTMLDivElement>(null)
@@ -218,7 +229,7 @@ export default function DocumentReader() {
     if (f) open(f)
   }
 
-  const plan = plans[cur]
+  const plan = playPlan && playPlan.sid === cur ? playPlan.plan : plans[cur]
   const active = plan && step >= 0 ? plan.ranges[step] : null
   const pct = (n: number) => (cov.words ? Math.round((100 * n) / cov.words) : 0)
   const ready = !!seq && !!index
@@ -276,11 +287,12 @@ export default function DocumentReader() {
                   const isCur = sid === cur
                   return (
                     <span key={sid} data-s={sid} className={`sent${isCur ? ' cur' : ''}`}
-                          onClick={() => playFrom(sid)} title="Click to sign from here">
+                          onClick={() => playFrom(sid)} title="Click a word to sign from there">
                       {s.tokens.map((t, k) => {
                         const on = isCur && active && s.aligned && t.w0 < active[1] && t.w1 > active[0]
                         const kind = showKinds ? tokenKind(t, pl) : null
-                        return <span key={k}><span className={`tok${on ? ' now' : ''}${kind ? ` k-${kind}` : ''}`}>{t.text}</span>{t.space}</span>
+                        return <span key={k}><span className={`tok${on ? ' now' : ''}${kind ? ` k-${kind}` : ''}`}
+                          onClick={(e) => { e.stopPropagation(); playFrom(sid, k) }}>{t.text}</span>{t.space}</span>
                       })}{' '}
                     </span>
                   )
