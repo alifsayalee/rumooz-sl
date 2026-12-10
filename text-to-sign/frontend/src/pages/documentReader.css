@@ -1,0 +1,71 @@
+/* Document reader (src/pages/DocumentReader.tsx): document left, avatar right */
+.doc-layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr); grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; }
+/* The renderer rounds the canvas to whole pixels, so it can be up to 0.5px wider than its pane. This pane touches the
+   right edge of the window: without clipping, that sliver can make the page scrollbar flicker on and off (the page shakes). */
+.avatar-pane .viewport, .avatar-pane .canvas-host { overflow: hidden; }
+
+/* ---- left: document */
+.doc-pane { display: flex; flex-direction: column; min-height: 0; background: #fff; border-right: 1px solid #e3e6ea; }
+.doc-pane.drag { outline: 3px dashed #1f6f5c; outline-offset: -8px; background: #f3faf7; }
+.doc-toolbar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #e3e6ea; flex-wrap: wrap; }
+.doc-toolbar .spacer { flex: 1; }
+.doc-name { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-msg { margin: 10px 16px 0; }
+
+.drop-zone { margin: 24px; padding: 48px 24px; border: 2px dashed #cfd4da; border-radius: 12px; text-align: center; cursor: pointer; color: #1b1f24; }
+.drop-zone:hover, .drop-zone:focus-visible { border-color: #1f6f5c; background: #f3faf7; outline: none; }
+.drop-zone p { margin: 6px 0; }
+.drop-icon { font-size: 32px; color: #1f6f5c; }
+.row.center { justify-content: center; margin-top: 16px; }
+
+.paste-box { display: flex; flex-direction: column; gap: 8px; padding: 16px; flex: 1; min-height: 0; }
+.paste-box textarea { flex: 1; min-height: 200px; font: inherit; font-size: 15px; line-height: 1.6; padding: 10px; border: 1px solid #cfd4da; border-radius: 6px; resize: none; }
+
+.doc-text { flex: 1; overflow: auto; padding: 8px 28px 40vh; font-size: 17px; line-height: 1.75; max-width: 75ch; }
+.doc-text p { margin: 0 0 1em; }
+.sent { cursor: pointer; border-radius: 4px; transition: background-color .15s; }
+/* hover: the sentence under the cursor gets a light tint, the word under it a darker one; click a word = sign from it */
+.sent:hover { background: #eef6f2; box-shadow: 0 0 0 2px #eef6f2; }
+.sent.cur { background: #e6f4ef; box-shadow: 0 0 0 2px #e6f4ef; }
+.sent.cur:hover { background: #dcefe7; box-shadow: 0 0 0 2px #dcefe7; }
+.tok { border-radius: 3px; cursor: pointer; transition: background-color .1s, color .1s; }
+.tok:hover { background: #b7dccd; box-shadow: 0 0 0 2px #b7dccd; }
+.tok.now { background: #1f6f5c; color: #fff; box-shadow: 0 0 0 2px #1f6f5c; }
+/* "Mark words by how they are signed" */
+.doc-text.kinds .tok.k-spell { text-decoration: underline dotted #6b7480 2px; text-underline-offset: 4px; }
+.doc-text.kinds .tok.k-drop { color: #9aa3ad; }
+.doc-text.kinds .tok.k-gap { text-decoration: underline wavy #e8a33d 1px; text-underline-offset: 4px; }
+.doc-text.kinds .tok.now { color: #fff; text-decoration: none; }
+.legend { margin: -4px 0 0 22px; }
+.legend .k-spell { text-decoration: underline dotted #6b7480 2px; text-underline-offset: 3px; }
+.legend .k-drop { color: #9aa3ad; }
+.legend .k-gap { text-decoration: underline wavy #e8a33d 1px; text-underline-offset: 3px; }
+
+/* ---- right: avatar + controls */
+.avatar-pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+.avatar-pane .viewport { flex: 1; }
+.reader-controls { padding: 12px 14px; background: #fff; border-top: 1px solid #e3e6ea; display: flex; flex-direction: column; gap: 10px; max-height: 50%; overflow: auto; }
+.transport button { min-width: 40px; }
+.transport .play { min-width: 150px; }
+button.link { border: 0; background: none; color: #1f6f5c; text-decoration: underline; padding: 0 4px; }
+.plan.gloss { margin-top: 0; }
+.chip.now { background: #1f6f5c; color: #fff; }
+.chip.spell.now { background: #1b1f24; border-color: #1b1f24; color: #fff; }
+
+.coverage { display: flex; flex-direction: column; gap: 4px; }
+.coverage .bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: #eef0f3; }
+.b-sign { background: #1f6f5c; } .b-spell { background: #9aa3ad; } .b-drop { background: #dfe3e8; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+details summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.opts { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .doc-layout { grid-template-columns: 1fr; grid-template-rows: max-content max-content; align-content: start; overflow: auto; }
+  .avatar-pane { order: -1; min-height: auto; }
+  .doc-pane { min-height: auto; }
+  .doc-text { overflow: visible; }
+  .avatar-pane .viewport { flex: none; height: 40vh; }
+  .reader-controls { max-height: none; overflow: visible; }
+  .doc-pane { border-right: 0; border-top: 1px solid #e3e6ea; }
+  .doc-text { padding-bottom: 24px; }
+}
