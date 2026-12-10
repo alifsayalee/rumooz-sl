@@ -4184,3 +4184,52 @@ addendum before any run.
 
 **Not in git:** the pack, the runs' folders (decoded rows, models). In git: this addendum, the scoring script and
 `results/psl_sent/stage_h/h_scores.json` (counts only).
+
+---
+
+## Addendum 69: stage H, part 2 plan: the signer curve, how many people a word needs (11 Dec 2026, 03:46 PKT; written before any run of it)
+
+Addendum 66 said: "only if read 1 shows a gain: the signer curve on these words". Read 1 gained (Addendum 68).
+The question is Ali's of 9 Dec: how many signers does a word need (a team of three would record).
+
+### The runs (one GPU session, two at a time, about 3.2 hours)
+Everything is `H1_front_HFAD3_27658` (frozen stage-X word model, 6,420 outputs, start `P0_pre`, 27,658 steps,
+batch 32, same examples, seed and tests; held out `hfad_m1`, person205, person255); only the persons of the new
+pack that are trained on change (`h_train_run.py --h-people`, new in this addendum). person206 is left out of the
+curve: he has 362 of the 767 entries.
+
+| Run | New training people | Camera |
+|---|---|---|
+| `H2_front_p101-151-203-253_HFAD3` | 4 | front |
+| `H2_front_p101_HFAD3` | 1 | front |
+| `H2_front_p101-151_HFAD3` | 2 | front |
+| `H2_front_p101-151-203_HFAD3` | 3 | front |
+| `H2_front_p203_HFAD3` | 1 (another person) | front |
+| `H2_front_p203-253_HFAD3` | 2 (the other two) | front |
+| `H2_front_p151-203-253_HFAD3` | 3 (another three) | front |
+| `H2_all4_p101_HFAD3` | 1, with his four cameras | all four |
+
+The persons are taken by their numbers, fixed here before any number: the first set grows 101, 151, 203, 253; the
+second run of a size takes the remaining people (for three: the three without 101). No person is chosen by a
+result. 0 people is the base `X1_p0_HFAD3_27658`; 4 people plus person206's 362 entries is `H1_front_HFAD3_27658`.
+
+### How it is read (fixed now; top-1 among 6,420; the same held-out clips)
+1. **The curve.** For 0, 1, 2, 3, 4 new people: clips right on (a) the 906 clips of the words with no other
+   training person (so the word has exactly that many training people) and (b) the 1,218 clips of the words that
+   have the dictionary signer too. For 1, 2 and 3 people both runs are shown and their mean. Top-5 beside it.
+2. **Enough people:** the smallest number of people whose mean on the 906 clips is within 3 points of the
+   four-people run. Named as "from this number on, one more person adds less than 3 points here".
+3. **Cameras or people:** `H2_all4_p101` (one person, four cameras, four clips a word) against `H2_front_p101`
+   (the same person, one camera) and against the four-people run (four clips a word as well, from four people),
+   on the 2,124 clips: 3 points or more is a difference.
+4. **The 34-signer test** (853 clips, 786 in the base) for every run: a fall of 3 points or more is named.
+
+### Limits
+- One seed per run; two choices of people per size at most. The held-out people are HFAD people (Addendum 68).
+- Every person has one clip per word and camera here, so the curve says nothing about more repetitions by one
+  person (the 34-signer count of 9 Dec in Addendum 66 is the evidence on that).
+- The people of this data set sign in one recording project; how far the curve holds for people recorded at
+  home with other cameras is not measured.
+
+**Not in git:** the runs' folders. In git: the code change (`h_data.py`, `h_train_run.py`, the driver), the test,
+this addendum, and later the count file.

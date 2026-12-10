@@ -5,7 +5,8 @@ STAGE "pack"       (CPU, INTERNET ON): the 28 archives of the public release are
                    deleted; the two we already hold are only compared with the frozen stage-B pack; the other 26 go
                    into /kaggle/working/psl_sent_h/psl_sent_h_points_v1.npz (scripts/psl_sent/h_fetch_pack.py of the
                    stage-H code archive). Points only.
-STAGE "train"      (two GPUs, no internet): the runs of H_RUNS, two at a time: the FROZEN stage-X code archive,
+STAGE "train"      (two GPUs, no internet): the runs of H1_RUNS (RUNSET "h1", Addendum 66) or H2_RUNS (RUNSET "h2",
+                   Addendum 69: the signer curve, --h-people), two at a time: the FROZEN stage-X code archive,
                    unpacked and checked, plus the two stage-H files copied into it (h_data.py, h_train_run.py).
                    h_train_run.py calls x_train_run.py's own run with clips of the new pack added.
 STAGE "rehearsal"  (CPU): the same path as "train" with REHEARSAL_STEPS steps, small batches and a few test clips,
@@ -40,8 +41,20 @@ E_PACK, E_PACK_SHA256 = "psl_sent_d_extra_v1.npz", "c7c0f34ba63d37eada18e7d08e3a
 D_MODEL_SHA256 = "69dda0de2e4f1feec2c60f22aa50d581bbf67acf5f671b202d2cb7a468924e59"    # D1_ALL_seed0_8N/model.pt
 P0_MODEL_SHA256 = "66b83df6d73d9f8db877c9ece9e5cece6a4f0353db760ed84ee5d298115ab9f2"   # P0_pre/model.pt
 STEPS, BATCH, MAX_LEN, WORKERS = 27658, 32, 600, 2
-H_RUNS = [("front", "HFAD3"), ("all4", "HFAD3"), ("front", "ALL"), ("all4", "ALL")]    # (arm, held out)
-REHEARSAL_RUNS = [("front", "HFAD3"), ("all4", "HFAD3"), ("all4", "ALL")]
+RUNSET = "h1"                               # "h1" (Addendum 66) or "h2" (Addendum 69, the signer curve)
+# (arm, held out, persons of the new pack or None = every person not held out)
+H1_RUNS = [("front", "HFAD3", None), ("all4", "HFAD3", None), ("front", "ALL", None), ("all4", "ALL", None)]
+H1_REHEARSAL = [("front", "HFAD3", None), ("all4", "HFAD3", None), ("all4", "ALL", None)]
+H2_RUNS = [("front", "HFAD3", ("person101", "person151", "person203", "person253")),
+           ("front", "HFAD3", ("person101",)),
+           ("front", "HFAD3", ("person101", "person151")),
+           ("front", "HFAD3", ("person101", "person151", "person203")),
+           ("front", "HFAD3", ("person203",)),
+           ("front", "HFAD3", ("person203", "person253")),
+           ("front", "HFAD3", ("person151", "person203", "person253")),
+           ("all4", "HFAD3", ("person101",))]
+H2_REHEARSAL = [("front", "HFAD3", ("person101",)), ("all4", "HFAD3", ("person101",)),
+                ("front", "HFAD3", ("person101", "person151", "person203", "person253"))]
 REHEARSAL_STEPS, REHEARSAL_BATCH, REHEARSAL_TEST_CLIPS = 20, 8, 40
 H_FILES = ["rumooz_ml/psl_sent/h_data.py", "scripts/psl_sent/h_train_run.py"]
 PACK_PROCS = 4
@@ -108,6 +121,8 @@ def unpack(archive, manifest, dst):
 say(f"STAGE {STAGE}; python {sys.version.split()[0]}; cpus {os.cpu_count()}")
 if STAGE not in ("pack", "rehearsal", "train"):
     stop(f"unknown STAGE {STAGE!r}")
+if RUNSET not in ("h1", "h2"):
+    stop(f"unknown RUNSET {RUNSET!r}")
 hc = find_all(H_CODE_GLOB, H_DATASET)
 if len(hc) != 1:
     stop(f"expected one stage-H code archive, found {hc}")
@@ -167,17 +182,25 @@ for rel in H_FILES:                          # the only files added to the froze
     if sha256(dst) != h_man["files"][rel]:
         stop(f"{rel}: the copy differs from the stage-H manifest")
 say(f"stage-H files copied into the stage-X code: {H_FILES}")
-out = os.path.join(W, "psl_sent_h_rehearsal" if REH else "psl_sent_h_runs")
+tag = "h" if RUNSET == "h1" else RUNSET
+out = os.path.join(W, f"psl_sent_{tag}_rehearsal" if REH else f"psl_sent_{tag}_runs")
 os.makedirs(os.path.join(out, "logs"), exist_ok=True)
 steps = REHEARSAL_STEPS if REH else STEPS
 batch = REHEARSAL_BATCH if REH else BATCH
 
 
-def h_cmd(arm, held, device):
+def run_name(arm, held, people):
+    if people:
+        return f"H2_{arm}_p{'-'.join(p[len('person'):] for p in sorted(people))}_{held}_{steps}"
+    return f"H1_{arm}_{held}_{steps}"
+
+
+def h_cmd(arm, held, people, device):
     cfg = os.path.join(code_x, "configs", "psl_sent")
-    name = f"H1_{arm}_{held}_{steps}"
+    name = run_name(arm, held, people)
     cmd = [py, "-I", "-u", os.path.join(code_x, "scripts", "psl_sent", "h_train_run.py"), "--h-pack", h_pack,
-           "--h-arm", arm, "--part", "x1", "--arm", "p0", "--held-out", held,
+           "--h-arm", arm] + (["--h-people", ",".join(people)] if people else []) + [
+           "--part", "x1", "--arm", "p0", "--held-out", held,
            "--steps", str(steps), "--name", name, "--batch", str(batch), "--max-len", str(MAX_LEN), "--device", device,
            "--workers", str(WORKERS), "--points", b_points, "--extra", extra, "--k-points", k_points,
            "--k-splits", os.path.join(cfg, "k_splits.json"), "--vocab", os.path.join(cfg, "b_vocab.json"),
@@ -215,8 +238,9 @@ def run_queue(jobs):
     return rcs
 
 
-runs = REHEARSAL_RUNS if REH else H_RUNS
-jobs = [(f"H1_{arm}_{held}_{steps}", (lambda dev, arm=arm, held=held: h_cmd(arm, held, dev))) for arm, held in runs]
+runs = {("h1", True): H1_REHEARSAL, ("h1", False): H1_RUNS, ("h2", True): H2_REHEARSAL, ("h2", False): H2_RUNS}[(RUNSET, REH)]
+jobs = [(run_name(arm, held, ppl), (lambda dev, arm=arm, held=held, ppl=ppl: h_cmd(arm, held, ppl, dev)))
+        for arm, held, ppl in runs]
 rcs = run_queue(jobs)
 for name, _ in jobs:
     dj = os.path.join(out, name, "decoded.jsonl")

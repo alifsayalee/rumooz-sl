@@ -3,7 +3,7 @@ HFAD pack added to its training clips. Nothing else differs from x_train_run.py 
 
     python -I scripts/psl_sent/h_train_run.py --h-pack <psl_sent_h_points_v1.npz> --h-arm front|all4 \
         --part x1 --arm p0 --held-out HFAD3|ALL --steps 27658 --name H1_<arm>_<held>_27658 --out <runs>/<name> \
-        [every other option of x_train_run.py]
+        [--h-people person101,person151] [every other option of x_train_run.py]
 
 How: x_train_run is imported and two of its functions are wrapped for this process (its file is not edited):
   x1_plan       the plan of the stage-X run, then the stage-H rows are added to plan['train'] (h_data.train_rows: the
@@ -57,16 +57,17 @@ def h_keys(path: str) -> list[str]:
     return keys
 
 
-def patch(h_pack: str, arm: str, limit: int) -> None:
+def patch(h_pack: str, arm: str, limit: int, people=None) -> None:
     orig_plan, orig_own = X.x1_plan, X.own_training
     keys = h_keys(h_pack)
-    STATE.update(h_pack=str(h_pack), arm=arm, limit=int(limit), pack_clips=len(keys))
+    STATE.update(h_pack=str(h_pack), arm=arm, limit=int(limit), pack_clips=len(keys),
+                 h_people=list(people) if people else None)
 
     def x1_plan(own, bcols, d_why, ewhy, held):
         plan = orig_plan(own, bcols, d_why, ewhy, held)
         hs = held_signers(held)
         gt = H.gloss_tokens(own)
-        rows = H.train_rows(keys, gt, hs, arm)
+        rows = H.train_rows(keys, gt, hs, arm, people)
         forb = H.forbidden(keys, rows, hs)
         clash = {r["key"] for r in rows} & (set(plan["forbidden_points"]) | set(plan["forbidden_extra"]) |
                                             {r["key"] for r in plan["train"]})
@@ -114,6 +115,8 @@ def main(argv=None) -> int:
     ap.add_argument("--h-pack", required=True)
     ap.add_argument("--h-arm", required=True, choices=list(H.ARMS))
     ap.add_argument("--h-limit", type=int, default=0, help="TRIAL ONLY: the first N stage-H training clips")
+    ap.add_argument("--h-people", default="", help="Addendum 69: only these persons of the new pack, e.g. "
+                                                   "person101,person151 (default: every person not held out)")
     h, rest = ap.parse_known_args(argv)
     for flag, want in (("--part", "x1"), ("--arm", "p0")):
         if flag not in rest or rest[rest.index(flag) + 1] != want:
@@ -128,8 +131,8 @@ def main(argv=None) -> int:
         return 2
     already = (out / "done.json").exists()
     try:
-        patch(h.h_pack, h.h_arm, h.h_limit)
-    except RefusedError as e:
+        patch(h.h_pack, h.h_arm, h.h_limit, H.people_list(h.h_people))
+    except (RefusedError, ValueError) as e:
         print(f"REFUSED: {e}")
         return 2
     rc = X.main(rest)

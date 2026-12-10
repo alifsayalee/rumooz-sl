@@ -95,3 +95,26 @@ def test_gloss_tokens_and_rows():
         H.gloss_tokens(own + [{"key": "person255/pk-hfad-1_aao", "source": "hfad", "token": "go", "person": "person255"}])
     with pytest.raises(ValueError):
         H.train_rows(keys, gt, (), "side")
+
+
+def test_people_of_the_signer_curve():
+    gt = {"aao": "come", "kam": "work"}
+    held = ("hfad_m1", "person205", "person255")
+    keys = [H.clip_key(p, c, g) for p in ("person101", "person151", "person203", "person205")
+            for c in ("front", "right") for g in ("aao", "kam")]
+    assert H.people_list("") is None and H.people_list(None) is None
+    assert H.people_list("person151, person101,person101") == ("person101", "person151")
+    with pytest.raises(ValueError):
+        H.people_list("person999")
+    assert H.people_tag(("person151", "person101")) == "p101-151"
+    assert H.run_name("front", "HFAD3", 27658, ("person101", "person151")) == "H2_front_p101-151_HFAD3_27658"
+    assert H.run_name("front", "HFAD3", 27658) == "H1_front_HFAD3_27658"
+    assert len(H.train_rows(keys, gt, held, "front")) == 6                    # no list = every person not held out
+    one = H.train_rows(keys, gt, held, "front", ("person101",))
+    assert len(one) == 2 and {r["person"] for r in one} == {"person101"}
+    two = H.train_rows(keys, gt, held, "all4", ("person101", "person203"))
+    assert len(two) == 8 and {r["person"] for r in two} == {"person101", "person203"}
+    why = H.forbidden(keys, one, held)                                        # the others are refused, not trained
+    assert set(why) == set(keys) - {r["key"] for r in one}
+    with pytest.raises(ValueError):
+        H.train_rows(keys, gt, held, "front", ("person205",))                 # a held-out person cannot be named

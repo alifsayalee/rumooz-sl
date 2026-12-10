@@ -20,7 +20,7 @@ from typing import Iterable, Sequence
 
 import numpy as np
 
-PLAN = "docs/ml/PSL_SENTENCE_PLAN.md, Addendum 66"
+PLAN = "docs/ml/PSL_SENTENCE_PLAN.md, Addendum 66 (with --h-people: Addendum 69)"
 RELEASE_TAG = "v0.0.4"
 RELEASE_URL = "https://github.com/sign-language-translator/sign-language-datasets/releases/download/" + RELEASE_TAG
 SUFFIX = ".landmarks-mediapipe-v1m2p3-holistic-json.zip"
@@ -180,17 +180,41 @@ def gloss_tokens(own: Iterable[dict]) -> dict[str, str]:
     return out
 
 
-def train_rows(h_keys: Sequence[str], gt: dict[str, str], held: Sequence[str], arm: str) -> list[dict]:
+def people_list(text: str | None) -> tuple[str, ...] | None:
+    """'person101,person151' -> ('person101', 'person151') (sorted, each once, each a person of the release);
+    None or '' -> None (= every person that is not held out). Addendum 69."""
+    if not text:
+        return None
+    ppl = tuple(sorted({p.strip() for p in text.split(",") if p.strip()}))
+    bad = [p for p in ppl if p not in PERSONS]
+    if bad or not ppl:
+        raise ValueError(f"not persons of the release: {bad or text!r}")
+    return ppl
+
+
+def people_tag(people: Sequence[str]) -> str:
+    """('person101', 'person151') -> 'p101-151' (for a run's name)."""
+    return "p" + "-".join(p[len("person"):] for p in sorted(people))
+
+
+def train_rows(h_keys: Sequence[str], gt: dict[str, str], held: Sequence[str], arm: str,
+               people: Sequence[str] | None = None) -> list[dict]:
     """The clips of the new pack a run trains on, in pack order: gloss has a token (gloss_tokens), the person is not
-    held out, and for arm 'front' the camera is the front one.
+    held out, and for arm 'front' the camera is the front one. With `people` (Addendum 69, the signer curve) only
+    clips of those persons; naming a held-out person raises ValueError.
     -> [{'key', 'pack': 'h', 'source': 'hfad_rep', 'token', 'person', 'camera'}]"""
     if arm not in ARMS:
         raise ValueError(f"arm {arm!r} not in {ARMS}")
     out = []
     hs = set(held)
+    only = None if people is None else set(people)
+    if only is not None and (only & hs or not only <= set(PERSONS)):
+        raise ValueError(f"people {sorted(only)}: held out {sorted(only & hs)}, unknown {sorted(only - set(PERSONS))}")
     for k in h_keys:
         person, camera, gloss = split_key(str(k))
         if person in hs or gloss not in gt or (arm == FRONT and camera != FRONT):
+            continue
+        if only is not None and person not in only:
             continue
         out.append({"key": str(k), "pack": "h", "source": SRC_H, "token": gt[gloss], "person": person,
                     "camera": camera})
@@ -214,5 +238,7 @@ def forbidden(h_keys: Sequence[str], rows: Sequence[dict], held: Sequence[str]) 
     return why
 
 
-def run_name(arm: str, held: str, steps: int) -> str:
+def run_name(arm: str, held: str, steps: int, people: Sequence[str] | None = None) -> str:
+    if people:
+        return f"H2_{arm}_{people_tag(people)}_{held}_{int(steps)}"
     return f"H1_{arm}_{held}_{int(steps)}"
