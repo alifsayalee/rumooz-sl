@@ -4,7 +4,8 @@ import { useAvatarStage } from './useAvatarStage'
 import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
 import synonyms from '../player/signSynonyms.json'
 import { HFAD_CREDIT, clipSource, initialUseHfad, isHfadClip, isHfadFile, loadHfadIndex, newHfadLoader, saveUseHfad, signLibrary } from '../signSources'
-import { ACCEPT, extractText, textParagraphs, type ExtractedDoc } from '../document/extractText'
+import { ACCEPT, MAX_OCR_PAGES, extractText, textParagraphs, warmUpOcr, type ExtractedDoc } from '../document/extractText'
+import CameraCapture, { preferNativeCamera } from '../document/CameraCapture'
 import { coverage, planSentence, sliceSentence, toSentences, tokenKind, type SentencePlan } from '../document/readAlong'
 import './documentReader.css'
 
@@ -60,6 +61,10 @@ export default function DocumentReader() {
   const [error, setError] = useState('')
   const [pasting, setPasting] = useState(false)
   const [pasted, setPasted] = useState('')
+  const [pasteName, setPasteName] = useState('Pasted text')
+  const [ocrNote, setOcrNote] = useState('')        // shown above the text box after OCR
+  const [ocrLang, setOcrLang] = useState<'eng' | 'eng+urd'>('eng')
+  const abortRef = useRef<AbortController | null>(null)
   const [dragOver, setDragOver] = useState(false)
 
   const [variant, setVariant] = useState(1)
@@ -195,12 +200,24 @@ export default function DocumentReader() {
     stop()
     setError('')
     setReading(`reading ${file.name}…`)
+    const ac = new AbortController()
+    abortRef.current = ac
     try {
-      const d = await extractText(file, setReading)
+      const d = await extractText(file, (m) => { if (!ac.signal.aborted) setReading(m) }, { ocrLang, signal: ac.signal })
+      if (ac.signal.aborted) return
       if (!d.paragraphs.length) {
-        setError(d.kind === 'pdf'
-          ? 'No text found in this PDF. It is probably a scanned image; reading scanned pages (OCR) is not supported yet.'
+        setError(d.ocr ? 'No text found, even with OCR. Try a sharper photo, taken straight on, with good light.'
           : 'This document has no text.')
+        return
+      }
+      if (d.ocr) {
+        // OCR makes mistakes: show the text for checking before the avatar signs it
+        setPasted(d.paragraphs.join('\n\n'))
+        setPasteName(d.name)
+        setOcrNote(`Text read with OCR from ${d.name}${d.pages && d.pages > MAX_OCR_PAGES ? ` (first ${MAX_OCR_PAGES} of ${d.pages} pages)` : ''}.`
+          + (d.ocrSkipped ? ` ${d.ocrSkipped} unreadable line${d.ocrSkipped > 1 ? 's' : ''} (photos or drawings) left out.` : '')
+          + ' Check it and fix any mistakes, then press "Show and sign".')
+        setPasting(true)
         return
       }
       setDoc(d)
@@ -209,10 +226,25 @@ export default function DocumentReader() {
       setNow(null)
       setPasting(false)
     } catch (e) {
-      setError((e as Error).message)
+      if (!ac.signal.aborted) setError((e as Error).name === 'AbortError' ? 'Cancelled.' : (e as Error).message)
     } finally {
-      setReading('')
+      if (abortRef.current === ac) { abortRef.current = null; setReading('') }
     }
+  }
+
+  /** stop reading a document (OCR stops after the page it is on) */
+  function cancelReading() {
+    abortRef.current?.abort()
+    abortRef.current = null
+    setReading('')
+    setError('Cancelled.')
+  }
+
+  function startPaste() {
+    setPasted('')
+    setPasteName('Pasted text')
+    setOcrNote('')
+    setPasting(true)
   }
 
   function openText(text: string, name: string) {
@@ -228,7 +260,12 @@ export default function DocumentReader() {
   }
 
   const fileInput = useRef<HTMLInputElement>(null)
-  const pickFile = () => fileInput.current?.click()
+  // OCR starts loading while the file picker / camera is open, so it is ready when the photo arrives
+  const pickFile = () => { warmUpOcr(ocrLang); fileInput.current?.click() }
+  // Take photo: phones open their camera app (cameraInput); laptops get a webcam preview (CameraCapture)
+  const cameraInput = useRef<HTMLInputElement>(null)
+  const [showCamera, setShowCamera] = useState(false)
+  const takePhoto = () => { warmUpOcr(ocrLang); if (preferNativeCamera()) cameraInput.current?.click(); else setShowCamera(true) }
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault()
     setDragOver(false)
@@ -249,6 +286,10 @@ export default function DocumentReader() {
            onDragLeave={() => setDragOver(false)} onDrop={onDrop}>
         <input ref={fileInput} type="file" accept={ACCEPT} hidden
                onChange={(e) => { const f = e.target.files?.[0]; if (f) open(f); e.target.value = '' }} />
+        <input ref={cameraInput} type="file" accept="image/*" capture="environment" hidden
+               onChange={(e) => { const f = e.target.files?.[0]; if (f) open(f); e.target.value = '' }} />
+        {showCamera && <CameraCapture onPhoto={(f) => { setShowCamera(false); open(f) }} onClose={() => setShowCamera(false)}
+                                      onFallback={() => { setShowCamera(false); cameraInput.current?.click() }} />}
         <div className="doc-toolbar">
           {doc ? <>
             <strong className="doc-name" title={doc.name}>{doc.name}</strong>
@@ -257,20 +298,23 @@ export default function DocumentReader() {
             </span>
             <span className="spacer" />
             <button onClick={pickFile}>Upload another</button>
-            <button onClick={() => { setPasted(''); setPasting(true) }}>Paste text</button>
+            <button onClick={takePhoto}>Take photo</button>
+            <button onClick={startPaste}>Paste text</button>
           </> : <strong>Document</strong>}
         </div>
 
-        {reading && <p className="muted doc-msg">{reading}</p>}
+        {reading && <p className="muted doc-msg">{reading}
+          {abortRef.current && <> <button className="link" onClick={cancelReading}>Cancel</button></>}</p>}
         {error && <p className="warn doc-msg">{error}</p>}
 
         {pasting ? (
           <div className="paste-box">
-            <textarea autoFocus value={pasted} onChange={(e) => setPasted(e.target.value)}
+            {ocrNote && <p className="warn ocr-note">{ocrNote}</p>}
+            <textarea autoFocus dir="auto" value={pasted} onChange={(e) => setPasted(e.target.value)}
                       placeholder="Paste or type English text here. Leave a blank line between paragraphs." />
             <div className="row">
-              <button className="primary" disabled={!pasted.trim()} onClick={() => openText(pasted, 'Pasted text')}>Show and sign</button>
-              <button onClick={() => setPasting(false)}>Cancel</button>
+              <button className="primary" disabled={!pasted.trim()} onClick={() => openText(pasted, pasteName)}>Show and sign</button>
+              <button onClick={() => { setPasting(false); setOcrNote('') }}>Cancel</button>
             </div>
           </div>
         ) : !doc ? (
@@ -278,9 +322,12 @@ export default function DocumentReader() {
                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && pickFile()}>
             <div className="drop-icon" aria-hidden>⬆</div>
             <p><b>Upload a document</b> or drop it here</p>
-            <p className="muted">PDF, Word (.docx) or text (.txt), up to 25 MB. The file stays on this computer.</p>
+            <p className="muted">PDF, Word (.docx), text (.txt), or a photo or scan (JPG, PNG), up to 25 MB.
+              Photos and scanned PDFs are read with OCR. Or take a photo of a page with the camera.
+              Everything stays on this device.</p>
             <div className="row center" onClick={(e) => e.stopPropagation()}>
-              <button onClick={() => { setPasted(''); setPasting(true) }}>Paste text instead</button>
+              <button onClick={takePhoto}>Take photo</button>
+              <button onClick={startPaste}>Paste text instead</button>
               <button onClick={() => openText(SAMPLE, 'Sample notice')}>Try a sample</button>
             </div>
           </div>
@@ -382,6 +429,13 @@ export default function DocumentReader() {
                 <input type="checkbox" checked={useHfad && !!hfadIndex} disabled={!hfadIndex}
                        onChange={(e) => { saveUseHfad(e.target.checked); setUseHfad(e.target.checked) }} />
                 {' '}Fill gaps with HFAD signs{!hfadIndex ? ' (HFAD clips not built)' : useHfad && lib ? ` (+${lib.hfadAdded} words)` : ''}</label>
+              <div className="row" title="Language of photos and scanned PDFs (OCR). English + Urdu downloads more data the first time.">
+                <span>OCR language:</span>
+                <select value={ocrLang} onChange={(e) => setOcrLang(e.target.value as 'eng' | 'eng+urd')}>
+                  <option value="eng">English</option>
+                  <option value="eng+urd">English + Urdu</option>
+                </select>
+              </div>
               <div className="row">
                 <label><input type="radio" checked={variant === 1} onChange={() => setVariant(1)} /> one-handed (v1)</label>
                 <label><input type="radio" checked={variant === 2} onChange={() => setVariant(2)} /> two-handed (v2)</label>
