@@ -1,0 +1,378 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { buildLookup, type Clip, type ClipIndex } from '../player'
+import { useAvatarStage } from './useAvatarStage'
+import { AVATARS, clipLoaderFor, isTuned } from '../avatars'
+import synonyms from '../player/signSynonyms.json'
+import { ACCEPT, extractText, textParagraphs, type ExtractedDoc } from '../document/extractText'
+import { coverage, planSentence, toSentences, tokenKind, type SentencePlan } from '../document/readAlong'
+import './documentReader.css'
+
+/**
+ * Document reader: upload a PDF / Word .docx / .txt (or paste text). The document is shown on the
+ * left and the avatar signs it on the right, one sentence at a time, highlighting the words being
+ * signed. Uses the same text -> sign planner as the Sign player (src/player/textToSigns.ts).
+ */
+
+const PIPELINES = {
+  v1: { label: 'Original', url: '/clips' },
+  v3: { label: 'Improved (v3)', url: '/clips_v3' },
+  v4: { label: 'Complete signs (v4)', url: '/clips_v4' },
+} as const
+type PipelineKey = keyof typeof PIPELINES
+const PIPELINE_KEY = 'psl-doc-pipeline'
+
+function initialPipeline(): PipelineKey {
+  try {
+    const saved = localStorage.getItem(PIPELINE_KEY)
+    if (saved && saved in PIPELINES) return saved as PipelineKey
+  } catch { /* storage not available */ }
+  return 'v4'
+}
+
+const SAMPLE = `Notice for parents
+
+The school will be closed tomorrow because of heavy rain. Children do not need to come to class.
+
+Classes will start again on Monday morning. Please bring your books and a water bottle. If you have any questions, call the school office.
+
+Thank you.`
+
+/** pause between two sentences (seconds) */
+const SENTENCE_GAP = 0.35
+
+export default function DocumentReader() {
+  const { ref, seq, status, setStatus, avatar } = useAvatarStage()
+  const [index, setIndex] = useState<ClipIndex | null>(null)
+  const [pipeline, setPipeline] = useState<PipelineKey>(initialPipeline)
+  const [tuned, setTuned] = useState(true)
+  const loader = useMemo(() => clipLoaderFor(avatar, pipeline, PIPELINES[pipeline].url), [avatar, pipeline])
+  const lookup = useMemo(() => (index ? buildLookup(index, synonyms) : null), [index])
+
+  const [doc, setDoc] = useState<ExtractedDoc | null>(null)
+  const [reading, setReading] = useState('')        // "reading page 3 of 10…"
+  const [error, setError] = useState('')
+  const [pasting, setPasting] = useState(false)
+  const [pasted, setPasted] = useState('')
+  const [dragOver, setDragOver] = useState(false)
+
+  const [variant, setVariant] = useState(1)
+  const [dropFillers, setDropFillers] = useState(true)
+  const [pslOrder, setPslOrder] = useState(true)
+  const [showKinds, setShowKinds] = useState(false)
+  const [speed, setSpeed] = useState(1)
+  const [letterSpeed, setLetterSpeed] = useState(1.2)
+
+  const [cur, setCur] = useState(0)                  // sentence being signed
+  const [step, setStep] = useState(-1)               // sign within it
+  const [playing, setPlaying] = useState(false)
+  const [now, setNow] = useState<Clip | null>(null)
+
+  const sentences = useMemo(() => (doc ? toSentences(doc.paragraphs) : []), [doc])
+  const plans = useMemo<SentencePlan[]>(() => (index && lookup
+    ? sentences.map((s) => planSentence(s, index, lookup, { variant, dropFillers, pslOrder })) : []),
+  [sentences, index, lookup, variant, dropFillers, pslOrder])
+  const cov = useMemo(() => coverage(plans), [plans])
+  const paragraphs = useMemo(() => {
+    const out: number[][] = []
+    for (const s of sentences) (out[s.para] ??= []).push(s.id)
+    return out.filter(Boolean)
+  }, [sentences])
+
+  // ---- clips index for the chosen processing
+  useEffect(() => {
+    setIndex(null)
+    setError('')
+    try { localStorage.setItem(PIPELINE_KEY, pipeline) } catch { /* ignore */ }
+    loader.index().then((ix) => { setIndex(ix); setTuned(isTuned(avatar, pipeline, loader)) })
+      .catch((e) => setError(pipeline !== 'v1'
+        ? `No ${pipeline} clips yet - run: python backend/pipeline/build_clips_${pipeline}.py (${e.message})`
+        : e.message))
+  }, [pipeline, loader, avatar])
+  useEffect(() => { if (seq) seq.speed = speed }, [seq, speed])
+  useEffect(() => { if (seq) seq.letterSpeed = letterSpeed }, [seq, letterSpeed])
+
+  // ---- playback: one sentence per Sequencer.play(), then the next one
+  const run = useRef(0)                 // bumps on every new play/stop, so stale async work is ignored
+  const gapTimer = useRef<number>(0)
+  const latest = useRef({ plans, sentences })
+  latest.current = { plans, sentences }
+
+  const stop = useCallback(() => {
+    run.current++
+    window.clearTimeout(gapTimer.current)
+    seq?.stop()
+    setPlaying(false)
+    setStatus('')
+  }, [seq, setStatus])
+
+  const playFrom = useCallback(async (i: number) => {
+    if (!seq) return
+    const id = ++run.current
+    window.clearTimeout(gapTimer.current)
+    const { plans, sentences } = latest.current
+    if (i >= sentences.length) { setPlaying(false); setStep(-1); setNow(null); return }
+    setCur(i)
+    setStep(-1)
+    setPlaying(true)
+    const plan = plans[i]
+    if (!plan || !plan.files.length) {      // nothing to sign here (only filler words): go on
+      gapTimer.current = window.setTimeout(() => { if (run.current === id) playFrom(i + 1) }, 200)
+      return
+    }
+    setStatus('loading signs…')
+    let clips: Clip[]
+    try {
+      clips = await Promise.all(plan.files.map((f) => loader.clip(f)))
+    } catch (e) {
+      if (run.current !== id) return
+      setError(`Could not load a sign clip: ${(e as Error).message}`)
+      setPlaying(false)
+      setStatus('')
+      return
+    }
+    if (run.current !== id) return
+    setStatus('')
+    // fetch the next sentence's clips while this one plays
+    plans[i + 1]?.files.forEach((f) => { loader.clip(f).catch(() => {}) })
+    seq.onProgress = (k, clip) => { if (run.current === id) { setStep(plan.fileStep[k]); setNow(clip) } }
+    seq.onEnd = () => {
+      if (run.current !== id) return
+      setStep(-1)
+      gapTimer.current = window.setTimeout(() => { if (run.current === id) playFrom(i + 1) }, SENTENCE_GAP * 1000)
+    }
+    seq.play(clips)
+  }, [seq, loader, setStatus])
+
+  // stop when the document, the options or the page change
+  useEffect(() => stop, [stop])
+  useEffect(() => { stop(); setStep(-1) }, [plans, stop])
+
+  // keep the sentence being signed in view
+  const docRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    docRef.current?.querySelector(`[data-s="${cur}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [cur])
+
+  // space = play / pause, arrows = previous / next sentence (not while typing)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (!sentences.length || t.closest('input, textarea, select, button')) return
+      if (e.key === ' ') { e.preventDefault(); if (playing) stop(); else playFrom(cur) }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1) }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  function go(i: number) {
+    const j = Math.min(Math.max(i, 0), Math.max(sentences.length - 1, 0))
+    if (playing) playFrom(j)
+    else { setCur(j); setStep(-1) }
+  }
+
+  // ---- loading a document
+  async function open(file: File) {
+    stop()
+    setError('')
+    setReading(`reading ${file.name}…`)
+    try {
+      const d = await extractText(file, setReading)
+      if (!d.paragraphs.length) {
+        setError(d.kind === 'pdf'
+          ? 'No text found in this PDF. It is probably a scanned image; reading scanned pages (OCR) is not supported yet.'
+          : 'This document has no text.')
+        return
+      }
+      setDoc(d)
+      setCur(0)
+      setStep(-1)
+      setNow(null)
+      setPasting(false)
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setReading('')
+    }
+  }
+
+  function openText(text: string, name: string) {
+    const paragraphs = textParagraphs(text)
+    if (!paragraphs.length) return
+    stop()
+    setError('')
+    setDoc({ name, kind: 'text', paragraphs })
+    setCur(0)
+    setStep(-1)
+    setNow(null)
+    setPasting(false)
+  }
+
+  const fileInput = useRef<HTMLInputElement>(null)
+  const pickFile = () => fileInput.current?.click()
+  const onDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    setDragOver(false)
+    const f = e.dataTransfer.files[0]
+    if (f) open(f)
+  }
+
+  const plan = plans[cur]
+  const active = plan && step >= 0 ? plan.ranges[step] : null
+  const pct = (n: number) => (cov.words ? Math.round((100 * n) / cov.words) : 0)
+  const ready = !!seq && !!index
+
+  return (
+    <div className="doc-layout">
+      {/* ---------------- left: the document ---------------- */}
+      <div className={`doc-pane${dragOver ? ' drag' : ''}`}
+           onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
+           onDragLeave={() => setDragOver(false)} onDrop={onDrop}>
+        <input ref={fileInput} type="file" accept={ACCEPT} hidden
+               onChange={(e) => { const f = e.target.files?.[0]; if (f) open(f); e.target.value = '' }} />
+        <div className="doc-toolbar">
+          {doc ? <>
+            <strong className="doc-name" title={doc.name}>{doc.name}</strong>
+            <span className="muted">
+              {doc.pages ? `${doc.pages} page${doc.pages > 1 ? 's' : ''} · ` : ''}{sentences.length} sentences · {cov.words} words
+            </span>
+            <span className="spacer" />
+            <button onClick={pickFile}>Upload another</button>
+            <button onClick={() => { setPasted(''); setPasting(true) }}>Paste text</button>
+          </> : <strong>Document</strong>}
+        </div>
+
+        {reading && <p className="muted doc-msg">{reading}</p>}
+        {error && <p className="warn doc-msg">{error}</p>}
+
+        {pasting ? (
+          <div className="paste-box">
+            <textarea autoFocus value={pasted} onChange={(e) => setPasted(e.target.value)}
+                      placeholder="Paste or type English text here. Leave a blank line between paragraphs." />
+            <div className="row">
+              <button className="primary" disabled={!pasted.trim()} onClick={() => openText(pasted, 'Pasted text')}>Show and sign</button>
+              <button onClick={() => setPasting(false)}>Cancel</button>
+            </div>
+          </div>
+        ) : !doc ? (
+          <div className="drop-zone" onClick={pickFile} role="button" tabIndex={0}
+               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && pickFile()}>
+            <div className="drop-icon" aria-hidden>⬆</div>
+            <p><b>Upload a document</b> or drop it here</p>
+            <p className="muted">PDF, Word (.docx) or text (.txt), up to 25 MB. The file stays on this computer.</p>
+            <div className="row center" onClick={(e) => e.stopPropagation()}>
+              <button onClick={() => { setPasted(''); setPasting(true) }}>Paste text instead</button>
+              <button onClick={() => openText(SAMPLE, 'Sample notice')}>Try a sample</button>
+            </div>
+          </div>
+        ) : (
+          <div className={`doc-text${showKinds ? ' kinds' : ''}`} ref={docRef}>
+            {paragraphs.map((ids, p) => (
+              <p key={p}>
+                {ids.map((sid) => {
+                  const s = sentences[sid]
+                  const pl = plans[sid]
+                  const isCur = sid === cur
+                  return (
+                    <span key={sid} data-s={sid} className={`sent${isCur ? ' cur' : ''}`}
+                          onClick={() => playFrom(sid)} title="Click to sign from here">
+                      {s.tokens.map((t, k) => {
+                        const on = isCur && active && s.aligned && t.w0 < active[1] && t.w1 > active[0]
+                        const kind = showKinds ? tokenKind(t, pl) : null
+                        return <span key={k}><span className={`tok${on ? ' now' : ''}${kind ? ` k-${kind}` : ''}`}>{t.text}</span>{t.space}</span>
+                      })}{' '}
+                    </span>
+                  )
+                })}
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ---------------- right: the avatar ---------------- */}
+      <div className="avatar-pane">
+        <div className="viewport">
+          <div className="canvas-host" ref={ref} />
+          {(status || now) && (
+            <div className="overlay">
+              {status || <>Signing: <b>{now?.english ?? now?.gloss}</b>{now?.urdu && <span dir="rtl"> · {now.urdu}</span>}</>}
+            </div>
+          )}
+        </div>
+
+        <div className="reader-controls">
+          <div className="row transport">
+            <button onClick={() => go(cur - 1)} disabled={!doc || cur === 0} title="Previous sentence (←)">⏮</button>
+            <button className="primary play" disabled={!ready || !doc}
+                    onClick={() => (playing ? stop() : playFrom(cur))} title="Play / pause (space)">
+              {playing ? '⏸ Pause' : cur > 0 ? '▶ Resume' : '▶ Sign document'}
+            </button>
+            <button onClick={() => go(cur + 1)} disabled={!doc || cur >= sentences.length - 1} title="Next sentence (→)">⏭</button>
+            {doc && <span className="muted">Sentence {Math.min(cur + 1, sentences.length)} / {sentences.length}</span>}
+            {doc && cur > 0 && !playing && <button className="link" onClick={() => go(0)}>Start over</button>}
+          </div>
+
+          {plan && (
+            <div className="plan gloss" title="Signs for this sentence, in the order the avatar signs them">
+              {plan.steps.map((st, k) => st.kind === 'drop' || st.kind === 'gap' ? null : (
+                <span key={k} className={`chip ${st.kind === 'word' ? 'word' : 'spell'}${k === step ? ' now' : ''}`}>
+                  {st.kind === 'word' ? (st.entry.english ?? st.gloss).toUpperCase()
+                    : st.letters.map((l) => l.letter.toUpperCase()).join('-') || st.text}
+                </span>
+              ))}
+              {plan.files.length === 0 && <span className="muted">nothing to sign in this sentence</span>}
+            </div>
+          )}
+
+          {doc && index && (
+            <div className="coverage" title="Share of the document's words">
+              <div className="bar">
+                <span className="b-sign" style={{ width: `${pct(cov.sign)}%` }} />
+                <span className="b-spell" style={{ width: `${pct(cov.spell)}%` }} />
+                <span className="b-drop" style={{ width: `${pct(cov.drop + cov.gap)}%` }} />
+              </div>
+              <span className="muted"><i className="dot b-sign" />{pct(cov.sign)}% signed · <i className="dot b-spell" />{pct(cov.spell)}% fingerspelled
+                · <i className="dot b-drop" />{pct(cov.drop + cov.gap)}% left out</span>
+            </div>
+          )}
+
+          <details>
+            <summary>Options</summary>
+            <div className="opts">
+              <div className="row" title="Speed of whole-word signs">
+                <label htmlFor="dspd" className="speed-label">Sign speed {speed.toFixed(2)}×</label>
+                <input id="dspd" type="range" min={0.25} max={1.5} step={0.05} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
+              </div>
+              <div className="row" title="Speed of fingerspelled letters">
+                <label htmlFor="dlspd" className="speed-label">Letter speed {letterSpeed.toFixed(2)}×</label>
+                <input id="dlspd" type="range" min={0.25} max={2} step={0.05} value={letterSpeed} onChange={(e) => setLetterSpeed(Number(e.target.value))} />
+              </div>
+              <label className="muted"><input type="checkbox" checked={showKinds} onChange={(e) => setShowKinds(e.target.checked)} />
+                {' '}Mark words in the document by how they are signed</label>
+              {showKinds && <p className="muted legend">plain = signed · <span className="k-spell">dotted</span> = fingerspelled
+                · <span className="k-drop">grey</span> = left out · <span className="k-gap">wavy</span> = no sign yet (skipped)</p>}
+              <label className="muted"><input type="checkbox" checked={dropFillers} onChange={(e) => setDropFillers(e.target.checked)} />
+                {' '}Leave out filler words (the, is, to…)</label>
+              <label className="muted"><input type="checkbox" checked={pslOrder} onChange={(e) => setPslOrder(e.target.checked)} />
+                {' '}PSL word order (time first, verb last)</label>
+              <div className="row">
+                <label><input type="radio" checked={variant === 1} onChange={() => setVariant(1)} /> one-handed (v1)</label>
+                <label><input type="radio" checked={variant === 2} onChange={() => setVariant(2)} /> two-handed (v2)</label>
+              </div>
+              <div className="row" title="Which processed clips the avatar plays">
+                <span>Processing:</span>
+                {(Object.keys(PIPELINES) as PipelineKey[]).map((k) => (
+                  <label key={k}><input type="radio" name="doc-pipeline" checked={pipeline === k} onChange={() => setPipeline(k)} /> {PIPELINES[k].label}</label>
+                ))}
+              </div>
+              {!tuned && index && <p className="warn">These clips were made for Jensen's hands; {AVATARS[avatar].label}'s hands are bigger,
+                so two-handed signs may overlap.</p>}
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  )
+}

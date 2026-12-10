@@ -303,7 +303,7 @@ const QUESTIONS = new Set(['what', 'where', 'when', 'why', 'how', 'who', 'which'
 const CLAUSE_SIGNS = new Set(['but', 'because'])   // clause boundaries that stay where they are
 
 /** word positions where a new clause starts (after . ! ? ; , :) */
-function clauseStarts(text: string): Set<number> {
+export function clauseStarts(text: string): Set<number> {
   const starts = new Set<number>([0])
   let n = 0
   for (const chunk of text.split(/[.!?;,:\u061F\u06D4]+/)) {   // also Urdu ? and full stop
