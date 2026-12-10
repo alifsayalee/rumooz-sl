@@ -4233,3 +4233,113 @@ result. 0 people is the base `X1_p0_HFAD3_27658`; 4 people plus person206's 362 
 
 **Not in git:** the runs' folders. In git: the code change (`h_data.py`, `h_train_run.py`, the driver), the test,
 this addendum, and later the count file.
+
+---
+
+## Addendum 70: stage H, part 3 plan: real HFAD sentences from a person never trained, with the new people's words (11 Dec 2026, 04:01 PKT; written before it is built; NOT frozen)
+
+Addendum 66 named it as the step after a gain: "the sentence model with words from many signers". Ali's aim
+(9 Dec): a word bank from several signers so that the sentence model works by connecting words.
+
+**What exists (read from the code and the result files on 11 Dec; one helper mapped the code, checked here).**
+- Test 4 of every stage-D run: the 10 HFAD sentences that have a sign list (2 to 5 signs: `you ka name what is`,
+  `apna work do`, `we come`, `we go gy`, `i (me) come`, `you come`, `that aaei`, `that aaey`, `that aaia`,
+  `that gia tha`), signed by `hfad_m1`, person205 and person255: 30 clips, 78 signs. The sentence clips are never
+  trained. **But the three people's single-word clips are in every stage-D and stage-S run**, so test 4 was
+  never a new-person test. Signs wrong there: `D1_ALL` 2N 64.1 %, `D0_ALL` 4N 65.4 %, `D1_ALL` 8N (the demo
+  sentence model) 52.6 % (`results/psl_sent/stage_d/results.json`).
+- The new pack has the same 13 sentences from persons 101, 151, 203, 253 on four cameras (person206: one
+  sentence), besides their single words.
+- 302 of the sentence model's words have single-sign clips from HFAD people only (`and`, `are`, `at`, `apna`, ...).
+  A run without any HFAD person cannot be built (its written sentences need those words), so there is no
+  "nobody added" arm; one new person against five is the comparison.
+
+### The runs (stage D's recipe, arm D1, from the start, 4N = 55,316 steps, batch 32, seed 0; one GPU session, two at a time, about 5.5 hours)
+Held out by person in all four: `hfad_m1`, person205, person255. Their single-word clips of the stage-B pack are
+added to the run's forbidden list (so they leave the word pools), and no clip of theirs is read from the new pack.
+The new people's FRONT clips are added (arm `front` of Addendum 68):
+
+| Run | Single-word clips added to the word pools | HFAD sentence clips added as real training sentences |
+|---|---|---|
+| `H3_w1` | person101 (767) | none |
+| `H3_w5` | persons 101, 151, 203, 206, 253 (3,430) | none |
+| `H3_w5s5` | the same five | their clips of 5 of the 10 sentences (20 clips) |
+| `H3_w5s10` | the same five | their clips of all 10 sentences (41 clips) |
+
+- The added word clips go into the pool the dictionary clips are in (one of the word's clips is drawn evenly);
+  the 34-signer clips are used as before. Everything else is `d_train_run.py` unchanged
+  (`scripts/psl_sent/h3_train_run.py` wraps two of its names at run time, as `h_train_run.py` does).
+- The sentence clips are added as real sentences beside the 14 CSLR sentences (the real kinds draw a sentence
+  evenly, then one of its clips). The 5 sentences of `H3_w5s5` are fixed by rule: the 10 entries sorted by name,
+  the 1st, 3rd, 5th, 7th and 9th are trained (`aap-ka-nam-kya-hy`, `hm-aaein`, `main-aaun`, `wo-aaei`,
+  `wo-aaia`); the other five are never trained in that run (`apna-kam-kro`, `hm-jaein-gy`, `tm-aao`, `wo-aaey`,
+  `wo-gia-tha`). The labels are those of the stage-B pack.
+
+### How it is read (fixed now; test 4 = the 30 clips of the three held-out people; share of signs wrong, with the signs found and the clips exactly right beside it)
+Marks as in stage S: 10 points or more = a difference, below 5 = none, between = unclear.
+1. **The level:** `H3_w5` on test 4: a person never trained, sentences never trained, built from words that
+   five other people signed. Set beside the three numbers above as a description (those runs had the test
+   people's own words in training and other lengths of training).
+2. **Signers:** `H3_w5` against `H3_w1`.
+3. **The same sentences from other people:** `H3_w5s10` against `H3_w5`.
+4. **Do trained sentences carry to other sentences?** `H3_w5s5` against `H3_w5` on the 15 clips of the five
+   sentences NOT trained in `H3_w5s5`; the 15 clips of the trained five beside it.
+5. Tests 2, 5 and 7 of each run are printed beside `D0_ALL` 4N (test 7: 62.6 %); a description.
+
+### Limits known before the run
+- 10 short sentences, 78 signs: one sign is 1.3 points. Three of them differ in the last sign only, three hold
+  `come`. Sentence 5's two signs also occur in a CSLR training sentence.
+- The labels are the word lists of the maintainer's mapping; nobody who signs PSL checked them.
+- One seed; 4N from the start, not the demo model's 8N. The held-out people are HFAD people (two of the same
+  recording as the new ones); that `hfad_m1` is none of the seven is taken from the earlier plans.
+- Nothing here is a result on long or free sentences.
+
+**Before any GPU run:** the code is reviewed for leaks by a helper, rehearsed on a session without GPU, and a
+"built and frozen" addendum is written.
+
+---
+
+## Addendum 71: stage H, part 3 built, reviewed and frozen (11 Dec 2026, 04:14 PKT; before the rehearsal and before any GPU run of it)
+
+**Built.** `rumooz_ml/psl_sent/h3_data.py` (which clips a run may add), `scripts/psl_sent/h3_train_run.py` (wraps
+`forbidden_for_run` and `DComposer` of the frozen `d_train_run.py` at run time; no frozen file is edited),
+`scripts/psl_sent/h3_kaggle_driver.py`, `scripts/analysis/psl_h3_score.py`, `tests/test_psl_sent_h3.py` (3 tests;
+with the stage-H tests 10 of 10 pass). The driver unpacks the frozen stage-B/D code archive (the whole file by
+SHA-256 `9eb12215…9a63`, equal to the laptop's files) and copies only the three stage-H files into it; the new pack
+is checked by SHA-256 `4741564b…f248`.
+
+**Tried on the laptop (tiny model, 3 steps; proves the path, never scored).** Arm `w5s5`: 2,301 word clips of the
+three held-out people taken out (12,042 dictionary clips of 6,098 words stay), 3,430 added (15,472 clips, 6,400
+words; 302 words had no other clip), 20 sentence clips of the 5 sentences named in Addendum 70, 19 real sentences
+in training; test 4 decoded on 30 clips of `hfad_m1`, person205, person255. Arm `w5s10`: 41 sentence clips, 24
+real sentences. The scoring script gives the known numbers for `D1_ALL` 8N when that run stands in (52.56 % of
+the signs wrong, 2 clips exactly right, test 7 74.33 %).
+
+**Review by one helper (Opus, read-only): no leak, no wrong test.** Cleared, each with the lines: the word pools
+(forbidden list, guard, and the wrapper's own signer check), the real sentence clips, the word pieces (CSLR only),
+the 34-signer pools (the extra pack holds no HFAD person), the extra signs of joined real examples, tests 2 and
+5, and the new pack (front clips of the arm's people only; every other clip, the other cameras of person205 and
+person255 included, is refused by its guard). `forbidden_for_run` and `DComposer` are each called once; worker
+processes lose nothing. Fixed after the review: the new pack's SHA-256 is pinned in the driver; the composer's
+own check also gets the new pack's refused clips; `h3_run.json` is written for a failed run too; the session
+ends with exit 0 and writes `h3_status.json` (so its output is kept if a run fails); the rehearsal also runs
+`w5s10`.
+
+**What differs from stage D's arm D1 besides the plan's table (found by the review; stated, not changed).**
+1. **The real kinds are shared with the HFAD sentences.** A real example draws one of the real sentences evenly:
+   14 CSLR sentences in `w1` / `w5`, 19 in `w5s5`, 24 in `w5s10`. So a CSLR sentence is drawn 0.74 times
+   (`w5s5`) and 0.58 times (`w5s10`) as often as in stage D; the HFAD sentences are about 6 % and 10 % of all
+   examples. Tests 2, 5 and 7 of the sentence arms against `w5` carry this.
+2. **Held-out labels.** The labels of the HFAD sentences an arm does not train (all 10 in `w1` / `w5`, 5 in
+   `w5s5`) are held-out labels: joined real examples and piece sequences never contain them as a run (in stage
+   D this list was empty). The written sentences hold none of the 10 labels as a run (0 of 2,000,000, counted by
+   the reviewer). A random-order example is checked against whole sequences only; less than one such example
+   per run is expected (the reviewer's estimate).
+3. **Records.** `settings.json` of a run counts the clips before the wrapper adds any and `inputs.json` does not
+   list the stage-H files: `h3_run.json` is the record of what was added and taken out.
+4. In `w5` a word's clip is drawn evenly over the dictionary signer's clips and the five new people's clips (one
+   each); in `w1` over the dictionary signer's and person101's.
+
+**Frozen:** the reads and marks of Addendum 70, the four arms, 55,316 steps, and the code at the commit of this
+addendum. **Still to come before the GPU session:** the rehearsal on a session without GPU (three arms, the real
+model, all the training data, 20 steps).
