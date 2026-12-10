@@ -3931,3 +3931,161 @@ on the two teachers stays far ahead (559 of 1,218 = 45.9 %, Addendum 63).
 
 **Not in git:** the points, the pack, `z_outputs.json`, the six run folders with the four models
 (`data/raw/asl_citizen/z_runs/`, and Kaggle's private output). In git: `psl_z_score.py` and the three count files.
+
+---
+
+## Addendum 66: stage H plan, HFAD words from seven people and four cameras (11 Dec 2026, 01:32 PKT; written before the data is fetched and before any number)
+
+**Why.** The maintainer of the HFAD replications wrote on 9 Dec (mail to Wania, shown by Ali on 11 Dec) that the
+replications of **7 people on 4 cameras each** are public in release `v0.0.4` of
+`sign-language-translator/sign-language-datasets`. Looked at on 11 Dec 01:20 (`gh release view`): 28 archives
+`pk-hfad-1_<person>_<camera>.landmarks-mediapipe-v1m2p3-holistic-json.zip`, persons 101, 151, 203, 205, 206, 253,
+255; cameras front, front-low, and a left and a right one (one of them "-high"). We hold two of them (person205
+front, person255 front). **The other 26 are new: 11.37 GB** (uploaded 9 Dec). His notes: person206 has about 350
+of the 788 entries; some files show a very high frame rate (repeated frames in the source video; every frame has
+a time stamp); frames with motion blur on the hands have no hand points (his confidence cut-off 0.5).
+Points only, no video. Made with the extractor every clip of ours uses (Section 1).
+Ali, 11 Dec about 01:25: "ok go for itt!!!" to the plan below (fetch on Kaggle, three runs, compare, report).
+
+**What stands (Addenda 33, 47, 65 and a count of 9 Dec from the stage W answers, not yet in an addendum).** A
+word that only the dictionary signer shows is read for a new person 56 times in 1,218 (4.6 %,
+`X1_p0_HFAD3_27658`). In the 34-signer set a word is read for a new person at 74 % with one training person, 83 %
+with two, 86 % with three or four, 90 % with five to eight; more clips of the SAME person add little (one person
+with about 2 clips 73.5 %, with about 15 clips 76.2 %). So the question of stage H: **do five more HFAD people
+lift the HFAD words for the three HFAD people the model never saw?**
+
+### H.1 The points
+- **Fetched on Kaggle** (private kernel of `alifsayali`, internet on, no GPU), archive by archive from the
+  release; an archive is deleted when its points are made. Nothing is unpacked to disk.
+- **The same steps as person205 and person255 went through,** in memory, per entry:
+  1. the entry's frames -> 75 body and hand points (x, y, z), pose visibility, time stamps
+     (`scripts/hfad_rep_to_npz.py`'s reading; stored precision float16 as there);
+  2. **new, for his note on frame rates:** a frame whose time stamp is not later than the frame before is
+     dropped; and in a clip faster than 35 frames a second a frame whose 75 points are exactly those of the
+     frame before is dropped. Counted per clip. (The two archives we hold are run through the same steps as a
+     check, see below.)
+  3. the pose-glitch repair of `scripts/rep12_fix_glitches.py` (its rule and its 15-frame limit, unchanged);
+  4. the cut rule `psl_data_common.segment_sign` (start and end of the signing part);
+  5. `b_packing.resample_raw_25` (missing rule, 25 a second by the time stamps, the 49 points) and the pack
+     writer of every other pack.
+- **Pack** `psl_sent_h_points_v1.npz`: key `h/<person>_<camera>/pk-hfad-1_<gloss>`, signer = the person, source
+  `hfad_rep`, group `hfad:<gloss>`. Every entry of the 26 new archives is packed (the 13 sentence entries too;
+  they are never trained here).
+- **Check of the chain:** person205 front and person255 front are fetched too and run through the same steps;
+  the result is compared, clip by clip, with their clips in the frozen stage-B pack (frames, cut points, every
+  number). They are NOT written to the new pack. The count of clips that are identical is reported; a clip that
+  differs is listed with the reason found.
+- **Looked at before training:** counts per person, camera and word; frame rates and dropped frames; hands found;
+  repaired and unrepaired glitch runs; some clips of every camera drawn as stick figures (points only).
+- **A person or camera is left out before training only for a reason seen in the points** (for example the
+  points are not on the body, or the hands are almost never found), written down with the numbers before any
+  training result exists.
+
+### H.2 The runs (the frozen stage-X word model; only the training clips grow)
+The model, its 6,420 outputs, the start (`P0_pre`), 27,658 steps, batch 32, the examples (`KComposer`: a word
+drawn evenly over the words with a clip, then one of its clips), the seed and every test set are those of
+`X1_p0_HFAD3_27658` / `X1_p0_ALL_27658`. `scripts/psl_sent/h_train_run.py` calls `x_train_run.run` unchanged and
+only adds clips of the new pack to the training clips of the run:
+- **A clip of the new pack is a training clip** when its entry is a single sign that the stage-X run already
+  trains or tests as an HFAD word (the gloss's token is taken from the HFAD clips of the stage-B pack), and its
+  person is not held out.
+- **Held out (`HFAD3`):** `hfad_m1`, person205 and person255, as before: every clip of person205 and person255
+  from ANY camera is refused by the new pack's guard. Training people from the new pack: persons 101, 151, 203,
+  206, 253. Test `heldout`: the same 2,301 front clips as in `X1_p0_HFAD3_27658`.
+- **Arms:** `front` = only the front camera of the new people; `all4` = their four cameras.
+- **Four runs in one GPU session** (two at a time): `H1_front_HFAD3`, `H1_all4_HFAD3`, then `H1_front_ALL` and
+  `H1_all4_ALL` (nobody held out: all seven people of the new pack with the arm's cameras, model saved). Ali was
+  told three runs; both `ALL` runs cost the same session time as one, so the arm need not be chosen mid-session.
+- PakSign is not trained on (Ali's rule of 4 Dec). No sentence clip is trained on.
+
+### H.3 How it is read (fixed now; top-1 among 6,420; same clips as the base run)
+1. **Does it help?** `H1_front_HFAD3` against `X1_p0_HFAD3_27658` on the 1,218 clips of the 375 words that had
+   only the dictionary signer: **3 points or more up = more HFAD people help.** Shown beside it, as a
+   description: each of the three held-out people (`hfad_m1` is filmed differently and is not one of the new
+   camera set-ups); the 906 clips whose word had no training clip at all (0 of 906 before); the 165 clips of the
+   well-covered words; the whole 2,301; top-5.
+2. **Do the other cameras add?** `H1_all4_HFAD3` against `H1_front_HFAD3` on the same 1,218 + 906 clips (the
+   words that gain people): 3 points or more up = `all4` is the arm; 3 or more down = `front`; between = `front`
+   (the simpler one).
+3. **Nothing lost elsewhere:** the 34-signer test (853 clips, 786 right before), the dictionary signer's kept-out
+   clips (300), WLPSL (208) and PakSign (1,081, not trained): a fall of 3 points or more is named.
+4. **The model to show:** the `ALL` run of the arm of read 2 is the candidate; whether it replaces
+   `X1_p0_ALL_27658` as the demo model is Ali's decision. No number of an `ALL` run is a result for a new person
+   on the HFAD words (all seven are in its training).
+
+### H.4 Limits (to be stated with the results)
+- One seed per run. Three held-out people; two of them (person205, person255) were recorded in the same
+  replication project as the five new training people, so their numbers say "a new person of this recording",
+  not "any person on any camera". `hfad_m1` and the other sources (PakSign, WLPSL) are the outside view.
+- Nobody has checked that the new people sign each word the same way as the held-out people (an earlier look
+  found about 77 of 100 for person205 against `hfad_m1`).
+- That `hfad_m1` is none of the seven replication people is taken from the earlier plans and the file names, not
+  re-checked with the new people (no video of them is held).
+- The frame-dropping rule of H.1 step 2 is new and was not used for the clips already in the stage-B pack; the
+  check of the chain shows what it changes on the two archives we hold.
+
+**Later, only if read 1 shows a gain:** the signer curve on these words (1, 2, 4 and all new people) and the
+sentence model with words from many signers. Not part of this session.
+
+**Not in git:** the archives (never stored), the pack and its manifest, the model files. In git: the code, this
+addendum, and count files.
+
+---
+
+## Addendum 67: stage H, the pack is built and checked; nothing left out; code reviewed (11 Dec 2026, 01:57 PKT; before any training run of stage H)
+
+Every number is VERIFIED from the kernel's log and `h_pack_summary.json` (kept beside the pack, not in git).
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-h-pack` version 1 (private, internet on, no GPU), 01:41 to 01:51,
+9.6 minutes: all 28 archives fetched (12,537,451,278 bytes, the sizes of the release list), 1,752,625 frames read,
+no entry unreadable, no entry twice, every entry's model string `MediapipeHolisticLandmarker:1.2.3`. The archives
+were deleted in the session; only points left it.
+
+**The check of the chain (H.1).** person205 front and person255 front, run through the new code: **780 of 780
+clips each are identical to the frozen stage-B pack** (frames, cut points, every stored number); the other 8
+entries of each are not in the stage-B pack (kinds the word table leaves out). The same result on the laptop
+before the session. So the new people's clips are made exactly as the old ones were.
+
+**The pack** `psl_sent_h_points_v1.npz` (SHA-256 `4741564b8ecf…f248`, 169,012,287 bytes): **18,820 clips, 1,359,897
+frames at 25 a second.** 18,322 clips are single signs with a word: 767 entries, 721 words. Per person: 101, 151,
+203 and 253 3,152 each (788 entries x 4 cameras); **person206 1,484 (371 entries x 4)**; 205 and 255 2,364 each
+(their three other cameras). Per camera: front 3,523, front-low 5,099, left 2,364, left-high 2,735, right 2,735,
+right-high 2,364.
+
+**Frame rates.** 25.0 to 30.3 frames a second; **no file above 35, so the frame-dropping rule of H.1 step 2 never
+fired: 0 frames dropped.** (The very fast files of the maintainer's note are not in these 28 archives as fetched.)
+The front-low camera of persons 101, 151, 203, 206 and 253 is 360x640; everything else 1080x1920.
+
+**What the points show (all 26 packed archives; share of frames with the hand found, left / right):**
+- **Front camera of the five new people:** hands 0.84 to 0.98 / 0.78 to 0.96; the cut rule decided in 786 to 788
+  of 788 clips (206: 371 of 371); 0 or 1 flagged frame. Clean.
+- **Cut rule could not decide (the clip is then used whole, as everywhere):** person101 front-low 785 of 788,
+  person255 front-low 712, person253 front-low 232, person151 left 88, person151 front-low 13; at most 4 elsewhere.
+  Reason in nearly all: the resting hand is not seen low enough from the low camera.
+- **Flagged frames (shoulders too narrow or on the other side), repaired where the run is at most 15 frames:**
+  person205 front-low 11,024 repaired, 2,144 left in 107 clips; person151 left 3,373 repaired, 2,117 left in 114
+  clips, and 31 clips with no hand in any frame; person206 right 1,102 repaired, 1,811 left in 78 clips; person255
+  front-low 3,306 repaired, 415 left in 32 clips; person151 front-low 1,887 repaired, 168 left in 8 clips.
+  Elsewhere at most 150 repaired and 52 left.
+- **Weakest hands:** person253 front-low left hand 0.32; person205 right 0.45; person206 right 0.47; person151
+  front-low right hand 0.49.
+- **Looked at** (two signs, `aao` and `school`, every person and camera, three frames each, as stick figures):
+  front, front-low and the "-high" cameras show the upper body and hands from the front or at an angle; the plain
+  `left` / `right` cameras of some people are side views, where the shoulders fall together; person151 left shows
+  almost nothing in one of the two clips.
+
+**Decision before training (H.1): nothing is left out.** No camera has its points off the body, and no camera has
+hands "almost never" found. The repair rule and the cut rule were written for a front view; on side views they
+flag more than there is to flag. **So arm `front` is the clean arm; arm `all4` carries the side views and the
+clips above as they are.** That is what read 2 asks.
+
+**Review.** One helper (Opus) read the four new files and ran the plan code on the real inputs with stand-in
+keys: no way found for a clip of a held-out person or a test clip to reach training; the wrapper changes nothing
+but the added clips. Four weaknesses of the fetch code were fixed after the session started (a frame without
+any point is no longer a "repeat"; an unreadable entry is listed instead of ending the session; an entry twice
+in an archive is refused; a trial pack is refused by the training script). **None of them changed this pack:**
+no frame was dropped, no entry failed, none came twice. Tests: `tests/test_psl_sent_h.py`, 6 of 6.
+My own slip, 01:50: a patch script emptied `h_data.py`; restored byte for byte from the code archive (SHA-256
+equal to its manifest) and edited again.
+
+**Next:** rehearsal without GPU (`rumooz-psl-sent-h-rehearsal`, started 01:56), then the four runs of H.2.
