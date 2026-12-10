@@ -23,7 +23,7 @@ function cameraError(e: unknown): string {
 type Props = {
   onPhoto: (file: File) => void
   onClose: () => void
-  /** pick a photo from a file instead (shown when the webcam cannot start) */
+  /** pick a photo from a file instead ("Choose from files") */
   onFallback: () => void
 }
 
@@ -74,7 +74,8 @@ export default function CameraCapture({ onPhoto, onClose, onFallback }: Props) {
           : <p className="muted">Hold the page flat and straight, fill the frame, use good light and avoid glare.</p>}
         <div className="row center">
           {!error && <button className="primary" disabled={!ready} onClick={capture}>Capture</button>}
-          {error && <button className="primary" onClick={onFallback}>Choose a photo instead</button>}
+          {/* always offered: a photo already on this computer (also the way out if the camera does not start) */}
+          <button className={error ? 'primary' : ''} onClick={onFallback}>Choose from files</button>
           <button onClick={onClose}>Cancel</button>
         </div>
       </div>
