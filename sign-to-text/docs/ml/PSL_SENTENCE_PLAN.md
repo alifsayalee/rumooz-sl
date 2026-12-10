@@ -4089,3 +4089,98 @@ My own slip, 01:50: a patch script emptied `h_data.py`; restored byte for byte f
 equal to its manifest) and edited again.
 
 **Next:** rehearsal without GPU (`rumooz-psl-sent-h-rehearsal`, started 01:56), then the four runs of H.2.
+
+---
+
+## Addendum 68: stage H result: with five more HFAD people a new person is read right on 83 of 100 dictionary words, not 5 (11 Dec 2026, 03:44 PKT)
+
+Every number is VERIFIED from the session's log, each run's `decoded.jsonl` and `h_run.json`, and
+`results/psl_sent/stage_h/h_scores.json` (made by `scripts/analysis/psl_h_score.py`). Top-1 among 6,420 words,
+on the same clips as the base runs `X1_p0_HFAD3_27658` / `X1_p0_ALL_27658`.
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-h` version 1 (private, two GPUs), 02:02 to 03:35 PKT, 1.55
+hours; all four runs exit 0 at step 27,658 of 27,658; inputs checked by SHA-256 in the session (the new pack
+`4741564b8ecf…f248`). GPU hours after it: 11.70 used, 18.30 left of 30 until 12 Dec 05:00 PKT.
+Training clips: `H1_front_HFAD3` 18,706 (3,430 new: persons 101, 151, 203, 253 767 each, person206 362);
+`H1_all4_HFAD3` 28,996 (13,720 new); `H1_front_ALL` 21,007; `H1_all4_ALL` 35,899 (18,322 new). In the `HFAD3`
+runs each of the 721 HFAD words has 4 to 6 training people (before: 375 words one, 299 nobody).
+
+### The four reads of Addendum 66, H.3
+
+**Read 1: does it help? Yes.** `H1_front_HFAD3` against the base, held-out people `hfad_m1`, person205, person255:
+
+| Clips (held-out people) | Before | Now, front camera | Now, all four cameras |
+|---|---|---|---|
+| 1,218: words that had only the dictionary signer | 56 = 4.6 % | **1,007 = 82.7 %** | 1,047 = 86.0 % |
+| 906: words that had no training clip | 0 | **806 = 89.0 %** | 796 = 87.9 % |
+| 165: words the 34-signer set covers (8+ people before) | 53 = 32.1 % | 91 = 55.2 % | 112 = 67.9 % |
+| 12: words with 2 to 7 people before | 5 | 3 | 4 |
+| All 2,301 | 114 = 5.0 % | **1,907 = 82.9 %** | 1,959 = 85.1 % |
+| All 2,301, right word in the first five | 8.9 % | 95.6 % | 97.4 % |
+
++78.1 points on the 1,218 clips; the rule was 3 or more. Per held-out person on the 1,218 (406 clips each, front
+arm): `hfad_m1` 37 -> 351 (86.5 %), person205 7 -> 319 (78.6 %), person255 12 -> 337 (83.0 %). `hfad_m1` is the
+person filmed elsewhere (other camera, other picture size) and is read as well as the two of the same recording.
+Per word (721 words, three held-out clips each, front arm): all three right in 478 words, two in 137, one in 61,
+none in 11.
+
+**Read 2: do the other cameras add? Not enough: the arm is `front`.** `H1_all4_HFAD3` against `H1_front_HFAD3` on
+the 2,124 clips of the words that gain people: 1,813 -> 1,843 = +1.4 points (the rule asked 3). Four times the
+clips for 30 more clips right. The other cameras help most on the 165 clips of the 34-signer words (91 -> 112).
+
+**Read 3: lost elsewhere (against the base; a fall of 3 points or more is named).**
+
+| Test | Base `HFAD3` | `front_HFAD3` | `all4_HFAD3` | Base `ALL` | `front_ALL` | `all4_ALL` |
+|---|---|---|---|---|---|---|
+| 34-signer set, 8 unseen people, 853 clips | 786 | 765 (-2.5) | **753 (-3.9)** | 779 | **745 (-4.0)** | **724 (-6.4)** |
+| Dictionary signer's kept-out clips, 300 | 292 | 293 | 287 | 291 | 291 | 284 |
+| WLPSL, 208 | 34 | 46 (+5.8) | 37 | 56 | **44 (-5.8)** | **43 (-6.3)** |
+| PakSign, 1,081 (not trained) | 82 | 76 | 70 | 84 | 84 | 80 |
+
+Named falls: the 34-signer test in `all4_HFAD3`, `front_ALL` and `all4_ALL`; WLPSL in both `ALL` runs (in the
+`HFAD3` pair WLPSL goes up, so on 208 clips and one seed this one is not a steady effect).
+
+**Read 4: the model to show.** The candidate is **`H1_front_ALL_27658`** (model file 27,084,615 bytes, private
+Kaggle output and `data/raw/hfad_rep7/runs/`, not in git). Against `X1_p0_ALL_27658` it has every HFAD word from
+up to eight people instead of up to three, and reads the 34-signer test at 745 of 853 (87.3 %) instead of 779
+(91.3 %). **Whether it replaces `X1_p0_ALL_27658` as the demo model is Ali's decision; nothing is replaced.**
+
+### Looked at after the result (descriptions, not fixed reads)
+
+- **No copied clips.** Every held-out clip against every new front training clip of the same entry (10,449
+  pairs): none equal number for number; the smallest distance between two people's clips of one entry is 0.026
+  shoulder widths, the medians 0.11 to 0.27 (the five new people among themselves: 0.13 to 0.20). So the gain is
+  not the same recording under two names. Whether two person numbers are one human cannot be seen from points.
+- **Why the 34-signer test falls.** `front_HFAD3`: 36 clips right before are wrong now, 15 the other way. In 28 of
+  the 36 the new answer is an HFAD word (now a strong answer, before a one-clip word), and in 30 of the 36 the
+  right word is still in the first five. `all4_HFAD3`: 48 lost, 42 of them to an HFAD word. 45 of the 79 words of
+  the 34-signer test are HFAD words too.
+- **Words the 34-signer set covers are the hardest for an HFAD person** (91 of 165, against 83 to 89 of 100 for
+  the others): the two sources often sign a word differently (the known variant point), and the word's training
+  clips are mostly the 34-signer set's.
+- **Four training people already give this level.** Words with nobody before and four people now: 453 of 510
+  (88.8 %); nobody before, five now: 353 of 396 (89.1 %); dictionary signer plus four: 540 of 639 (84.5 %);
+  dictionary signer plus five: 467 of 579 (80.7 %).
+- **Words with a measured new-person result now:** the 721 HFAD words and the 79 words of the 34-signer test are
+  755 different words.
+
+### Limits (H.4, with what the result adds)
+
+- One seed per run. The three held-out people are HFAD people: person205 and person255 are of the same recording
+  as the five new training people; `hfad_m1` is filmed elsewhere. Nobody outside these data sets was tested on
+  the 721 words; a person at a webcam is not measured.
+- The test is top-1 among 6,420 words on single cut signs, one clip at a time. It is not a result on flowing
+  sentences.
+- Nobody has checked that the people sign each word the same way; a clip scored wrong may be another sign for
+  the word.
+- No `ALL` run has a new-person number on the HFAD words (all its people are in training); the `HFAD3` twin
+  stands in for it.
+- From the review (Addendum 67), unchanged: in the `ALL` runs `settings.json` counts persons 205 and 255 twice in
+  `own_training_people` (sources `hfad` and `hfad_rep`); the saved `model.pt` says stage "X", only `h_run.json`
+  says stage H.
+
+**Next (Addendum 66: "only if read 1 shows a gain"):** the signer curve on these words. Planned in the next
+addendum before any run.
+
+**Not in git:** the pack, the runs' folders (decoded rows, models). In git: this addendum, the scoring script and
+`results/psl_sent/stage_h/h_scores.json` (counts only).
