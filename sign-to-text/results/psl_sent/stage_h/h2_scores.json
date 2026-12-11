@@ -1,0 +1,680 @@
+{
+ "note": "counts only; top-1 among 6,420 outputs; the same held-out clips in every run; groups by the base run's training people of the word; in brackets the right word in the first five (%)",
+ "sets": [
+  "new people only (906)",
+  "dictionary + new (1,218)",
+  "both (2,124)",
+  "w34_test"
+ ],
+ "runs": {
+  "X1_p0_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 0,
+    "top5": 0,
+    "top1_pct": 0.0,
+    "top5_pct": 0.0
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 56,
+    "top5": 118,
+    "top1_pct": 4.6,
+    "top5_pct": 9.69
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 56,
+    "top5": 118,
+    "top1_pct": 2.64,
+    "top5_pct": 5.56
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 786,
+    "top5": 833,
+    "top1_pct": 92.15,
+    "top5_pct": 97.66
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 37,
+     "top5": 64,
+     "top1_pct": 5.23,
+     "top5_pct": 9.04
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 7,
+     "top5": 27,
+     "top1_pct": 0.99,
+     "top5_pct": 3.81
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 12,
+     "top5": 27,
+     "top1_pct": 1.69,
+     "top5_pct": 3.81
+    }
+   },
+   "new_people": 0,
+   "camera": "-"
+  },
+  "H2_front_p101_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 525,
+    "top5": 689,
+    "top1_pct": 57.95,
+    "top5_pct": 76.05
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 591,
+    "top5": 832,
+    "top1_pct": 48.52,
+    "top5_pct": 68.31
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1116,
+    "top5": 1521,
+    "top1_pct": 52.54,
+    "top5_pct": 71.61
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 779,
+    "top5": 834,
+    "top1_pct": 91.32,
+    "top5_pct": 97.77
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 519,
+     "top5": 622,
+     "top1_pct": 73.31,
+     "top5_pct": 87.85
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 126,
+     "top5": 308,
+     "top1_pct": 17.8,
+     "top5_pct": 43.5
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 471,
+     "top5": 591,
+     "top1_pct": 66.53,
+     "top5_pct": 83.47
+    }
+   },
+   "new_people": 1,
+   "camera": "front",
+   "h_people": [
+    "person101"
+   ],
+   "h_clips_loaded": 767
+  },
+  "H2_front_p203_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 471,
+    "top5": 688,
+    "top1_pct": 51.99,
+    "top5_pct": 75.94
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 567,
+    "top5": 879,
+    "top1_pct": 46.55,
+    "top5_pct": 72.17
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1038,
+    "top5": 1567,
+    "top1_pct": 48.87,
+    "top5_pct": 73.78
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 777,
+    "top5": 831,
+    "top1_pct": 91.09,
+    "top5_pct": 97.42
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 396,
+     "top5": 568,
+     "top1_pct": 55.93,
+     "top5_pct": 80.23
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 408,
+     "top5": 572,
+     "top1_pct": 57.63,
+     "top5_pct": 80.79
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 234,
+     "top5": 427,
+     "top1_pct": 33.05,
+     "top5_pct": 60.31
+    }
+   },
+   "new_people": 1,
+   "camera": "front",
+   "h_people": [
+    "person203"
+   ],
+   "h_clips_loaded": 767
+  },
+  "H2_front_p101-151_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 666,
+    "top5": 821,
+    "top1_pct": 73.51,
+    "top5_pct": 90.62
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 824,
+    "top5": 1054,
+    "top1_pct": 67.65,
+    "top5_pct": 86.54
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1490,
+    "top5": 1875,
+    "top1_pct": 70.15,
+    "top5_pct": 88.28
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 772,
+    "top5": 838,
+    "top1_pct": 90.5,
+    "top5_pct": 98.24
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 583,
+     "top5": 673,
+     "top1_pct": 82.34,
+     "top5_pct": 95.06
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 386,
+     "top5": 564,
+     "top1_pct": 54.52,
+     "top5_pct": 79.66
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 521,
+     "top5": 638,
+     "top1_pct": 73.59,
+     "top5_pct": 90.11
+    }
+   },
+   "new_people": 2,
+   "camera": "front",
+   "h_people": [
+    "person101",
+    "person151"
+   ],
+   "h_clips_loaded": 1534
+  },
+  "H2_front_p203-253_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 674,
+    "top5": 836,
+    "top1_pct": 74.39,
+    "top5_pct": 92.27
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 830,
+    "top5": 1085,
+    "top1_pct": 68.14,
+    "top5_pct": 89.08
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1504,
+    "top5": 1921,
+    "top1_pct": 70.81,
+    "top5_pct": 90.44
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 764,
+    "top5": 826,
+    "top1_pct": 89.57,
+    "top5_pct": 96.83
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 510,
+     "top5": 645,
+     "top1_pct": 72.03,
+     "top5_pct": 91.1
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 497,
+     "top5": 636,
+     "top1_pct": 70.2,
+     "top5_pct": 89.83
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 497,
+     "top5": 640,
+     "top1_pct": 70.2,
+     "top5_pct": 90.4
+    }
+   },
+   "new_people": 2,
+   "camera": "front",
+   "h_people": [
+    "person203",
+    "person253"
+   ],
+   "h_clips_loaded": 1534
+  },
+  "H2_front_p101-151-203_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 777,
+    "top5": 871,
+    "top1_pct": 85.76,
+    "top5_pct": 96.14
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 960,
+    "top5": 1139,
+    "top1_pct": 78.82,
+    "top5_pct": 93.51
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1737,
+    "top5": 2010,
+    "top1_pct": 81.78,
+    "top5_pct": 94.63
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 768,
+    "top5": 825,
+    "top1_pct": 90.04,
+    "top5_pct": 96.72
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 623,
+     "top5": 683,
+     "top1_pct": 87.99,
+     "top5_pct": 96.47
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 535,
+     "top5": 652,
+     "top1_pct": 75.56,
+     "top5_pct": 92.09
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 579,
+     "top5": 675,
+     "top1_pct": 81.78,
+     "top5_pct": 95.34
+    }
+   },
+   "new_people": 3,
+   "camera": "front",
+   "h_people": [
+    "person101",
+    "person151",
+    "person203"
+   ],
+   "h_clips_loaded": 2301
+  },
+  "H2_front_p151-203-253_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 738,
+    "top5": 856,
+    "top1_pct": 81.46,
+    "top5_pct": 94.48
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 936,
+    "top5": 1125,
+    "top1_pct": 76.85,
+    "top5_pct": 92.36
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1674,
+    "top5": 1981,
+    "top1_pct": 78.81,
+    "top5_pct": 93.27
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 766,
+    "top5": 818,
+    "top1_pct": 89.8,
+    "top5_pct": 95.9
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 576,
+     "top5": 671,
+     "top1_pct": 81.36,
+     "top5_pct": 94.77
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 538,
+     "top5": 652,
+     "top1_pct": 75.99,
+     "top5_pct": 92.09
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 560,
+     "top5": 658,
+     "top1_pct": 79.1,
+     "top5_pct": 92.94
+    }
+   },
+   "new_people": 3,
+   "camera": "front",
+   "h_people": [
+    "person151",
+    "person203",
+    "person253"
+   ],
+   "h_clips_loaded": 2301
+  },
+  "H2_front_p101-151-203-253_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 808,
+    "top5": 878,
+    "top1_pct": 89.18,
+    "top5_pct": 96.91
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 996,
+    "top5": 1163,
+    "top1_pct": 81.77,
+    "top5_pct": 95.48
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1804,
+    "top5": 2041,
+    "top1_pct": 84.93,
+    "top5_pct": 96.09
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 767,
+    "top5": 828,
+    "top1_pct": 89.92,
+    "top5_pct": 97.07
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 626,
+     "top5": 688,
+     "top1_pct": 88.42,
+     "top5_pct": 97.18
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 572,
+     "top5": 667,
+     "top1_pct": 80.79,
+     "top5_pct": 94.21
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 606,
+     "top5": 686,
+     "top1_pct": 85.59,
+     "top5_pct": 96.89
+    }
+   },
+   "new_people": 4,
+   "camera": "front",
+   "h_people": [
+    "person101",
+    "person151",
+    "person203",
+    "person253"
+   ],
+   "h_clips_loaded": 3068
+  },
+  "H1_front_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 806,
+    "top5": 886,
+    "top1_pct": 88.96,
+    "top5_pct": 97.79
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 1007,
+    "top5": 1168,
+    "top1_pct": 82.68,
+    "top5_pct": 95.89
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1813,
+    "top5": 2054,
+    "top1_pct": 85.36,
+    "top5_pct": 96.7
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 765,
+    "top5": 824,
+    "top1_pct": 89.68,
+    "top5_pct": 96.6
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 622,
+     "top5": 693,
+     "top1_pct": 87.85,
+     "top5_pct": 97.88
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 575,
+     "top5": 669,
+     "top1_pct": 81.21,
+     "top5_pct": 94.49
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 616,
+     "top5": 692,
+     "top1_pct": 87.01,
+     "top5_pct": 97.74
+    }
+   },
+   "new_people": "4 and person206 (362 of 767 entries)",
+   "camera": "front"
+  },
+  "H2_all4_p101_HFAD3_27658": {
+   "new people only (906)": {
+    "clips": 906,
+    "top1": 561,
+    "top5": 731,
+    "top1_pct": 61.92,
+    "top5_pct": 80.68
+   },
+   "dictionary + new (1,218)": {
+    "clips": 1218,
+    "top1": 687,
+    "top5": 951,
+    "top1_pct": 56.4,
+    "top5_pct": 78.08
+   },
+   "both (2,124)": {
+    "clips": 2124,
+    "top1": 1248,
+    "top5": 1682,
+    "top1_pct": 58.76,
+    "top5_pct": 79.19
+   },
+   "w34_test": {
+    "clips": 853,
+    "top1": 781,
+    "top5": 841,
+    "top1_pct": 91.56,
+    "top5_pct": 98.59
+   },
+   "both, per held-out person": {
+    "hfad_m1": {
+     "clips": 708,
+     "top1": 552,
+     "top5": 664,
+     "top1_pct": 77.97,
+     "top5_pct": 93.79
+    },
+    "person205": {
+     "clips": 708,
+     "top1": 183,
+     "top5": 377,
+     "top1_pct": 25.85,
+     "top5_pct": 53.25
+    },
+    "person255": {
+     "clips": 708,
+     "top1": 513,
+     "top5": 641,
+     "top1_pct": 72.46,
+     "top5_pct": 90.54
+    }
+   },
+   "new_people": 1,
+   "camera": "all four"
+  }
+ },
+ "curve": {
+  "0": {
+   "new people only (906)": 0.0,
+   "dictionary + new (1,218)": 4.6,
+   "both (2,124)": 2.64,
+   "w34_test": 92.15
+  },
+  "1": {
+   "new people only (906)": 54.97,
+   "dictionary + new (1,218)": 47.53,
+   "both (2,124)": 50.7,
+   "w34_test": 91.2,
+   "runs": 2
+  },
+  "2": {
+   "new people only (906)": 73.95,
+   "dictionary + new (1,218)": 67.9,
+   "both (2,124)": 70.48,
+   "w34_test": 90.03,
+   "runs": 2
+  },
+  "3": {
+   "new people only (906)": 83.61,
+   "dictionary + new (1,218)": 77.83,
+   "both (2,124)": 80.3,
+   "w34_test": 89.92,
+   "runs": 2
+  },
+  "4": {
+   "new people only (906)": 89.18,
+   "dictionary + new (1,218)": 81.77,
+   "both (2,124)": 84.93,
+   "w34_test": 89.92,
+   "runs": 1
+  }
+ },
+ "reads": {
+  "read2_enough_people": {
+   "set": "new people only (906)",
+   "four_people_pct": 89.18,
+   "within_points": 3.0,
+   "smallest_number": 4
+  },
+  "read3_cameras_or_people": {
+   "set": "both (2,124)",
+   "one_person_front": {
+    "clips": 2124,
+    "top1": 1116,
+    "top5": 1521,
+    "top1_pct": 52.54,
+    "top5_pct": 71.61
+   },
+   "one_person_four_cameras": {
+    "clips": 2124,
+    "top1": 1248,
+    "top5": 1682,
+    "top1_pct": 58.76,
+    "top5_pct": 79.19
+   },
+   "four_people_front": {
+    "clips": 2124,
+    "top1": 1804,
+    "top5": 2041,
+    "top1_pct": 84.93,
+    "top5_pct": 96.09
+   },
+   "four_cameras_minus_one_camera_points": 6.22,
+   "four_people_minus_four_cameras_points": 26.17
+  },
+  "read4_w34_diff_points": {
+   "H2_front_p101_HFAD3_27658": -0.83,
+   "H2_front_p203_HFAD3_27658": -1.06,
+   "H2_front_p101-151_HFAD3_27658": -1.65,
+   "H2_front_p203-253_HFAD3_27658": -2.58,
+   "H2_front_p101-151-203_HFAD3_27658": -2.11,
+   "H2_front_p151-203-253_HFAD3_27658": -2.35,
+   "H2_front_p101-151-203-253_HFAD3_27658": -2.23,
+   "H1_front_HFAD3_27658": -2.47,
+   "H2_all4_p101_HFAD3_27658": -0.59
+  }
+ },
+ "missing": []
+}

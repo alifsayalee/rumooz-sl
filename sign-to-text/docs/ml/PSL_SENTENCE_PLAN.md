@@ -4343,3 +4343,83 @@ ends with exit 0 and writes `h3_status.json` (so its output is kept if a run fai
 **Frozen:** the reads and marks of Addendum 70, the four arms, 55,316 steps, and the code at the commit of this
 addendum. **Still to come before the GPU session:** the rehearsal on a session without GPU (three arms, the real
 model, all the training data, 20 steps).
+
+
+---
+
+## Addendum 72: stage H, part 2 result: the signer curve. One new person 55 %, two 74 %, three 84 %, four 89 %; people count far more than cameras (11 Dec 2026, 07:07 PKT)
+
+Every number is VERIFIED from the session's log, each run's `decoded.jsonl` and `h_run.json`, and
+`results/psl_sent/stage_h/h2_scores.json` (made by `scripts/analysis/psl_h2_score.py`); the counts on the 906
+clips were counted a second time straight from the decoded rows and agree. Top-1 among 6,420 words; the same
+held-out clips of `hfad_m1`, person205, person255 in every run; reads as fixed in Addendum 69.
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-h2` version 1 (private, two GPUs), 03:52 to 07:00 PKT, 3.1
+hours; all eight runs exit 0 at step 27,658 of 27,658; new pack checked by SHA-256 in the session. Added clips
+per run: 767 per person (front), so 767 / 1,534 / 2,301 / 3,068; `H2_all4_p101` 3,068 (one person, four
+cameras). GPU hours at 07:06: 17.50 used, 12.50 left of 30 (the sentence-test session still running).
+
+### Read 1: the curve
+
+Vocabulary 6,420 words; tested on three people the model never trained on; 721 HFAD words.
+
+| New training people | 906 clips: words with no other training person | 1,218 clips: words with the dictionary signer too | 34-signer test (853) |
+|---|---|---|---|
+| 0 (base `X1_p0_HFAD3`) | 0 | 56 = 4.6 % | 786 = 92.1 % |
+| 1: person101 | 525 = 57.9 % | 591 = 48.5 % | 779 |
+| 1: person203 | 471 = 52.0 % | 567 = 46.6 % | 777 |
+| **1, mean** | **55.0 %** | 47.5 % | |
+| 2: 101, 151 | 666 = 73.5 % | 824 = 67.7 % | 772 |
+| 2: 203, 253 | 674 = 74.4 % | 830 = 68.1 % | 764 |
+| **2, mean** | **74.0 %** | 67.9 % | |
+| 3: 101, 151, 203 | 777 = 85.8 % | 960 = 78.8 % | 768 |
+| 3: 151, 203, 253 | 738 = 81.5 % | 936 = 76.9 % | 766 |
+| **3, mean** | **83.6 %** | 77.8 % | |
+| **4**: 101, 151, 203, 253 | **808 = 89.2 %** | 996 = 81.8 % | 767 |
+| 4 + person206's 362 entries (`H1_front_HFAD3`) | 806 = 89.0 % | 1,007 = 82.7 % | 765 |
+| 1 person, four cameras (`H2_all4_p101`) | 561 = 61.9 % | 687 = 56.4 % | 781 |
+
+Right word in the first five, 906 clips: 0 / 76.0 (mean of 76.05, 75.94) / 91.4 / 95.3 / 96.9 %.
+Each person adds less than the one before: +55.0, +19.0, +9.7, +5.6 points.
+The 1,218 clips have one more training clip per word (the psl.org.pk dictionary signer) and still score lower at
+every size than the 906. They are other words, and the dictionary may show another variant of the sign (Ali,
+6 Dec), so the two columns are not a like-for-like count; why they differ was not looked into.
+
+### Read 2: enough people: not reached at four
+The rule (smallest number whose mean on the 906 clips is within 3 points of four people) gives **4** itself:
+three people are 5.6 points below four. So in this range every further person still added 3 points or more.
+
+### Read 3: cameras or people: people
+Same person, 2,124 clips: one camera 1,116 = 52.5 %; his four cameras 1,248 = 58.8 % (+6.2, a difference by the
+rule). Four people with one camera each, the same number of added clips (3,068): 1,804 = 84.9 %, +26.2 points
+over one person's four cameras. **Four clips from four people are worth far more than four clips of one person.**
+
+### Read 4: the 34-signer test: no fall of 3 points or more
+Against 786 of 853: −0.8, −1.1 (one person), −1.7, −2.6 (two), −2.1, −2.4 (three), −2.2 (four), −0.6 (one person,
+four cameras). All below the mark; the fall grows with the number of HFAD clips added (Addendum 68: −2.5).
+
+### Looked at after the result (not fixed beforehand; described only)
+- **A fifth person on the words he has.** person206 signs 362 entries; they cover 396 of the 906 clips. On those
+  396: four people 352, four + person206 353. On the other 510: 456 and 453. So the fifth person, where he is
+  present, added one clip of 396. One person, one seed: a sign that the curve is flat after four, not a proof.
+- **Which person is added matters a lot at one, little at three.** On the 906 clips by held-out person (302
+  each): with person101 alone `hfad_m1` 231, person205 64, person255 230; with person203 alone 177, 185, 109.
+  With four people: 276, 255, 277. One training person is read as "the people who sign like him".
+- Per word at four people (the 906 clips are 299 different words): 3 words are never right, 19 once.
+- Eyeballed 13 wrong answers: letters and number signs (`rat` -> `n`, `place` -> `nine`), and near words with
+  the right one second (`coconut`, `staffroom`, `gi`, `england`).
+
+### What it means for the recording plan (Ali's question of 9 Dec)
+- Measured here: for a word nobody else signed, **three people give about 84 %, four about 89 %** on a new
+  person, with one clip each, among 6,420 words. A team of three sits at the three-person point.
+- More cameras of the same person help a little (+6 points); a further person helps much more.
+- Not measured: more repetitions by one person (every person has one clip per word and camera here); people
+  recorded at home with other cameras; people outside this recording project as test people, except `hfad_m1`
+  (filmed elsewhere, read as well as the other two at four people: 276 of 302).
+
+### Limits
+One seed per run; two choices of people per size, one at four. The held-out people are HFAD people. The mark
+"within 3 points" was fixed before the runs; the fifth-person look was not.
+
+**In git:** `results/psl_sent/stage_h/h2_scores.json` (counts only) and this addendum. **Not in git:** the runs'
+folders under `data/raw/hfad_rep7/runs_h2/`.
