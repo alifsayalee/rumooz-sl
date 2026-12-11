@@ -20,7 +20,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = ROOT / "results/kaggle_alifsayali_rumooz-psl-sent-x/psl_sent_x_runs/X1_p0_ALL_27658/model.pt"
+MODEL = ROOT / "data/raw/hfad_rep7/runs_h5/psl_sent_h5_runs/H5_MIX_front_ALL_27658/model.pt"   # Addendum 78 (Ali, 11 Dec)
+OLD_MODEL = ROOT / "results/kaggle_alifsayali_rumooz-psl-sent-x/psl_sent_x_runs/X1_p0_ALL_27658/model.pt"   # until 11 Dec
 GROUPS = ROOT / "configs/demo/same_sign.json"
 
 
@@ -31,6 +32,7 @@ def main() -> int:
     ap.add_argument("--right-first", type=int, default=0)
     ap.add_argument("--right-words", default="")
     ap.add_argument("--cuts", default="30,40,50,60,70")
+    ap.add_argument("--model", default=str(MODEL), help="the word model (default: the demo's)")
     a = ap.parse_args()
     log = Path(a.log)
     rows = list(csv.DictReader(open(log, encoding="utf-8", newline="")))
@@ -39,7 +41,7 @@ def main() -> int:
     for g in json.loads(GROUPS.read_text(encoding="utf-8"))["groups"]:
         for t in g["tokens"]:
             shown[t] = g["show"]
-    p = subprocess.Popen([sys.executable, "-I", str(ROOT / "scripts/demo/word_predictor.py"), "--model", str(MODEL),
+    p = subprocess.Popen([sys.executable, "-I", str(ROOT / "scripts/demo/word_predictor.py"), "--model", str(a.model),
                           "--groups", str(GROUPS)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
                          encoding="utf-8")
 

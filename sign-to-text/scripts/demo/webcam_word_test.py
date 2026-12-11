@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-MODEL = ROOT / "results/kaggle_alifsayali_rumooz-psl-sent-x/psl_sent_x_runs/X1_p0_ALL_27658/model.pt"
+MODEL = ROOT / "data/raw/hfad_rep7/runs_h5/psl_sent_h5_runs/H5_MIX_front_ALL_27658/model.pt"   # Addendum 78 (Ali, 11 Dec)
+OLD_MODEL = ROOT / "results/kaggle_alifsayali_rumooz-psl-sent-x/psl_sent_x_runs/X1_p0_ALL_27658/model.pt"   # until 11 Dec
 TASK = ROOT / "models/mediapipe/holistic_landmarker.task"
 TRAIN_PY = ROOT / ".venv/Scripts/python.exe"
 OUT = ROOT / "data/raw/live_test"

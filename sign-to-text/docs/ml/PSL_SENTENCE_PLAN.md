@@ -4730,3 +4730,40 @@ dictionary-only words are not tested with a new person anywhere.
 
 **Private.** Both models (`model.pt`, SHA-256 `690b2208...675e` seed 0, `30b7ecaa...2b16` seed 100), their score
 lists and decoded rows stay on the private Kaggle output and under `data/raw/hfad_rep7/runs_h5/`.
+
+---
+
+## Addendum 78: the demo word model is now `H5_MIX_front_ALL_27658` (Ali's decision, 11 Dec 2026, 18:31 PKT)
+
+**Decision.** Asked "Use the new model as the demo word model?", Ali answered "Yes, use it" (11 Dec). The demo
+word model changes from `X1_p0_ALL_27658` (Addendum 60) to `H5_MIX_front_ALL_27658` (Addendum 77; `model.pt`
+SHA-256 `690b2208...675e`). Same 6,420 outputs, same model size, same way of answering.
+
+**Changed.** `scripts/demo/webcam_word_test.py` and `scripts/demo/rescore_live_log.py`: `MODEL` points to
+`data/raw/hfad_rep7/runs_h5/psl_sent_h5_runs/H5_MIX_front_ALL_27658/model.pt` (not in git; a second copy is the
+private Kaggle output of `rumooz-psl-sent-h5`); the old path is kept as `OLD_MODEL`. `rescore_live_log.py` got
+`--model`. Nothing else: `word_predictor.py`, the same-sign groups and the "not sure" cut-off (40 %) are unchanged.
+
+**Check (no camera): Ali's webcam session of 6 Dec, answered again from the saved points** (100 tries; the 48
+tries he judged right with the old model, 10 everyday words, one person never trained):
+
+| | old model | new model |
+|---|---|---|
+| first answer is the judged word, of 48 | 48 | 47 |
+| shown at the 40 % cut-off (the rest: "not sure") | 45 | 48 (47 right, 1 wrong) |
+| share of the first answer, median | 87 % | 98 % |
+| the 29 tries where he was not signing: an answer shown at 40 % | 11 | 15 |
+
+The old model's answers equal the session's log. The one lost try: a "papa" the old model gave with 18 % (shown as
+"not sure") is now "iran" with 42 %. Read with care: the 48 tries were picked BECAUSE the old model was right on
+them, so this set cannot show a gain of the new model, only a loss; it shows one. With a 50 % cut-off the new model
+would show 47 of the 48 (all right) and an answer in 5 of the 29 non-sign tries; the cut-off is left at 40 % (one
+session is too little to tune on).
+
+**What the demo model is measured at (Addendum 77):** 795 of 853 = 93.2 % on 79 everyday words by 8 people never
+trained (old model 779 = 91.3 %); test 5: 288 of 300 (old 291). On the 721 HFAD words by a new person it cannot
+be tested (all HFAD people trained); the model with three people held out has 85.5 % (the old model: 4.6 % on the
+375 words that only the dictionary signer had).
+
+**Not done.** No new live session with a camera (Ali's to start). Documents for the defence are not edited
+(Ali, 9 Dec: "don't change anything yet").
