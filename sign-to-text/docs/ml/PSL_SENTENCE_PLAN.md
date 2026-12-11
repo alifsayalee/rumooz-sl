@@ -4635,3 +4635,50 @@ One run per variant (the seeds show the spread). Three held-out HFAD people and 
 not tested on words that have only the dictionary signer by a new person (no such clips with a known answer
 beyond the earlier 5 %). The (b) gain of MIX may be particular to words with many clips. Votes need the four
 models at use. Score lists and runs are not in git.
+
+---
+
+## Addendum 76: stage H, part 5 plan: the word model with everybody, trained with the clip draw (MIX), model saved (11 Dec 2026, 17:23 PKT; written and built before any run of it)
+
+**Why.** Addendum 75: with three HFAD people held out, MIX lifted the 34-signer test from 770 to 802 of 853
+(90.3 -> 94.0 %) and left the HFAD words as they were. The saved model with everybody (`H1_front_ALL_27658`,
+Addendum 68) was trained without it and has 745 of 853 (87.3 %); the model before the new pack (`X1_p0_ALL_27658`)
+has 779 (91.3 %). Addendum 74 left "a model with everybody trained with MIX" as Ali's decision. Ali, 11 Dec, asked
+whether to train it: "Yes, train it".
+
+**Runs (one GPU session, two runs side by side, about 50 minutes; kernel `rumooz-psl-sent-h5`, private):**
+
+| Run | What |
+|---|---|
+| `H5_MIX_front_ALL_27658` | `H1_front_ALL_27658`'s recipe (6,420 outputs, start `P0_pre`, 27,658 steps, batch 32, the new pack's front clips of ALL seven HFAD people added, seed 0) with ONE change: MIX's clip draw (half of the examples draw a clip evenly among all training clips). `model.pt` saved. |
+| `H5_MIX100_front_ALL_27658` | the same with seed 100: a repeat, to see how far two runs of this recipe differ. `model.pt` saved. |
+
+**Code.** `scripts/psl_sent/h5_train_run.py` (new): calls part 4's own wrapper (`h4_train_run.patch("MIX")`), then
+`h_train_run` with `--held-out ALL` and `--save-model`. No file of stage X, H or part 4 is edited. Driver: RUNSET
+"h5" in `h_kaggle_driver.py`. Tests: `tests/test_psl_sent_h5.py` (names, seeds, refused calls). Scorer:
+`scripts/analysis/psl_h5_score.py` -> `results/psl_sent/stage_h/h5_scores.json` (counts only). Before the GPU session:
+a rehearsal of both runs on a no-GPU kernel (20 steps, all training data loaded, never scored).
+
+**What can be measured.** Every HFAD person is in the training, so the HFAD words cannot be tested with a new
+person in these models (that is what the HFAD3 runs of Addendum 75 are for: 85.0 -> 85.5 %, no difference). Tests
+here: the 34-signer test (853 clips, 79 everyday words, 8 people never trained), test 5 (300 dictionary words,
+seen signer), WLPSL (208) and PakSign (1,081), the last two decoded only. Top-1 among 6,420 outputs, the same clips
+in every model.
+
+**Reads, fixed now (mark: 3 points, as in Addendum 74):**
+1. **MIX against `H1_front_ALL`, 34-signer test:** `H5_MIX_front_ALL` minus 745 of 853. +3 points or more (771 or
+   more) = the clip draw helps the model with everybody; -3 or less = it hurts; else no difference.
+2. **MIX against `X1_p0_ALL`, 34-signer test:** minus 779 of 853, the same mark: is the model with the new people
+   now at least as good on the everyday words as the model before them (no difference or helps), or still worse.
+3. **Test 5:** `H5_MIX_front_ALL` against `H1_front_ALL` (291 of 300); a fall of 3 points or more is named.
+4. **Recommendation rule:** if read 1 says "helps" and read 3 names no fall, `H5_MIX_front_ALL_27658` (seed 0) is
+   the model recommended to Ali as the demo word model; else nothing changes. Which model the demo uses stays Ali's
+   choice.
+Described only: the seed-100 repeat beside seed 0 (counts, clips answered differently), the vote of the two runs
+(sum of their score lists), WLPSL and PakSign counts, the first five answers.
+
+**Limits known now.** One run and one repeat; the 34-signer test is 79 words by 8 people; nothing here measures the
+5,660 dictionary-only words with a new person.
+
+**Private.** The runs train on the new HFAD pack and on 34-signer clips: models, score lists and decoded rows stay
+on the private Kaggle output and under `data/raw/hfad_rep7/runs_h5/` (not in git). Only the counts file is committed.
