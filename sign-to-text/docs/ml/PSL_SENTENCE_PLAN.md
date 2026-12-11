@@ -4496,3 +4496,76 @@ person205 23 and 7; person255 24 and 9. `H3_w5`: 8, 4, 10 signs found.
 
 **In git:** `results/psl_sent/stage_h/h3_scores.json` (counts only) and this addendum. **Not in git:** the runs'
 folders under `data/raw/hfad_rep7/runs_h3/`.
+
+
+---
+
+## Addendum 74: stage H, part 4 plan: two variations of the word model with the new people: a vote of body-part models, and drawing examples by clip (11 Dec 2026, 10:56 PKT; written and built before any run of it)
+
+**Why.** Ali, 11 Dec, asked for more model variations to try; two were proposed and he answered "go ahead":
+(1) the vote of four models that each see another part of the body (stage V: +2.8 points on the 81-word model,
++4.7 on PakSign; never tried on the 6,420-word model); (2) "balance the two data sets in training", because the
+34-signer words fell when the HFAD people were added (Addendum 68: 786 -> 765 of 853; 28 of the 36 lost clips now
+answer an HFAD word).
+
+**A correction to (2), found on reading the code.** The word model already draws every WORD equally often
+(`KComposer`: a word evenly, then one of its clips), so there is nothing to balance between the data sets at
+the word level. What is uneven is the clips: a 34-signer word has about 40 training clips and each is seen about
+3 times in a run, a dictionary-only word has one clip seen about 138 times. The variation tested is therefore
+**MIX**: half of the examples draw a clip evenly among ALL training clips, half as before.
+
+### The runs (one GPU session, two at a time, eight runs of about 47 minutes: about 3.2 hours)
+Every run is `H1_front_HFAD3_27658` (6,420 outputs, start `P0_pre`, 27,658 steps, batch 32, the five new HFAD
+people's front clips added, `hfad_m1` / person205 / person255 held out, same tests) with ONE change:
+
+| Run `H4_<v>_front_HFAD3_27658` | The change |
+|---|---|
+| `B` | none: a repeat with the same seed (the votes need its full score lists, which `H1` did not keep) |
+| `G1`, `G2`, `G3` | the model sees only right hand + body / left hand + body / both hands without the body (stage L's `mask_group`, in training after the variation and on every test clip) |
+| `S100`, `S200`, `S300` | all points; training seed + 100 / 200 / 300 |
+| `MIX` | the clip of an example: with probability 0.5 evenly among all training clips, else a word evenly and then one of its clips |
+
+Each run also writes the full score list (6,420 log-scores) of every clip of the held-out people (2,301), the
+34-signer test (853) and test 5 (300). Votes add the four members' score lists per clip (stage V's rule):
+**groups vote** = B + G1 + G2 + G3; **seeds vote** = B + S100 + S200 + S300.
+
+### How it is read (fixed now; top-1 among 6,420; marks of stage V)
+Two sets: **(a)** the 2,124 held-out clips of the words that gained people (Addendum 68, read 2); **(b)** the
+34-signer test, 853 clips.
+1. **The repeat:** `B` beside `H1_front_HFAD3` (1,813 of 2,124; 765 of 853), as it comes. It shows how much one
+   run moves by itself.
+2. **Voting:** the groups vote against `B`, on (a) and on (b): 3 points or more up = helps.
+3. **Body parts or just voting:** the groups vote against the seeds vote: 2 points or more = the body parts add
+   something beyond voting.
+4. **MIX:** against `B` on (a) and on (b): 3 points or more up = helps, 3 or more down = hurts. Test 5 (300
+   dictionary words, the dictionary signer's second repetition; its words lose examples under MIX): a fall of 3
+   points or more is named.
+5. Beside them, no mark: every single model, the right word in the first five, the 1,218 and 906 clips, and for
+   each vote how many clips it turned right and wrong against `B`.
+
+**Nothing is adopted by this stage.** A vote costs four times the computing. If something helps, the models
+trained with everybody (for the demo) are a further session and Ali's decision.
+
+### Limits
+- One run per variant; the repeat `B` is the only measure of run-to-run noise. Held-out people are HFAD people.
+- (b) has 88 wrong clips of 853 in `H1`: 3 points are 26 clips.
+- The group models start from `P0_pre`, which was trained on all points.
+
+### Built and checked (before any run)
+- New files, no stage-X or earlier stage-H file's logic changed: `rumooz_ml/psl_sent/h4_data.py`
+  (`5777587a…8f22`; the variants, `H4Composer` on stage L's `LComposer`, the vote, the rank rule),
+  `scripts/psl_sent/h4_train_run.py` (`69eaaafa…2f49`; wraps `h_train_run.py`, which wraps `x_train_run.py`, and
+  replaces four of its names at run time: the composer, the test features, and two wrappers that keep the score
+  lists), `tests/test_psl_sent_h4.py`. `h_kaggle_driver.py`: run set `h4` added (`e85e1ae8…03fe`); it copies
+  stage L's frozen `l_data.py` (`83cc1f7e…3cb6`) into the stage-X code beside the stage-H files.
+- Unit tests (15 pass with the earlier stage-H tests): `B` and the `S` variants give exactly `KComposer`'s
+  examples; a group hides its points in training and test; the MIX draw gives a 9-clip word 0.7 of the examples
+  beside a 1-clip word; the vote and the rank rule equal `x_data.rank_of`.
+- Two tiny runs on the laptop (`G1`, `MIX`; 3 steps): exit 0; `scores.npz` written; every score list's best sign
+  equals the decoded row's first answer (the run fails otherwise) and the ranks recomputed from the score lists
+  equal the rows' ranks (18 of 18).
+- The data path, the guard and the held-out rule are those of `h_train_run.py`, unchanged; no helper reviewed it.
+- Code archive `psl_sent_h_code.bin`: 45 files, sha256 `59266ab0…ec86`.
+
+**Not in git:** the runs' folders (score lists included). **In git:** the code, the test, this addendum, later the
+count file.

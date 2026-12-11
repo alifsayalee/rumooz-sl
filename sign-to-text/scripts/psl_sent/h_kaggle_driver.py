@@ -6,7 +6,8 @@ STAGE "pack"       (CPU, INTERNET ON): the 28 archives of the public release are
                    into /kaggle/working/psl_sent_h/psl_sent_h_points_v1.npz (scripts/psl_sent/h_fetch_pack.py of the
                    stage-H code archive). Points only.
 STAGE "train"      (two GPUs, no internet): the runs of H1_RUNS (RUNSET "h1", Addendum 66) or H2_RUNS (RUNSET "h2",
-                   Addendum 69: the signer curve, --h-people), two at a time: the FROZEN stage-X code archive,
+                   Addendum 69: the signer curve, --h-people) or H4_RUNS (RUNSET "h4", Addendum 74: variants of
+                   H1_front_HFAD3 through h4_train_run.py), two at a time: the FROZEN stage-X code archive,
                    unpacked and checked, plus the two stage-H files copied into it (h_data.py, h_train_run.py).
                    h_train_run.py calls x_train_run.py's own run with clips of the new pack added.
 STAGE "rehearsal"  (CPU): the same path as "train" with REHEARSAL_STEPS steps, small batches and a few test clips,
@@ -41,7 +42,7 @@ E_PACK, E_PACK_SHA256 = "psl_sent_d_extra_v1.npz", "c7c0f34ba63d37eada18e7d08e3a
 D_MODEL_SHA256 = "69dda0de2e4f1feec2c60f22aa50d581bbf67acf5f671b202d2cb7a468924e59"    # D1_ALL_seed0_8N/model.pt
 P0_MODEL_SHA256 = "66b83df6d73d9f8db877c9ece9e5cece6a4f0353db760ed84ee5d298115ab9f2"   # P0_pre/model.pt
 STEPS, BATCH, MAX_LEN, WORKERS = 27658, 32, 600, 2
-RUNSET = "h1"                               # "h1" (Addendum 66) or "h2" (Addendum 69, the signer curve)
+RUNSET = "h1"                               # "h1" (Addendum 66), "h2" (Addendum 69) or "h4" (Addendum 74)
 # (arm, held out, persons of the new pack or None = every person not held out)
 H1_RUNS = [("front", "HFAD3", None), ("all4", "HFAD3", None), ("front", "ALL", None), ("all4", "ALL", None)]
 H1_REHEARSAL = [("front", "HFAD3", None), ("all4", "HFAD3", None), ("all4", "ALL", None)]
@@ -55,8 +56,11 @@ H2_RUNS = [("front", "HFAD3", ("person101", "person151", "person203", "person253
            ("all4", "HFAD3", ("person101",))]
 H2_REHEARSAL = [("front", "HFAD3", ("person101",)), ("all4", "HFAD3", ("person101",)),
                 ("front", "HFAD3", ("person101", "person151", "person203", "person253"))]
+H4_RUNS = ["B", "MIX", "G1", "G2", "G3", "S100", "S200", "S300"]       # variants of h4_data.VARIANTS
+H4_REHEARSAL = ["G1", "MIX", "S100"]
 REHEARSAL_STEPS, REHEARSAL_BATCH, REHEARSAL_TEST_CLIPS = 20, 8, 40
 H_FILES = ["rumooz_ml/psl_sent/h_data.py", "scripts/psl_sent/h_train_run.py"]
+H4_FILES = ["rumooz_ml/psl_sent/l_data.py", "rumooz_ml/psl_sent/h4_data.py", "scripts/psl_sent/h4_train_run.py"]
 PACK_PROCS = 4
 
 T0 = time.time()
@@ -121,7 +125,7 @@ def unpack(archive, manifest, dst):
 say(f"STAGE {STAGE}; python {sys.version.split()[0]}; cpus {os.cpu_count()}")
 if STAGE not in ("pack", "rehearsal", "train"):
     stop(f"unknown STAGE {STAGE!r}")
-if RUNSET not in ("h1", "h2"):
+if RUNSET not in ("h1", "h2", "h4"):
     stop(f"unknown RUNSET {RUNSET!r}")
 hc = find_all(H_CODE_GLOB, H_DATASET)
 if len(hc) != 1:
@@ -174,6 +178,8 @@ if not os.path.isfile(sha_file) or open(sha_file).read().split()[0] != h_sha:
 say(f"new pack sha256 {h_sha}, {os.path.getsize(h_pack)} bytes")
 code_x = os.path.join(W, "code_x")
 unpack(xz[0], X_MANIFEST, code_x)
+if RUNSET == "h4":
+    H_FILES = H_FILES + H4_FILES
 for rel in H_FILES:                          # the only files added to the frozen stage-X code
     src, dst = os.path.join(code_h, rel), os.path.join(code_x, rel)
     if os.path.exists(dst):
@@ -195,10 +201,12 @@ def run_name(arm, held, people):
     return f"H1_{arm}_{held}_{steps}"
 
 
-def h_cmd(arm, held, people, device):
+def h_cmd(arm, held, people, device, variant=None):
     cfg = os.path.join(code_x, "configs", "psl_sent")
-    name = run_name(arm, held, people)
-    cmd = [py, "-I", "-u", os.path.join(code_x, "scripts", "psl_sent", "h_train_run.py"), "--h-pack", h_pack,
+    name = f"H4_{variant}_{arm}_{held}_{steps}" if variant else run_name(arm, held, people)
+    script = "h4_train_run.py" if variant else "h_train_run.py"
+    cmd = [py, "-I", "-u", os.path.join(code_x, "scripts", "psl_sent", script)] + (
+        ["--h4-variant", variant] if variant else []) + ["--h-pack", h_pack,
            "--h-arm", arm] + (["--h-people", ",".join(people)] if people else []) + [
            "--part", "x1", "--arm", "p0", "--held-out", held,
            "--steps", str(steps), "--name", name, "--batch", str(batch), "--max-len", str(MAX_LEN), "--device", device,
@@ -208,7 +216,7 @@ def h_cmd(arm, held, people, device):
            "--signers", os.path.join(cfg, "d_signers.json"), "--folds-dir", os.path.join(cfg, "b_folds"),
            "--halves-config", os.path.join(cfg, "x_halves.json"), "--p0-model", p0_model, "--d-model", d_model,
            "--log-every", "1" if REH else "50", "--out", os.path.join(out, name)]
-    if held == "ALL":
+    if held == "ALL" and not variant:
         cmd += ["--save-model"]
     if REH:
         cmd += ["--max-test-clips", str(REHEARSAL_TEST_CLIPS)]
@@ -238,9 +246,14 @@ def run_queue(jobs):
     return rcs
 
 
-runs = {("h1", True): H1_REHEARSAL, ("h1", False): H1_RUNS, ("h2", True): H2_REHEARSAL, ("h2", False): H2_RUNS}[(RUNSET, REH)]
-jobs = [(run_name(arm, held, ppl), (lambda dev, arm=arm, held=held, ppl=ppl: h_cmd(arm, held, ppl, dev)))
-        for arm, held, ppl in runs]
+if RUNSET == "h4":
+    jobs = [(f"H4_{v}_front_HFAD3_{steps}", (lambda dev, v=v: h_cmd("front", "HFAD3", None, dev, v)))
+            for v in (H4_REHEARSAL if REH else H4_RUNS)]
+else:
+    runs = {("h1", True): H1_REHEARSAL, ("h1", False): H1_RUNS, ("h2", True): H2_REHEARSAL,
+            ("h2", False): H2_RUNS}[(RUNSET, REH)]
+    jobs = [(run_name(arm, held, ppl), (lambda dev, arm=arm, held=held, ppl=ppl: h_cmd(arm, held, ppl, dev)))
+            for arm, held, ppl in runs]
 rcs = run_queue(jobs)
 for name, _ in jobs:
     dj = os.path.join(out, name, "decoded.jsonl")
@@ -257,6 +270,12 @@ for name, _ in jobs:
         h = json.load(open(hj))
         say(f"{name}: added clips {h.get('h_clips_loaded')} by person {h.get('h_clips_by_person')}, by camera "
             f"{h.get('h_clips_by_camera')}; words that gained people {h.get('words_that_gained_people')}")
+    h4j = os.path.join(out, name, "h4_run.json")
+    if os.path.isfile(h4j):
+        h = json.load(open(h4j))
+        say(f"{name}: variant {h.get('variant')}, group {h.get('pipeline', {}).get('group')}, clip share "
+            f"{h.get('clip_share')}, seed {h.get('seed')}, score lists {h.get('score_clips_by_test')}, scores.npz "
+            f"{os.path.getsize(os.path.join(out, name, 'scores.npz'))} bytes")
 saved = sorted(glob.glob(os.path.join(out, "*", "model.pt")))
 say(f"model files: {[(os.path.basename(os.path.dirname(m)), os.path.getsize(m)) for m in saved]}")
 if REH:
