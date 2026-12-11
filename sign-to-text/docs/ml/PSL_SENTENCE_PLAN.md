@@ -4569,3 +4569,69 @@ trained with everybody (for the demo) are a further session and Ali's decision.
 
 **Not in git:** the runs' folders (score lists included). **In git:** the code, the test, this addendum, later the
 count file.
+
+---
+
+## Addendum 75: stage H, part 4 result: a vote of four copies adds about 3 points for new people; the body parts add nothing beyond that; drawing by clip (MIX) lifts the 34-signer words 90.3 -> 94.0 % (11 Dec 2026, 14:25 PKT)
+
+**Status: VERIFIED** (session log read; scorer's counts equal an independent recount from the score lists; sample
+answers read). GPU session `alifsayali/rumooz-psl-sent-h4` (private), 11:02 to 14:14 PKT: eight runs, each exit 0
+at step 27,658; every run 18,706 training clips, 3,430 added clips (767 x 4 people + 362), score lists 2,301 /
+853 / 300; variant, seed and clip share as planned (`h4_run.json`). Counts: `results/psl_sent/stage_h/h4_scores.json`.
+
+**Who was tested, among how many words.** Every number is the right word first among 6,420. (a) 2,124 clips of
+721 HFAD words by three people never trained (`hfad_m1`, person205, person255); parts: 1,218 (dictionary + new
+people) and 906 (new people only). (b) `w34_test`: 853 clips of 79 everyday words by 8 people never trained.
+Test 5: 300 clips, signers seen in training.
+
+| Model | (a) 2,124 | 1,218 | 906 | (b) 853 | test 5 (300) |
+|---|---|---|---|---|---|
+| `H1_front_HFAD3` (Addendum 68) | 1,813 = 85.36 % | 1,007 | 806 | 765 = 89.68 % | 293 |
+| `B` (repeat, same seed) | 1,805 = 84.98 % | 1,004 | 801 | 770 = 90.27 % | 293 |
+| `S100` / `S200` / `S300` (other seeds) | 1,811 / 1,803 / 1,794 | 1,014 / 1,014 / 1,006 | 797 / 789 / 788 | 769 / 773 / 765 | 289 / 292 / 292 |
+| `G1` right hand + body | 1,820 = 85.69 % | 1,017 | 803 | 778 = 91.21 % | 288 |
+| `G2` left hand + body | 1,258 = 59.23 % | 725 | 533 | 555 = 65.06 % | 266 |
+| `G3` both hands, no body | 1,754 = 82.58 % | 976 | 778 | 738 = 86.52 % | 290 |
+| `MIX` (half the examples drawn by clip) | 1,815 = 85.45 % | 1,020 | 795 | **802 = 94.02 %** | 292 |
+| **Vote, groups** `B+G1+G2+G3` | **1,879 = 88.47 %** | 1,058 | 821 | 794 = 93.08 % | 296 |
+| **Vote, seeds** `B+S100+S200+S300` | 1,868 = 87.95 % | 1,044 | 824 | 785 = 92.03 % | 295 |
+
+Right word in the first five: groups vote 97.79 % on (a), 98.24 % on (b); `B` 96.56 %, 96.01 %.
+
+### The fixed reads (Addendum 74)
+1. **Repeat.** `B` beside `H1`: 1,805 against 1,813 (-0.38), 770 against 765 (+0.59). Same seed, yet 84 of the
+   2,124 clips and 17 of the 853 are answered differently: a GPU run does not repeat exactly. The five runs of
+   the same recipe (`H1`, `B`, three seeds) span 1,794 to 1,813 on (a) and 765 to 773 on (b): about 0.9 points.
+2. **Voting (groups vote against `B`).** (a) +3.49 points (102 clips turned right, 28 turned wrong): **helps**.
+   (b) +2.81 (26 right, 2 wrong): under the 3-point mark, so by the rule **no difference**.
+3. **Body parts or just voting (groups vote against seeds vote).** (a) +0.52, (b) +1.05; the mark was 2:
+   **the body parts add nothing beyond plain voting.** Four copies with other seeds give +2.97 on (a), +1.76 on (b).
+4. **MIX against `B`.** (a) +0.47 (91 right, 81 wrong): **no difference**. (b) **+3.75** (37 right, 5 wrong):
+   **helps**. Test 5: 293 -> 292, no fall named. The 853 were 786 before the new pack and 765 with it
+   (Addendum 68); MIX gives 802. One run, not repeated; the gain is about four times the 0.9-point spread.
+5. **Described.** `G1` alone (right hand + body) is as good as the whole model on (a) and (b); the left hand
+   alone is not enough (59 %). MIX's gains on (b) are spread over 20 words (difficult 4; go, good, milk, see 3
+   each). The vote's wrong turns on (a) are near-twins: n / m, r / u, q / nine, kameez / shirt.
+
+### Looked at after the result (not planned; described only, no reading by a mark)
+Votes from the same score lists: two seeds 1,846 on (a), three 1,850, four 1,868. `B+G1` 1,873 / 788.
+`B+G1+G3` 1,885 / 785. All eight 1,888 / 794. `MIX+G1` 1,875 / **809 = 94.84 %**. Four seeds + `MIX` 1,857 / 789.
+
+### What it means
+- A vote of four copies is worth about 3 points for a new person on the HFAD words (85 -> 88 %) and costs four
+  times the computing at use. Which four copies hardly matters.
+- MIX is free at use and lifts the everyday 34-signer words to 94 % without lowering the HFAD words. Reason, as
+  read from the counts: these words have many clips, and under MIX the words with 8 or more clips get 12.1 % of
+  the examples instead of 1.98 % (rehearsal counts).
+- Nothing is adopted. A model with everybody trained with MIX (the demo candidate), and MIX copies for a vote,
+  are not run: Ali's decision (Addendum 74).
+
+### Correction to Addendum 74
+"a dictionary-only word has one clip seen about 138 times" is wrong. Only 5.5 % of the examples go to one-clip
+words; most dictionary words have two clips (two repetitions by the same signer), each seen about 69 times.
+
+### Limits
+One run per variant (the seeds show the spread). Three held-out HFAD people and eight 34-signer people. MIX is
+not tested on words that have only the dictionary signer by a new person (no such clips with a known answer
+beyond the earlier 5 %). The (b) gain of MIX may be particular to words with many clips. Votes need the four
+models at use. Score lists and runs are not in git.
