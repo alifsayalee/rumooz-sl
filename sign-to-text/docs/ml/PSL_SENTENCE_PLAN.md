@@ -4423,3 +4423,76 @@ One seed per run; two choices of people per size, one at four. The held-out peop
 
 **In git:** `results/psl_sent/stage_h/h2_scores.json` (counts only) and this addendum. **Not in git:** the runs'
 folders under `data/raw/hfad_rep7/runs_h2/`.
+
+
+---
+
+## Addendum 73: stage H, part 3 result: a new person's short sentence is not read from other people's WORDS (28 % of signs found), and is read when four other people signed the SAME sentences (92 %, 25 of 30 fully right) (11 Dec 2026, 09:53 PKT)
+
+Every number is VERIFIED from the session's log, `h3_status.json`, each run's `h3_run.json` and `decoded.jsonl`,
+and `results/psl_sent/stage_h/h3_scores.json` (made by `scripts/analysis/psl_h3_score.py`). The errors and the
+two halves of read 4 were counted a second time with a separate script and agree; all 120 answers were read.
+
+**How it ran.** Kernel `alifsayali/rumooz-psl-sent-h3` version 1 (private, two GPUs), 04:26 to 09:45 PKT, 5.32
+hours; all four runs exit 0 at step 55,316 of 55,316; new pack checked by SHA-256 in the session. Each run: the
+2,301 single-word clips of `hfad_m1`, person205, person255 taken out; added word clips 767 (`w1`) or 3,430 (the
+five people); added sentence clips 0 / 0 / 20 / 41; real sentences in training 14 / 14 / 19 / 24. GPU hours after
+it: 20.13 used, 9.87 left of 30 until 12 Dec 05:00 PKT.
+
+**The test (test 4).** 10 short labelled HFAD sentences (2 to 5 signs) signed by three people the run never
+trained on, in words or sentences: 30 clips, 78 signs. The model answers with any of its words (about 6,400).
+
+| Run | In training from the new HFAD people | Signs wrong | Signs found | Clips fully right | Signs per answer (label: 2.6) |
+|---|---|---|---|---|---|
+| `H3_w1` | words of 1 person | 65 = 83.3 % | 15 of 78 | 0 of 30 | 1.57 |
+| `H3_w5` | words of 5 people | 57 = 73.1 % | 22 of 78 = 28.2 % | 0 of 30 | 1.47 |
+| `H3_w5s5` | + 5 of the 10 sentences (20 clips) | 24 = 30.8 % | 54 of 78 | 13 of 30 | 2.13 |
+| `H3_w5s10` | + all 10 sentences (41 clips) | **6 = 7.7 %** | **72 of 78 = 92.3 %** | **25 of 30** | 2.47 |
+
+Per held-out person, `H3_w5s10` (10 clips, 26 signs each): `hfad_m1` 25 signs found, 9 clips fully right;
+person205 23 and 7; person255 24 and 9. `H3_w5`: 8, 4, 10 signs found.
+
+### The reads of Addendum 70 (marks: 10 points or more = a difference, below 5 = none)
+1. **The level with words only (`H3_w5`): poor.** 73.1 % of the signs wrong, no clip fully right, and the
+   answers are too short (1.5 signs for 2.6). Beside it, as a description: the stage-D runs that HAD these
+   people's own words in training were 64.1 % (`D1` 2N), 65.4 % (`D0` 4N), 52.6 % (`D1` 8N). The words-only model
+   reads the same three people's single words 83 to 89 % right (Addenda 68, 72). So the single signs are known;
+   the sentence model does not find them inside a real sentence.
+2. **Five people's words against one: a difference, at the mark.** 83.3 % -> 73.1 % = −10.3 points (8 signs).
+3. **The same sentences from other people in training: a large difference.** 73.1 % -> 7.7 % = −65.4 points;
+   0 -> 25 of 30 clips fully right. Four clips per sentence (one each from persons 101, 151, 203, 253; person206
+   one sentence) were enough for people never seen.
+4. **Do trained sentences carry to other sentences? A little, by the mark; in fact only the shared first sign.**
+   On the 15 clips of the five sentences not trained in `H3_w5s5`: 26 -> 22 of 39 signs wrong = −10.3 points
+   (4 signs), no clip fully right in either run. The answers show what was gained: `we` and `that` at the start
+   (they start trained sentences too), and one new error of the same kind (`we go gy` answered `we come`, a
+   trained sentence). The five trained sentences beside it: 31 -> 2 of 39 signs wrong, 13 of 15 fully right.
+5. **Other tests (description).** 34-signer set, 8 new people (test 7, 853 clips): 557, 554, 550, 575 right
+   (65.3, 64.9, 64.5, 67.4 %; `D0_ALL` 4N 62.6 %). 300 dictionary words, second repetition (test 5): 274, 274,
+   271, 272. Known CSLRPSL2024 sentences, new clips (test 2, 130): 105, 110, 109, **97** fully right: with all
+   ten HFAD sentences in training the CSLR sentences fall 10 points. Addendum 71 said beforehand that the CSLR
+   sentences are drawn 0.58 times as often in that run; that is the likely reason, not tested.
+
+### What it means
+- **Words from more signers did not make sentences readable.** The aim of 9 Dec ("a word bank from several
+  signers so that the sentence model works by connecting words") is not reached by this recipe: with five
+  people's words, 28 of 100 signs of a new person's short sentence are found.
+- **What worked is the sentence itself signed by several people.** A sentence that four other people signed is
+  read from a new person almost always (25 of 30). This is the "practised sentence" result of stage B/D, now
+  shown ACROSS people, with only four clips per sentence.
+- For recordings: a fixed list of classroom sentences, each signed by several people, is the measured way to
+  sentences that work for a new person. Single words from several people serve the word mode (Addendum 72).
+- A sentence nobody signed in training stays unread (0 of 15 fully right).
+
+### Limits
+- 10 short sentences, 78 signs, one seed; one sign is 1.3 points; reads 2 and 4 sit right at the mark (8 and 4
+  signs). Three sentences differ in the last sign only, three hold `come`.
+- The labels are the maintainer's word lists; nobody who signs PSL checked them.
+- The held-out people are HFAD people (two from the same recording as the training people). `hfad_m1`, filmed
+  elsewhere, is read as well as the other two here.
+- 4N from the start, not the demo model's 8N. Stated deviations of Addendum 71 apply (CSLR sentences drawn less
+  often in the two sentence arms).
+- Nothing here changes the demo sentence model; no run was trained with everybody.
+
+**In git:** `results/psl_sent/stage_h/h3_scores.json` (counts only) and this addendum. **Not in git:** the runs'
+folders under `data/raw/hfad_rep7/runs_h3/`.

@@ -1,0 +1,928 @@
+{
+ "note": "counts only; test 4 = 30 labelled HFAD sentence clips of three people never trained in these runs; signs wrong = word error against the label",
+ "marks": {
+  "difference": 10.0,
+  "none_below": 5.0
+ },
+ "runs": {
+  "H3_w1_HFAD3_55316": {
+   "test4": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 65,
+    "signs_wrong_pct": 83.33,
+    "signs_found": 15,
+    "signs_found_pct": 19.23,
+    "exactly_right": 0,
+    "answer_length": 1.57
+   },
+   "test4_people": [
+    "hfad_m1",
+    "person205",
+    "person255"
+   ],
+   "test4_per_person": {
+    "hfad_m1": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 20,
+     "signs_wrong_pct": 76.92,
+     "signs_found": 7,
+     "signs_found_pct": 26.92,
+     "exactly_right": 0,
+     "answer_length": 1.7
+    },
+    "person205": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 25,
+     "signs_wrong_pct": 96.15,
+     "signs_found": 1,
+     "signs_found_pct": 3.85,
+     "exactly_right": 0,
+     "answer_length": 1.4
+    },
+    "person255": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 20,
+     "signs_wrong_pct": 76.92,
+     "signs_found": 7,
+     "signs_found_pct": 26.92,
+     "exactly_right": 0,
+     "answer_length": 1.6
+    }
+   },
+   "test4_per_sentence": {
+    "aap-ka-nam-kya(what)-hy": {
+     "clips": 3,
+     "signs": 15,
+     "errors": 11,
+     "signs_wrong_pct": 73.33,
+     "signs_found": 6,
+     "signs_found_pct": 40.0,
+     "exactly_right": 0,
+     "answer_length": 3.0
+    },
+    "apna(zati)-kam-kro": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 7,
+     "signs_wrong_pct": 77.78,
+     "signs_found": 2,
+     "signs_found_pct": 22.22,
+     "exactly_right": 0,
+     "answer_length": 2.67
+    },
+    "hm(we)-aaein": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 6,
+     "signs_wrong_pct": 100.0,
+     "signs_found": 0,
+     "signs_found_pct": 0.0,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "hm(we)-jaein-gy": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 7,
+     "signs_wrong_pct": 77.78,
+     "signs_found": 2,
+     "signs_found_pct": 22.22,
+     "exactly_right": 0,
+     "answer_length": 1.67
+    },
+    "main(i)-aaun": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 5,
+     "signs_wrong_pct": 83.33,
+     "signs_found": 1,
+     "signs_found_pct": 16.67,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "tm-aao": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 5,
+     "signs_wrong_pct": 83.33,
+     "signs_found": 1,
+     "signs_found_pct": 16.67,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-aaei(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 5,
+     "signs_wrong_pct": 83.33,
+     "signs_found": 1,
+     "signs_found_pct": 16.67,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-aaey": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 6,
+     "signs_wrong_pct": 100.0,
+     "signs_found": 0,
+     "signs_found_pct": 0.0,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-aaia(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 6,
+     "signs_wrong_pct": 100.0,
+     "signs_found": 0,
+     "signs_found_pct": 0.0,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-gia-tha": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 7,
+     "signs_wrong_pct": 77.78,
+     "signs_found": 2,
+     "signs_found_pct": 22.22,
+     "exactly_right": 0,
+     "answer_length": 2.33
+    }
+   },
+   "sentences_trained_from_other_people": [],
+   "test2_content": null,
+   "test5": {
+    "clips": 300,
+    "exactly_right": 274,
+    "pct": 91.33
+   },
+   "test7": {
+    "clips": 853,
+    "exactly_right": 557,
+    "pct": 65.3
+   },
+   "test2_exact": {
+    "clips": 130,
+    "exactly_right": 105,
+    "pct": 80.77
+   },
+   "added": {
+    "people": [
+     "person101"
+    ],
+    "h_word_clips": 767,
+    "h_sentence_clips": 0,
+    "b_held_word_clips": 2301,
+    "words_without_clip_before": 302,
+    "real_sentences_in_training": 14
+   }
+  },
+  "H3_w5_HFAD3_55316": {
+   "test4": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 57,
+    "signs_wrong_pct": 73.08,
+    "signs_found": 22,
+    "signs_found_pct": 28.21,
+    "exactly_right": 0,
+    "answer_length": 1.47
+   },
+   "test4_people": [
+    "hfad_m1",
+    "person205",
+    "person255"
+   ],
+   "test4_per_person": {
+    "hfad_m1": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 18,
+     "signs_wrong_pct": 69.23,
+     "signs_found": 8,
+     "signs_found_pct": 30.77,
+     "exactly_right": 0,
+     "answer_length": 1.4
+    },
+    "person205": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 22,
+     "signs_wrong_pct": 84.62,
+     "signs_found": 4,
+     "signs_found_pct": 15.38,
+     "exactly_right": 0,
+     "answer_length": 1.4
+    },
+    "person255": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 17,
+     "signs_wrong_pct": 65.38,
+     "signs_found": 10,
+     "signs_found_pct": 38.46,
+     "exactly_right": 0,
+     "answer_length": 1.6
+    }
+   },
+   "test4_per_sentence": {
+    "aap-ka-nam-kya(what)-hy": {
+     "clips": 3,
+     "signs": 15,
+     "errors": 10,
+     "signs_wrong_pct": 66.67,
+     "signs_found": 6,
+     "signs_found_pct": 40.0,
+     "exactly_right": 0,
+     "answer_length": 2.67
+    },
+    "apna(zati)-kam-kro": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 3,
+     "signs_wrong_pct": 33.33,
+     "signs_found": 6,
+     "signs_found_pct": 66.67,
+     "exactly_right": 0,
+     "answer_length": 2.67
+    },
+    "hm(we)-aaein": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 6,
+     "signs_wrong_pct": 100.0,
+     "signs_found": 0,
+     "signs_found_pct": 0.0,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "hm(we)-jaein-gy": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 7,
+     "signs_wrong_pct": 77.78,
+     "signs_found": 2,
+     "signs_found_pct": 22.22,
+     "exactly_right": 0,
+     "answer_length": 1.33
+    },
+    "main(i)-aaun": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 4,
+     "signs_wrong_pct": 66.67,
+     "signs_found": 2,
+     "signs_found_pct": 33.33,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "tm-aao": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 6,
+     "signs_wrong_pct": 100.0,
+     "signs_found": 0,
+     "signs_found_pct": 0.0,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-aaei(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 5,
+     "signs_wrong_pct": 83.33,
+     "signs_found": 1,
+     "signs_found_pct": 16.67,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-aaey": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 4,
+     "signs_wrong_pct": 66.67,
+     "signs_found": 2,
+     "signs_found_pct": 33.33,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-aaia(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 6,
+     "signs_wrong_pct": 100.0,
+     "signs_found": 0,
+     "signs_found_pct": 0.0,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-gia-tha": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 6,
+     "signs_wrong_pct": 66.67,
+     "signs_found": 3,
+     "signs_found_pct": 33.33,
+     "exactly_right": 0,
+     "answer_length": 2.0
+    }
+   },
+   "sentences_trained_from_other_people": [],
+   "test2_content": null,
+   "test5": {
+    "clips": 300,
+    "exactly_right": 274,
+    "pct": 91.33
+   },
+   "test7": {
+    "clips": 853,
+    "exactly_right": 554,
+    "pct": 64.95
+   },
+   "test2_exact": {
+    "clips": 130,
+    "exactly_right": 110,
+    "pct": 84.62
+   },
+   "added": {
+    "people": [
+     "person101",
+     "person151",
+     "person203",
+     "person206",
+     "person253"
+    ],
+    "h_word_clips": 3430,
+    "h_sentence_clips": 0,
+    "b_held_word_clips": 2301,
+    "words_without_clip_before": 302,
+    "real_sentences_in_training": 14
+   }
+  },
+  "H3_w5s5_HFAD3_55316": {
+   "test4": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 24,
+    "signs_wrong_pct": 30.77,
+    "signs_found": 54,
+    "signs_found_pct": 69.23,
+    "exactly_right": 13,
+    "answer_length": 2.13
+   },
+   "test4_people": [
+    "hfad_m1",
+    "person205",
+    "person255"
+   ],
+   "test4_per_person": {
+    "hfad_m1": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 6,
+     "signs_wrong_pct": 23.08,
+     "signs_found": 20,
+     "signs_found_pct": 76.92,
+     "exactly_right": 5,
+     "answer_length": 2.3
+    },
+    "person205": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 11,
+     "signs_wrong_pct": 42.31,
+     "signs_found": 15,
+     "signs_found_pct": 57.69,
+     "exactly_right": 3,
+     "answer_length": 1.9
+    },
+    "person255": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 7,
+     "signs_wrong_pct": 26.92,
+     "signs_found": 19,
+     "signs_found_pct": 73.08,
+     "exactly_right": 5,
+     "answer_length": 2.2
+    }
+   },
+   "test4_per_sentence": {
+    "aap-ka-nam-kya(what)-hy": {
+     "clips": 3,
+     "signs": 15,
+     "errors": 1,
+     "signs_wrong_pct": 6.67,
+     "signs_found": 14,
+     "signs_found_pct": 93.33,
+     "exactly_right": 2,
+     "answer_length": 4.67
+    },
+    "apna(zati)-kam-kro": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 4,
+     "signs_wrong_pct": 44.44,
+     "signs_found": 5,
+     "signs_found_pct": 55.56,
+     "exactly_right": 0,
+     "answer_length": 2.67
+    },
+    "hm(we)-aaein": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 6,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 2.0
+    },
+    "hm(we)-jaein-gy": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 4,
+     "signs_wrong_pct": 44.44,
+     "signs_found": 5,
+     "signs_found_pct": 55.56,
+     "exactly_right": 0,
+     "answer_length": 2.0
+    },
+    "main(i)-aaun": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 6,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 2.0
+    },
+    "tm-aao": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 6,
+     "signs_wrong_pct": 100.0,
+     "signs_found": 0,
+     "signs_found_pct": 0.0,
+     "exactly_right": 0,
+     "answer_length": 1.0
+    },
+    "wo-aaei(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 6,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 2.0
+    },
+    "wo-aaey": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 3,
+     "signs_wrong_pct": 50.0,
+     "signs_found": 3,
+     "signs_found_pct": 50.0,
+     "exactly_right": 0,
+     "answer_length": 1.33
+    },
+    "wo-aaia(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 1,
+     "signs_wrong_pct": 16.67,
+     "signs_found": 5,
+     "signs_found_pct": 83.33,
+     "exactly_right": 2,
+     "answer_length": 1.67
+    },
+    "wo-gia-tha": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 5,
+     "signs_wrong_pct": 55.56,
+     "signs_found": 4,
+     "signs_found_pct": 44.44,
+     "exactly_right": 0,
+     "answer_length": 2.0
+    }
+   },
+   "sentences_trained_from_other_people": [
+    "aap-ka-nam-kya(what)-hy",
+    "hm(we)-aaein",
+    "main(i)-aaun",
+    "wo-aaei(came)",
+    "wo-aaia(came)"
+   ],
+   "test2_content": null,
+   "test5": {
+    "clips": 300,
+    "exactly_right": 271,
+    "pct": 90.33
+   },
+   "test7": {
+    "clips": 853,
+    "exactly_right": 550,
+    "pct": 64.48
+   },
+   "test2_exact": {
+    "clips": 130,
+    "exactly_right": 109,
+    "pct": 83.85
+   },
+   "added": {
+    "people": [
+     "person101",
+     "person151",
+     "person203",
+     "person206",
+     "person253"
+    ],
+    "h_word_clips": 3430,
+    "h_sentence_clips": 20,
+    "b_held_word_clips": 2301,
+    "words_without_clip_before": 302,
+    "real_sentences_in_training": 19
+   },
+   "test4_trained_sentences": {
+    "clips": 15,
+    "signs": 39,
+    "errors": 2,
+    "signs_wrong_pct": 5.13,
+    "signs_found": 37,
+    "signs_found_pct": 94.87,
+    "exactly_right": 13,
+    "answer_length": 2.47
+   },
+   "test4_other_sentences": {
+    "clips": 15,
+    "signs": 39,
+    "errors": 22,
+    "signs_wrong_pct": 56.41,
+    "signs_found": 17,
+    "signs_found_pct": 43.59,
+    "exactly_right": 0,
+    "answer_length": 1.8
+   }
+  },
+  "H3_w5s10_HFAD3_55316": {
+   "test4": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 6,
+    "signs_wrong_pct": 7.69,
+    "signs_found": 72,
+    "signs_found_pct": 92.31,
+    "exactly_right": 25,
+    "answer_length": 2.47
+   },
+   "test4_people": [
+    "hfad_m1",
+    "person205",
+    "person255"
+   ],
+   "test4_per_person": {
+    "hfad_m1": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 1,
+     "signs_wrong_pct": 3.85,
+     "signs_found": 25,
+     "signs_found_pct": 96.15,
+     "exactly_right": 9,
+     "answer_length": 2.5
+    },
+    "person205": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 3,
+     "signs_wrong_pct": 11.54,
+     "signs_found": 23,
+     "signs_found_pct": 88.46,
+     "exactly_right": 7,
+     "answer_length": 2.4
+    },
+    "person255": {
+     "clips": 10,
+     "signs": 26,
+     "errors": 2,
+     "signs_wrong_pct": 7.69,
+     "signs_found": 24,
+     "signs_found_pct": 92.31,
+     "exactly_right": 9,
+     "answer_length": 2.5
+    }
+   },
+   "test4_per_sentence": {
+    "aap-ka-nam-kya(what)-hy": {
+     "clips": 3,
+     "signs": 15,
+     "errors": 1,
+     "signs_wrong_pct": 6.67,
+     "signs_found": 14,
+     "signs_found_pct": 93.33,
+     "exactly_right": 2,
+     "answer_length": 4.67
+    },
+    "apna(zati)-kam-kro": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 1,
+     "signs_wrong_pct": 11.11,
+     "signs_found": 8,
+     "signs_found_pct": 88.89,
+     "exactly_right": 2,
+     "answer_length": 2.67
+    },
+    "hm(we)-aaein": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 6,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 2.0
+    },
+    "hm(we)-jaein-gy": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 9,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 3.0
+    },
+    "main(i)-aaun": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 1,
+     "signs_wrong_pct": 16.67,
+     "signs_found": 5,
+     "signs_found_pct": 83.33,
+     "exactly_right": 2,
+     "answer_length": 1.67
+    },
+    "tm-aao": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 6,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 2.0
+    },
+    "wo-aaei(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 6,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 2.0
+    },
+    "wo-aaey": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 1,
+     "signs_wrong_pct": 16.67,
+     "signs_found": 5,
+     "signs_found_pct": 83.33,
+     "exactly_right": 2,
+     "answer_length": 2.0
+    },
+    "wo-aaia(came)": {
+     "clips": 3,
+     "signs": 6,
+     "errors": 0,
+     "signs_wrong_pct": 0.0,
+     "signs_found": 6,
+     "signs_found_pct": 100.0,
+     "exactly_right": 3,
+     "answer_length": 2.0
+    },
+    "wo-gia-tha": {
+     "clips": 3,
+     "signs": 9,
+     "errors": 2,
+     "signs_wrong_pct": 22.22,
+     "signs_found": 7,
+     "signs_found_pct": 77.78,
+     "exactly_right": 2,
+     "answer_length": 2.67
+    }
+   },
+   "sentences_trained_from_other_people": [
+    "aap-ka-nam-kya(what)-hy",
+    "apna(zati)-kam-kro",
+    "hm(we)-aaein",
+    "hm(we)-jaein-gy",
+    "main(i)-aaun",
+    "tm-aao",
+    "wo-aaei(came)",
+    "wo-aaey",
+    "wo-aaia(came)",
+    "wo-gia-tha"
+   ],
+   "test2_content": null,
+   "test5": {
+    "clips": 300,
+    "exactly_right": 272,
+    "pct": 90.67
+   },
+   "test7": {
+    "clips": 853,
+    "exactly_right": 575,
+    "pct": 67.41
+   },
+   "test2_exact": {
+    "clips": 130,
+    "exactly_right": 97,
+    "pct": 74.62
+   },
+   "added": {
+    "people": [
+     "person101",
+     "person151",
+     "person203",
+     "person206",
+     "person253"
+    ],
+    "h_word_clips": 3430,
+    "h_sentence_clips": 41,
+    "b_held_word_clips": 2301,
+    "words_without_clip_before": 302,
+    "real_sentences_in_training": 24
+   },
+   "test4_trained_sentences": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 6,
+    "signs_wrong_pct": 7.69,
+    "signs_found": 72,
+    "signs_found_pct": 92.31,
+    "exactly_right": 25,
+    "answer_length": 2.47
+   },
+   "test4_other_sentences": {
+    "clips": 0,
+    "signs": 0,
+    "errors": 0,
+    "signs_wrong_pct": null,
+    "signs_found": 0,
+    "signs_found_pct": null,
+    "exactly_right": 0,
+    "answer_length": null
+   }
+  }
+ },
+ "reads": {
+  "read1_level_w5": {
+   "clips": 30,
+   "signs": 78,
+   "errors": 57,
+   "signs_wrong_pct": 73.08,
+   "signs_found": 22,
+   "signs_found_pct": 28.21,
+   "exactly_right": 0,
+   "answer_length": 1.47
+  },
+  "read2_signers_w5_against_w1": {
+   "new": "w5",
+   "old": "w1",
+   "new_block": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 57,
+    "signs_wrong_pct": 73.08,
+    "signs_found": 22,
+    "signs_found_pct": 28.21,
+    "exactly_right": 0,
+    "answer_length": 1.47
+   },
+   "old_block": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 65,
+    "signs_wrong_pct": 83.33,
+    "signs_found": 15,
+    "signs_found_pct": 19.23,
+    "exactly_right": 0,
+    "answer_length": 1.57
+   },
+   "signs_wrong_diff_points": -10.25,
+   "signs_found_diff_points": 8.98,
+   "reading": "a difference"
+  },
+  "read3_same_sentences_from_other_people": {
+   "new": "w5s10",
+   "old": "w5",
+   "new_block": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 6,
+    "signs_wrong_pct": 7.69,
+    "signs_found": 72,
+    "signs_found_pct": 92.31,
+    "exactly_right": 25,
+    "answer_length": 2.47
+   },
+   "old_block": {
+    "clips": 30,
+    "signs": 78,
+    "errors": 57,
+    "signs_wrong_pct": 73.08,
+    "signs_found": 22,
+    "signs_found_pct": 28.21,
+    "exactly_right": 0,
+    "answer_length": 1.47
+   },
+   "signs_wrong_diff_points": -65.39,
+   "signs_found_diff_points": 64.1,
+   "reading": "a difference"
+  },
+  "read4_carry_to_untrained_sentences": {
+   "new": "w5s5",
+   "old": "w5",
+   "new_block": {
+    "clips": 15,
+    "signs": 39,
+    "errors": 22,
+    "signs_wrong_pct": 56.41,
+    "signs_found": 17,
+    "signs_found_pct": 43.59,
+    "exactly_right": 0,
+    "answer_length": 1.8
+   },
+   "old_block": {
+    "clips": 15,
+    "signs": 39,
+    "errors": 26,
+    "signs_wrong_pct": 66.67,
+    "signs_found": 13,
+    "signs_found_pct": 33.33,
+    "exactly_right": 0,
+    "answer_length": 1.6
+   },
+   "signs_wrong_diff_points": -10.26,
+   "signs_found_diff_points": 10.26,
+   "reading": "a difference"
+  },
+  "read4_beside_trained_sentences": {
+   "new": "w5s5",
+   "old": "w5",
+   "new_block": {
+    "clips": 15,
+    "signs": 39,
+    "errors": 2,
+    "signs_wrong_pct": 5.13,
+    "signs_found": 37,
+    "signs_found_pct": 94.87,
+    "exactly_right": 13,
+    "answer_length": 2.47
+   },
+   "old_block": {
+    "clips": 15,
+    "signs": 39,
+    "errors": 31,
+    "signs_wrong_pct": 79.49,
+    "signs_found": 9,
+    "signs_found_pct": 23.08,
+    "exactly_right": 0,
+    "answer_length": 1.33
+   },
+   "signs_wrong_diff_points": -74.36,
+   "signs_found_diff_points": 71.79,
+   "reading": "a difference"
+  }
+ },
+ "stage_d_reference": {
+  "D1_ALL_seed0_2N": {
+   "test4_signs_wrong_pct": 64.1,
+   "test4_exactly_right": 0,
+   "test7_pct": 44.78
+  },
+  "D0_ALL_seed0_4N": {
+   "test4_signs_wrong_pct": 65.38,
+   "test4_exactly_right": 0,
+   "test7_pct": 62.6
+  },
+  "D1_ALL_seed0_8N": {
+   "test4_signs_wrong_pct": 52.56,
+   "test4_exactly_right": 2,
+   "test7_pct": 74.33
+  }
+ },
+ "missing": []
+}
