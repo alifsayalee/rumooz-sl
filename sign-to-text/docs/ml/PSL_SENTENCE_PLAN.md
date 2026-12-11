@@ -4682,3 +4682,51 @@ Described only: the seed-100 repeat beside seed 0 (counts, clips answered differ
 
 **Private.** The runs train on the new HFAD pack and on 34-signer clips: models, score lists and decoded rows stay
 on the private Kaggle output and under `data/raw/hfad_rep7/runs_h5/` (not in git). Only the counts file is committed.
+
+---
+
+## Addendum 77: stage H, part 5 result: the model with everybody, trained with the clip draw: everyday words 745 -> 795 of 853 (87.3 -> 93.2 %); recommended as the demo word model (11 Dec 2026, 18:16 PKT)
+
+**Session.** Kernel `alifsayali/rumooz-psl-sent-h5` (private, two GPUs), 17:28 to 18:13 PKT, after a no-GPU
+rehearsal of both runs (exit 0). Both runs exit 0 at step 27,658 of 27,658 (43.8 and 44.3 minutes). Each: 21,007
+training clips of 6,415 words (3,430 added from the new pack: persons 101, 151, 203, 253 with 767 each, person 206
+with 362), clip share 0.5, seeds 0 and 100, `model.pt` saved, code hashes equal to the repo's. Output fetched to
+`data/raw/hfad_rep7/runs_h5/` (not in git). Counts: `results/psl_sent/stage_h/h5_scores.json`. VERIFIED: the
+scorer's counts equal an independent recount from the decoded rows and from the score lists.
+
+**Result (right word first among 6,420; every model trained with all HFAD people and none of the 8 people of the
+34-signer test; in brackets the right word in the first five):**
+
+| Model | 34-signer test, 853 clips, 79 everyday words, 8 new people | test 5, 300 clips, seen signer | WLPSL 208 | PakSign 1,081 |
+|---|---|---|---|---|
+| `X1_p0_ALL` (before the new pack) | 779 = 91.32 % (97.07) | 291 | 56 | 84 |
+| `H1_front_ALL` (new pack, word drawn evenly) | 745 = 87.34 % (96.37) | 291 | 44 | 84 |
+| `H5_MIX_front_ALL` (clip draw, seed 0) | **795 = 93.20 %** (97.66) | 288 | 47 | 90 |
+| `H5_MIX100_front_ALL` (repeat, seed 100) | 795 = 93.20 % (97.19) | 289 | 49 | 98 |
+| Vote of the two H5 runs | 796 = 93.32 % (97.77) | 292 | - | - |
+
+**The fixed reads (Addendum 76):**
+1. MIX against `H1_front_ALL`, 34-signer test: 745 -> 795 = **+5.86 points** (59 clips turned right, 9 wrong) =
+   **the clip draw helps the model with everybody.** The repeat gives the same count (62 right, 12 wrong).
+2. MIX against `X1_p0_ALL`: 779 -> 795 = +1.88 points (27 right, 11 wrong) = no difference by the mark: the model
+   with the new people is now at least as good on the everyday words as the model before them (it was 4 points
+   worse).
+3. Test 5: 291 -> 288 = -1.0 point; no fall named.
+4. Recommendation rule: read 1 helps and no fall named, so **`H5_MIX_front_ALL_27658` (seed 0) is the model
+   recommended to Ali as the demo word model.** Which model the demo uses stays Ali's choice.
+
+**Described only.** The two seeds have the same count on the 34-signer test but answer 28 of the 853 clips
+differently (14 each way); their vote adds one clip. All eight test people are at or above `H1_front_ALL` (e.g.
+Person_017 62 -> 72 of 74, Person_026 176 -> 188 of 216). Most gained words: new and sad (6 clips each), see (5),
+happy, rice (4). Still wrong most often: expensive, go (4 clips each). Wrong turns include cold -> red / pink and
+bread -> roti. WLPSL stays below the model before the new pack (56 -> 47 / 49 of 208). Under the clip draw the 590
+words with 8 or more clips get 25.4 % of the examples in this model (12.1 % in part 4's run with three people held
+out, because here those people's clips are in the training too).
+
+**Limits.** One run and one repeat. The test is 79 everyday words by 8 people. These models cannot be tested on
+HFAD words with a new person (all seven HFAD people are trained); for that the measure stays part 4's run with
+three people held out: 85.5 % of 2,124 clips of 721 words with the clip draw, 85.0 % without. The 5,660
+dictionary-only words are not tested with a new person anywhere.
+
+**Private.** Both models (`model.pt`, SHA-256 `690b2208...675e` seed 0, `30b7ecaa...2b16` seed 100), their score
+lists and decoded rows stay on the private Kaggle output and under `data/raw/hfad_rep7/runs_h5/`.

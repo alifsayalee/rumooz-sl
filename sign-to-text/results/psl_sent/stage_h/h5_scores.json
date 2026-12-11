@@ -1,0 +1,227 @@
+{
+ "note": "counts only; top-1 among 6,420 outputs; every model trained with all HFAD people and none of the 8 people of w34_test; the same clips in every run; in brackets the right word in the first five (%)",
+ "tests": {
+  "w34_test": 853,
+  "test5": 300,
+  "wlpsl": 208,
+  "paksign": 1081
+ },
+ "mark_points": 3.0,
+ "runs": {
+  "X1_p0_ALL_27658": {
+   "w34_test": {
+    "clips": 853,
+    "top1": 779,
+    "top5": 828,
+    "top1_pct": 91.32,
+    "top5_pct": 97.07
+   },
+   "test5": {
+    "clips": 300,
+    "top1": 291,
+    "top5": 297,
+    "top1_pct": 97.0,
+    "top5_pct": 99.0
+   },
+   "wlpsl": {
+    "clips": 208,
+    "top1": 56,
+    "top5": 101,
+    "top1_pct": 26.92,
+    "top5_pct": 48.56
+   },
+   "paksign": {
+    "clips": 1081,
+    "top1": 84,
+    "top5": 193,
+    "top1_pct": 7.77,
+    "top5_pct": 17.85
+   }
+  },
+  "H1_front_ALL_27658": {
+   "w34_test": {
+    "clips": 853,
+    "top1": 745,
+    "top5": 822,
+    "top1_pct": 87.34,
+    "top5_pct": 96.37
+   },
+   "test5": {
+    "clips": 300,
+    "top1": 291,
+    "top5": 300,
+    "top1_pct": 97.0,
+    "top5_pct": 100.0
+   },
+   "wlpsl": {
+    "clips": 208,
+    "top1": 44,
+    "top5": 89,
+    "top1_pct": 21.15,
+    "top5_pct": 42.79
+   },
+   "paksign": {
+    "clips": 1081,
+    "top1": 84,
+    "top5": 200,
+    "top1_pct": 7.77,
+    "top5_pct": 18.5
+   }
+  },
+  "H5_MIX_front_ALL_27658": {
+   "w34_test": {
+    "clips": 853,
+    "top1": 795,
+    "top5": 833,
+    "top1_pct": 93.2,
+    "top5_pct": 97.66
+   },
+   "test5": {
+    "clips": 300,
+    "top1": 288,
+    "top5": 297,
+    "top1_pct": 96.0,
+    "top5_pct": 99.0
+   },
+   "wlpsl": {
+    "clips": 208,
+    "top1": 47,
+    "top5": 91,
+    "top1_pct": 22.6,
+    "top5_pct": 43.75
+   },
+   "paksign": {
+    "clips": 1081,
+    "top1": 90,
+    "top5": 202,
+    "top1_pct": 8.33,
+    "top5_pct": 18.69
+   },
+   "variant": "MIX",
+   "clip_share": 0.5,
+   "seed": 0,
+   "clips": 21007,
+   "h_clips_loaded": null,
+   "words": 6415,
+   "example_share_of_words_with_8_or_more_clips": 0.2536,
+   "model_saved": true,
+   "done": {
+    "ok": true,
+    "finished": "2026-12-11 13:11:48"
+   }
+  },
+  "H5_MIX100_front_ALL_27658": {
+   "w34_test": {
+    "clips": 853,
+    "top1": 795,
+    "top5": 829,
+    "top1_pct": 93.2,
+    "top5_pct": 97.19
+   },
+   "test5": {
+    "clips": 300,
+    "top1": 289,
+    "top5": 298,
+    "top1_pct": 96.33,
+    "top5_pct": 99.33
+   },
+   "wlpsl": {
+    "clips": 208,
+    "top1": 49,
+    "top5": 89,
+    "top1_pct": 23.56,
+    "top5_pct": 42.79
+   },
+   "paksign": {
+    "clips": 1081,
+    "top1": 98,
+    "top5": 201,
+    "top1_pct": 9.07,
+    "top5_pct": 18.59
+   },
+   "variant": "MIX100",
+   "clip_share": 0.5,
+   "seed": 100,
+   "clips": 21007,
+   "h_clips_loaded": null,
+   "words": 6415,
+   "example_share_of_words_with_8_or_more_clips": 0.2536,
+   "model_saved": true,
+   "done": {
+    "ok": true,
+    "finished": "2026-12-11 13:12:30"
+   }
+  }
+ },
+ "vote": {
+  "w34_test": {
+   "clips": 853,
+   "top1": 796,
+   "top5": 834,
+   "top1_pct": 93.32,
+   "top5_pct": 97.77
+  },
+  "test5": {
+   "clips": 300,
+   "top1": 292,
+   "top5": 299,
+   "top1_pct": 97.33,
+   "top5_pct": 99.67
+  },
+  "members": [
+   "H5_MIX_front_ALL_27658",
+   "H5_MIX100_front_ALL_27658"
+  ]
+ },
+ "reads": {
+  "read1_mix_against_H1_ALL_w34": {
+   "old": 745,
+   "new": 795,
+   "points": 5.86,
+   "turned_right": 59,
+   "turned_wrong": 9,
+   "reading": "helps"
+  },
+  "read2_mix_against_X1_ALL_w34": {
+   "old": 779,
+   "new": 795,
+   "points": 1.88,
+   "turned_right": 27,
+   "turned_wrong": 11,
+   "reading": "no difference"
+  },
+  "read3_mix_against_H1_ALL_test5": {
+   "old": 291,
+   "new": 288,
+   "points": -1.0,
+   "turned_right": 2,
+   "turned_wrong": 5,
+   "named_fall": false
+  },
+  "recommended_demo_word_model": "H5_MIX_front_ALL_27658",
+  "described_repeat_seed100_against_seed0": {
+   "w34_test": {
+    "old": 795,
+    "new": 795,
+    "points": 0.0,
+    "turned_right": 14,
+    "turned_wrong": 14
+   },
+   "test5": {
+    "old": 288,
+    "new": 289,
+    "points": 0.33,
+    "turned_right": 4,
+    "turned_wrong": 3
+   },
+   "MIX100_against_H1_ALL_w34": {
+    "old": 745,
+    "new": 795,
+    "points": 5.86,
+    "turned_right": 62,
+    "turned_wrong": 12
+   }
+  }
+ },
+ "missing": []
+}
