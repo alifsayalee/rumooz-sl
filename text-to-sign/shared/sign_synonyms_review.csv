@@ -1,11 +1,1967 @@
 ﻿synonym,sign_id,sign_label,category,status,other_options,keep
+abide,endure,endure,Verbs,wordnet: synonym,via endure,yes
+abrasive,rough,rough,Adjectives,wordnet: similar,via rough,yes
+absorption,absorb,absorb,Verbs,wordnet: verb form,via absorb,yes
+abstract,consider,consider,Verbs,suggested (broader),via consider,
+abstraction,thought,thought,Nouns - General,suggested (broader),via thought,
 ac,air-conditioner,Air Conditioner,Appliances,manual,,yes
+accelerator,accelerator-pedal,accelerator pedal,Automobile,wordnet: synonym,via accelerator pedal,yes
+acceptance,accept,accept,Verbs,wordnet: verb form,via accept,yes
+accommodation,accommodate,accommodate,Verbs,wordnet: verb form,via accommodate,yes
+accompaniment,accompany,accompany,Verbs,wordnet: verb form,via accompany,yes
+accomplice,assistant,assistant,Professions,suggested (broader),via assistant,
+accomplishment,accomplish,accomplish,Verbs,wordnet: verb form,via accomplish,yes
+accord,match,match,Verbs,suggested (broader),via match,
+accountable,responsible,responsible,Adjectives,wordnet: similar,via responsible,yes
+accumulate,compile,compile,Verbs,removed,via compile,no
+accusation,accuse,accuse,Verbs,wordnet: verb form,via accuse,yes
+achievable,possible,possible,Adjectives,wordnet: similar,via possible,yes
+acknowledgment,acknowledge,acknowledge,Verbs,wordnet: verb form,via acknowledge,yes
+acorn,fruit,fruit,Fruits,removed,via fruit,no
+acquainted,familiar,familiar,Adjectives,wordnet: similar,via familiar,yes
+acquitted,innocent,innocent,Adjectives,wordnet: similar,via innocent,yes
+acronym,word,word,Grammar,wordnet: definition,via word,yes
+activation,activate,activate,Verbs,wordnet: verb form,via activate,yes
+adapter,artist,artist,Professions,suggested (broader),via artist,
+adept,expert,expert,Adjectives,wordnet: synonym,via expert,yes
+adhere,match,match,Verbs,suggested (broader),via match,
+adjective,word,word,Grammar,wordnet: definition,via word,yes
+adjustment,modification,modification,Automobile,wordnet: synonym,via modification,yes
+admiralty,department,department,Office,removed,via department,no
+admiration,admire,admire,Verbs,wordnet: verb form,via admire,yes
+admirer,booster,booster,Automobile,removed,via booster,no
+admit,acknowledge,acknowledge,Verbs,wordnet: synonym,via acknowledge,yes
+adobe,clay,clay,Nouns - General,wordnet: definition,via clay,yes
+adore,love,love,Verbs,manual,,yes
+adverse,unfavorable,unfavorable,Adjectives,wordnet: similar,via unfavorable,yes
+adviser,consultant,consultant,Professions,wordnet: synonym,via consultant,yes
+advisor,consultant,consultant,Professions,wordnet: synonym,via consultant,yes
+aeronautics,physics,physics,Classroom,suggested (broader),via physics,
+affair,concern,concern,Nouns - General,suggested (broader),via concern,
+affairs,concern,concern,Nouns - General,suggested (broader),via concern,
+affecting,touching,touching,Adjectives,removed,via touching,no
+affordable,cheap,cheap,Adjectives,wordnet: similar,via cheap,yes
+afghan,blanket,blanket,Bedroom,removed,via blanket,no
+afro,hair,Hair,Body Anatomy,suggested (broader),via hair,
+agrarian,rural,rural,Adjectives,wordnet: similar,via rural,yes
+airline,air-hose,air hose,Construction,removed,via air hose,no
+akin,similar,similar,Adjectives,wordnet: similar,via similar,yes
+alas,unfortunately,Unfortunately,Adverbs,wordnet: synonym,via unfortunately,yes
+albert,prince,prince,Professions,removed,via prince,no
+alderman,representative,representative,Nouns - General,suggested (broader),via representative,
+alfred,king,king,Professions,removed,via king,no
+algorithm,procedure,procedure,Nouns - General,suggested (broader),via procedure,
+alias,name,name,Banking,wordnet: definition,via name,yes
+allege,assert,assert,Verbs,suggested (broader),via assert,
+allegory,fiction,fiction,Nouns - General,suggested (broader),via fiction,
+alleviate,improve,improve,Verbs,suggested (broader),via improve,
+alley,street,street,Transport,manual,,yes
+altar,furniture,furniture,Living Room,suggested (broader),via furniture,
+alternatively,instead,Instead,Adverbs,wordnet: synonym,via instead,yes
+alto,singer,singer,Professions,wordnet: definition,via singer,yes
+altogether,totally,Totally,Adverbs,wordnet: synonym,via totally,yes
+alum,aluminium,aluminium,Nouns - General,suggested (broader),via aluminium,
+aluminum,aluminium,aluminium,Nouns - General,wordnet: synonym,via aluminium,yes
+amaze,astonish,astonish,Verbs,wordnet: synonym,via astonish,yes
+amazed,surprised,surprised,Adjectives,wordnet: similar,via surprised,yes
+amazon,woman,woman,Family and Marriage,suggested (broader),via woman,
+amend,revise,revise,Verbs,suggested (broader),via revise,
+amenities,resource,resource,Nouns - General,suggested (broader),via resource,
+ammo,ammunition,ammunition,Military,wordnet: synonym,via ammunition,yes
+amusement,entertainment,entertainment,Media,wordnet: synonym,via entertainment,yes
+amusing,interesting,interesting,Adjectives,wordnet: similar,via interesting,yes
+analogous,similar,similar,Adjectives,wordnet: similar,via similar,yes
+analyse,analyze,analyze,Verbs,wordnet: synonym,via analyze,yes
+anguish,distress,distress,Nouns - General,manual,,yes
+animate,inspire,inspire,Verbs,removed,via inspire,no
+anthropology,science,science,Nouns - General,suggested (broader),via science,
+anyhow,anyway,Anyway,Adverbs,wordnet: synonym,via anyway,yes
+anzac,soldier,soldier,Professions,removed,via soldier,no
+appreciative,grateful,grateful,Adjectives,wordnet: similar,via grateful,yes
+apprehend,understand,understand,Verbs,suggested (broader),via understand,
+appropriation,money,money,Nouns - General,removed,via money,no
+approximately,about,About,Adverbs,wordnet: synonym,via about,yes
+approximation,estimate,estimate,Nouns - General,wordnet: synonym,via estimate,yes
+aqua,blue,blue,Colors,manual,,yes
+arithmetic,math,Math,Classroom,manual,,yes
+arse,behind,behind,Prepositions,removed,via behind,no
+articulate,supply,supply,Verbs,suggested (broader),via supply,
+aspect,feature,feature,Nouns - General,suggested (broader),via feature,
+aspire,plan,plan,Verbs,suggested (broader),via plan,
+assassinated,dead,dead,Adjectives,wordnet: similar,via dead,yes
+assertion,assert,assert,Verbs,wordnet: verb form,via assert,yes
+assess,evaluate,evaluate,Verbs,wordnet: synonym,via evaluate,yes
+assimilate,learn,learn,Verbs,suggested (broader),via learn,
+assorted,mixed,mixed,Adjectives,wordnet: synonym,via mixed,yes
+assumption,assume,assume,Verbs,wordnet: verb form,via assume,yes
+astounding,incredible,incredible,Adjectives,wordnet: similar,via incredible,yes
+astronomy,physics,physics,Classroom,suggested (broader),via physics,
+astute,smart,smart,Adjectives,wordnet: similar,via smart,yes
+asylum,shelter,shelter,Nouns - General,wordnet: definition,via shelter,yes
+athletics,sport,Sports,Sports and Games,wordnet: synonym,via sport,yes
+atlantic,atlantic-ocean,Atlantic Ocean,Geography,wordnet: synonym,via atlantic ocean,yes
+attainable,possible,possible,Adjectives,wordnet: similar,via possible,yes
+attendance,attend,attend,Verbs,wordnet: verb form,via attend,yes
+auction,cards,cards,Sports and Games,suggested (broader),via cards,
+auctioneer,broker,broker,Professions,suggested (broader),via broker,
+auntie,aunt-khala,aunt (khala),Family and Marriage,wordnet: synonym,via aunt,yes
+aurora,dawn,dawn,Nouns - General,wordnet: synonym,via dawn,yes
+authoritarianism,dictatorship,dictatorship,Government,wordnet: synonym,via dictatorship,yes
+auto,car,Car,Transport,wordnet: synonym,via car,yes
+autobiography,biography,biography,Nouns - General,wordnet: definition,via biography,yes
+automated,automatic,automatic,Adjectives,wordnet: similar,via automatic,yes
+automation,engineering,engineering,Classroom,suggested (broader),via engineering,
+automobile,car,Car,Transport,wordnet: synonym,via car,yes
+autonomous,free-price,free,Adjectives,wordnet: similar,via free,yes
+autonomy,liberty,liberty,Nouns - General,wordnet: synonym,via liberty,yes
+autopsy,examination,examination,Classroom,wordnet: definition,via examination,yes
+auxiliary,assistant,assistant,Professions,suggested (broader),via assistant,
+avail,apply,apply,Verbs,suggested (broader),via apply,
+avenge,revenge,revenge,Verbs,wordnet: synonym,via revenge,yes
+avocado,pear,pear,Fruits,removed,via pear,no
+avoidance,avoid,avoid,Verbs,wordnet: verb form,via avoid,yes
+award,honor,honor,Nouns - General,wordnet: synonym,via honor,yes
+awful,terrible,terrible,Adjectives,wordnet: synonym,via terrible,yes
+babe,baby,baby,Family and Marriage,wordnet: synonym,via baby,yes
+bachelorette,woman,woman,Family and Marriage,suggested (broader),via woman,
+backdrop,scenery,scenery,Nouns - General,wordnet: definition,via scenery,yes
+backpack,container,container,Kitchen,suggested (broader),via container,
+badger,tease,tease,Verbs,wordnet: synonym,via tease,yes
+baffling,difficult,difficult,Adjectives,wordnet: similar,via difficult,yes
+bagel,bread,bread,Food - General,manual,,yes
+baggage,luggage,Luggage,Airport,wordnet: synonym,via luggage,yes
+ballerina,dancer,dancer,Professions,manual,,yes
+ballpark,stadium,stadium,Buildings and Places,suggested (broader),via stadium,
+bard,poet,poet,Professions,manual,,yes
+barge,boat,Boat,Transport,manual,,yes
+barrister,lawyer,lawyer,Professions,manual,,yes
+bartender,employee,employee,Office,removed,via employee,no
+barter,commerce,commerce,Office,suggested (broader),via commerce,
+bash,bang,bang,Nouns - General,wordnet: synonym,via bang,yes
+basket,container,container,Kitchen,wordnet: definition,via container,yes
+bassist,musician,musician,Professions,wordnet: definition,via musician,yes
+bath,container,container,Kitchen,suggested (broader),via container,
+batman,assistant,assistant,Professions,suggested (broader),via assistant,
+batsman,athlete,athlete,Professions,suggested (broader),via athlete,
+battleship,ship,ship,Transport,manual,,yes
+bayer,aspirin,Aspirin,Health and Medical Care,removed,via aspirin,no
+bazaar,shop,shop,Buildings and Places,wordnet: definition,via shop,yes
+beater,worker,worker,Professions,removed,via worker,no
+beau,man,man,Family and Marriage,removed,via man,no
+bedrock,stone,stone,Nouns - General,suggested (broader),via stone,
+beforehand,early,early,Adjectives,wordnet: similar,via early,yes
+believe,accept,accept,Verbs,suggested (broader),via accept,
+belle,girl,girl,Family and Marriage,suggested (broader),via girl,
+belly,abdomen,Abdomen,Body Anatomy,wordnet: synonym,via abdomen,yes
+beloved,dear,dear,Adjectives,wordnet: synonym,via dear,yes
+bends,sickness,sickness,Health and Medical Care,suggested (broader),via sickness,
+berg,iceberg,iceberg,Geography,wordnet: synonym,via iceberg,yes
+beset,annoy,annoy,Verbs,suggested (broader),via annoy,
+besides,also,Also,Adverbs,wordnet: synonym,via also,yes
+bestseller,book,book,Classroom,wordnet: definition,via book,yes
+bethel,house,House,Around The House,removed,via house,no
+bharat,india,India,Countries and Continents,wordnet: synonym,via india,yes
+biceps,muscle,Muscle,Body Anatomy,manual,,yes
+bigger,big,Big,Adjectives,wordnet: similar,via big,yes
 bike,bicycle,bicycle,Transport,manual,,yes
+bill,invoice,invoice,Nouns - General,wordnet: synonym,via invoice,yes
+bind,bond,bond,Verbs,removed,via bond,no
+bingo,game,Game,Sports and Games,wordnet: definition,via game,yes
+biochemistry,chemistry,chemistry,Classroom,suggested (broader),via chemistry,
+biodiversity,diversity,diversity,Nouns - General,wordnet: definition,via diversity,yes
+biologist,scientist,scientist,Professions,wordnet: definition,via scientist,yes
+bistro,restaurant,restaurant,Buildings and Places,manual,,yes
+bittersweet,sad,sad,Adjectives,wordnet: similar,via sad,yes
+blackness,black,black,Colors,wordnet: synonym,via black,yes
+blackwater,disease,disease,Nouns - General,suggested (broader),via disease,
+blaster,employee,employee,Office,suggested (broader),via employee,
+blaze,flame,flame,Nouns - General,manual,,yes
+blazer,coat,coat,Clothes and Accessories,manual,,yes
+bleak,hopeless,hopeless,Adjectives,wordnet: similar,via hopeless,yes
+blindfolded,blind,blind,Adjectives,wordnet: similar,via blind,yes
+blissful,happy,happy,Adjectives,wordnet: similar,via happy,yes
+blocker,athlete,athlete,Professions,suggested (broader),via athlete,
+blond,blonde,blonde,Adjectives,wordnet: synonym,via blonde,yes
+bloodstream,blood,Blood,Body Anatomy,wordnet: definition,via blood,yes
+blueprint,thought,thought,Nouns - General,suggested (broader),via thought,
+blunder,blooper,blooper,Media,wordnet: synonym,via blooper,yes
+bodyguard,escort,escort,Nouns - General,wordnet: synonym,via escort,yes
+boiler,container,container,Kitchen,suggested (broader),via container,
+bollywood,industry,industry,Nouns - General,suggested (broader),via industry,
+boner,blooper,blooper,Media,removed,via blooper,no
+bonnet,hat,hat,Clothes and Accessories,wordnet: definition,via hat,yes
+bonnie,beautiful,beautiful,Adjectives,wordnet: similar,via beautiful,yes
+booker,representative,representative,Nouns - General,suggested (broader),via representative,
+booklet,brochure,brochure,Nouns - General,wordnet: synonym,via brochure,yes
+bookmark,marker,marker,Classroom,wordnet: definition,via marker,yes
+boomerang,return,return,Verbs,suggested (broader),via return,
+booming,successful,successful,Adjectives,wordnet: similar,via successful,yes
+boost,lift,lift,Verbs,suggested (broader),via lift,
+booth,furniture,furniture,Living Room,suggested (broader),via furniture,
+borough,district,district,Nouns - General,suggested (broader),via district,
+bosom,isolation,isolation,Health and Medical Care,suggested (broader),via isolation,
+boulder,stone,stone,Nouns - General,manual,,yes
+boulevard,street,street,Transport,manual,,yes
+bouncer,guard,guard,Professions,manual,,yes
+boyfriend,man,man,Family and Marriage,removed,via man,no
+boyhood,childhood,childhood,Family and Marriage,wordnet: definition,via childhood,yes
+brace,prepare,prepare,Verbs,suggested (broader),via prepare,
+brag,boast,boast,Verbs,wordnet: synonym,via boast,yes
+brand,name,name,Banking,removed,via name,no
+brat,child,child,Family and Marriage,manual,,yes
+breakers,surf,surf,Beach,removed,via surf,no
+breeder,farmer,farmer,Professions,manual,,yes
+breeze,wind,wind,Weather,manual,,yes
+breezy,lively,lively,Adjectives,wordnet: similar,via lively,yes
+brent,goose,goose,Birds,suggested (broader),via goose,
+brethren,sect,sect,Nouns - General,suggested (broader),via sect,
+bridesmaid,woman,woman,Family and Marriage,suggested (broader),via woman,
+brie,cheese,cheese,Food - General,manual,,yes
+brine,water,water,Drinks,wordnet: definition,via water,yes
+brisk,energetic,energetic,Adjectives,wordnet: similar,via energetic,yes
+broad,wide,wide,Adjectives,wordnet: synonym,via wide,yes
+broadway,street,street,Transport,removed,via street,no
+broth,soup,soup,Food Dishes,manual,,yes
+brow,forehead,Forehead,Body Anatomy,wordnet: synonym,via forehead,yes
+browse,search,search,Verbs,manual,,yes
+bulky,big,Big,Adjectives,wordnet: similar,via big,yes
+bullish,optimistic,optimistic,Adjectives,wordnet: similar,via optimistic,yes
+bullshit,pretend,pretend,Verbs,suggested (broader),via pretend,
+bungalow,cottage,cottage,Construction,wordnet: synonym,via cottage,yes
+bunk,container,container,Kitchen,suggested (broader),via container,
+burberry,raincoat,raincoat,Clothes and Accessories,suggested (broader),via raincoat,
+buster,man,man,Family and Marriage,suggested (broader),via man,
+buttocks,behind,behind,Prepositions,removed,via behind,no
+buyer,customer,customer,Office,manual,,yes
+buzzer,electric-switch,electric switch,Around The House,suggested (broader),via electric switch,
+buzzing,noisy,noisy,Adjectives,wordnet: similar,via noisy,yes
+bypass,avoid,avoid,Verbs,suggested (broader),via avoid,
+calculate,compute,compute,Verbs,wordnet: synonym,via compute,yes
+calculus,stone,stone,Nouns - General,suggested (broader),via stone,
+calif,muslim,Muslim,Islamic Signs,suggested (broader),via muslim,
+cameraman,camera-operator,camera operator,Media,wordnet: synonym,via camera operator,yes
+cancellation,cancel,cancel,Verbs,wordnet: verb form,via cancel,yes
+canine,tooth,Tooth,Body Anatomy,suggested (broader),via tooth,
+cantor,artist,artist,Professions,suggested (broader),via artist,
+capsule,container,container,Kitchen,suggested (broader),via container,
+captivated,loving,loving,Adjectives,removed,via loving,no
+caramel,candy,candy,Food - General,manual,,yes
+carcinoma,cancer,cancer,Health and Medical Care,manual,,yes
+cardigan,sweater,sweater,Clothes and Accessories,manual,,yes
+cardiology,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+caregiver,professional,professional,Nouns - General,suggested (broader),via professional,
+carousel,belt,belt,Clothes and Accessories,suggested (broader),via belt,
+cart,wagon,wagon,Transport,manual,,yes
+carte,menu,menu,Nouns - General,removed,via menu,no
+cartilage,tissue,tissue,Nouns - General,suggested (broader),via tissue,
+cartoonist,artist,artist,Professions,manual,,yes
+cash,money,money,Nouns - General,wordnet: definition,via money,yes
+casket,container,container,Kitchen,suggested (broader),via container,
+cassette,container,container,Kitchen,removed,via container,no
+cast,send,send,Verbs,suggested (broader),via send,
+caster,worker,worker,Professions,removed,via worker,no
+catalog,book,book,Classroom,wordnet: definition,via book,yes
+catchy,difficult,difficult,Adjectives,removed,via difficult,no
+catholicism,religion,religion,Nouns - General,suggested (broader),via religion,
+caucasian,white,white,Colors,removed,via white,no
+cauldron,pot,pot,Kitchen,manual,,yes
+cause,create,create,Verbs,suggested (broader),via create,
+causeway,supply,supply,Verbs,suggested (broader),via supply,
+cellar,basement,Basement,Around The House,wordnet: synonym,via basement,yes
+centennial,anniversary,anniversary,Nouns - General,suggested (broader),via anniversary,
+centerpiece,feature,feature,Nouns - General,suggested (broader),via feature,
+certain,definite,definite,Adjectives,wordnet: similar,via definite,yes
+cervix,neck,Neck,Body Anatomy,removed,via neck,no
+chalet,house,House,Around The House,manual,,yes
+chalice,bowl,bowl,Kitchen,removed,via bowl,no
+champ,champion,champion,Sports and Games,wordnet: synonym,via champion,yes
+chapter,section,section,Nouns - General,suggested (broader),via section,
+characteristic,feature,feature,Nouns - General,wordnet: synonym,via feature,yes
+charles,king,king,Professions,removed,via king,no
+charmed,loving,loving,Adjectives,removed,via loving,no
+chateau,house,House,Around The House,manual,,yes
+checker,assistant,assistant,Professions,suggested (broader),via assistant,
+checkout,examination,examination,Classroom,suggested (broader),via examination,
+cheery,cheerful,cheerful,Adjectives,wordnet: similar,via cheerful,yes
+cheeseburger,sandwich,sandwich,Food - General,manual,,yes
+cherish,love,love,Verbs,manual,,yes
+chevron,stripes,stripes,Nouns - General,removed,via stripes,no
+chevy,annoy,annoy,Verbs,suggested (broader),via annoy,
+chic,stylish,stylish,Adjectives,wordnet: similar,via stylish,yes
+chick,poultry,poultry,Nouns - General,suggested (broader),via poultry,
+chit,girl,girl,Family and Marriage,suggested (broader),via girl,
+choke,breathe,breathe,Verbs,suggested (broader),via breathe,
+choose,decide,decide,Verbs,manual,,yes
+chuckle,laugh,laugh,Verbs,manual,,yes
+chute,parachute,parachute,Military,wordnet: synonym,via parachute,yes
+cinderella,woman,woman,Family and Marriage,removed,via woman,no
+circuit,electric-circuit,electric circuit,Science,wordnet: synonym,via electric circuit,yes
+circulating,current,current,Adjectives,removed,via current,no
+circumvent,attack,attack,Verbs,suggested (broader),via attack,
+citation,honor,honor,Nouns - General,suggested (broader),via honor,
+citrus,fruit,fruit,Fruits,manual,,yes
+clarification,clarify,clarify,Verbs,wordnet: verb form,via clarify,yes
+classification,classify,classify,Verbs,wordnet: verb form,via classify,yes
+classy,stylish,stylish,Adjectives,wordnet: similar,via stylish,yes
+cleaners,shop,shop,Buildings and Places,removed,via shop,no
+clearance,distance,distance,Nouns - General,removed,via distance,no
+cleaver,knife,knife,Kitchen,manual,,yes
+clinched,tight,tight,Adjectives,removed,via tight,no
+cluster,bunch,bunch,Nouns - General,wordnet: synonym,via bunch,yes
+clustering,bunch,bunch,Nouns - General,wordnet: synonym,via bunch,yes
+cm,centimeter,centimeter,Mathematics,wordnet: synonym,via centimeter,yes
+cocoa,chocolate,chocolate,Food - General,wordnet: synonym,via chocolate,yes
+coffin,container,container,Kitchen,suggested (broader),via container,
+cohesive,adhesive,adhesive,Adjectives,removed,via adhesive,no
+coin,currency,currency,Office,suggested (broader),via currency,
+coinage,currency,currency,Office,suggested (broader),via currency,
+coliseum,stadium,stadium,Buildings and Places,manual,,yes
+collect,compile,compile,Verbs,wordnet: synonym,via compile,yes
+colleen,girl,girl,Family and Marriage,suggested (broader),via girl,
+collier,miner,miner,Professions,suggested (broader),via miner,
+colossal,big,Big,Adjectives,wordnet: similar,via big,yes
+columnist,journalist,journalist,Professions,wordnet: definition,via journalist,yes
+comforts,resource,resource,Nouns - General,suggested (broader),via resource,
+comic,humorous,humorous,Adjectives,wordnet: similar,via humorous,yes
+comical,humorous,humorous,Adjectives,wordnet: similar,via humorous,yes
+commandant,commander,commander,Military,wordnet: synonym,via commander,yes
+commemorate,celebrate,celebrate,Verbs,suggested (broader),via celebrate,
+commendable,worthy,worthy,Adjectives,wordnet: similar,via worthy,yes
+commendation,honor,honor,Nouns - General,suggested (broader),via honor,
+commission,committee,committee,Government,removed,via committee,no
+commit,dedicate,dedicate,Verbs,removed,via dedicate,no
+commonplace,ordinary,ordinary,Adjectives,wordnet: similar,via ordinary,yes
+commonwealth,province,province,Pakistan Places,suggested (broader),via province,
+commune,district,district,Nouns - General,suggested (broader),via district,
+communication,communicate,communicate,Verbs,wordnet: verb form,via communicate,yes
+commuter,train,Train,Transport,suggested (broader),via train,
+companion,friend-female,friend (female),Family and Marriage,wordnet: definition,via friend,yes
+comparison,examination,examination,Classroom,suggested (broader),via examination,
+compensate,balance,balance,Verbs,suggested (broader),via balance,
+compilation,compile,compile,Verbs,wordnet: verb form,via compile,yes
+compliment,congratulations!,Congratulations!,Sentences,suggested (broader),via congratulations,
+composer,artist,artist,Professions,manual,,yes
+composure,calm-weather,calm (weather),Weather,wordnet: synonym,via calm,yes
+comprehend,understand,understand,Verbs,manual,,yes
+comprise,contain,contain,Verbs,wordnet: synonym,via contain,yes
+comptroller,accountant,accountant,Professions,removed,via accountant,no
+computation,compute,compute,Verbs,wordnet: verb form,via compute,yes
+comrade,friend-female,friend (female),Family and Marriage,wordnet: definition,via friend,yes
+conceal,hide,hide,Verbs,wordnet: synonym,via hide,yes
+concealed,invisible,invisible,Adjectives,wordnet: similar,via invisible,yes
+concede,acknowledge,acknowledge,Verbs,suggested (broader),via acknowledge,
+concentration,concentrate,concentrate,Verbs,wordnet: verb form,via concentrate,yes
+concept,thought,thought,Nouns - General,suggested (broader),via thought,
+conception,thought,thought,Nouns - General,suggested (broader),via thought,
+concession,contract,contract,Office,removed,via contract,no
+conclude,reason,reason,Verbs,removed,via reason,no
+conclusion,opinion,opinion,Nouns - General,suggested (broader),via opinion,
+concur,agree,agree,Verbs,wordnet: synonym,via agree,yes
+concurrent,coincidental,coincidental,Adjectives,wordnet: synonym,via coincidental,yes
+condemnation,condemn,condemn,Verbs,wordnet: verb form,via condemn,yes
+condone,forgive,forgive,Verbs,suggested (broader),via forgive,
+conductor,artist,artist,Professions,suggested (broader),via artist,
+confess,acknowledge,acknowledge,Verbs,manual,,yes
+confidentiality,isolation,isolation,Health and Medical Care,suggested (broader),via isolation,
+configure,assemble-gathering,assemble (gathering),Verbs,suggested (broader),via assemble,
+confrontation,confront,confront,Verbs,wordnet: verb form,via confront,yes
+congressman,politician,politician,Professions,manual,,yes
+conjure,create,create,Verbs,suggested (broader),via create,
+conscientious,careful,careful,Adjectives,wordnet: similar,via careful,yes
+consequence,effect,effect,Nouns - General,wordnet: synonym,via effect,yes
+conservatory,school,school,Classroom,manual,,yes
+consolidate,merge,merge,Verbs,suggested (broader),via merge,
+conspiracy,agreement,agreement,Office,suggested (broader),via agreement,
+constantine,emperor,emperor,Professions,removed,via emperor,no
+constitute,appoint,appoint,Verbs,removed,via appoint,no
+construction,construct,construct,Verbs,wordnet: verb form,via construct,yes
+consul,diplomat,diplomat,Professions,wordnet: definition,via diplomat,yes
+consult,ask,ask,Verbs,suggested (broader),via ask,
+consume,eat,Eat,Verbs,suggested (broader),via eat,
+consuming,intense,intense,Adjectives,removed,via intense,no
+consummate,accomplish,accomplish,Verbs,suggested (broader),via accomplish,
+consumption,ingestion,ingestion,Health and Medical Care,wordnet: synonym,via ingestion,yes
+contagion,disease,disease,Nouns - General,wordnet: definition,via disease,yes
+contemplation,reflection,reflection,Science,wordnet: synonym,via reflection,yes
+contemporary,modern,modern,Adjectives,wordnet: similar,via modern,yes
+continuation,continue,continue,Verbs,wordnet: verb form,via continue,yes
+contour,shape,shape,Mathematics,wordnet: synonym,via shape,yes
+contraception,birth-control,birth control,Health and Medical Care,wordnet: definition,via birth control,yes
+contrary,different,different,Adjectives,wordnet: similar,via different,yes
+contribution,effort,effort,Nouns - General,removed,via effort,no
+controller,accountant,accountant,Professions,removed,via accountant,no
+conundrum,riddle,riddle,Nouns - General,wordnet: synonym,via riddle,yes
+converse,talk,talk,Verbs,manual,,yes
+convertible,car,Car,Transport,wordnet: definition,via car,yes
+conveyor,conveyor-belt,Conveyor Belt,Airport,wordnet: synonym,via conveyor belt,yes
+convinced,sure,sure,Adjectives,wordnet: similar,via sure,yes
+cookbook,book,book,Classroom,wordnet: definition,via book,yes
+cooler,refrigerator,Refrigerator,Appliances,wordnet: definition,via refrigerator,yes
+cop,police-officer,police officer,Law and Order,manual,,yes
+coral,pink,pink,Colors,manual,,yes
+cordial,friendly,friendly,Adjectives,wordnet: similar,via friendly,yes
+cornerback,athlete,athlete,Professions,suggested (broader),via athlete,
+corp,business,business,Office,wordnet: definition,via business,yes
+correction,correct,correct,Verbs,wordnet: verb form,via correct,yes
+corrections,department,department,Office,removed,via department,no
+correlate,match,match,Verbs,suggested (broader),via match,
+correspond,match,match,Verbs,wordnet: synonym,via match,yes
+corvette,ship,ship,Transport,suggested (broader),via ship,
+cosmos,universe,universe,Science,wordnet: synonym,via universe,yes
+couch,sofa,sofa,Living Room,wordnet: synonym,via sofa,yes
+cougar,cat,cat,Mammals,manual,,yes
+counsel,lawyer,lawyer,Professions,wordnet: definition,via lawyer,yes
+counselor,consultant,consultant,Professions,suggested (broader),via consultant,
+coupe,car,Car,Transport,wordnet: definition,via car,yes
+courteous,polite,polite,Adjectives,wordnet: similar,via polite,yes
+covenant,agreement,agreement,Office,suggested (broader),via agreement,
+coyote,wolf,wolf,Mammals,suggested (broader),via wolf,
+cracker,bread,bread,Food - General,suggested (broader),via bread,
+craftsman,professional,professional,Nouns - General,removed,via professional,no
+crate,container,container,Kitchen,suggested (broader),via container,
+craziness,mental-illness,mental illness,Health and Medical Care,manual,,yes
+creature,create,create,Verbs,removed,via create,no
+credible,believable,believable,Adjectives,wordnet: synonym,via believable,yes
+creed,doctrine,doctrine,Nouns - General,suggested (broader),via doctrine,
+creep,crawl,Crawl,Verbs,wordnet: synonym,via crawl,yes
+creeps,disease,disease,Nouns - General,removed,via disease,no
+cricketer,athlete,athlete,Professions,wordnet: definition,via athlete,yes
+critic,professional,professional,Nouns - General,suggested (broader),via professional,
+criticize,criticise,criticise,Verbs,wordnet: synonym,via criticise,yes
+crook,criminal,criminal,Law and Order,wordnet: synonym,via criminal,yes
+crop,harvest,harvest,Farming and Agriculture,wordnet: synonym,via harvest,yes
+cross,pass,pass,Verbs,suggested (broader),via pass,
+crossroads,community,community,Nouns - General,removed,via community,no
+crucible,container,container,Kitchen,suggested (broader),via container,
+crucifixion,corporal-punishment,corporal punishment,Life Skills Training,suggested (broader),via corporal punishment,
+cruiser,police-car,police car,Transport,wordnet: synonym,via police car,yes
+crusade,project,project,Nouns - General,suggested (broader),via project,
+cryptic,mysterious,mysterious,Adjectives,wordnet: synonym,via mysterious,yes
+culmination,stage,stage,Nouns - General,suggested (broader),via stage,
+curate,minister-government,minister (government),Professions,removed,via minister,no
+curling,game,Game,Sports and Games,wordnet: definition,via game,yes
+curriculum,syllabus,syllabus,Nouns - General,wordnet: synonym,via syllabus,yes
+cutler,trader,trader,Professions,suggested (broader),via trader,
+cyclone,weather,weather,Weather,suggested (broader),via weather,
+cyril,teacher,teacher,Professions,suggested (broader),via teacher,
 dad,father,father,Family and Marriage,manual,,yes
+dada,father,father,Family and Marriage,manual,,yes
+dame,girl,girl,Family and Marriage,suggested (broader),via girl,
+damon,friend-female,friend (female),Family and Marriage,removed,via friend,no
+damp,wet,wet,Adjectives,wordnet: similar,via wet,yes
+dandy,man,man,Family and Marriage,removed,via man,no
+dank,wet,wet,Adjectives,wordnet: similar,via wet,yes
+darkened,old,old,Adjectives,removed,via old,no
+darn,repair,repair,Verbs,suggested (broader),via repair,
+darts,game,Game,Sports and Games,wordnet: definition,via game,yes
+daybreak,dawn,dawn,Nouns - General,wordnet: synonym,via dawn,yes
+daycare,childcare,childcare,Nouns - General,wordnet: definition,via childcare,yes
+dealer,trader,trader,Professions,wordnet: synonym,via trader,yes
+dealership,business,business,Office,wordnet: definition,via business,yes
+debatable,questionable,questionable,Adjectives,wordnet: similar,via questionable,yes
+deceased,dead,dead,Adjectives,wordnet: similar,via dead,yes
+deception,deceive,deceive,Verbs,wordnet: verb form,via deceive,yes
+decision,decide,decide,Verbs,wordnet: verb form,via decide,yes
+declaration,declare,declare,Verbs,wordnet: verb form,via declare,yes
+decoy,assistant,assistant,Professions,suggested (broader),via assistant,
+dedication,dedicate,dedicate,Verbs,wordnet: verb form,via dedicate,yes
+deduct,compute,compute,Verbs,suggested (broader),via compute,
+deem,consider,consider,Verbs,suggested (broader),via consider,
+deepen,increase,increase,Verbs,suggested (broader),via increase,
+defer,postpone,postpone,Verbs,wordnet: synonym,via postpone,yes
+degenerative,chronic,chronic,Adjectives,wordnet: similar,via chronic,yes
+delegation,delegate,delegate,Verbs,wordnet: verb form,via delegate,yes
+deli,shop,shop,Buildings and Places,wordnet: definition,via shop,yes
+delinquent,guilty,guilty,Adjectives,wordnet: similar,via guilty,yes
+deliver,speak,speak,Verbs,suggested (broader),via speak,
+delve,dig,dig,Verbs,wordnet: synonym,via dig,yes
+dementia,mental-illness,mental illness,Health and Medical Care,manual,,yes
+demolish,destroy,destroy,Verbs,manual,,yes
+demonstration,demonstrate,demonstrate,Verbs,wordnet: verb form,via demonstrate,yes
+denomination,ngo,NGO,Office,suggested (broader),via ngo,
+denounce,criticise,criticise,Verbs,suggested (broader),via criticise,
+dentistry,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+depart,go-out,go out,Verbs,suggested (broader),via go out,
+deployment,preparation,Preparation,Islamic Signs,suggested (broader),via preparation,
+depot,terminal,Terminal,Airport,wordnet: synonym,via terminal,yes
+derby,hat,hat,Clothes and Accessories,suggested (broader),via hat,
+derivation,source,source,Nouns - General,removed,via source,no
+derive,reason,reason,Verbs,suggested (broader),via reason,
+dermatologist,doctor,doctor,Professions,wordnet: definition,via doctor,yes
+designer,specialist,specialist,Health and Medical Care,suggested (broader),via specialist,
+destiny,fate,fate,Nouns - General,wordnet: synonym,via fate,yes
+destruction,destroy,destroy,Verbs,wordnet: verb form,via destroy,yes
+detail,fact,fact,Nouns - General,suggested (broader),via fact,
+detailed,careful,careful,Adjectives,wordnet: similar,via careful,yes
+detect,observe,observe,Verbs,wordnet: synonym,via observe,yes
+development,develop,develop,Verbs,wordnet: verb form,via develop,yes
+deviant,abnormal,abnormal,Adjectives,wordnet: similar,via abnormal,yes
+devise,invent,invent,Verbs,wordnet: synonym,via invent,yes
+devote,dedicate,dedicate,Verbs,wordnet: synonym,via dedicate,yes
+diagnose,analyze,analyze,Verbs,manual,,yes
+diagnostics,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+dialog,dialogue,dialogue,Media,wordnet: synonym,via dialogue,yes
+diarrhoea,diarrhea,diarrhea,Health and Medical Care,wordnet: synonym,via diarrhea,yes
+dick,detective,detective,Professions,suggested (broader),via detective,
+digger,laborer,laborer,Professions,wordnet: definition,via laborer,yes
+dignity,pride,pride,Nouns - General,suggested (broader),via pride,
+diminutive,tiny,tiny,Adjectives,wordnet: synonym,via tiny,yes
+dining,ingestion,ingestion,Health and Medical Care,suggested (broader),via ingestion,
+diocese,district,district,Nouns - General,suggested (broader),via district,
+directorate,board-of-directors,board of directors,Office,wordnet: synonym,via board of directors,yes
+directory,book,book,Classroom,suggested (broader),via book,
+discard,throw-away,throw away,Verbs,wordnet: synonym,via throw away,yes
+discovery,discover,discover,Verbs,wordnet: verb form,via discover,yes
+discredit,dismiss,dismiss,Verbs,suggested (broader),via dismiss,
+discrepancy,difference,difference,Nouns - General,wordnet: definition,via difference,yes
+discussion,discuss,discuss,Verbs,wordnet: verb form,via discuss,yes
+disdain,despise,despise,Verbs,wordnet: synonym,via despise,yes
+dishwasher,dish-washer,dish washer,Hospitality,wordnet: synonym,via dish washer,yes
+dismantle,destroy,destroy,Verbs,manual,,yes
+dismay,alarm,alarm,Nouns - General,wordnet: synonym,via alarm,yes
+disparate,different,different,Adjectives,wordnet: similar,via different,yes
+dispenser,container,container,Kitchen,wordnet: definition,via container,yes
+dispose,sell,sell,Verbs,suggested (broader),via sell,
+disposed,willing,willing,Adjectives,wordnet: similar,via willing,yes
+disrupt,interrupt,interrupt,Verbs,wordnet: synonym,via interrupt,yes
+diss,insult,insult,Verbs,wordnet: synonym,via insult,yes
+dissuade,advise,advise,Verbs,suggested (broader),via advise,
+distinct,different,different,Adjectives,wordnet: similar,via different,yes
+disturb,impress,impress,Verbs,suggested (broader),via impress,
+disturbed,worried,worried,Adjectives,wordnet: synonym,via worried,yes
+diva,singer,singer,Professions,manual,,yes
+divergent,different,different,Adjectives,wordnet: similar,via different,yes
+divers,different,different,Adjectives,removed,via different,no
+diverse,different,different,Adjectives,wordnet: similar,via different,yes
+diverting,interesting,interesting,Adjectives,wordnet: similar,via interesting,yes
+doable,possible,possible,Adjectives,wordnet: similar,via possible,yes
+doc,doctor,doctor,Professions,wordnet: synonym,via doctor,yes
+dodgy,dangerous,dangerous,Adjectives,wordnet: similar,via dangerous,yes
+doggie,dog,dog,Mammals,manual,,yes
+dogma,doctrine,doctrine,Nouns - General,suggested (broader),via doctrine,
+dominique,poultry,poultry,Nouns - General,suggested (broader),via poultry,
+donna,woman,woman,Family and Marriage,suggested (broader),via woman,
+doodle,scrabble,Scrabble,Sports and Games,removed,via scrabble,no
+doomed,dead,dead,Adjectives,wordnet: similar,via dead,yes
+doorbell,electric-switch,electric switch,Around The House,suggested (broader),via electric switch,
+dormant,asleep,asleep,Adjectives,wordnet: similar,via asleep,yes
+dory,boat,Boat,Transport,suggested (broader),via boat,
+doubtful,questionable,questionable,Adjectives,wordnet: similar,via questionable,yes
+douche,syringe,syringe,Health and Medical Care,suggested (broader),via syringe,
+downward,down,Down,Adverbs,wordnet: synonym,via down,yes
+downwards,down,Down,Adverbs,wordnet: synonym,via down,yes
+dozen,twelve,twelve,Numbers,wordnet: synonym,via twelve,yes
+drab,dull,dull,Adjectives,wordnet: similar,via dull,yes
+drag,pull,pull,Verbs,manual,,yes
+draper,trader,trader,Professions,suggested (broader),via trader,
+drawer,container,container,Kitchen,suggested (broader),via container,
+drawn,tired,tired,Adjectives,wordnet: similar,via tired,yes
+dreaded,terrible,terrible,Adjectives,wordnet: synonym,via terrible,yes
+dreadful,terrible,terrible,Adjectives,wordnet: synonym,via terrible,yes
+dreary,dull,dull,Adjectives,wordnet: similar,via dull,yes
+dresser,furniture,furniture,Living Room,wordnet: definition,via furniture,yes
+drizzle,rain,rain,Weather,manual,,yes
+drugstore,shop,shop,Buildings and Places,manual,,yes
+dude,man,man,Family and Marriage,manual,,yes
+duel,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+duet,two,two,Numbers,removed,via two,no
+dugout,shelter,shelter,Nouns - General,suggested (broader),via shelter,
+dump,throw-away,throw away,Verbs,manual,,yes
+dumpster,container,container,Kitchen,wordnet: definition,via container,yes
+dunk,dip,dip,Verbs,wordnet: synonym,via dip,yes
+duplex,house,House,Around The House,wordnet: definition,via house,yes
+duress,influence,influence,Nouns - General,suggested (broader),via influence,
+dynamics,physics,physics,Classroom,suggested (broader),via physics,
+dynamo,engine,engine,Nouns - General,suggested (broader),via engine,
+dynasty,lineage,lineage,Family and Marriage,suggested (broader),via lineage,
+earliest,early,early,Adjectives,wordnet: similar,via early,yes
+earnest,serious,serious,Adjectives,wordnet: similar,via serious,yes
+earnings,profit,profit,Banking,wordnet: synonym,via profit,yes
+ebony,black,black,Colors,manual,,yes
+economical,efficient,efficient,Adjectives,wordnet: similar,via efficient,yes
+economics,science,science,Nouns - General,suggested (broader),via science,
+educate,improve,improve,Verbs,suggested (broader),via improve,
+educator,professional,professional,Nouns - General,suggested (broader),via professional,
+edward,king,king,Professions,removed,via king,no
+edwin,king,king,Professions,removed,via king,no
+egalitarian,philosopher,philosopher,Professions,suggested (broader),via philosopher,
+eighties,decade,decade,Calendar and Time,wordnet: definition,via decade,yes
+elderly,old,old,Adjectives,wordnet: similar,via old,yes
+electronics,physics,physics,Classroom,suggested (broader),via physics,
+elementary,easy,easy,Adjectives,wordnet: similar,via easy,yes
+elevation,summit,summit,Nouns - General,removed,via summit,no
+elicit,create,create,Verbs,suggested (broader),via create,
+elimination,eliminate,eliminate,Verbs,wordnet: verb form,via eliminate,yes
+elitist,philosopher,philosopher,Professions,suggested (broader),via philosopher,
+embodiment,avatar,Avatar,Media,removed,via avatar,no
+embrace,include,include,Verbs,suggested (broader),via include,
+emergent,sudden,sudden,Adjectives,removed,via sudden,no
+emeritus,old,old,Adjectives,removed,via old,no
+emigration,emigrate,emigrate,Verbs,wordnet: verb form,via emigrate,yes
+emmy,honor,honor,Nouns - General,suggested (broader),via honor,
+emphasise,emphasize,emphasize,Verbs,manual,,yes
+employ,apply,apply,Verbs,removed,via apply,no
+empress,emperor,emperor,Professions,manual,,yes
+emulation,ambition,ambition,Nouns - General,removed,via ambition,no
+enclave,district,district,Nouns - General,suggested (broader),via district,
+encompass,include,include,Verbs,suggested (broader),via include,
+encounter,meet,meet,Verbs,wordnet: synonym,via meet,yes
+encyclopedia,book,book,Classroom,manual,,yes
+endeavour,project,project,Nouns - General,suggested (broader),via project,
+endorse,approve,approve,Verbs,suggested (broader),via approve,
+engagement,battle,battle,Military,removed,via battle,no
+enigma,mystery,mystery,Nouns - General,wordnet: synonym,via mystery,yes
+enjoyment,enjoy,enjoy,Verbs,wordnet: verb form,via enjoy,yes
+enormous,big,Big,Adjectives,wordnet: similar,via big,yes
+enquiry,question,question,Classroom,wordnet: synonym,via question,yes
+enrich,improve,improve,Verbs,suggested (broader),via improve,
+ensure,assure,assure,Verbs,removed,via assure,no
+enterprise,project,project,Nouns - General,suggested (broader),via project,
+envious,jealous,jealous,Adjectives,wordnet: synonym,via jealous,yes
+envoy,diplomat,diplomat,Professions,wordnet: definition,via diplomat,yes
+epic,big,Big,Adjectives,wordnet: similar,via big,yes
+epidemiology,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+epilogue,section,section,Nouns - General,suggested (broader),via section,
+epoxy,polymer,polymer,Nouns - General,suggested (broader),via polymer,
+erect,construct,construct,Verbs,manual,,yes
+ernst,painter-house,painter(house),Professions,removed,via painter,no
+errand,journey,journey,Nouns - General,suggested (broader),via journey,
+escrow,agreement,agreement,Office,suggested (broader),via agreement,
+esquire,assistant,assistant,Professions,suggested (broader),via assistant,
+establishment,establish,establish,Verbs,wordnet: verb form,via establish,yes
+esteem,honour-esteem,honour (esteem),Nouns - General,suggested (broader),via honour,
+eulogy,congratulations!,Congratulations!,Sentences,suggested (broader),via congratulations,
+eureka,alloy,alloy,Nouns - General,removed,via alloy,no
+evade,avoid,avoid,Verbs,suggested (broader),via avoid,
+evaluation,evaluate,evaluate,Verbs,wordnet: verb form,via evaluate,yes
+everlasting,eternal,eternal,Adjectives,wordnet: synonym,via eternal,yes
+everyday,routine,routine,Adjectives,wordnet: synonym,via routine,yes
+everyone,everybody,everybody,Pronouns,manual,,yes
+evidently,obviously,Obviously,Adverbs,wordnet: synonym,via obviously,yes
+evoke,create,create,Verbs,suggested (broader),via create,
+exaggeration,exaggerate,exaggerate,Verbs,wordnet: verb form,via exaggerate,yes
 exam,examination,examination,Classroom,manual,,yes
+examine,analyze,analyze,Verbs,wordnet: synonym,via analyze,yes
+except,exclude,exclude,Verbs,wordnet: synonym,via exclude,yes
+exceptional,exceeding,exceeding,Adjectives,removed,via exceeding,no
+excerpt,section,section,Nouns - General,suggested (broader),via section,
+exchequer,treasury,treasury,Office,wordnet: synonym,via treasury,yes
+excursion,journey,journey,Nouns - General,wordnet: definition,via journey,yes
+execution,execute,execute,Verbs,wordnet: verb form,via execute,yes
+exemplary,worthy,worthy,Adjectives,wordnet: similar,via worthy,yes
+exemption,exempt,exempt,Verbs,wordnet: verb form,via exempt,yes
+exert,apply,apply,Verbs,suggested (broader),via apply,
+exhale,breathe,breathe,Verbs,manual,,yes
+existence,universe,universe,Science,removed,via universe,no
+expanse,surface-area,surface area,Mathematics,removed,via surface area,no
+expat,exile,exile,Nouns - General,wordnet: synonym,via exile,yes
+expectation,expect,expect,Verbs,wordnet: verb form,via expect,yes
+expedite,help,help,Verbs,suggested (broader),via help,
+expire,die,die,Verbs,wordnet: synonym,via die,yes
+exploit,apply,apply,Verbs,suggested (broader),via apply,
+exploration,journey,journey,Nouns - General,suggested (broader),via journey,
+explore,investigate,investigate,Verbs,manual,,yes
+explosion,explode,explode,Verbs,wordnet: verb form,via explode,yes
+exponential,function,function,Nouns - General,removed,via function,no
+exporting,commerce,commerce,Office,suggested (broader),via commerce,
+exposure,expose,expose,Verbs,wordnet: verb form,via expose,yes
+expressway,highway,highway,Transport,manual,,yes
+exquisite,intense,intense,Adjectives,removed,via intense,no
+extended,long-time,long (time),Adjectives,wordnet: similar,via long,yes
+extinguish,eliminate,eliminate,Verbs,suggested (broader),via eliminate,
+extreme,intense,intense,Adjectives,wordnet: similar,via intense,yes
+fabrication,fable,fable,Nouns - General,removed,via fable,no
+facet,feature,feature,Nouns - General,suggested (broader),via feature,
+facial,nerve,Nerve,Body Anatomy,suggested (broader),via nerve,
+facilitate,help,help,Verbs,suggested (broader),via help,
+fairy,sprite,Sprite,Drinks,wordnet: synonym,via sprite,yes
+fallacy,thought,thought,Nouns - General,suggested (broader),via thought,
+famine,deficiency,deficiency,Health and Medical Care,suggested (broader),via deficiency,
+fanny,behind,behind,Prepositions,removed,via behind,no
+fare,agenda,agenda,Nouns - General,removed,via agenda,no
+fascination,fascinate,fascinate,Verbs,wordnet: verb form,via fascinate,yes
+fathom,understand,understand,Verbs,suggested (broader),via understand,
+favourable,favorable,favorable,Adjectives,wordnet: synonym,via favorable,yes
+fawn,brown,brown,Colors,manual,,yes
+feasible,possible,possible,Adjectives,wordnet: similar,via possible,yes
+fedora,hat,hat,Clothes and Accessories,wordnet: definition,via hat,yes
+feeble,weak,weak,Adjectives,wordnet: similar,via weak,yes
+felon,criminal,criminal,Law and Order,wordnet: synonym,via criminal,yes
+feminism,doctrine,doctrine,Nouns - General,wordnet: definition,via doctrine,yes
+fence,fencing,fencing,Sports and Games,removed,via fencing,no
+fender,barrier,barrier,Nouns - General,wordnet: definition,via barrier,yes
+ferdinand,king,king,Professions,removed,via king,no
+feud,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+fibre,fiber,fiber,Science,wordnet: synonym,via fiber,yes
+fiddle,violin,violin,Music and Dance,wordnet: synonym,via violin,yes
+fielder,athlete,athlete,Professions,suggested (broader),via athlete,
+fifties,decade,decade,Calendar and Time,wordnet: definition,via decade,yes
+filthy,dirty,dirty,Adjectives,wordnet: similar,via dirty,yes
+finale,section,section,Nouns - General,suggested (broader),via section,
+fiscal,financial,financial,Adjectives,wordnet: synonym,via financial,yes
+fisher,fisherman,fisherman,Professions,wordnet: synonym,via fisherman,yes
+fitch,carnivore,carnivore,Nouns - General,suggested (broader),via carnivore,
+fitter,tailor,tailor,Professions,suggested (broader),via tailor,
+flashlight,lamp,lamp,Bedroom,manual,,yes
+flavor,atmosphere,atmosphere,Weather,suggested (broader),via atmosphere,
+flavour,atmosphere,atmosphere,Weather,suggested (broader),via atmosphere,
+flawless,perfect,perfect,Adjectives,wordnet: similar,via perfect,yes
+flesh,tissue,tissue,Nouns - General,suggested (broader),via tissue,
+flimsy,weak,weak,Adjectives,wordnet: similar,via weak,yes
+flirt,talk,talk,Verbs,suggested (broader),via talk,
+floppy,floppy-disk,floppy disk,Computer,wordnet: synonym,via floppy disk,yes
+florist,shopkeeper,shopkeeper,Professions,suggested (broader),via shopkeeper,
+flourishing,successful,successful,Adjectives,wordnet: similar,via successful,yes
+flyer,circular,circular,Media,removed,via circular,no
+fodder,soldier,soldier,Professions,suggested (broader),via soldier,
+foliage,leaf,leaf,"Flowers, Plants and Trees",wordnet: synonym,via leaf,yes
+folk,tribe,tribe,Family and Marriage,removed,via tribe,no
+footballer,athlete,athlete,Professions,wordnet: definition,via athlete,yes
+force,influence,influence,Nouns - General,suggested (broader),via influence,
+foreword,section,section,Nouns - General,suggested (broader),via section,
+forfeit,abandon,abandon,Verbs,suggested (broader),via abandon,
+formulate,invent,invent,Verbs,removed,via invent,no
+foster,encourage,encourage,Verbs,suggested (broader),via encourage,
+foundry,factory,factory,Office,wordnet: definition,via factory,yes
+fowl,poultry,poultry,Nouns - General,wordnet: synonym,via poultry,yes
+foyer,lobby,Lobby,Hospitality,wordnet: synonym,via lobby,yes
+franchise,contract,contract,Office,suggested (broader),via contract,
+freaky,strange,strange,Adjectives,wordnet: similar,via strange,yes
+freeway,highway,highway,Transport,manual,,yes
+freighter,ship,ship,Transport,manual,,yes
+freshwater,water,water,Drinks,wordnet: definition,via water,yes
+fret,worry,worry,Verbs,suggested (broader),via worry,
 fridge,refrigerator,Refrigerator,Appliances,manual,,yes
+frigate,ship,ship,Transport,manual,,yes
+frustration,disappointment,disappointment,Nouns - General,suggested (broader),via disappointment,
+fulfil,accomplish,accomplish,Verbs,wordnet: synonym,via accomplish,yes
+fulfill,accomplish,accomplish,Verbs,wordnet: synonym,via accomplish,yes
+fumble,search,search,Verbs,suggested (broader),via search,
+fund,money,money,Nouns - General,manual,,yes
+funk,depression,depression,Health and Medical Care,suggested (broader),via depression,
+funny,humorous,humorous,Adjectives,wordnet: similar,via humorous,yes
+furnish,supply,supply,Verbs,wordnet: synonym,via supply,yes
+fuss,worry,worry,Verbs,suggested (broader),via worry,
+fussy,grumpy,grumpy,Adjectives,removed,via grumpy,no
+gable,wall,wall,Around The House,suggested (broader),via wall,
+gabriel,angel,angel,Islamic Signs,suggested (broader),via angel,
+gaga,old,old,Adjectives,removed,via old,no
+gale,wind,wind,Weather,manual,,yes
+gall,disease,disease,Nouns - General,suggested (broader),via disease,
+gallant,brave,brave,Adjectives,wordnet: similar,via brave,yes
+galloway,district,district,Nouns - General,removed,via district,no
+garrison,fort,fort,Military,wordnet: synonym,via fort,yes
+gasp,blow,blow,Verbs,suggested (broader),via blow,
+gauge,compute,compute,Verbs,suggested (broader),via compute,
+gaze,stare,stare,Verbs,wordnet: synonym,via stare,yes
+gazette,newspaper,newspaper,Media,wordnet: definition,via newspaper,yes
+gene,sequence,sequence,Nouns - General,suggested (broader),via sequence,
+genealogy,family-tree,family tree,Family and Marriage,wordnet: synonym,via family tree,yes
+generate,create,create,Verbs,manual,,yes
+gent,man,man,Family and Marriage,manual,,yes
+geology,science,science,Nouns - General,wordnet: definition,via science,yes
+gesture,motion,motion,Nouns - General,wordnet: synonym,via motion,yes
+giddy,dizzy,dizzy,Adjectives,wordnet: synonym,via dizzy,yes
+gigantic,big,Big,Adjectives,wordnet: similar,via big,yes
+giggle,laugh,laugh,Verbs,manual,,yes
+girlfriend,woman,woman,Family and Marriage,suggested (broader),via woman,
+glaucoma,disease,disease,Nouns - General,manual,,yes
+glitter,appear,appear,Verbs,suggested (broader),via appear,
+gloomy,dark,dark,Adjectives,wordnet: similar,via dark,yes
+glowing,enthusiastic,enthusiastic,Adjectives,wordnet: similar,via enthusiastic,yes
+gnome,sprite,Sprite,Drinks,suggested (broader),via sprite,
+goalie,athlete,athlete,Professions,suggested (broader),via athlete,
+goalkeeper,athlete,athlete,Professions,manual,,yes
+goldsmith,jeweler,jeweler,Professions,suggested (broader),via jeweler,
+gosling,goose,goose,Birds,manual,,yes
+gout,arthritis,arthritis,Health and Medical Care,manual,,yes
+govern,decide,decide,Verbs,suggested (broader),via decide,
+gran,grandmother-maternal,grandmother (maternal),Family and Marriage,wordnet: synonym,via grandmother,yes
+grandchild,offspring,offspring,Family and Marriage,suggested (broader),via offspring,
+grandma,grandmother-maternal,grandmother (maternal),Family and Marriage,wordnet: synonym,via grandmother,yes
+grandpa,grandfather-maternal,grandfather (maternal),Family and Marriage,wordnet: synonym,via grandfather,yes
+granger,farmer,farmer,Professions,removed,via farmer,no
+granny,grandmother-maternal,grandmother (maternal),Family and Marriage,wordnet: synonym,via grandmother,yes
+graphics,artwork,Artwork,Arts,wordnet: synonym,via artwork,yes
+grating,barrier,barrier,Nouns - General,wordnet: definition,via barrier,yes
+griffin,monster,monster,Nouns - General,suggested (broader),via monster,
+grin,smile,smile,Verbs,manual,,yes
+grinder,sandwich,sandwich,Food - General,suggested (broader),via sandwich,
+gripping,interesting,interesting,Adjectives,wordnet: similar,via interesting,yes
+grizzly,bear,bear,Mammals,manual,,yes
+grocery,grocery-store,grocery store,Buildings and Places,wordnet: synonym,via grocery store,yes
+grooming,training,training,Classroom,removed,via training,no
+groovy,good,Good,Adjectives,wordnet: similar,via good,yes
+grotesque,ugly,ugly,Adjectives,wordnet: similar,via ugly,yes
+grove,orchard,orchard,Farming and Agriculture,wordnet: synonym,via orchard,yes
+grower,farmer,farmer,Professions,manual,,yes
+guangdong,province,province,Pakistan Places,removed,via province,no
+guess,expect,expect,Verbs,suggested (broader),via expect,
+guessing,estimate,estimate,Nouns - General,wordnet: definition,via estimate,yes
+guitarist,musician,musician,Professions,wordnet: definition,via musician,yes
+gull,deceive,deceive,Verbs,suggested (broader),via deceive,
+gunfire,shooting,shooting,Sports and Games,suggested (broader),via shooting,
+gunman,torpedo,torpedo,Military,removed,via torpedo,no
+gunshot,shooting,shooting,Sports and Games,suggested (broader),via shooting,
+gust,wind,wind,Weather,manual,,yes
+gymnast,athlete,athlete,Professions,wordnet: definition,via athlete,yes
+gypsy,laborer,laborer,Professions,removed,via laborer,no
+haiku,poem,poem,Nouns - General,manual,,yes
+hairstyle,hair-style,hair style,Beauty,wordnet: synonym,via hair style,yes
+hallelujah,worship,worship,Islamic Signs,suggested (broader),via worship,
+hallowed,holy,holy,Adjectives,wordnet: similar,via holy,yes
+hamburger,sandwich,sandwich,Food - General,wordnet: definition,via sandwich,yes
+hamlet,community,community,Nouns - General,wordnet: definition,via community,yes
+hamster,rodent,rodent,Nouns - General,manual,,yes
+handball,ball,ball,Sports and Games,suggested (broader),via ball,
+handbook,book,book,Classroom,manual,,yes
+handle,control,control,Verbs,suggested (broader),via control,
+handler,trainer,trainer,Professions,suggested (broader),via trainer,
+handset,telephone,Telephone,Appliances,wordnet: definition,via telephone,yes
+harass,annoy,annoy,Verbs,suggested (broader),via annoy,
+hardcore,loyal,loyal,Adjectives,removed,via loyal,no
+harlem,district,district,Nouns - General,removed,via district,no
+harness,attach,attach,Verbs,suggested (broader),via attach,
+harper,musician,musician,Professions,suggested (broader),via musician,
+harry,annoy,annoy,Verbs,suggested (broader),via annoy,
+hassle,disturbance,disturbance,Nouns - General,suggested (broader),via disturbance,
+hathaway,wife,wife,Family and Marriage,removed,via wife,no
+haul,pull,pull,Verbs,manual,,yes
+haven,shelter,shelter,Nouns - General,wordnet: definition,via shelter,yes
+hawk,bird,bird,Birds,suggested (broader),via bird,
+haze,aerosol,aerosol,Nouns - General,suggested (broader),via aerosol,
+headphone,earphone,earphone,Computer,wordnet: synonym,via earphone,yes
+healer,therapist,therapist,Professions,wordnet: synonym,via therapist,yes
+hearsay,rumour,rumour,Nouns - General,wordnet: synonym,via rumour,yes
+heartfelt,sincere,sincere,Adjectives,wordnet: similar,via sincere,yes
+heathen,infidel,infidel,Islamic Signs,removed,via infidel,no
+heavyweight,boxer,boxer,Sports and Games,suggested (broader),via boxer,
+hedge,fencing,fencing,Sports and Games,suggested (broader),via fencing,
+hedgehog,porcupine,porcupine,Mammals,wordnet: synonym,via porcupine,yes
+heist,steal,steal,Verbs,manual,,yes
+helper,assistant,assistant,Professions,wordnet: synonym,via assistant,yes
+herbal,tea,tea,Drinks,removed,via tea,no
+hernia,harm,harm,Nouns - General,suggested (broader),via harm,
+heroic,big,Big,Adjectives,removed,via big,no
+herr,man,man,Family and Marriage,suggested (broader),via man,
+hickey,acne,acne,Health and Medical Care,suggested (broader),via acne,
+hidden,invisible,invisible,Adjectives,wordnet: similar,via invisible,yes
+hideous,outrageous,outrageous,Adjectives,removed,via outrageous,no
+higher,high,high,Adjectives,wordnet: similar,via high,yes
+highschool,school,school,Classroom,manual,,yes
+hilarious,humorous,humorous,Adjectives,wordnet: similar,via humorous,yes
+hitch,attach,attach,Verbs,suggested (broader),via attach,
+hitler,adolf-hitler,Adolf Hitler,Famous People,wordnet: synonym,via adolf hitler,yes
+hitman,torpedo,torpedo,Military,removed,via torpedo,no
+hitter,athlete,athlete,Professions,suggested (broader),via athlete,
+hoarding,billboard,billboard,Media,wordnet: synonym,via billboard,yes
+holding,retention,retention,Nouns - General,removed,via retention,no
+hollywood,industry,industry,Nouns - General,suggested (broader),via industry,
+hooked,crooked,crooked,Adjectives,removed,via crooked,no
+hooking,stroke,stroke,Health and Medical Care,suggested (broader),via stroke,
+hooks,hand,Hand,Body Anatomy,suggested (broader),via hand,
+hoops,basketball,basketball,Sports and Games,wordnet: synonym,via basketball,yes
+hopper,container,container,Kitchen,suggested (broader),via container,
+horrendous,terrible,terrible,Adjectives,wordnet: synonym,via terrible,yes
+horrific,outrageous,outrageous,Adjectives,removed,via outrageous,no
+hose,socks,socks,Clothes and Accessories,wordnet: definition,via socks,yes
+hound,dog,dog,Mammals,manual,,yes
+housekeeper,servant,servant,Professions,wordnet: definition,via servant,yes
+housewife,wife,wife,Family and Marriage,wordnet: definition,via wife,yes
+howdy,hello,hello,Sentences,wordnet: synonym,via hello,yes
+hr,hour,hour,Calendar and Time,wordnet: synonym,via hour,yes
+hubby,husband,husband,Family and Marriage,wordnet: synonym,via husband,yes
+humankind,human,human,Nouns - General,manual,,yes
+humanoid,android,Android,Computer,wordnet: synonym,via android,yes
+humid,wet,wet,Adjectives,wordnet: similar,via wet,yes
+hunch,thought,thought,Nouns - General,suggested (broader),via thought,
+hunk,man,man,Family and Marriage,suggested (broader),via man,
+hunting,sport,Sports,Sports and Games,suggested (broader),via sport,
+hurtful,unkind,unkind,Adjectives,wordnet: similar,via unkind,yes
+hutch,cage,cage,Nouns - General,wordnet: definition,via cage,yes
+hybrid,word,word,Grammar,removed,via word,no
+hydra,monster,monster,Nouns - General,removed,via monster,no
+hydrate,supply,supply,Verbs,suggested (broader),via supply,
+ideal,perfect,perfect,Adjectives,wordnet: similar,via perfect,yes
+idealism,doctrine,doctrine,Nouns - General,suggested (broader),via doctrine,
+idyllic,perfect,perfect,Adjectives,wordnet: similar,via perfect,yes
+illness,sickness,sickness,Health and Medical Care,wordnet: synonym,via sickness,yes
+illusion,fancy,fancy,Nouns - General,removed,via fancy,no
+illustrator,artist,artist,Professions,wordnet: definition,via artist,yes
+imitation,doctrine,doctrine,Nouns - General,removed,via doctrine,no
+immense,huge,huge,Adjectives,wordnet: synonym,via huge,yes
+immunology,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+impacted,compact,compact,Adjectives,removed,via compact,no
+impala,antelope,antelope,Nouns - General,suggested (broader),via antelope,
+impeccable,perfect,perfect,Adjectives,wordnet: similar,via perfect,yes
+implement,apply,apply,Verbs,suggested (broader),via apply,
+importation,commerce,commerce,Office,suggested (broader),via commerce,
+impression,thought,thought,Nouns - General,suggested (broader),via thought,
+improvise,perform,perform,Verbs,suggested (broader),via perform,
+improvised,temporary,temporary,Adjectives,wordnet: similar,via temporary,yes
+incarnation,avatar,Avatar,Media,removed,via avatar,no
+inclination,attitude,attitude,Nouns - General,wordnet: definition,via attitude,yes
+incorporate,contain,contain,Verbs,wordnet: synonym,via contain,yes
+inexpensive,cheap,cheap,Adjectives,wordnet: synonym,via cheap,yes
+infant,baby,baby,Family and Marriage,wordnet: synonym,via baby,yes
+infer,reason,reason,Verbs,suggested (broader),via reason,
+infirmary,hospital,hospital,Health and Medical Care,wordnet: synonym,via hospital,yes
+informatics,science,science,Nouns - General,suggested (broader),via science,
+inhabit,live,live,Verbs,wordnet: synonym,via live,yes
+inhibit,conquer,conquer,Verbs,removed,via conquer,no
+injury,harm,harm,Nouns - General,wordnet: synonym,via harm,yes
+inner,inward,inward,Adjectives,wordnet: similar,via inward,yes
+inquire,ask,ask,Verbs,wordnet: synonym,via ask,yes
+inquiry,question,question,Classroom,wordnet: synonym,via question,yes
+insanity,mental-illness,mental illness,Health and Medical Care,manual,,yes
+insert,attach,attach,Verbs,suggested (broader),via attach,
+insider,executive,executive,Professions,suggested (broader),via executive,
+insignia,badge,badge,Nouns - General,wordnet: definition,via badge,yes
+insistence,insist,insist,Verbs,wordnet: verb form,via insist,yes
+inspection,examination,examination,Classroom,suggested (broader),via examination,
+inspiration,thought,thought,Nouns - General,suggested (broader),via thought,
+inspirational,sacred,sacred,Adjectives,removed,via sacred,no
+instance,example,example,Nouns - General,wordnet: synonym,via example,yes
+instant,moment,moment,Nouns - General,wordnet: synonym,via moment,yes
+instantaneous,fast,fast,Adjectives,wordnet: similar,via fast,yes
+instruct,inform,inform,Verbs,suggested (broader),via inform,
+instruction,education,education,Classroom,wordnet: synonym,via education,yes
+insure,assure,assure,Verbs,removed,via assure,no
+insurgency,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+insurrection,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+intake,ingestion,ingestion,Health and Medical Care,wordnet: synonym,via ingestion,yes
+intensified,intense,intense,Adjectives,wordnet: similar,via intense,yes
+intensive,intense,intense,Adjectives,wordnet: similar,via intense,yes
+intentionally,deliberately,Deliberately,Adverbs,wordnet: synonym,via deliberately,yes
+interim,temporary,temporary,Adjectives,wordnet: similar,via temporary,yes
+interior,inside,inside,Prepositions,wordnet: synonym,via inside,yes
+intermediary,mediator,mediator,Nouns - General,wordnet: synonym,via mediator,yes
+interpretation,interpret,Interpret,Verbs,wordnet: verb form,via interpret,yes
+interrogation,sentence,sentence,Grammar,removed,via sentence,no
+interruption,interrupt,interrupt,Verbs,wordnet: verb form,via interrupt,yes
+intolerable,unbearable,unbearable,Adjectives,wordnet: synonym,via unbearable,yes
+intrepid,bold,bold,Adjectives,wordnet: similar,via bold,yes
+intrigue,scheme,scheme,Nouns - General,suggested (broader),via scheme,
+invention,invent,invent,Verbs,wordnet: verb form,via invent,yes
+invoke,create,create,Verbs,suggested (broader),via create,
+ironic,humorous,humorous,Adjectives,wordnet: similar,via humorous,yes
+ironman,man,man,Family and Marriage,suggested (broader),via man,
+irony,sarcasm,sarcasm,Nouns - General,wordnet: synonym,via sarcasm,yes
+irritation,irritate,irritate,Verbs,wordnet: verb form,via irritate,yes
+islam,civilization,civilization,Nouns - General,removed,via civilization,no
+italia,italy,Italy,Countries and Continents,wordnet: synonym,via italy,yes
+jean,denim,denim,Textile,wordnet: synonym,via denim,yes
+jerk,pull,pull,Verbs,suggested (broader),via pull,
+jetty,barrier,barrier,Nouns - General,suggested (broader),via barrier,
+jock,athlete,athlete,Professions,wordnet: synonym,via athlete,yes
+johnny,soldier,soldier,Professions,suggested (broader),via soldier,
+joker,comedian,comedian,Professions,manual,,yes
+jolly,merry,merry,Adjectives,wordnet: synonym,via merry,yes
+jonathan,apple,apple,Fruits,suggested (broader),via apple,
+journal,diary,diary,Nouns - General,wordnet: synonym,via diary,yes
+judgment,opinion,opinion,Nouns - General,wordnet: definition,via opinion,yes
+jumbo,big,Big,Adjectives,wordnet: similar,via big,yes
+kaiser,emperor,emperor,Professions,suggested (broader),via emperor,
+kale,money,money,Nouns - General,suggested (broader),via money,
+karma,fate,fate,Nouns - General,suggested (broader),via fate,
+kayak,canoe,canoe,Transport,manual,,yes
+keep,continue,continue,Verbs,removed,via continue,no
+kg,kilogram,kilogram,Mathematics,wordnet: synonym,via kilogram,yes
+kicker,athlete,athlete,Professions,suggested (broader),via athlete,
 kid,child,child,Family and Marriage,manual,,yes
+kilo,kilogram,kilogram,Mathematics,wordnet: synonym,via kilogram,yes
+kilometre,kilometer,kilometer,Mathematics,wordnet: synonym,via kilometer,yes
+kindred,similar,similar,Adjectives,wordnet: similar,via similar,yes
+kinky,abnormal,abnormal,Adjectives,removed,via abnormal,no
+km,kilometer,kilometer,Mathematics,wordnet: synonym,via kilometer,yes
+knockout,woman,woman,Family and Marriage,suggested (broader),via woman,
+kudos,congratulations!,Congratulations!,Sentences,wordnet: synonym,via congratulations,yes
+lab,laboratory,laboratory,Health and Medical Care,wordnet: synonym,via laboratory,yes
+labour,labor,labor,Health and Medical Care,wordnet: synonym,via labor,yes
+lack,deficiency,deficiency,Health and Medical Care,wordnet: synonym,via deficiency,yes
 lady,woman,woman,Family and Marriage,manual,,yes
+laguna,lagoon,lagoon,Geography,wordnet: synonym,via lagoon,yes
+large,big,Big,Adjectives,wordnet: synonym,via big,yes
+larger,big,Big,Adjectives,wordnet: similar,via big,yes
+lasagna,pasta,pasta,Nouns - General,manual,,yes
+lashing,corporal-punishment,corporal punishment,Life Skills Training,suggested (broader),via corporal punishment,
+lass,girl,girl,Family and Marriage,wordnet: definition,via girl,yes
+latent,potential,potential,Adjectives,wordnet: similar,via potential,yes
+laughable,foolish,foolish,Adjectives,wordnet: similar,via foolish,yes
+launch,establish,establish,Verbs,removed,via establish,no
+lavish,generous,generous,Adjectives,wordnet: similar,via generous,yes
+lb,pound,pound,Mathematics,wordnet: synonym,via pound,yes
+leak,hole,hole,Nouns - General,suggested (broader),via hole,
+leap,jump,jump,Verbs,wordnet: synonym,via jump,yes
+lecturer,professional,professional,Nouns - General,suggested (broader),via professional,
+legend,fiction,fiction,Nouns - General,manual,,yes
+legislator,politician,politician,Professions,manual,,yes
+lengthy,long-time,long (time),Adjectives,wordnet: similar,via long,yes
+lethal,fatal,fatal,Adjectives,wordnet: similar,via fatal,yes
+letterman,athlete,athlete,Professions,removed,via athlete,no
+leukemia,cancer,cancer,Health and Medical Care,manual,,yes
+leveraging,finance,finance,Office,suggested (broader),via finance,
+lifeboat,boat,Boat,Transport,manual,,yes
+lifeless,dead,dead,Adjectives,wordnet: similar,via dead,yes
+lifelong,long-time,long (time),Adjectives,wordnet: similar,via long,yes
+lightweight,boxer,boxer,Sports and Games,suggested (broader),via boxer,
+likewise,also,Also,Adverbs,wordnet: synonym,via also,yes
+limo,limousine,limousine,Transport,wordnet: synonym,via limousine,yes
+limp,walk,walk,Verbs,manual,,yes
+linebacker,athlete,athlete,Professions,suggested (broader),via athlete,
+lineman,athlete,athlete,Professions,suggested (broader),via athlete,
+lingerie,underwear,underwear,Clothes and Accessories,manual,,yes
+linguistics,science,science,Nouns - General,suggested (broader),via science,
+literal,TRUE,TRUE,Adjectives,removed,via true,no
+litre,liter,liter,Mathematics,wordnet: synonym,via liter,yes
+littered,untidy,untidy,Adjectives,wordnet: similar,via untidy,yes
+little,tiny,tiny,Adjectives,manual,,yes
+livelihood,resource,resource,Nouns - General,suggested (broader),via resource,
+loader,laborer,laborer,Professions,wordnet: definition,via laborer,yes
+loaf,bread,bread,Food - General,manual,,yes
+locating,positioning,positioning,Automobile,removed,via positioning,no
+lodge,live,live,Verbs,suggested (broader),via live,
+loft,attic,attic,Nouns - General,wordnet: synonym,via attic,yes
+lolita,girl,girl,Family and Marriage,suggested (broader),via girl,
+lone,lonely,lonely,Adjectives,wordnet: synonym,via lonely,yes
+loneliness,isolation,isolation,Health and Medical Care,suggested (broader),via isolation,
+lonesome,only,only,Adjectives,removed,via only,no
+longstanding,long-time,long (time),Adjectives,wordnet: similar,via long,yes
+lookout,scout,scout,Professions,removed,via scout,no
+loom,appear,appear,Verbs,suggested (broader),via appear,
+lorry,wagon,wagon,Transport,suggested (broader),via wagon,
+lotto,game,Game,Sports and Games,wordnet: definition,via game,yes
+ludicrous,humorous,humorous,Adjectives,wordnet: similar,via humorous,yes
+lulu,woman,woman,Family and Marriage,suggested (broader),via woman,
+luncheon,lunch,lunch,Food - General,wordnet: synonym,via lunch,yes
+lupus,disease,disease,Nouns - General,manual,,yes
+lurk,hide,hide,Verbs,suggested (broader),via hide,
+lymphoma,cancer,cancer,Health and Medical Care,manual,,yes
+macaroni,man,man,Family and Marriage,suggested (broader),via man,
+macbeth,king,king,Professions,removed,via king,no
+mack,raincoat,raincoat,Clothes and Accessories,suggested (broader),via raincoat,
+madame,madam,madam,Family and Marriage,suggested (broader),via madam,
+madness,mental-illness,mental illness,Health and Medical Care,manual,,yes
+madonna,mother,mother,Family and Marriage,removed,via mother,no
+maestro,master,master,Nouns - General,wordnet: synonym,via master,yes
+magenta,red,red,Colors,manual,,yes
+magnate,businessman-businesswoman,businessman/businesswoman,Professions,manual,,yes
+magneto,engine,engine,Nouns - General,suggested (broader),via engine,
+maiden,girl,girl,Family and Marriage,suggested (broader),via girl,
+mailbox,container,container,Kitchen,suggested (broader),via container,
+maize,corn,corn,Vegetables,wordnet: synonym,via corn,yes
+makeshift,temporary,temporary,Adjectives,wordnet: similar,via temporary,yes
+malaya,malaysia,Malaysia,Countries and Continents,wordnet: synonym,via malaysia,yes
+malnutrition,disease,disease,Nouns - General,suggested (broader),via disease,
+mamma,mother,mother,Family and Marriage,manual,,yes
+mammoth,big,Big,Adjectives,wordnet: similar,via big,yes
+mandela,nelson-mandela,Nelson Mandela,Famous People,wordnet: synonym,via nelson mandela,yes
+mane,hair,Hair,Body Anatomy,suggested (broader),via hair,
+manic,wild,wild,Adjectives,wordnet: similar,via wild,yes
+mankind,human,human,Nouns - General,manual,,yes
+manner,mode,mode,Nouns - General,removed,via mode,no
+manor,house,House,Around The House,suggested (broader),via house,
+mantra,motto,motto,Nouns - General,suggested (broader),via motto,
+manufacturer,business,business,Office,wordnet: definition,via business,yes
+mapping,function,function,Nouns - General,removed,via function,no
+marcel,hair,Hair,Body Anatomy,suggested (broader),via hair,
+mare,horse,horse,Mammals,manual,,yes
+mariner,sailor,sailor,Professions,manual,,yes
+mark,attach,attach,Verbs,suggested (broader),via attach,
+marquee,shelter,shelter,Nouns - General,suggested (broader),via shelter,
+marshmallow,candy,candy,Food - General,manual,,yes
+mary,mother,mother,Family and Marriage,removed,via mother,no
+masse,stroke,stroke,Health and Medical Care,suggested (broader),via stroke,
+massive,big,Big,Adjectives,wordnet: similar,via big,yes
+mater,mother,mother,Family and Marriage,suggested (broader),via mother,
+maternity,pregnancy,pregnancy,Health and Medical Care,wordnet: synonym,via pregnancy,yes
+matron,wife,wife,Family and Marriage,suggested (broader),via wife,
+matter,concern,concern,Nouns - General,suggested (broader),via concern,
+mayo,mayonnaise,mayonnaise,Nouns - General,wordnet: synonym,via mayonnaise,yes
+mcintosh,apple,apple,Fruits,suggested (broader),via apple,
+meanwhile,meantime,Meantime,Adverbs,wordnet: synonym,via meantime,yes
+memoir,account,account,Banking,removed,via account,no
+memorandum,memo,memo,Nouns - General,wordnet: synonym,via memo,yes
+mend,repair,repair,Verbs,wordnet: synonym,via repair,yes
+mercer,trader,trader,Professions,suggested (broader),via trader,
+merchandise,product,product,Textile,wordnet: synonym,via product,yes
+merchandising,marketing,marketing,Media,wordnet: synonym,via marketing,yes
+meridian,summit,summit,Nouns - General,removed,via summit,no
+messy,untidy,untidy,Adjectives,wordnet: similar,via untidy,yes
+metadata,data,data,Nouns - General,wordnet: definition,via data,yes
+meticulous,precise,precise,Adjectives,wordnet: similar,via precise,yes
+metre,meter,meter,Mathematics,wordnet: synonym,via meter,yes
+metric,function,function,Nouns - General,removed,via function,no
+metro,subway,subway,Transport,wordnet: synonym,via subway,yes
+metropolis,city,city,Geography,wordnet: synonym,via city,yes
+mg,milligram,milligram,Nouns - General,wordnet: synonym,via milligram,yes
+michael,angel,angel,Islamic Signs,suggested (broader),via angel,
+midday,noon_time,Noon,Calendar and Time,wordnet: synonym,via noon,yes
+middleweight,boxer,boxer,Sports and Games,suggested (broader),via boxer,
+midfield,middle,middle,Prepositions,removed,via middle,no
+midget,dwarf,dwarf,Nouns - General,wordnet: synonym,via dwarf,yes
+midst,inside,inside,Prepositions,suggested (broader),via inside,
+mike,microphone,microphone,Computer,wordnet: synonym,via microphone,yes
+mileage,distance,distance,Nouns - General,wordnet: definition,via distance,yes
+milkshake,milk-shake,milk shake,Drinks,wordnet: synonym,via milk shake,yes
+minimise,inform,inform,Verbs,suggested (broader),via inform,
+miscellaneous,mixed,mixed,Adjectives,wordnet: synonym,via mixed,yes
+mischievous,playful,playful,Adjectives,wordnet: similar,via playful,yes
+misconception,thought,thought,Nouns - General,suggested (broader),via thought,
+misguided,foolish,foolish,Adjectives,wordnet: similar,via foolish,yes
+missionary,teacher,teacher,Professions,suggested (broader),via teacher,
+missy,girl,girl,Family and Marriage,wordnet: synonym,via girl,yes
+mist,aerosol,aerosol,Nouns - General,suggested (broader),via aerosol,
+mistress,woman,woman,Family and Marriage,suggested (broader),via woman,
+misunderstand,interpret,Interpret,Verbs,suggested (broader),via interpret,
+misuse,apply,apply,Verbs,suggested (broader),via apply,
+mitt,hand,Hand,Body Anatomy,removed,via hand,no
+ml,millilitre,millilitre,Nouns - General,wordnet: synonym,via millilitre,yes
+mm,millimeter,millimeter,Mathematics,wordnet: synonym,via millimeter,yes
+mobilize,gather,gather,Verbs,suggested (broader),via gather,
+modernist,artist,artist,Professions,wordnet: definition,via artist,yes
+module,faculty,faculty,Nouns - General,removed,via faculty,no
+moist,wet,wet,Adjectives,wordnet: similar,via wet,yes
+mojo,magic,magic,Nouns - General,removed,via magic,no
+molasses,syrup,syrup,Food - General,suggested (broader),via syrup,
 mom,mother,mother,Family and Marriage,manual,,yes
+momentary,short-time,short (time),Adjectives,wordnet: similar,via short,yes
+momma,mother,mother,Family and Marriage,manual,,yes
+monarch,representative,representative,Nouns - General,suggested (broader),via representative,
+monolithic,big,Big,Adjectives,wordnet: similar,via big,yes
+monsieur,man,man,Family and Marriage,suggested (broader),via man,
+monstrous,big,Big,Adjectives,wordnet: similar,via big,yes
+montage,collage,Collage,Arts,wordnet: synonym,via collage,yes
+monte,cards,cards,Sports and Games,suggested (broader),via cards,
+moose,deer,deer,Mammals,manual,,yes
+morals,ethics,ethics,Nouns - General,wordnet: synonym,via ethics,yes
+moreover,furthermore,Furthermore,Adverbs,wordnet: synonym,via furthermore,yes
+morn,morning,morning,Calendar and Time,wordnet: synonym,via morning,yes
+motorway,highway,highway,Transport,manual,,yes
+mount,attach,attach,Verbs,suggested (broader),via attach,
+moustache,mustache,mustache,Nouns - General,wordnet: synonym,via mustache,yes
+mover,employee,employee,Office,suggested (broader),via employee,
+mozzarella,cheese,cheese,Food - General,manual,,yes
+mrna,polymer,polymer,Nouns - General,suggested (broader),via polymer,
+muffin,bread,bread,Food - General,manual,,yes
+multiculturalism,doctrine,doctrine,Nouns - General,wordnet: definition,via doctrine,yes
 mum,mother,mother,Family and Marriage,manual,,yes
+mummy,mother,mother,Family and Marriage,manual,,yes
+mundane,routine,routine,Adjectives,wordnet: synonym,via routine,yes
+municipality,district,district,Nouns - General,suggested (broader),via district,
+murphy,potato,potato,Vegetables,removed,via potato,no
+mustang,horse,horse,Mammals,manual,,yes
+muster,gather,gather,Verbs,suggested (broader),via gather,
+mysticism,religion,religion,Nouns - General,wordnet: definition,via religion,yes
+myth,fiction,fiction,Nouns - General,manual,,yes
+nada,nothing,nothing,Pronouns,wordnet: synonym,via nothing,yes
+nafta,trade,trade,Office,suggested (broader),via trade,
+nameless,anonymous,anonymous,Adjectives,wordnet: similar,via anonymous,yes
+nanny,woman,woman,Family and Marriage,removed,via woman,no
+naomi,mother,mother,Family and Marriage,removed,via mother,no
+narcissistic,selfish,selfish,Adjectives,wordnet: similar,via selfish,yes
+naturalist,philosopher,philosopher,Professions,suggested (broader),via philosopher,
+needless,unnecessary,unnecessary,Adjectives,wordnet: similar,via unnecessary,yes
+ness,cape,cape,Geography,removed,via cape,no
+newborn,young,young,Adjectives,wordnet: similar,via young,yes
+newfound,new,new,Adjectives,wordnet: similar,via new,yes
+newfoundland,dog,dog,Mammals,suggested (broader),via dog,
+nice,good,Good,Adjectives,manual,,yes
+nifty,good,Good,Adjectives,wordnet: similar,via good,yes
+nightfall,dusk,dusk,Nouns - General,wordnet: synonym,via dusk,yes
+nightlife,entertainment,entertainment,Media,wordnet: definition,via entertainment,yes
+nighttime,night,night,Calendar and Time,wordnet: synonym,via night,yes
+nineties,decade,decade,Calendar and Time,wordnet: definition,via decade,yes
+nomination,appointment,appointment,Nouns - General,suggested (broader),via appointment,
+nonetheless,however,However,Adverbs,wordnet: synonym,via however,yes
+nonstop,direct,direct,Adjectives,removed,via direct,no
+norm,average,average,Nouns - General,wordnet: synonym,via average,yes
+normally,usually,Usually,Adverbs,wordnet: synonym,via usually,yes
+notable,worthy,worthy,Adjectives,wordnet: similar,via worthy,yes
+noteworthy,worthy,worthy,Adjectives,wordnet: similar,via worthy,yes
+notice,observe,observe,Verbs,wordnet: synonym,via observe,yes
+notion,thought,thought,Nouns - General,suggested (broader),via thought,
+notwithstanding,however,However,Adverbs,wordnet: synonym,via however,yes
+novella,fiction,fiction,Nouns - General,manual,,yes
+nudge,push,push,Verbs,manual,,yes
+nuke,bomb,bomb,Verbs,manual,,yes
+nursery,bedroom,bedroom,Bedroom,suggested (broader),via bedroom,
+nylon,polymer,polymer,Nouns - General,suggested (broader),via polymer,
+objectionable,obnoxious,obnoxious,Adjectives,wordnet: synonym,via obnoxious,yes
+obscure,hide,hide,Verbs,suggested (broader),via hide,
+observation,observe,observe,Verbs,wordnet: verb form,via observe,yes
+obstetrics,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+obtainable,available-item,available (item),Adjectives,wordnet: similar,via available,yes
+occur,happen,happen,Verbs,wordnet: synonym,via happen,yes
+octave,festival,festival,Holidays and Celebrations,suggested (broader),via festival,
+oculus,eye,Eye,Body Anatomy,removed,via eye,no
+odyssey,journey,journey,Nouns - General,suggested (broader),via journey,
+offer,supply,supply,Verbs,suggested (broader),via supply,
+offset,balance,balance,Verbs,suggested (broader),via balance,
+oftentimes,often,Often,Adverbs,wordnet: synonym,via often,yes
+older,old,old,Adjectives,wordnet: similar,via old,yes
+omit,exclude,exclude,Verbs,wordnet: synonym,via exclude,yes
+ongoing,current,current,Adjectives,wordnet: similar,via current,yes
+oppression,abuse,abuse,Life Skills Training,suggested (broader),via abuse,
+optical,visual,visual,Adjectives,wordnet: synonym,via visual,yes
+optics,physics,physics,Classroom,suggested (broader),via physics,
+organiser,representative,representative,Nouns - General,suggested (broader),via representative,
+organize,create,create,Verbs,suggested (broader),via create,
+origin,source,source,Nouns - General,wordnet: synonym,via source,yes
+oscar,honor,honor,Nouns - General,suggested (broader),via honor,
+outcome,effect,effect,Nouns - General,wordnet: synonym,via effect,yes
+outlaw,forbid,forbid,Verbs,suggested (broader),via forbid,
+outline,describe,describe,Verbs,suggested (broader),via describe,
+outperform,beat,beat,Verbs,suggested (broader),via beat,
+output,yield,yield,Farming and Agriculture,wordnet: synonym,via yield,yes
+overcast,weather,weather,Weather,suggested (broader),via weather,
+overpriced,expensive,expensive,Adjectives,wordnet: similar,via expensive,yes
+overrun,invade,invade,Verbs,suggested (broader),via invade,
+oversized,big,Big,Adjectives,wordnet: similar,via big,yes
+pacific,pacific-ocean,Pacific Ocean,Geography,wordnet: synonym,via pacific ocean,yes
+packet,bundle,bundle,Nouns - General,wordnet: synonym,via bundle,yes
+pact,agreement,agreement,Office,suggested (broader),via agreement,
+pagan,infidel,infidel,Islamic Signs,removed,via infidel,no
+palace,castle,castle,Nouns - General,wordnet: synonym,via castle,yes
+pallet,palette,Palette,Arts,removed,via palette,no
+palsy,paralysis,paralysis,Health and Medical Care,wordnet: synonym,via paralysis,yes
+pamphlet,brochure,brochure,Nouns - General,wordnet: synonym,via brochure,yes
+panoramic,wide,wide,Adjectives,wordnet: similar,via wide,yes
+pant,blow,blow,Verbs,suggested (broader),via blow,
+para,pregnancy,pregnancy,Health and Medical Care,suggested (broader),via pregnancy,
+parable,fiction,fiction,Nouns - General,manual,,yes
+paragon,thought,thought,Nouns - General,suggested (broader),via thought,
+paramedic,assistant,assistant,Professions,suggested (broader),via assistant,
+paranoia,mental-illness,mental illness,Health and Medical Care,manual,,yes
+parcel,container,container,Kitchen,suggested (broader),via container,
+parent,father,father,Family and Marriage,removed,via father,no
+parish,community,community,Nouns - General,suggested (broader),via community,
+parity,pregnancy,pregnancy,Health and Medical Care,suggested (broader),via pregnancy,
+parlor,living-room,living room,Living Room,wordnet: synonym,via living room,yes
+parmesan,cheese,cheese,Food - General,manual,,yes
+partake,share,share,Verbs,suggested (broader),via share,
+participation,participate,participate,Verbs,wordnet: verb form,via participate,yes
+particular,special,special,Adjectives,wordnet: synonym,via special,yes
+partnership,business,business,Office,suggested (broader),via business,
+pastor,minister-government,minister (government),Professions,removed,via minister,no
+pathetic,poor,poor,Adjectives,wordnet: synonym,via poor,yes
+pathologist,diagnostician,diagnostician,Automobile,removed,via diagnostician,no
+patron,customer,customer,Office,suggested (broader),via customer,
+pavilion,shelter,shelter,Nouns - General,suggested (broader),via shelter,
+payment,pay-money,pay,Verbs,wordnet: verb form,via pay,yes
+pebble,stone,stone,Nouns - General,manual,,yes
+peculiar,curious,curious,Adjectives,wordnet: synonym,via curious,yes
+peddling,commerce,commerce,Office,suggested (broader),via commerce,
+pediatrics,paediatrics,paediatrics,Health and Medical Care,wordnet: synonym,via paediatrics,yes
+pedigree,lineage,lineage,Family and Marriage,wordnet: synonym,via lineage,yes
+peeing,excretion,excretion,Nouns - General,suggested (broader),via excretion,
+pembroke,dog,dog,Mammals,suggested (broader),via dog,
+penetrating,keen,keen,Adjectives,removed,via keen,no
+penicillin,antibiotic,antibiotic,Health and Medical Care,manual,,yes
+penthouse,apartment,apartment,Nouns - General,wordnet: definition,via apartment,yes
+perch,sit,sit,Verbs,manual,,yes
+perilous,dangerous,dangerous,Adjectives,wordnet: similar,via dangerous,yes
+perish,die,die,Verbs,wordnet: synonym,via die,yes
+perk,benefit,benefit,Nouns - General,suggested (broader),via benefit,
+permit,allow,allow,Verbs,wordnet: synonym,via allow,yes
+perpetual,eternal,eternal,Adjectives,wordnet: synonym,via eternal,yes
+persecution,persecute,persecute,Verbs,wordnet: verb form,via persecute,yes
+persia,empire,empire,Nouns - General,removed,via empire,no
+perverted,abnormal,abnormal,Adjectives,wordnet: similar,via abnormal,yes
+pesky,annoying,annoying,Adjectives,wordnet: synonym,via annoying,yes
+petite,tiny,tiny,Adjectives,wordnet: synonym,via tiny,yes
+pharmacology,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+phase,stage,stage,Nouns - General,wordnet: synonym,via stage,yes
+philosophy,doctrine,doctrine,Nouns - General,wordnet: synonym,via doctrine,yes
+phoebe,five,five,Numbers,removed,via five,no
+physicist,scientist,scientist,Professions,wordnet: definition,via scientist,yes
+pianist,musician,musician,Professions,manual,,yes
+pic,film,film,Media,removed,via film,no
+picket,scout,scout,Professions,removed,via scout,no
+pickup,truck,truck,Transport,manual,,yes
+picturesque,beautiful,beautiful,Adjectives,wordnet: similar,via beautiful,yes
+pike,highway,highway,Transport,suggested (broader),via highway,
+piling,stilt,stilt,Construction,removed,via stilt,no
+pinch,nip,nip,Verbs,removed,via nip,no
+pinky,finger,Finger,Body Anatomy,wordnet: definition,via finger,yes
+pinto,horse,horse,Mammals,suggested (broader),via horse,
+piper,musician,musician,Professions,manual,,yes
+pissing,excretion,excretion,Nouns - General,suggested (broader),via excretion,
+pita,bread,bread,Food - General,manual,,yes
+pitcher,athlete,athlete,Professions,suggested (broader),via athlete,
+pixie,sprite,Sprite,Drinks,suggested (broader),via sprite,
+plainly,obviously,Obviously,Adverbs,wordnet: synonym,via obviously,yes
+plant,buildings,buildings,Buildings and Places,removed,via buildings,no
+planter,farmer,farmer,Professions,manual,,yes
+playbook,notebook,notebook,Classroom,removed,via notebook,no
+player,musician,musician,Professions,removed,via musician,no
+playoff,final,final,Nouns - General,wordnet: definition,via final,yes
+pleasurable,enjoyable,enjoyable,Adjectives,wordnet: synonym,via enjoyable,yes
+plot,scheme,scheme,Nouns - General,suggested (broader),via scheme,
+pluck,pull,pull,Verbs,manual,,yes
+plume,cheat,cheat,Verbs,suggested (broader),via cheat,
+plump,chubby,chubby,Adjectives,wordnet: synonym,via chubby,yes
+plunder,steal,steal,Verbs,manual,,yes
+plunge,dive,dive,Verbs,wordnet: synonym,via dive,yes
+poignant,touching,touching,Adjectives,wordnet: synonym,via touching,yes
+police,police-officer,police officer,Law and Order,manual,,yes
+policeman,police-officer,police officer,Law and Order,manual,,yes
+polyester,polymer,polymer,Nouns - General,suggested (broader),via polymer,
+polytechnic,school,school,Classroom,manual,,yes
+pony,horse,horse,Mammals,manual,,yes
+poodle,dog,dog,Mammals,manual,,yes
+pool,pond,pond,Geography,wordnet: synonym,via pond,yes
+popcorn,corn,corn,Vegetables,wordnet: definition,via corn,yes
+populism,doctrine,doctrine,Nouns - General,suggested (broader),via doctrine,
+porter,laborer,laborer,Professions,suggested (broader),via laborer,
+portrayal,portrait,portrait,Arts,wordnet: synonym,via portrait,yes
+posh,stylish,stylish,Adjectives,wordnet: similar,via stylish,yes
+postgraduate,student,student,Professions,wordnet: definition,via student,yes
+posting,poster,Poster,Arts,removed,via poster,no
+postmaster,employer,employer,Office,suggested (broader),via employer,
+potty,loving,loving,Adjectives,removed,via loving,no
+pouch,container,container,Kitchen,suggested (broader),via container,
+practise,perform,perform,Verbs,suggested (broader),via perform,
+practitioner,professional,professional,Nouns - General,suggested (broader),via professional,
+praise,evaluate,evaluate,Verbs,suggested (broader),via evaluate,
+precedent,example,example,Nouns - General,wordnet: definition,via example,yes
+precinct,district,district,Nouns - General,wordnet: definition,via district,yes
+predominant,frequent,frequent,Adjectives,wordnet: similar,via frequent,yes
+preface,section,section,Nouns - General,suggested (broader),via section,
+prefecture,district,district,Nouns - General,wordnet: definition,via district,yes
+preference,prefer,prefer,Verbs,wordnet: verb form,via prefer,yes
+premier,prime-minister,prime minister,Professions,wordnet: synonym,via prime minister,yes
+prentice,apprentice,apprentice,Vocational,wordnet: synonym,via apprentice,yes
+prep,homework,homework,Classroom,wordnet: synonym,via homework,yes
+preposterous,foolish,foolish,Adjectives,wordnet: similar,via foolish,yes
+prerequisite,duty,duty,Nouns - General,suggested (broader),via duty,
+press,touch,touch,Verbs,suggested (broader),via touch,
+presume,assume,assume,Verbs,wordnet: synonym,via assume,yes
+pretense,dissimulation,dissimulation,Islamic Signs,suggested (broader),via dissimulation,
+prevail,dominate,dominate,Verbs,wordnet: synonym,via dominate,yes
+prevailing,frequent,frequent,Adjectives,wordnet: similar,via frequent,yes
+prevalent,frequent,frequent,Adjectives,wordnet: similar,via frequent,yes
+pricey,expensive,expensive,Adjectives,wordnet: similar,via expensive,yes
+prima,apple,apple,Fruits,suggested (broader),via apple,
+primed,ready,ready,Adjectives,wordnet: similar,via ready,yes
+primer,textbook,textbook,Classroom,suggested (broader),via textbook,
+primordial,early,early,Adjectives,wordnet: similar,via early,yes
+probate,certificate,certificate,Nouns - General,suggested (broader),via certificate,
+probe,investigate,investigate,Verbs,manual,,yes
+problematic,questionable,questionable,Adjectives,wordnet: similar,via questionable,yes
+proceed,talk,talk,Verbs,suggested (broader),via talk,
+proctor,monitor,monitor,Computer,wordnet: synonym,via monitor,yes
+prod,push,push,Verbs,manual,,yes
+prodigy,genius,genius,Nouns - General,suggested (broader),via genius,
+produce,create,create,Verbs,manual,,yes
+prof,professor,professor,Professions,wordnet: synonym,via professor,yes
+proficient,expert,expert,Adjectives,wordnet: synonym,via expert,yes
+profitability,advantage,advantage,Nouns - General,suggested (broader),via advantage,
+progeny,offspring,offspring,Family and Marriage,wordnet: synonym,via offspring,yes
+prohibit,forbid,forbid,Verbs,wordnet: synonym,via forbid,yes
+prologue,section,section,Nouns - General,suggested (broader),via section,
+prolonged,long-time,long (time),Adjectives,wordnet: similar,via long,yes
+promote,encourage,encourage,Verbs,wordnet: synonym,via encourage,yes
+propagation,multiplication,multiplication,Mathematics,removed,via multiplication,no
+propose,declare,declare,Verbs,suggested (broader),via declare,
+proprietor,businessman-businesswoman,businessman/businesswoman,Professions,manual,,yes
+prosecutor,lawyer,lawyer,Professions,manual,,yes
+prostate,gland,gland,Nouns - General,suggested (broader),via gland,
+prostitute,woman,woman,Family and Marriage,removed,via woman,no
+protagonist,booster,booster,Automobile,removed,via booster,no
+protest,complain,complain,Verbs,suggested (broader),via complain,
+proto,early,early,Adjectives,wordnet: similar,via early,yes
+protracted,long-time,long (time),Adjectives,wordnet: similar,via long,yes
+provenance,source,source,Nouns - General,suggested (broader),via source,
+provoke,create,create,Verbs,suggested (broader),via create,
+proxy,representative,representative,Nouns - General,suggested (broader),via representative,
+psychiatrist,doctor,doctor,Professions,manual,,yes
+psychoanalysis,therapy,therapy,Health and Medical Care,suggested (broader),via therapy,
+psychosis,mental-illness,mental illness,Health and Medical Care,manual,,yes
+psychotherapy,psychiatry,psychiatry,Health and Medical Care,suggested (broader),via psychiatry,
+publish,print,print,Verbs,wordnet: synonym,via print,yes
+publisher,firm,firm,Nouns - General,wordnet: definition,via firm,yes
+publishing,commerce,commerce,Office,suggested (broader),via commerce,
+puck,sprite,Sprite,Drinks,suggested (broader),via sprite,
+puffy,big,Big,Adjectives,removed,via big,no
+puma,cat,cat,Mammals,manual,,yes
+punishable,guilty,guilty,Adjectives,wordnet: similar,via guilty,yes
+punt,kick,kick,Verbs,suggested (broader),via kick,
+purchase,buy,buy,Verbs,wordnet: synonym,via buy,yes
+purchaser,customer,customer,Office,manual,,yes
+purify,improve,improve,Verbs,suggested (broader),via improve,
+putting,stroke,stroke,Health and Medical Care,suggested (broader),via stroke,
+quack,doctor,doctor,Professions,suggested (broader),via doctor,
+quaint,strange,strange,Adjectives,wordnet: similar,via strange,yes
+quartet,four_number,Four,Numbers,wordnet: synonym,via four,yes
+quasi,similar,similar,Adjectives,wordnet: similar,via similar,yes
+queer,curious,curious,Adjectives,removed,via curious,no
+quell,conquer,conquer,Verbs,suggested (broader),via conquer,
+quote,repeat,repeat,Verbs,suggested (broader),via repeat,
+radio,medium,medium,Media,removed,via medium,no
+raging,violent,violent,Adjectives,wordnet: similar,via violent,yes
+raid,attack,attack,Verbs,suggested (broader),via attack,
+rail,barrier,barrier,Nouns - General,removed,via barrier,no
+railing,barrier,barrier,Nouns - General,wordnet: definition,via barrier,yes
+rails,runway,Runway,Airport,removed,via runway,no
+rainwater,water,water,Drinks,manual,,yes
+raise,lift,lift,Verbs,wordnet: synonym,via lift,yes
+raja,prince,prince,Professions,wordnet: definition,via prince,yes
+rambling,untidy,untidy,Adjectives,removed,via untidy,no
+rancher,farmer,farmer,Professions,manual,,yes
+rank,line,line,Classroom,suggested (broader),via line,
+rapper,singer,singer,Professions,manual,,yes
+raptor,bird,bird,Birds,suggested (broader),via bird,
+realise,earn,earn,Verbs,removed,via earn,no
+realist,philosopher,philosopher,Professions,removed,via philosopher,no
+realization,realize,realize,Verbs,wordnet: verb form,via realize,yes
+realtor,broker,broker,Professions,suggested (broader),via broker,
+reaper,harvester,harvester,Farming and Agriculture,wordnet: synonym,via harvester,yes
+reassured,confident,confident,Adjectives,wordnet: similar,via confident,yes
+rebecca,wife,wife,Family and Marriage,removed,via wife,no
+rebound,bounce,bounce,Verbs,wordnet: synonym,via bounce,yes
+rebuild,construct,construct,Verbs,manual,,yes
+rebuke,scold,scold,Verbs,wordnet: synonym,via scold,yes
+recall,remember,remember,Verbs,wordnet: synonym,via remember,yes
+recap,summary,summary,Nouns - General,wordnet: definition,via summary,yes
+receipts,revenue,revenue,Nouns - General,wordnet: synonym,via revenue,yes
+receptionist,assistant,assistant,Professions,manual,,yes
+recite,perform,perform,Verbs,suggested (broader),via perform,
+reckon,expect,expect,Verbs,suggested (broader),via expect,
+recollection,faculty,faculty,Nouns - General,suggested (broader),via faculty,
+reconsider,consider,consider,Verbs,suggested (broader),via consider,
+recount,inform,inform,Verbs,suggested (broader),via inform,
+rector,minister-government,minister (government),Professions,removed,via minister,no
+recurrent,repeated,repeated,Adjectives,wordnet: synonym,via repeated,yes
+redefine,define,define,Verbs,suggested (broader),via define,
+redemption,salvation,salvation,Islamic Signs,wordnet: synonym,via salvation,yes
+redirect,send,send,Verbs,suggested (broader),via send,
+redundant,extra,extra,Adjectives,wordnet: synonym,via extra,yes
+ref,referee,referee,Sports and Games,wordnet: synonym,via referee,yes
+refine,improve,improve,Verbs,suggested (broader),via improve,
+refugee,exile,exile,Nouns - General,wordnet: definition,via exile,yes
+regard,consider,consider,Verbs,wordnet: synonym,via consider,yes
+regimen,thought,thought,Nouns - General,suggested (broader),via thought,
+registrar,employee,employee,Office,suggested (broader),via employee,
+regulate,adjust,adjust,Verbs,suggested (broader),via adjust,
+rehearsal,training,training,Classroom,suggested (broader),via training,
+reign,dominate,dominate,Verbs,wordnet: synonym,via dominate,yes
+reindeer,deer,deer,Mammals,manual,,yes
+reiterate,repeat,repeat,Verbs,wordnet: synonym,via repeat,yes
+rejection,reject,reject,Verbs,wordnet: verb form,via reject,yes
+rejoin,join,join,Verbs,manual,,yes
+relentless,persistent,persistent,Adjectives,wordnet: synonym,via persistent,yes
+reliant,dependent,Dependent,Adjectives,wordnet: similar,via dependent,yes
+relieve,improve,improve,Verbs,suggested (broader),via improve,
+religious,sacred,sacred,Adjectives,wordnet: similar,via sacred,yes
+remain,stay,stay,Verbs,wordnet: synonym,via stay,yes
+remembrance,remember,remember,Verbs,wordnet: verb form,via remember,yes
+remit,pay-money,pay,Verbs,manual,,yes
+remuneration,salary,salary,Office,wordnet: synonym,via salary,yes
+rename,call,call,Verbs,suggested (broader),via call,
+render,supply,supply,Verbs,removed,via supply,no
+renounce,resign,resign,Verbs,suggested (broader),via resign,
+renown,honour-esteem,honour (esteem),Nouns - General,suggested (broader),via honour,
+repay,pay-money,pay,Verbs,manual,,yes
+repayment,commerce,commerce,Office,suggested (broader),via commerce,
+repel,push,push,Verbs,suggested (broader),via push,
+reputation,honour-esteem,honour (esteem),Nouns - General,suggested (broader),via honour,
+request,communicate,communicate,Verbs,suggested (broader),via communicate,
+requirement,require,require,Verbs,wordnet: verb form,via require,yes
+reread,read,read,Verbs,manual,,yes
+resale,commerce,commerce,Office,suggested (broader),via commerce,
+researcher,investigator,investigator,Professions,wordnet: synonym,via investigator,yes
+resemble,match,match,Verbs,suggested (broader),via match,
+reservation,district,district,Nouns - General,removed,via district,no
+resettlement,relocation,relocation,Vocational,wordnet: synonym,via relocation,yes
+reside,live,live,Verbs,manual,,yes
+resort,apply,apply,Verbs,suggested (broader),via apply,
+respective,individual,individual,Adjectives,wordnet: similar,via individual,yes
+respite,time-out,time out,Sports and Games,removed,via time out,no
+respond,answer,answer,Verbs,wordnet: synonym,via answer,yes
+responsiveness,reactivity,reactivity,Science,wordnet: synonym,via reactivity,yes
+retaliate,revenge,revenge,Verbs,wordnet: synonym,via revenge,yes
+reusable,useful,useful,Adjectives,wordnet: similar,via useful,yes
+reuse,apply,apply,Verbs,suggested (broader),via apply,
+revision,revise,revise,Verbs,wordnet: verb form,via revise,yes
+revisit,return,return,Verbs,manual,,yes
+revoke,play-game,play (game),Verbs,suggested (broader),via play,
+revolutionary,new,new,Adjectives,removed,via new,no
+rhapsody,poem,poem,Nouns - General,suggested (broader),via poem,
+rhino,rhinoceros,rhinoceros,Mammals,wordnet: synonym,via rhinoceros,yes
+rhodesia,zimbabwe,Zimbabwe,Countries and Continents,wordnet: synonym,via zimbabwe,yes
+rife,frequent,frequent,Adjectives,wordnet: similar,via frequent,yes
+rightful,just,just,Adjectives,wordnet: similar,via just,yes
+rigorous,exact,exact,Adjectives,wordnet: similar,via exact,yes
+rinse,wash-clothes,wash (clothes),Verbs,wordnet: synonym,via wash,yes
+risk,gamble,gamble,Verbs,wordnet: synonym,via gamble,yes
+risky,dangerous,dangerous,Adjectives,wordnet: similar,via dangerous,yes
+rival,compete,compete,Verbs,manual,,yes
+roach,hair,Hair,Body Anatomy,suggested (broader),via hair,
+roam,stray,stray,Verbs,wordnet: synonym,via stray,yes
+rocker,assistant,assistant,Professions,suggested (broader),via assistant,
+rocky,rough,rough,Adjectives,wordnet: similar,via rough,yes
+rooms,apartment,apartment,Nouns - General,removed,via apartment,no
+roost,sit,sit,Verbs,suggested (broader),via sit,
+rosy,optimistic,optimistic,Adjectives,wordnet: similar,via optimistic,yes
+rowdy,bully,bully,Nouns - General,removed,via bully,no
+ruddy,healthy,healthy,Adjectives,wordnet: similar,via healthy,yes
+rundown,summary,summary,Nouns - General,suggested (broader),via summary,
+rupture,tear,tear,Verbs,wordnet: synonym,via tear,yes
+rustic,rural,rural,Adjectives,wordnet: similar,via rural,yes
+sack,paper-bag,paper bag,Nouns - General,removed,via paper bag,no
+safeguard,protect,protect,Verbs,manual,,yes
+salah,worship,worship,Islamic Signs,suggested (broader),via worship,
+sale,commerce,commerce,Office,suggested (broader),via commerce,
+salesman,employee,employee,Office,suggested (broader),via employee,
+salon,art-gallery,art gallery,Buildings and Places,suggested (broader),via art gallery,
+saltwater,water,water,Drinks,wordnet: definition,via water,yes
+salvage,rescue,rescue,Verbs,suggested (broader),via rescue,
+sample,example,example,Nouns - General,suggested (broader),via example,
+sampler,station,station,Nouns - General,suggested (broader),via station,
+samson,judge,judge,Professions,removed,via judge,no
+sanction,approve,approve,Verbs,wordnet: synonym,via approve,yes
+sandbox,container,container,Kitchen,suggested (broader),via container,
+sandy,blonde,blonde,Adjectives,removed,via blonde,no
+sarah,wife,wife,Family and Marriage,removed,via wife,no
+savage,brutal,brutal,Adjectives,wordnet: synonym,via brutal,yes
+save,rescue,rescue,Verbs,suggested (broader),via rescue,
+savings,money,money,Nouns - General,manual,,yes
+savvy,understand,understand,Verbs,suggested (broader),via understand,
+sawyer,laborer,laborer,Professions,suggested (broader),via laborer,
+scarlet,red,red,Colors,manual,,yes
+scavenger,chemical-agent,Chemical Agent,Hospitality,removed,via chemical agent,no
+scenic,beautiful,beautiful,Adjectives,wordnet: similar,via beautiful,yes
+schoolboy,boy,boy,Family and Marriage,wordnet: definition,via boy,yes
+schooner,container,container,Kitchen,suggested (broader),via container,
+scissors,lever,lever,Nouns - General,suggested (broader),via lever,
+scooter,boat,Boat,Transport,suggested (broader),via boat,
+scorched,dry,dry,Adjectives,wordnet: similar,via dry,yes
+scots,english,english,Classroom,suggested (broader),via english,
+scottish,english,english,Classroom,suggested (broader),via english,
+scrappy,aggressive,aggressive,Adjectives,wordnet: similar,via aggressive,yes
+scrimmage,training,training,Classroom,suggested (broader),via training,
+scrutiny,examination,examination,Classroom,wordnet: synonym,via examination,yes
+seaman,sailor,sailor,Professions,manual,,yes
+seat,behind,behind,Prepositions,removed,via behind,no
+seatbelt,seat-belt,Seat Belt,Airport,wordnet: synonym,via seat belt,yes
+seawater,water,water,Drinks,wordnet: definition,via water,yes
+secularism,doctrine,doctrine,Nouns - General,wordnet: definition,via doctrine,yes
+sedan,car,Car,Transport,wordnet: definition,via car,yes
+select,decide,decide,Verbs,suggested (broader),via decide,
+semantics,science,science,Nouns - General,suggested (broader),via science,
+seminary,school,school,Classroom,manual,,yes
+sensitivity,faculty,faculty,Nouns - General,suggested (broader),via faculty,
+sensual,physical,physical,Adjectives,removed,via physical,no
+sentiment,opinion,opinion,Nouns - General,wordnet: synonym,via opinion,yes
+sentimental,tender,tender,Adjectives,wordnet: similar,via tender,yes
+sentinel,scout,scout,Professions,removed,via scout,no
+sentry,scout,scout,Professions,removed,via scout,no
+sepsis,infection,infection,Health and Medical Care,manual,,yes
+sept,september,September,Calendar and Time,wordnet: synonym,via september,yes
+serenity,calm-weather,calm (weather),Weather,suggested (broader),via calm,
+serpent,snake,snake,"Insects, Spiders and Reptiles",wordnet: synonym,via snake,yes
+setup,apparatus,apparatus,Computer,removed,via apparatus,no
+seventies,decade,decade,Calendar and Time,wordnet: definition,via decade,yes
+severe,intense,intense,Adjectives,wordnet: similar,via intense,yes
+shack,shelter,shelter,Nouns - General,manual,,yes
+sham,fake,fake,Law and Order,wordnet: synonym,via fake,yes
+shattering,loud,loud,Adjectives,wordnet: similar,via loud,yes
+sheik,sheikh,sheikh,Professions,wordnet: synonym,via sheikh,yes
+shia,sect,sect,Nouns - General,suggested (broader),via sect,
+shifter,employee,employee,Office,suggested (broader),via employee,
+shipwreck,ship,ship,Transport,suggested (broader),via ship,
+shire,district,district,Nouns - General,suggested (broader),via district,
+shitting,excretion,excretion,Nouns - General,suggested (broader),via excretion,
+shiva,week,Week,Calendar and Time,suggested (broader),via week,
+shoemaker,cobbler,cobbler,Professions,wordnet: synonym,via cobbler,yes
+shoot,injure,injure,Verbs,suggested (broader),via injure,
+shooter,ball,ball,Sports and Games,suggested (broader),via ball,
+shootout,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+shopper,customer,customer,Office,manual,,yes
+shot,shooting,shooting,Sports and Games,removed,via shooting,no
+shout,speak,speak,Verbs,manual,,yes
+shove,push,push,Verbs,manual,,yes
+shrewd,smart,smart,Adjectives,wordnet: similar,via smart,yes
+shudder,shiver,shiver,Verbs,wordnet: synonym,via shiver,yes
+shuffle,walk,walk,Verbs,manual,,yes
+shun,avoid,avoid,Verbs,suggested (broader),via avoid,
+siam,thailand,Thailand,Countries and Continents,wordnet: synonym,via thailand,yes
+sickle,cutlery,cutlery,Hospitality,suggested (broader),via cutlery,
+sieve,filter,filter,Nouns - General,suggested (broader),via filter,
+sigh,breathe,breathe,Verbs,manual,,yes
+signature,sign-language,sign (language),Verbs,wordnet: verb form,via sign,yes
+significant,substantial,substantial,Adjectives,wordnet: synonym,via substantial,yes
+silicone,polymer,polymer,Nouns - General,suggested (broader),via polymer,
+simplistic,simple,simple,Adjectives,wordnet: similar,via simple,yes
+simultaneous,coincidental,coincidental,Adjectives,wordnet: synonym,via coincidental,yes
+singularity,uniqueness,uniqueness,Islamic Signs,removed,via uniqueness,no
+sire,create,create,Verbs,suggested (broader),via create,
+sis,sister,sister,Family and Marriage,wordnet: synonym,via sister,yes
+sixties,decade,decade,Calendar and Time,wordnet: definition,via decade,yes
+sizable,big,Big,Adjectives,wordnet: similar,via big,yes
+sizeable,big,Big,Adjectives,wordnet: similar,via big,yes
+skateboard,container,container,Kitchen,suggested (broader),via container,
+skateboarding,sport,Sports,Sports and Games,wordnet: definition,via sport,yes
+skater,athlete,athlete,Professions,manual,,yes
+skating,sport,Sports,Sports and Games,wordnet: definition,via sport,yes
+skepticism,disbelief,disbelief,Nouns - General,wordnet: synonym,via disbelief,yes
+skier,athlete,athlete,Professions,manual,,yes
+skiing,sport,Sports,Sports and Games,wordnet: definition,via sport,yes
+skillet,frying-pan,frying pan,Kitchen,wordnet: synonym,via frying pan,yes
+skip,neglect,neglect,Verbs,suggested (broader),via neglect,
+skipper,student,student,Professions,removed,via student,no
+skirmish,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+slaying,murder,murder,Law and Order,wordnet: synonym,via murder,yes
+sleepless,awake,awake,Adjectives,wordnet: similar,via awake,yes
+sleepy,asleep,asleep,Adjectives,wordnet: similar,via asleep,yes
+slicing,stroke,stroke,Health and Medical Care,suggested (broader),via stroke,
+slight,offense,offense,Sports and Games,suggested (broader),via offense,
+slightly,somewhat,Somewhat,Adverbs,wordnet: synonym,via somewhat,yes
+slogan,motto,motto,Nouns - General,wordnet: synonym,via motto,yes
+sloppy,untidy,untidy,Adjectives,wordnet: similar,via untidy,yes
+slough,gangrene,gangrene,Health and Medical Care,removed,via gangrene,no
+sluggish,slow,slow,Adjectives,wordnet: similar,via slow,yes
+slum,district,district,Nouns - General,removed,via district,no
+slumber,sleep,Sleep,Verbs,wordnet: synonym,via sleep,yes
+small,tiny,tiny,Adjectives,manual,,yes
+smirk,smile,smile,Verbs,manual,,yes
+smoke,aerosol,aerosol,Nouns - General,suggested (broader),via aerosol,
+smoothie,hypocrite,hypocrite,Islamic Signs,suggested (broader),via hypocrite,
+snap,speak,speak,Verbs,suggested (broader),via speak,
+sneaker,shoe,shoe,Clothes and Accessories,manual,,yes
+snitch,steal,steal,Verbs,suggested (broader),via steal,
+snout,nose,Nose,Body Anatomy,manual,,yes
+snow,weather,weather,Weather,suggested (broader),via weather,
+snowfall,weather,weather,Weather,suggested (broader),via weather,
+soaring,high,high,Adjectives,wordnet: similar,via high,yes
+soccer,football,football,Sports and Games,wordnet: definition,via football,yes
+sociology,science,science,Nouns - General,suggested (broader),via science,
+softball,ball,ball,Sports and Games,wordnet: definition,via ball,yes
+soggy,wet,wet,Adjectives,wordnet: similar,via wet,yes
+soho,district,district,Nouns - General,removed,via district,no
+soil,dirt,dirt,Nouns - General,wordnet: synonym,via dirt,yes
+sole,bottom,bottom,Prepositions,suggested (broader),via bottom,
+solemn,serious,serious,Adjectives,wordnet: similar,via serious,yes
+solid,good,Good,Adjectives,removed,via good,no
+solitude,isolation,isolation,Health and Medical Care,suggested (broader),via isolation,
+soloist,musician,musician,Professions,wordnet: definition,via musician,yes
+solve,understand,understand,Verbs,suggested (broader),via understand,
+someplace,somewhere,Somewhere,Adverbs,wordnet: synonym,via somewhere,yes
+sonny,boy,boy,Family and Marriage,suggested (broader),via boy,
+soprano,singer,singer,Professions,manual,,yes
+sorcery,magic,magic,Nouns - General,suggested (broader),via magic,
+sovereign,free-price,free,Adjectives,removed,via free,no
+sovereignty,liberty,liberty,Nouns - General,suggested (broader),via liberty,
+spacious,big,Big,Adjectives,wordnet: similar,via big,yes
+spade,card,card,Holidays and Celebrations,suggested (broader),via card,
+spar,equip,equip,Verbs,suggested (broader),via equip,
+sparkly,lively,lively,Adjectives,removed,via lively,no
+specimen,example,example,Nouns - General,wordnet: definition,via example,yes
 specs,glasses,glasses,Clothes and Accessories,manual,,yes
+spectator,viewer,viewer,Media,wordnet: synonym,via viewer,yes
+speculate,expect,expect,Verbs,suggested (broader),via expect,
+spiegel,iron-diet,iron (diet),Health and Medical Care,suggested (broader),via iron,
+spinal,anesthesia,anesthesia,Health and Medical Care,removed,via anesthesia,no
+spiritual,sacred,sacred,Adjectives,wordnet: similar,via sacred,yes
+splendid,beautiful,beautiful,Adjectives,wordnet: similar,via beautiful,yes
+sportsman,athlete,athlete,Professions,manual,,yes
+sprawling,posture,posture,Nouns - General,suggested (broader),via posture,
+springtime,spring,Spring,Calendar and Time,wordnet: synonym,via spring,yes
+sprinter,athlete,athlete,Professions,manual,,yes
+squat,sit,sit,Verbs,manual,,yes
+squire,assistant,assistant,Professions,suggested (broader),via assistant,
+stab,injure,injure,Verbs,manual,,yes
+stabilizing,helpful,helpful,Adjectives,removed,via helpful,no
+staffer,employee,employee,Office,wordnet: definition,via employee,yes
+stalk,walk,walk,Verbs,suggested (broader),via walk,
+stallion,horse,horse,Mammals,manual,,yes
+stalls,stable,stable,Farming and Agriculture,removed,via stable,no
+stamina,endurance,endurance,Islamic Signs,suggested (broader),via endurance,
+stance,stand,stand,Verbs,removed,via stand,no
+starship,spaceship,spaceship,Transport,wordnet: synonym,via spaceship,yes
+startled,surprised,surprised,Adjectives,wordnet: similar,via surprised,yes
+state,province,province,Pakistan Places,removed,via province,no
+stature,honour-esteem,honour (esteem),Nouns - General,suggested (broader),via honour,
+steamboat,boat,Boat,Transport,wordnet: definition,via boat,yes
+steamship,ship,ship,Transport,wordnet: definition,via ship,yes
+steamy,wet,wet,Adjectives,wordnet: similar,via wet,yes
+steer,control,control,Verbs,suggested (broader),via control,
+stepfather,man,man,Family and Marriage,suggested (broader),via man,
+stifle,conquer,conquer,Verbs,suggested (broader),via conquer,
+still,however,However,Adverbs,removed,via however,no
+sting,hurt,hurt,Verbs,suggested (broader),via hurt,
+stoic,philosopher,philosopher,Professions,suggested (broader),via philosopher,
+stomp,walk,walk,Verbs,manual,,yes
+stony,rough,rough,Adjectives,wordnet: similar,via rough,yes
+stool,furniture,furniture,Living Room,manual,,yes
+stops,cards,cards,Sports and Games,suggested (broader),via cards,
+storage,retention,retention,Nouns - General,suggested (broader),via retention,
+streamlined,efficient,efficient,Adjectives,wordnet: similar,via efficient,yes
+streetcar,trolley,trolley,Transport,wordnet: synonym,via trolley,yes
+strenuous,energetic,energetic,Adjectives,wordnet: similar,via energetic,yes
+strict,exact,exact,Adjectives,wordnet: similar,via exact,yes
+strike,touch,touch,Verbs,suggested (broader),via touch,
+striker,athlete,athlete,Professions,suggested (broader),via athlete,
+striving,effort,effort,Nouns - General,suggested (broader),via effort,
+struggle,effort,effort,Nouns - General,suggested (broader),via effort,
+stumble,walk,walk,Verbs,manual,,yes
+stunned,surprised,surprised,Adjectives,wordnet: similar,via surprised,yes
+style,mode,mode,Nouns - General,removed,via mode,no
+stylist,artist,artist,Professions,wordnet: definition,via artist,yes
+subdue,crush,crush,Verbs,suggested (broader),via crush,
+submission,submit,submit,Verbs,wordnet: verb form,via submit,yes
+subordinate,assistant,assistant,Professions,wordnet: definition,via assistant,yes
+subscribe,bid,bid,Verbs,suggested (broader),via bid,
+subsidiary,assistant,assistant,Professions,removed,via assistant,no
+subsistence,resource,resource,Nouns - General,suggested (broader),via resource,
+subtitle,supply,supply,Verbs,suggested (broader),via supply,
+subtract,compute,compute,Verbs,suggested (broader),via compute,
+suburb,district,district,Nouns - General,suggested (broader),via district,
+suck,drink,drink,Verbs,suggested (broader),via drink,
+sucking,ingestion,ingestion,Health and Medical Care,suggested (broader),via ingestion,
+suction,pressure,pressure,Nouns - General,suggested (broader),via pressure,
+suggest,declare,declare,Verbs,suggested (broader),via declare,
+suicidal,dangerous,dangerous,Adjectives,removed,via dangerous,no
+suited,suitable,suitable,Adjectives,wordnet: synonym,via suitable,yes
+summoning,magic,magic,Nouns - General,suggested (broader),via magic,
+summons,letter,letter,Nouns - General,suggested (broader),via letter,
+sunken,hollow,hollow,Adjectives,wordnet: similar,via hollow,yes
+sunni,muslim,Muslim,Islamic Signs,suggested (broader),via muslim,
+sunrise,dawn,dawn,Nouns - General,wordnet: synonym,via dawn,yes
+supermodel,assistant,assistant,Professions,suggested (broader),via assistant,
+supporter,booster,booster,Automobile,removed,via booster,no
+suppress,conquer,conquer,Verbs,removed,via conquer,no
+surname,name,name,Banking,wordnet: definition,via name,yes
+surprise,impress,impress,Verbs,suggested (broader),via impress,
+survey,analyze,analyze,Verbs,manual,,yes
+surveyor,engineer,engineer,Professions,wordnet: definition,via engineer,yes
+survival,survive,survive,Verbs,wordnet: verb form,via survive,yes
+suspicion,thought,thought,Nouns - General,suggested (broader),via thought,
+swag,treasure,treasure,Nouns - General,suggested (broader),via treasure,
+swagger,walk,walk,Verbs,suggested (broader),via walk,
+swain,man,man,Family and Marriage,removed,via man,no
+swap,exchange,exchange,Verbs,manual,,yes
+sweatshirt,sweater,sweater,Clothes and Accessories,manual,,yes
+swell,increase,increase,Verbs,suggested (broader),via increase,
+swelled,proud,proud,Adjectives,removed,via proud,no
+swift,fast,fast,Adjectives,wordnet: similar,via fast,yes
+swimmer,athlete,athlete,Professions,manual,,yes
+swimwear,swimsuit,swimsuit,Clothes and Accessories,wordnet: synonym,via swimsuit,yes
+swollen,proud,proud,Adjectives,removed,via proud,no
+sync,adjust,adjust,Verbs,suggested (broader),via adjust,
+synopsis,summary,summary,Nouns - General,suggested (broader),via summary,
+syphilis,sexually-transmitted-disease,sexually transmitted disease,Health and Medical Care,suggested (broader),via sexually transmitted disease,
+tacky,wet,wet,Adjectives,removed,via wet,no
+tailgate,gate,Gate,Around The House,removed,via gate,no
+taker,customer,customer,Office,suggested (broader),via customer,
+tanker,oil-tanker,oil tanker,Transport,wordnet: synonym,via oil tanker,yes
+tapered,narrow,narrow,Adjectives,wordnet: similar,via narrow,yes
+tapering,narrow,narrow,Adjectives,wordnet: similar,via narrow,yes
+tarot,card,card,Holidays and Celebrations,suggested (broader),via card,
+tarzan,man,man,Family and Marriage,removed,via man,no
+tasting,example,example,Nouns - General,suggested (broader),via example,
+taunting,mocking,mocking,Adjectives,wordnet: synonym,via mocking,yes
+teach,inform,inform,Verbs,suggested (broader),via inform,
+teal,blue,blue,Colors,wordnet: definition,via blue,yes
+teaser,worker,worker,Professions,removed,via worker,no
+tech,school,school,Classroom,removed,via school,no
+tedious,boring,boring,Adjectives,wordnet: synonym,via boring,yes
+teen,young,young,Adjectives,wordnet: similar,via young,yes
+teenage,young,young,Adjectives,wordnet: similar,via young,yes
+temp,worker,worker,Professions,wordnet: definition,via worker,yes
+temporal,temporary,temporary,Adjectives,wordnet: similar,via temporary,yes
+tendency,attitude,attitude,Nouns - General,wordnet: definition,via attitude,yes
+tenet,doctrine,doctrine,Nouns - General,suggested (broader),via doctrine,
+tent,shelter,shelter,Nouns - General,manual,,yes
+term,word,word,Grammar,wordnet: definition,via word,yes
+terribly,awfully,Awfully,Adverbs,wordnet: synonym,via awfully,yes
+terrier,dog,dog,Mammals,manual,,yes
+terrific,intense,intense,Adjectives,removed,via intense,no
+territory,district,district,Nouns - General,wordnet: synonym,via district,yes
+terror,panic,panic,Nouns - General,wordnet: synonym,via panic,yes
+testament,doctrine,doctrine,Nouns - General,suggested (broader),via doctrine,
+textured,rough,rough,Adjectives,wordnet: similar,via rough,yes
+thank,thank-you,thank you,Sentences,manual,,yes
+thanks,thank-you,thank you,Sentences,manual,,yes
+theatre,theater,theater,Buildings and Places,wordnet: synonym,via theater,yes
+therapeutics,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+therefore,hence,Hence,Adverbs,wordnet: synonym,via hence,yes
+thermodynamics,physics,physics,Classroom,suggested (broader),via physics,
+thou,one-thousand,one thousand,Numbers,removed,via one thousand,no
+thousand,one-thousand,one thousand,Numbers,wordnet: synonym,via one thousand,yes
+threesome,three,three,Numbers,removed,via three,no
+thriving,successful,successful,Adjectives,wordnet: similar,via successful,yes
+thrust,push,push,Verbs,suggested (broader),via push,
+thumbnail,finger-nail,Nail,Body Anatomy,removed,via nail,no
+thunderbolt,lightning,lightning,Weather,manual,,yes
+thunderstorm,storm,storm,Weather,wordnet: definition,via storm,yes
+thus,hence,Hence,Adverbs,wordnet: synonym,via hence,yes
+thyroid,gland,gland,Nouns - General,suggested (broader),via gland,
+tireless,energetic,energetic,Adjectives,wordnet: similar,via energetic,yes
+tiresome,boring,boring,Adjectives,wordnet: synonym,via boring,yes
+titanic,big,Big,Adjectives,wordnet: similar,via big,yes
+toast,salute,salute,Verbs,wordnet: synonym,via salute,yes
+toddler,child,child,Family and Marriage,manual,,yes
+tolerance,endurance,endurance,Islamic Signs,suggested (broader),via endurance,
+tolerate,endure,endure,Verbs,wordnet: synonym,via endure,yes
+tome,book,book,Classroom,manual,,yes
+toon,film,film,Media,wordnet: definition,via film,yes
+topology,geography,Geography,Classroom,suggested (broader),via geography,
+topper,worker,worker,Professions,removed,via worker,no
+torrent,rain,rain,Weather,manual,,yes
+tote,container,container,Kitchen,suggested (broader),via container,
+totem,clan,clan,Family and Marriage,removed,via clan,no
+touchscreen,touch-screen,touch screen,Computer,wordnet: synonym,via touch screen,yes
+toughness,endurance,endurance,Islamic Signs,suggested (broader),via endurance,
+tour,journey,journey,Nouns - General,wordnet: definition,via journey,yes
+tourism,commerce,commerce,Office,suggested (broader),via commerce,
+township,district,district,Nouns - General,suggested (broader),via district,
+toxicology,medicine,Medicine,Health and Medical Care,suggested (broader),via medicine,
+trace,analyze,analyze,Verbs,suggested (broader),via analyze,
+tracer,detective,detective,Professions,suggested (broader),via detective,
+tracker,hunter,hunter,Professions,suggested (broader),via hunter,
+tragic,sad,sad,Adjectives,wordnet: similar,via sad,yes
+trail,chase,chase,Verbs,removed,via chase,no
+transfusion,blood-transfusion,blood transfusion,Health and Medical Care,wordnet: synonym,via blood transfusion,yes
+translate,repeat,repeat,Verbs,suggested (broader),via repeat,
+transmitting,transmission,transmission,Automobile,wordnet: synonym,via transmission,yes
+transport,carry,carry,Verbs,wordnet: synonym,via carry,yes
+transporter,truck,truck,Transport,manual,,yes
+trauma,harm,harm,Nouns - General,wordnet: synonym,via harm,yes
+traverse,pass,pass,Verbs,suggested (broader),via pass,
+treacherous,dangerous,dangerous,Adjectives,wordnet: similar,via dangerous,yes
+treaty,agreement,agreement,Office,suggested (broader),via agreement,
+trek,journey,journey,Nouns - General,wordnet: definition,via journey,yes
+tremendous,big,Big,Adjectives,wordnet: similar,via big,yes
+trendy,fashionable,fashionable,Adjectives,wordnet: similar,via fashionable,yes
+trey,three,three,Numbers,removed,via three,no
+triad,three,three,Numbers,removed,via three,no
+trigger,lever,lever,Nouns - General,removed,via lever,no
+trinity,three,three,Numbers,removed,via three,no
+trio,three,three,Numbers,wordnet: synonym,via three,yes
+trip,journey,journey,Nouns - General,wordnet: definition,via journey,yes
+troll,monster,monster,Nouns - General,suggested (broader),via monster,
+trooper,soldier,soldier,Professions,wordnet: definition,via soldier,yes
+troublesome,difficult,difficult,Adjectives,wordnet: similar,via difficult,yes
+trove,treasure,treasure,Nouns - General,wordnet: definition,via treasure,yes
+truncated,short-time,short (time),Adjectives,wordnet: similar,via short,yes
+truss,bandage,bandage,Health and Medical Care,removed,via bandage,no
+tubular,hollow,hollow,Adjectives,removed,via hollow,no
+tumbling,gymnastics,gymnastics,Sports and Games,suggested (broader),via gymnastics,
+tumour,tumor,tumor,Health and Medical Care,wordnet: synonym,via tumor,yes
+tune,melody,melody,Nouns - General,wordnet: synonym,via melody,yes
+tunnel,dig,dig,Verbs,suggested (broader),via dig,
+turnpike,gate,Gate,Around The House,suggested (broader),via gate,
+twain,two,two,Numbers,removed,via two,no
+tweak,nip,nip,Verbs,suggested (broader),via nip,
+twilight,dusk,dusk,Nouns - General,wordnet: synonym,via dusk,yes
+tycoon,businessman-businesswoman,businessman/businesswoman,Professions,manual,,yes
+typo,misprint,misprint,Textile,wordnet: synonym,via misprint,yes
+tyranny,dictatorship,dictatorship,Government,wordnet: synonym,via dictatorship,yes
+ultimatum,demand,demand,Nouns - General,suggested (broader),via demand,
+umbilical,umbilical-cord,umbilical cord,Health and Medical Care,wordnet: synonym,via umbilical cord,yes
+unannounced,unexpected,unexpected,Adjectives,wordnet: similar,via unexpected,yes
+unbiased,impartial,impartial,Adjectives,wordnet: similar,via impartial,yes
+unclean,dirty,dirty,Adjectives,wordnet: synonym,via dirty,yes
+undergraduate,student,student,Professions,manual,,yes
+underside,bottom,bottom,Prepositions,wordnet: synonym,via bottom,yes
+undertaking,project,project,Nouns - General,wordnet: synonym,via project,yes
+underway,current,current,Adjectives,wordnet: similar,via current,yes
+unhinged,crazy,crazy,Adjectives,wordnet: synonym,via crazy,yes
+unify,merge,merge,Verbs,wordnet: synonym,via merge,yes
+unintentional,unwilling,unwilling,Adjectives,removed,via unwilling,no
+unionist,worker,worker,Professions,removed,via worker,no
+unite,join,join,Verbs,manual,,yes
+unleash,release,release,Verbs,suggested (broader),via release,
+unnamed,anonymous,anonymous,Adjectives,wordnet: similar,via anonymous,yes
+unsure,shy,shy,Adjectives,removed,via shy,no
+untrue,FALSE,FALSE,Adjectives,wordnet: similar,via false,yes
+unusual,strange,strange,Adjectives,wordnet: synonym,via strange,yes
+unwise,foolish,foolish,Adjectives,wordnet: similar,via foolish,yes
+uprising,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+uptake,ingestion,ingestion,Health and Medical Care,wordnet: synonym,via ingestion,yes
+uptown,district,district,Nouns - General,suggested (broader),via district,
+urge,advise,advise,Verbs,suggested (broader),via advise,
+usable,useful,useful,Adjectives,wordnet: similar,via useful,yes
+ussr,russia,Russia,Countries and Continents,wordnet: synonym,via russia,yes
+utmost,intense,intense,Adjectives,removed,via intense,no
+utopia,book,book,Classroom,removed,via book,no
+utterly,absolutely,Absolutely,Adverbs,wordnet: synonym,via absolutely,yes
+vacate,resign,resign,Verbs,removed,via resign,no
+vain,proud,proud,Adjectives,wordnet: similar,via proud,yes
+valiant,brave,brave,Adjectives,wordnet: similar,via brave,yes
+vandalism,mischief,mischief,Nouns - General,suggested (broader),via mischief,
+vanity,pride,pride,Nouns - General,suggested (broader),via pride,
+vapour,suspension,suspension,Nouns - General,suggested (broader),via suspension,
+variety,diversity,diversity,Nouns - General,wordnet: synonym,via diversity,yes
+varsity,university,university,Buildings and Places,manual,,yes
+vast,huge,huge,Adjectives,wordnet: synonym,via huge,yes
+vendetta,conflict,conflict,Nouns - General,suggested (broader),via conflict,
+vending,commerce,commerce,Office,suggested (broader),via commerce,
+venerable,old,old,Adjectives,wordnet: similar,via old,yes
+venomous,toxic,toxic,Adjectives,wordnet: similar,via toxic,yes
+verbatim,exact,exact,Adjectives,wordnet: similar,via exact,yes
+vet,veterinarian,veterinarian,Professions,wordnet: synonym,via veterinarian,yes
+viceroy,governor,governor,Professions,wordnet: definition,via governor,yes
+victorious,successful,successful,Adjectives,wordnet: similar,via successful,yes
+vigilance,faculty,faculty,Nouns - General,suggested (broader),via faculty,
+vigilant,alert,alert,Adjectives,wordnet: similar,via alert,yes
+vigorous,energetic,energetic,Adjectives,wordnet: similar,via energetic,yes
+viii,eight,eight,Numbers,wordnet: synonym,via eight,yes
+violinist,musician,musician,Professions,wordnet: definition,via musician,yes
+vivid,realistic,realistic,Adjectives,wordnet: similar,via realistic,yes
+vocalist,singer,singer,Professions,wordnet: synonym,via singer,yes
+vocation,career,career,Office,wordnet: synonym,via career,yes
+volunteer,inform,inform,Verbs,suggested (broader),via inform,
+vouch,testify,testify,Verbs,suggested (broader),via testify,
+wacky,silly,silly,Adjectives,wordnet: synonym,via silly,yes
+wade,walk,walk,Verbs,suggested (broader),via walk,
+wage,salary,salary,Office,wordnet: synonym,via salary,yes
+waitress,waiter,waiter,Professions,manual,,yes
+wander,stray,stray,Verbs,wordnet: synonym,via stray,yes
+wardrobe,furniture,furniture,Living Room,manual,,yes
+warfare,war,war,Military,wordnet: synonym,via war,yes
+warn,inform,inform,Verbs,suggested (broader),via inform,
+warped,crooked,crooked,Adjectives,wordnet: similar,via crooked,yes
+warship,ship,ship,Transport,manual,,yes
+watcher,viewer,viewer,Media,wordnet: synonym,via viewer,yes
+watchful,alert,alert,Adjectives,wordnet: synonym,via alert,yes
+waterfront,district,district,Nouns - General,suggested (broader),via district,
+watery,wet,wet,Adjectives,wordnet: similar,via wet,yes
+wavelength,distance,distance,Nouns - General,removed,via distance,no
+weary,tired,tired,Adjectives,wordnet: similar,via tired,yes
+weir,barrier,barrier,Nouns - General,suggested (broader),via barrier,
+welch,cheat,cheat,Verbs,suggested (broader),via cheat,
+wellness,health,Health,Health and Medical Care,wordnet: synonym,via health,yes
+werewolf,monster,monster,Nouns - General,wordnet: definition,via monster,yes
+wharf,pier,pier,Beach,wordnet: synonym,via pier,yes
+whiff,wind,wind,Weather,suggested (broader),via wind,
+whiplash,harm,harm,Nouns - General,suggested (broader),via harm,
+whipping,corporal-punishment,corporal punishment,Life Skills Training,suggested (broader),via corporal punishment,
+whirlwind,storm,storm,Weather,manual,,yes
+whisper,speak,speak,Verbs,manual,,yes
+wholly,totally,Totally,Adverbs,wordnet: synonym,via totally,yes
+whoop,cry,cry,Verbs,suggested (broader),via cry,
+whopping,big,Big,Adjectives,wordnet: similar,via big,yes
+whore,woman,woman,Family and Marriage,removed,via woman,no
+widen,increase,increase,Verbs,suggested (broader),via increase,
+widow,woman,woman,Family and Marriage,removed,via woman,no
+widower,man,man,Family and Marriage,removed,via man,no
+wilton,carpet,carpet,Bedroom,removed,via carpet,no
+winger,athlete,athlete,Professions,suggested (broader),via athlete,
+wireless,medium,medium,Media,removed,via medium,no
+witchcraft,magic,magic,Nouns - General,suggested (broader),via magic,
+wither,shrink,shrink,Verbs,wordnet: synonym,via shrink,yes
+witty,humorous,humorous,Adjectives,wordnet: similar,via humorous,yes
+wondering,inquisitive,inquisitive,Adjectives,removed,via inquisitive,no
+workable,possible,possible,Adjectives,wordnet: similar,via possible,yes
+worth,worthy,worthy,Adjectives,wordnet: similar,via worthy,yes
+worthwhile,worthy,worthy,Adjectives,wordnet: similar,via worthy,yes
+wound,harm,harm,Nouns - General,manual,,yes
+xiii,thirteen,thirteen,Numbers,wordnet: synonym,via thirteen,yes
+yearbook,book,book,Classroom,wordnet: definition,via book,yes
+yell,cry,cry,Verbs,removed,via cry,no
+yelled,loud,loud,Adjectives,wordnet: similar,via loud,yes
+yoga,religion,religion,Nouns - General,suggested (broader),via religion,
+yr,year,year,Calendar and Time,wordnet: synonym,via year,yes

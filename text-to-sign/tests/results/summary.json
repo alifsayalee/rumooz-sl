@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 00:33",
+ "generated": "2026-12-12 20:06",
  "tests": {
   "IT-10": {
    "result": "PASS",
@@ -12,6 +12,14 @@
   "IT-12": {
    "result": "PASS",
    "title": "everyday paragraphs (document reader): at least 75% signed, every planned clip exists"
+  },
+  "IT-14": {
+   "result": "PASS",
+   "title": "everyday words with no sign of their own use a sign with the same meaning"
+  },
+  "IT-15": {
+   "result": "PASS",
+   "title": "the synonym table is safe: every target sign exists, no synonym hides a real sign, fillers or pronouns"
   },
   "IT-13": {
    "result": "PASS",

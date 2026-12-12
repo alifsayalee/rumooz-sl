@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-12T19:29:11.889Z",
+ "measured_at": "2026-12-12T20:14:08.780Z",
  "sentences_psl": {
   "words": 216,
   "sign": 139,
@@ -24,7 +24,7 @@
   "signedPct": 95.3,
   "spelledPct": 4.7,
   "gapPct": 0,
-  "hfad_words_added": 983
+  "hfad_words_added": 981
  },
  "paragraphs_psl_hfad": {
   "words": 225,
@@ -38,5 +38,8 @@
   "spelledPct": 2.4,
   "gapPct": 1.2,
   "paragraphs": 10
+ },
+ "synonyms": {
+  "in_use": 1087
  }
 }

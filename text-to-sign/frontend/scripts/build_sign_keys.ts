@@ -11,6 +11,8 @@
 //
 // Files:
 //   data/sign_keys_cache/batch_*.json      raw model answers (git-ignored); re-runs only ask for missing batches
+//   shared/sign_synonyms_wordnet.json      offline WordNet matches (backend/tools/build_wordnet_synonyms.py):
+//                                          auto ones are used, "broader" ones only listed for review
 //   shared/sign_synonyms_manual.json       your checked additions/removals - always wins
 //   shared/sign_synonyms_review.csv        every synonym, for review in Excel (keep = yes / no / a sign id)
 //   frontend/src/player/signSynonyms.json  the final table the app uses (word -> sign id)
@@ -32,6 +34,7 @@ const BATCH = Number(opt('--batch', '60'))
 const CLIPS = path.resolve(HERE, '..', opt('--clips', '../data/clips_v4'))
 const CACHE = path.join(ROOT, 'data', 'sign_keys_cache')
 const MANUAL = path.join(ROOT, 'shared', 'sign_synonyms_manual.json')
+const WORDNET = path.join(ROOT, 'shared', 'sign_synonyms_wordnet.json')
 const REVIEW = path.join(ROOT, 'shared', 'sign_synonyms_review.csv')
 const FINAL = path.join(ROOT, 'frontend', 'src', 'player', 'signSynonyms.json')
 const CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions'
@@ -163,6 +166,16 @@ function build() {
     final[s] = pick
     rows.push({ synonym: s, gloss: pick, label: labelOf(pick), category: catOf(pick), status: 'auto', others, keep: 'yes' })
   }
+  // WordNet (offline): only for words the model did not claim; "broader" matches are suggestions, not used
+  const wordnet = fs.existsSync(WORDNET) ? JSON.parse(fs.readFileSync(WORDNET, 'utf-8')).items ?? {} : {}
+  for (const [w, it] of Object.entries(wordnet) as [string, { sign: string; via: string; relation: string; auto: boolean }][]) {
+    const s = normalize(w)
+    if (!index[it.sign] || claims.has(s) || plain.phrases.has(s)) continue
+    const status = it.auto ? `wordnet: ${it.relation}` : `suggested (${it.relation})`
+    if (removed.has(s)) { rows.push({ synonym: s, gloss: it.sign, label: labelOf(it.sign), category: catOf(it.sign), status: 'removed', others: `via ${it.via}`, keep: 'no' }); continue }
+    if (it.auto) final[s] = it.sign
+    rows.push({ synonym: s, gloss: it.sign, label: labelOf(it.sign), category: catOf(it.sign), status, others: `via ${it.via}`, keep: it.auto ? 'yes' : '' })
+  }
   let badManual = 0
   for (const [w, g] of Object.entries(manual.add)) {
     const s = normalize(w)
@@ -179,7 +192,9 @@ function build() {
   fs.writeFileSync(REVIEW, '﻿' + ['synonym,sign_id,sign_label,category,status,other_options,keep',
     ...rows.map((r) => [r.synonym, r.gloss, r.label, r.category, r.status, r.others, r.keep].map(csv).join(','))].join('\n') + '\n')
   const count = (st: string) => rows.filter((r) => r.status === st).length
-  console.log(`\nSynonym table: ${Object.keys(sorted).length} in use (${count('auto')} generated, ${count('manual')} manual), ` +
+  const wn = rows.filter((r) => r.status.startsWith('wordnet')).length, sug = rows.filter((r) => r.status.startsWith('suggested')).length
+  console.log(`\nSynonym table: ${Object.keys(sorted).length} in use (${count('auto')} generated, ${wn} WordNet, ${count('manual')} manual), ` +
+    `${sug} WordNet suggestions waiting for review, ` +
     `${count('conflict')} conflicts to choose, ${count('removed')} removed, ${skippedLabel} skipped (already a real label)` +
     (badManual ? `, ${badManual} bad manual entries` : ''))
   console.log(`  app table:  ${path.relative(ROOT, FINAL)}\n  review:     ${path.relative(ROOT, REVIEW)}  (keep = yes / no / a sign id, then --apply-review)`)
@@ -216,7 +231,7 @@ function applyReview() {
       if (!manual.remove.includes(s)) { manual.remove.push(s); removedN++ }
     } else if (keep && !/^yes$/i.test(keep) && index[keep]) {   // a sign id written in "keep": choose that sign
       manual.add[s] = keep; manual.remove = manual.remove.filter((x) => x !== s); added++
-    } else if (/^yes$/i.test(keep) && id && index[id] && (r[col('status')] !== 'auto' || current[s] !== id)) {
+    } else if (/^yes$/i.test(keep) && id && index[id] && (!/^(auto|wordnet)/.test(r[col('status')] ?? '') || current[s] !== id)) {
       manual.add[s] = id; manual.remove = manual.remove.filter((x) => x !== s); added++   // chosen, or sign_id edited
     }
   }

@@ -1,6 +1,6 @@
-# Text-to-sign test results (2026-12-13 00:33)
+# Text-to-sign test results (2026-12-12 20:06)
 
-* Unit + integration (frontend): 55 pass, 0 fail, 0 skipped
+* Unit + integration (frontend): 57 pass, 0 fail, 0 skipped
 * Unit + integration (backend): 13 pass, 0 fail, 0 skipped
 * System (browser): 15 pass, 0 fail
 * Quality / performance: 10 pass, 1 fail
@@ -75,6 +75,8 @@
 | IT-11 | PASS | with HFAD filling the gaps, coverage goes up and pronoun gaps go down |
 | IT-12 | PASS | everyday paragraphs (document reader): at least 75% signed, every planned clip exists |
 | IT-13 | PASS | every letter a-z can be fingerspelled in both alphabets (one- and two-handed) |
+| IT-14 | PASS | everyday words with no sign of their own use a sign with the same meaning |
+| IT-15 | PASS | the synonym table is safe: every target sign exists, no synonym hides a real sign, fillers or pronouns |
 | ST-01 | PASS | App opens and the avatar loads with no errors |
 | ST-02 | PASS | Typed sentence is signed in PSL order on the avatar (fresh browser uses v4 clips) |
 | ST-03 | PASS | A name with no sign is fingerspelled letter by letter |

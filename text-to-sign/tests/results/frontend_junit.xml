@@ -1,66 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="IT-10 everyday sentences: at least 75% of words are signed as whole signs (psl.org.pk only)" time="0.106768" classname="test"/>
-	<testcase name="IT-11 with HFAD filling the gaps, coverage goes up and pronoun gaps go down" time="0.222051" classname="test"/>
-	<testcase name="IT-12 everyday paragraphs (document reader): at least 75% signed, every planned clip exists" time="0.137319" classname="test"/>
-	<testcase name="IT-13 every letter a-z can be fingerspelled in both alphabets (one- and two-handed)" time="0.114614" classname="test"/>
-	<testcase name="UT-80 src/player and src/document import no React (reusable outside the web page)" time="0.010503" classname="test"/>
-	<testcase name="UT-40 the clip index is loaded" time="0.118166" classname="test"/>
-	<testcase name="UT-41 missing index gives a clear message (not a crash on HTML)" time="0.001617" classname="test"/>
-	<testcase name="UT-42 avatar folder not built -> falls back to the default clips" time="0.001540" classname="test"/>
-	<testcase name="UT-43 one clip missing for this avatar -> that clip comes from the fallback folder" time="0.001373" classname="test"/>
-	<testcase name="UT-44 a clip is downloaded once and then cached" time="0.002025" classname="test"/>
-	<testcase name="UT-45 a failed download is not cached, so it can be retried" time="0.008449" classname="test"/>
-	<testcase name="UT-50 a clip is sampled between frames (smooth slow motion)" time="0.003827" classname="test"/>
-	<testcase name="UT-51 two poses are blended; a bone missing from one pose counts as rest" time="0.000536" classname="test"/>
-	<testcase name="UT-52 signs play one after another with a cross-fade; timing matches the plan" time="0.016345" classname="test"/>
-	<testcase name="UT-53 the avatar ends on the last frame of the last sign" time="0.004107" classname="test"/>
-	<testcase name="UT-54 speed 2x halves the playing time; letters can have their own speed" time="0.004947" classname="test"/>
-	<testcase name="UT-55 playing an empty list does nothing (no crash)" time="0.000413" classname="test"/>
-	<testcase name="UT-30 paragraphs are split into sentences, keeping the paragraph number" time="0.004171" classname="test"/>
-	<testcase name="UT-31 a very long sentence (85 words) is cut into pieces of at most 30 words" time="0.000858" classname="test"/>
-	<testcase name="UT-32 every document word maps to the normalized words it became (&amp;quot;don't&amp;quot; = 2 words)" time="0.000326" classname="test"/>
-	<testcase name="UT-33 each sign knows which words it came from, so the right word is highlighted" time="0.002022" classname="test"/>
-	<testcase name="UT-34 clicking a word starts signing from that word" time="0.000442" classname="test"/>
-	<testcase name="UT-35 pasted / .txt text: blank lines separate paragraphs, single line breaks are joined" time="0.000455" classname="test"/>
-	<testcase name="UT-36 OCR clean-up keeps real text lines and drops photo noise" time="0.003043" classname="test"/>
-	<testcase name="UT-20 HFAD fills a word psl.org.pk has no sign for" time="0.003241" classname="test"/>
-	<testcase name="UT-21 psl.org.pk always wins when both sources have the word" time="0.000450" classname="test"/>
-	<testcase name="UT-22 HFAD is not used for filler words or for words psl.org.pk signs by base form" time="0.000682" classname="test"/>
-	<testcase name="UT-23 a sentence mixes both sources; HFAD fills the pronoun gap" time="0.000865" classname="test"/>
-	<testcase name="UT-24 without HFAD clips only psl.org.pk is used" time="0.001056" classname="test"/>
-	<testcase name="UT-25 HFAD clips are loaded from the HFAD folder, psl.org.pk clips from the main folder" time="0.000459" classname="test"/>
-	<testcase name="UT-60 Whisper output that is still Urdu is detected" time="0.001648" classname="test"/>
-	<testcase name="UT-61 English speech: the text comes back as is" time="0.011944" classname="test"/>
-	<testcase name="UT-62 Roman Urdu left untranslated by Whisper is translated once more" time="0.002288" classname="test"/>
-	<testcase name="UT-63 the API key is never sent to the browser" time="0.001340" classname="test"/>
-	<testcase name="UT-64 bad requests get clear errors: no key, no audio, over 25 MB, wrong method, Groq down" time="0.027660" classname="test"/>
-	<testcase name="UT-65 a pasted key that is not a Groq key is refused before anything is saved" time="0.001334" classname="test"/>
-	<testcase name="UT-01 normalize: case, contractions, possessives, punctuation, Urdu marks" time="0.009295" classname="test"/>
-	<testcase name="UT-02 longest dictionary phrase wins (&amp;quot;absent minded&amp;quot; = one sign)" time="0.007460" classname="test"/>
-	<testcase name="UT-03 inflected words use the base-form sign" time="0.001117" classname="test"/>
-	<testcase name="UT-04 synonyms map to a sign; a real dictionary label always beats a synonym" time="0.000537" classname="test"/>
-	<testcase name="UT-05 words with no sign are fingerspelled letter by letter" time="0.000977" classname="test"/>
-	<testcase name="UT-06 filler words with no sign are left out (and kept when the option is off)" time="0.000777" classname="test"/>
-	<testcase name="UT-07 pronouns with no sign are gaps, not fingerspelled; my -> MINE" time="0.000431" classname="test"/>
-	<testcase name="UT-08 helper &amp;quot;do&amp;quot; is dropped (&amp;quot;Do you understand?&amp;quot;)" time="0.000322" classname="test"/>
-	<testcase name="UT-09 &amp;quot;have to&amp;quot; is signed NEED; modal &amp;quot;can&amp;quot; is signed ABLE" time="0.000568" classname="test"/>
-	<testcase name="UT-10 PSL word order: time first, verb last, want/need after the verb, NOT and question word last" time="0.001116" classname="test"/>
-	<testcase name="UT-11 PSL order can be switched off (English order kept)" time="0.000287" classname="test"/>
-	<testcase name="UT-12 each sentence/clause is reordered on its own" time="0.000464" classname="test"/>
-	<testcase name="UT-13 label clashes: everyday category beats specialist, exact label beats bracketed one" time="0.000411" classname="test"/>
-	<testcase name="UT-14 one-handed / two-handed variant is chosen when the sign has both" time="0.000547" classname="test"/>
-	<testcase name="UT-15 Urdu text is matched to the Urdu label" time="0.000434" classname="test"/>
-	<testcase name="UT-16 plan -> clip files in playing order" time="0.000530" classname="test"/>
-	<testcase name="UT-17 empty, symbol-only and emoji input give an empty plan (no crash)" time="0.000815" classname="test"/>
-	<testcase name="UT-18 a 5,000-word text is planned in under 1 second" time="0.044147" classname="test"/>
-	<testcase name="UT-19 regression D-08: suffix stripping does not turn words into a different sign" time="0.001241" classname="test"/>
-	<!-- tests 55 -->
+	<testcase name="IT-10 everyday sentences: at least 75% of words are signed as whole signs (psl.org.pk only)" time="0.141125" classname="test"/>
+	<testcase name="IT-11 with HFAD filling the gaps, coverage goes up and pronoun gaps go down" time="0.239462" classname="test"/>
+	<testcase name="IT-12 everyday paragraphs (document reader): at least 75% signed, every planned clip exists" time="1.276350" classname="test"/>
+	<testcase name="IT-14 everyday words with no sign of their own use a sign with the same meaning" time="0.191887" classname="test"/>
+	<testcase name="IT-15 the synonym table is safe: every target sign exists, no synonym hides a real sign, fillers or pronouns" time="0.116950" classname="test"/>
+	<testcase name="IT-13 every letter a-z can be fingerspelled in both alphabets (one- and two-handed)" time="0.578995" classname="test"/>
+	<testcase name="UT-80 src/player and src/document import no React (reusable outside the web page)" time="0.001917" classname="test"/>
+	<testcase name="UT-40 the clip index is loaded" time="0.025739" classname="test"/>
+	<testcase name="UT-41 missing index gives a clear message (not a crash on HTML)" time="0.000906" classname="test"/>
+	<testcase name="UT-42 avatar folder not built -> falls back to the default clips" time="0.001327" classname="test"/>
+	<testcase name="UT-43 one clip missing for this avatar -> that clip comes from the fallback folder" time="0.000999" classname="test"/>
+	<testcase name="UT-44 a clip is downloaded once and then cached" time="0.001081" classname="test"/>
+	<testcase name="UT-45 a failed download is not cached, so it can be retried" time="0.007083" classname="test"/>
+	<testcase name="UT-50 a clip is sampled between frames (smooth slow motion)" time="0.001370" classname="test"/>
+	<testcase name="UT-51 two poses are blended; a bone missing from one pose counts as rest" time="0.000376" classname="test"/>
+	<testcase name="UT-52 signs play one after another with a cross-fade; timing matches the plan" time="0.017264" classname="test"/>
+	<testcase name="UT-53 the avatar ends on the last frame of the last sign" time="0.004867" classname="test"/>
+	<testcase name="UT-54 speed 2x halves the playing time; letters can have their own speed" time="0.004213" classname="test"/>
+	<testcase name="UT-55 playing an empty list does nothing (no crash)" time="0.000657" classname="test"/>
+	<testcase name="UT-30 paragraphs are split into sentences, keeping the paragraph number" time="0.001914" classname="test"/>
+	<testcase name="UT-31 a very long sentence (85 words) is cut into pieces of at most 30 words" time="0.000966" classname="test"/>
+	<testcase name="UT-32 every document word maps to the normalized words it became (&amp;quot;don't&amp;quot; = 2 words)" time="0.000381" classname="test"/>
+	<testcase name="UT-33 each sign knows which words it came from, so the right word is highlighted" time="0.002337" classname="test"/>
+	<testcase name="UT-34 clicking a word starts signing from that word" time="0.000370" classname="test"/>
+	<testcase name="UT-35 pasted / .txt text: blank lines separate paragraphs, single line breaks are joined" time="0.000303" classname="test"/>
+	<testcase name="UT-36 OCR clean-up keeps real text lines and drops photo noise" time="0.001856" classname="test"/>
+	<testcase name="UT-20 HFAD fills a word psl.org.pk has no sign for" time="0.001954" classname="test"/>
+	<testcase name="UT-21 psl.org.pk always wins when both sources have the word" time="0.000259" classname="test"/>
+	<testcase name="UT-22 HFAD is not used for filler words or for words psl.org.pk signs by base form" time="0.000263" classname="test"/>
+	<testcase name="UT-23 a sentence mixes both sources; HFAD fills the pronoun gap" time="0.000371" classname="test"/>
+	<testcase name="UT-24 without HFAD clips only psl.org.pk is used" time="0.001507" classname="test"/>
+	<testcase name="UT-25 HFAD clips are loaded from the HFAD folder, psl.org.pk clips from the main folder" time="0.000289" classname="test"/>
+	<testcase name="UT-60 Whisper output that is still Urdu is detected" time="0.001606" classname="test"/>
+	<testcase name="UT-61 English speech: the text comes back as is" time="0.006190" classname="test"/>
+	<testcase name="UT-62 Roman Urdu left untranslated by Whisper is translated once more" time="0.001723" classname="test"/>
+	<testcase name="UT-63 the API key is never sent to the browser" time="0.000924" classname="test"/>
+	<testcase name="UT-64 bad requests get clear errors: no key, no audio, over 25 MB, wrong method, Groq down" time="0.027359" classname="test"/>
+	<testcase name="UT-65 a pasted key that is not a Groq key is refused before anything is saved" time="0.001068" classname="test"/>
+	<testcase name="UT-01 normalize: case, contractions, possessives, punctuation, Urdu marks" time="0.001757" classname="test"/>
+	<testcase name="UT-02 longest dictionary phrase wins (&amp;quot;absent minded&amp;quot; = one sign)" time="0.001702" classname="test"/>
+	<testcase name="UT-03 inflected words use the base-form sign" time="0.000598" classname="test"/>
+	<testcase name="UT-04 synonyms map to a sign; a real dictionary label always beats a synonym" time="0.000356" classname="test"/>
+	<testcase name="UT-05 words with no sign are fingerspelled letter by letter" time="0.000491" classname="test"/>
+	<testcase name="UT-06 filler words with no sign are left out (and kept when the option is off)" time="0.000332" classname="test"/>
+	<testcase name="UT-07 pronouns with no sign are gaps, not fingerspelled; my -> MINE" time="0.000320" classname="test"/>
+	<testcase name="UT-08 helper &amp;quot;do&amp;quot; is dropped (&amp;quot;Do you understand?&amp;quot;)" time="0.000231" classname="test"/>
+	<testcase name="UT-09 &amp;quot;have to&amp;quot; is signed NEED; modal &amp;quot;can&amp;quot; is signed ABLE" time="0.000438" classname="test"/>
+	<testcase name="UT-10 PSL word order: time first, verb last, want/need after the verb, NOT and question word last" time="0.000636" classname="test"/>
+	<testcase name="UT-11 PSL order can be switched off (English order kept)" time="0.000210" classname="test"/>
+	<testcase name="UT-12 each sentence/clause is reordered on its own" time="0.000827" classname="test"/>
+	<testcase name="UT-13 label clashes: everyday category beats specialist, exact label beats bracketed one" time="0.000239" classname="test"/>
+	<testcase name="UT-14 one-handed / two-handed variant is chosen when the sign has both" time="0.000316" classname="test"/>
+	<testcase name="UT-15 Urdu text is matched to the Urdu label" time="0.000257" classname="test"/>
+	<testcase name="UT-16 plan -> clip files in playing order" time="0.000289" classname="test"/>
+	<testcase name="UT-17 empty, symbol-only and emoji input give an empty plan (no crash)" time="0.000173" classname="test"/>
+	<testcase name="UT-18 a 5,000-word text is planned in under 1 second" time="0.034835" classname="test"/>
+	<testcase name="UT-19 regression D-08: suffix stripping does not turn words into a different sign" time="0.000477" classname="test"/>
+	<!-- tests 57 -->
 	<!-- suites 0 -->
-	<!-- pass 55 -->
+	<!-- pass 57 -->
 	<!-- fail 0 -->
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 1356.3804 -->
+	<!-- duration_ms 3005.141255 -->
 </testsuites>

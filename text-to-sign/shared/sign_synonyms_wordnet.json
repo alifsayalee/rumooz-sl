@@ -1,0 +1,10416 @@
+{
+ "_about": "Made by backend/tools/build_wordnet_synonyms.py from WordNet 3.x - do not edit; correct it in shared/sign_synonyms_manual.json (add / remove). auto=false entries are suggestions for review only.",
+ "words_checked": 18343,
+ "items": {
+  "abide": {
+   "sign": "endure",
+   "via": "endure",
+   "relation": "synonym",
+   "auto": true
+  },
+  "abrasive": {
+   "sign": "rough",
+   "via": "rough",
+   "relation": "similar",
+   "auto": true
+  },
+  "absorption": {
+   "sign": "absorb",
+   "via": "absorb",
+   "relation": "verb form",
+   "auto": true
+  },
+  "abstract": {
+   "sign": "consider",
+   "via": "consider",
+   "relation": "broader",
+   "auto": false
+  },
+  "abstraction": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "accelerator": {
+   "sign": "accelerator-pedal",
+   "via": "accelerator pedal",
+   "relation": "synonym",
+   "auto": true
+  },
+  "acceptance": {
+   "sign": "accept",
+   "via": "accept",
+   "relation": "verb form",
+   "auto": true
+  },
+  "accommodation": {
+   "sign": "accommodate",
+   "via": "accommodate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "accompaniment": {
+   "sign": "accompany",
+   "via": "accompany",
+   "relation": "verb form",
+   "auto": true
+  },
+  "accomplice": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "accomplishment": {
+   "sign": "accomplish",
+   "via": "accomplish",
+   "relation": "verb form",
+   "auto": true
+  },
+  "accord": {
+   "sign": "match",
+   "via": "match",
+   "relation": "broader",
+   "auto": false
+  },
+  "accountable": {
+   "sign": "responsible",
+   "via": "responsible",
+   "relation": "similar",
+   "auto": true
+  },
+  "accumulate": {
+   "sign": "compile",
+   "via": "compile",
+   "relation": "synonym",
+   "auto": true
+  },
+  "accusation": {
+   "sign": "accuse",
+   "via": "accuse",
+   "relation": "verb form",
+   "auto": true
+  },
+  "achievable": {
+   "sign": "possible",
+   "via": "possible",
+   "relation": "similar",
+   "auto": true
+  },
+  "acknowledgment": {
+   "sign": "acknowledge",
+   "via": "acknowledge",
+   "relation": "verb form",
+   "auto": true
+  },
+  "acorn": {
+   "sign": "fruit",
+   "via": "fruit",
+   "relation": "definition",
+   "auto": true
+  },
+  "acquainted": {
+   "sign": "familiar",
+   "via": "familiar",
+   "relation": "similar",
+   "auto": true
+  },
+  "acquitted": {
+   "sign": "innocent",
+   "via": "innocent",
+   "relation": "similar",
+   "auto": true
+  },
+  "acronym": {
+   "sign": "word",
+   "via": "word",
+   "relation": "definition",
+   "auto": true
+  },
+  "activation": {
+   "sign": "activate",
+   "via": "activate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "adapter": {
+   "sign": "artist",
+   "via": "artist",
+   "relation": "broader",
+   "auto": false
+  },
+  "adept": {
+   "sign": "expert",
+   "via": "expert",
+   "relation": "synonym",
+   "auto": true
+  },
+  "adhere": {
+   "sign": "match",
+   "via": "match",
+   "relation": "broader",
+   "auto": false
+  },
+  "adjective": {
+   "sign": "word",
+   "via": "word",
+   "relation": "definition",
+   "auto": true
+  },
+  "adjustment": {
+   "sign": "modification",
+   "via": "modification",
+   "relation": "synonym",
+   "auto": true
+  },
+  "admiralty": {
+   "sign": "department",
+   "via": "department",
+   "relation": "definition",
+   "auto": true
+  },
+  "admiration": {
+   "sign": "admire",
+   "via": "admire",
+   "relation": "verb form",
+   "auto": true
+  },
+  "admirer": {
+   "sign": "booster",
+   "via": "booster",
+   "relation": "synonym",
+   "auto": true
+  },
+  "admit": {
+   "sign": "acknowledge",
+   "via": "acknowledge",
+   "relation": "synonym",
+   "auto": true
+  },
+  "adobe": {
+   "sign": "clay",
+   "via": "clay",
+   "relation": "definition",
+   "auto": true
+  },
+  "adverse": {
+   "sign": "unfavorable",
+   "via": "unfavorable",
+   "relation": "similar",
+   "auto": true
+  },
+  "adviser": {
+   "sign": "consultant",
+   "via": "consultant",
+   "relation": "synonym",
+   "auto": true
+  },
+  "advisor": {
+   "sign": "consultant",
+   "via": "consultant",
+   "relation": "synonym",
+   "auto": true
+  },
+  "aeronautics": {
+   "sign": "physics",
+   "via": "physics",
+   "relation": "broader",
+   "auto": false
+  },
+  "affair": {
+   "sign": "concern",
+   "via": "concern",
+   "relation": "broader",
+   "auto": false
+  },
+  "affairs": {
+   "sign": "concern",
+   "via": "concern",
+   "relation": "broader",
+   "auto": false
+  },
+  "affecting": {
+   "sign": "touching",
+   "via": "touching",
+   "relation": "synonym",
+   "auto": true
+  },
+  "affordable": {
+   "sign": "cheap",
+   "via": "cheap",
+   "relation": "similar",
+   "auto": true
+  },
+  "afghan": {
+   "sign": "blanket",
+   "via": "blanket",
+   "relation": "definition",
+   "auto": true
+  },
+  "afro": {
+   "sign": "hair",
+   "via": "hair",
+   "relation": "broader",
+   "auto": false
+  },
+  "agrarian": {
+   "sign": "rural",
+   "via": "rural",
+   "relation": "similar",
+   "auto": true
+  },
+  "airline": {
+   "sign": "air-hose",
+   "via": "air hose",
+   "relation": "synonym",
+   "auto": true
+  },
+  "akin": {
+   "sign": "similar",
+   "via": "similar",
+   "relation": "similar",
+   "auto": true
+  },
+  "alas": {
+   "sign": "unfortunately",
+   "via": "unfortunately",
+   "relation": "synonym",
+   "auto": true
+  },
+  "albert": {
+   "sign": "prince",
+   "via": "prince",
+   "relation": "definition",
+   "auto": true
+  },
+  "alderman": {
+   "sign": "representative",
+   "via": "representative",
+   "relation": "broader",
+   "auto": false
+  },
+  "alfred": {
+   "sign": "king",
+   "via": "king",
+   "relation": "definition",
+   "auto": true
+  },
+  "algorithm": {
+   "sign": "procedure",
+   "via": "procedure",
+   "relation": "broader",
+   "auto": false
+  },
+  "alias": {
+   "sign": "name",
+   "via": "name",
+   "relation": "definition",
+   "auto": true
+  },
+  "allege": {
+   "sign": "assert",
+   "via": "assert",
+   "relation": "broader",
+   "auto": false
+  },
+  "allegory": {
+   "sign": "fiction",
+   "via": "fiction",
+   "relation": "broader",
+   "auto": false
+  },
+  "alleviate": {
+   "sign": "improve",
+   "via": "improve",
+   "relation": "broader",
+   "auto": false
+  },
+  "altar": {
+   "sign": "furniture",
+   "via": "furniture",
+   "relation": "broader",
+   "auto": false
+  },
+  "alternatively": {
+   "sign": "instead",
+   "via": "instead",
+   "relation": "synonym",
+   "auto": true
+  },
+  "alto": {
+   "sign": "singer",
+   "via": "singer",
+   "relation": "definition",
+   "auto": true
+  },
+  "altogether": {
+   "sign": "totally",
+   "via": "totally",
+   "relation": "synonym",
+   "auto": true
+  },
+  "alum": {
+   "sign": "aluminium",
+   "via": "aluminium",
+   "relation": "broader",
+   "auto": false
+  },
+  "aluminum": {
+   "sign": "aluminium",
+   "via": "aluminium",
+   "relation": "synonym",
+   "auto": true
+  },
+  "amaze": {
+   "sign": "astonish",
+   "via": "astonish",
+   "relation": "synonym",
+   "auto": true
+  },
+  "amazed": {
+   "sign": "surprised",
+   "via": "surprised",
+   "relation": "similar",
+   "auto": true
+  },
+  "amazon": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "amend": {
+   "sign": "revise",
+   "via": "revise",
+   "relation": "broader",
+   "auto": false
+  },
+  "amenities": {
+   "sign": "resource",
+   "via": "resource",
+   "relation": "broader",
+   "auto": false
+  },
+  "ammo": {
+   "sign": "ammunition",
+   "via": "ammunition",
+   "relation": "synonym",
+   "auto": true
+  },
+  "amusement": {
+   "sign": "entertainment",
+   "via": "entertainment",
+   "relation": "synonym",
+   "auto": true
+  },
+  "amusing": {
+   "sign": "interesting",
+   "via": "interesting",
+   "relation": "similar",
+   "auto": true
+  },
+  "analogous": {
+   "sign": "similar",
+   "via": "similar",
+   "relation": "similar",
+   "auto": true
+  },
+  "analyse": {
+   "sign": "analyze",
+   "via": "analyze",
+   "relation": "synonym",
+   "auto": true
+  },
+  "animate": {
+   "sign": "inspire",
+   "via": "inspire",
+   "relation": "synonym",
+   "auto": true
+  },
+  "anthropology": {
+   "sign": "science",
+   "via": "science",
+   "relation": "broader",
+   "auto": false
+  },
+  "anyhow": {
+   "sign": "anyway",
+   "via": "anyway",
+   "relation": "synonym",
+   "auto": true
+  },
+  "anzac": {
+   "sign": "soldier",
+   "via": "soldier",
+   "relation": "definition",
+   "auto": true
+  },
+  "appreciative": {
+   "sign": "grateful",
+   "via": "grateful",
+   "relation": "similar",
+   "auto": true
+  },
+  "apprehend": {
+   "sign": "understand",
+   "via": "understand",
+   "relation": "broader",
+   "auto": false
+  },
+  "appropriation": {
+   "sign": "money",
+   "via": "money",
+   "relation": "definition",
+   "auto": true
+  },
+  "approximately": {
+   "sign": "about",
+   "via": "about",
+   "relation": "synonym",
+   "auto": true
+  },
+  "approximation": {
+   "sign": "estimate",
+   "via": "estimate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "arse": {
+   "sign": "behind",
+   "via": "behind",
+   "relation": "synonym",
+   "auto": true
+  },
+  "articulate": {
+   "sign": "supply",
+   "via": "supply",
+   "relation": "broader",
+   "auto": false
+  },
+  "aspect": {
+   "sign": "feature",
+   "via": "feature",
+   "relation": "broader",
+   "auto": false
+  },
+  "aspire": {
+   "sign": "plan",
+   "via": "plan",
+   "relation": "broader",
+   "auto": false
+  },
+  "assassinated": {
+   "sign": "dead",
+   "via": "dead",
+   "relation": "similar",
+   "auto": true
+  },
+  "assertion": {
+   "sign": "assert",
+   "via": "assert",
+   "relation": "verb form",
+   "auto": true
+  },
+  "assess": {
+   "sign": "evaluate",
+   "via": "evaluate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "assimilate": {
+   "sign": "learn",
+   "via": "learn",
+   "relation": "broader",
+   "auto": false
+  },
+  "assorted": {
+   "sign": "mixed",
+   "via": "mixed",
+   "relation": "synonym",
+   "auto": true
+  },
+  "assumption": {
+   "sign": "assume",
+   "via": "assume",
+   "relation": "verb form",
+   "auto": true
+  },
+  "astounding": {
+   "sign": "incredible",
+   "via": "incredible",
+   "relation": "similar",
+   "auto": true
+  },
+  "astronomy": {
+   "sign": "physics",
+   "via": "physics",
+   "relation": "broader",
+   "auto": false
+  },
+  "astute": {
+   "sign": "smart",
+   "via": "smart",
+   "relation": "similar",
+   "auto": true
+  },
+  "asylum": {
+   "sign": "shelter",
+   "via": "shelter",
+   "relation": "definition",
+   "auto": true
+  },
+  "athletics": {
+   "sign": "sport",
+   "via": "sport",
+   "relation": "synonym",
+   "auto": true
+  },
+  "atlantic": {
+   "sign": "atlantic-ocean",
+   "via": "atlantic ocean",
+   "relation": "synonym",
+   "auto": true
+  },
+  "attainable": {
+   "sign": "possible",
+   "via": "possible",
+   "relation": "similar",
+   "auto": true
+  },
+  "attendance": {
+   "sign": "attend",
+   "via": "attend",
+   "relation": "verb form",
+   "auto": true
+  },
+  "auction": {
+   "sign": "cards",
+   "via": "cards",
+   "relation": "broader",
+   "auto": false
+  },
+  "auctioneer": {
+   "sign": "broker",
+   "via": "broker",
+   "relation": "broader",
+   "auto": false
+  },
+  "auntie": {
+   "sign": "aunt-khala",
+   "via": "aunt",
+   "relation": "synonym",
+   "auto": true
+  },
+  "aurora": {
+   "sign": "dawn",
+   "via": "dawn",
+   "relation": "synonym",
+   "auto": true
+  },
+  "authoritarianism": {
+   "sign": "dictatorship",
+   "via": "dictatorship",
+   "relation": "synonym",
+   "auto": true
+  },
+  "auto": {
+   "sign": "car",
+   "via": "car",
+   "relation": "synonym",
+   "auto": true
+  },
+  "autobiography": {
+   "sign": "biography",
+   "via": "biography",
+   "relation": "definition",
+   "auto": true
+  },
+  "automated": {
+   "sign": "automatic",
+   "via": "automatic",
+   "relation": "similar",
+   "auto": true
+  },
+  "automation": {
+   "sign": "engineering",
+   "via": "engineering",
+   "relation": "broader",
+   "auto": false
+  },
+  "automobile": {
+   "sign": "car",
+   "via": "car",
+   "relation": "synonym",
+   "auto": true
+  },
+  "autonomous": {
+   "sign": "free-price",
+   "via": "free",
+   "relation": "similar",
+   "auto": true
+  },
+  "autonomy": {
+   "sign": "liberty",
+   "via": "liberty",
+   "relation": "synonym",
+   "auto": true
+  },
+  "autopsy": {
+   "sign": "examination",
+   "via": "examination",
+   "relation": "definition",
+   "auto": true
+  },
+  "auxiliary": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "avail": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "broader",
+   "auto": false
+  },
+  "avenge": {
+   "sign": "revenge",
+   "via": "revenge",
+   "relation": "synonym",
+   "auto": true
+  },
+  "avocado": {
+   "sign": "pear",
+   "via": "pear",
+   "relation": "definition",
+   "auto": true
+  },
+  "avoidance": {
+   "sign": "avoid",
+   "via": "avoid",
+   "relation": "verb form",
+   "auto": true
+  },
+  "award": {
+   "sign": "honor",
+   "via": "honor",
+   "relation": "synonym",
+   "auto": true
+  },
+  "awful": {
+   "sign": "terrible",
+   "via": "terrible",
+   "relation": "synonym",
+   "auto": true
+  },
+  "babe": {
+   "sign": "baby",
+   "via": "baby",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bachelorette": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "backdrop": {
+   "sign": "scenery",
+   "via": "scenery",
+   "relation": "definition",
+   "auto": true
+  },
+  "backpack": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "badger": {
+   "sign": "tease",
+   "via": "tease",
+   "relation": "synonym",
+   "auto": true
+  },
+  "baffling": {
+   "sign": "difficult",
+   "via": "difficult",
+   "relation": "similar",
+   "auto": true
+  },
+  "baggage": {
+   "sign": "luggage",
+   "via": "luggage",
+   "relation": "synonym",
+   "auto": true
+  },
+  "ballpark": {
+   "sign": "stadium",
+   "via": "stadium",
+   "relation": "broader",
+   "auto": false
+  },
+  "bartender": {
+   "sign": "employee",
+   "via": "employee",
+   "relation": "definition",
+   "auto": true
+  },
+  "barter": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "bash": {
+   "sign": "bang",
+   "via": "bang",
+   "relation": "synonym",
+   "auto": true
+  },
+  "basket": {
+   "sign": "container",
+   "via": "container",
+   "relation": "definition",
+   "auto": true
+  },
+  "bassist": {
+   "sign": "musician",
+   "via": "musician",
+   "relation": "definition",
+   "auto": true
+  },
+  "bath": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "batman": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "batsman": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "bayer": {
+   "sign": "aspirin",
+   "via": "aspirin",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bazaar": {
+   "sign": "shop",
+   "via": "shop",
+   "relation": "definition",
+   "auto": true
+  },
+  "beater": {
+   "sign": "worker",
+   "via": "worker",
+   "relation": "definition",
+   "auto": true
+  },
+  "beau": {
+   "sign": "man",
+   "via": "man",
+   "relation": "definition",
+   "auto": true
+  },
+  "bedrock": {
+   "sign": "stone",
+   "via": "stone",
+   "relation": "broader",
+   "auto": false
+  },
+  "beforehand": {
+   "sign": "early",
+   "via": "early",
+   "relation": "similar",
+   "auto": true
+  },
+  "believe": {
+   "sign": "accept",
+   "via": "accept",
+   "relation": "broader",
+   "auto": false
+  },
+  "belle": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "broader",
+   "auto": false
+  },
+  "belly": {
+   "sign": "abdomen",
+   "via": "abdomen",
+   "relation": "synonym",
+   "auto": true
+  },
+  "beloved": {
+   "sign": "dear",
+   "via": "dear",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bends": {
+   "sign": "sickness",
+   "via": "sickness",
+   "relation": "broader",
+   "auto": false
+  },
+  "berg": {
+   "sign": "iceberg",
+   "via": "iceberg",
+   "relation": "synonym",
+   "auto": true
+  },
+  "beset": {
+   "sign": "annoy",
+   "via": "annoy",
+   "relation": "broader",
+   "auto": false
+  },
+  "besides": {
+   "sign": "also",
+   "via": "also",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bestseller": {
+   "sign": "book",
+   "via": "book",
+   "relation": "definition",
+   "auto": true
+  },
+  "bethel": {
+   "sign": "house",
+   "via": "house",
+   "relation": "definition",
+   "auto": true
+  },
+  "bharat": {
+   "sign": "india",
+   "via": "india",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bigger": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "bill": {
+   "sign": "invoice",
+   "via": "invoice",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bind": {
+   "sign": "bond",
+   "via": "bond",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bingo": {
+   "sign": "game",
+   "via": "game",
+   "relation": "definition",
+   "auto": true
+  },
+  "biochemistry": {
+   "sign": "chemistry",
+   "via": "chemistry",
+   "relation": "broader",
+   "auto": false
+  },
+  "biodiversity": {
+   "sign": "diversity",
+   "via": "diversity",
+   "relation": "definition",
+   "auto": true
+  },
+  "biologist": {
+   "sign": "scientist",
+   "via": "scientist",
+   "relation": "definition",
+   "auto": true
+  },
+  "bittersweet": {
+   "sign": "sad",
+   "via": "sad",
+   "relation": "similar",
+   "auto": true
+  },
+  "blackness": {
+   "sign": "black",
+   "via": "black",
+   "relation": "synonym",
+   "auto": true
+  },
+  "blackwater": {
+   "sign": "disease",
+   "via": "disease",
+   "relation": "broader",
+   "auto": false
+  },
+  "blaster": {
+   "sign": "employee",
+   "via": "employee",
+   "relation": "broader",
+   "auto": false
+  },
+  "bleak": {
+   "sign": "hopeless",
+   "via": "hopeless",
+   "relation": "similar",
+   "auto": true
+  },
+  "blindfolded": {
+   "sign": "blind",
+   "via": "blind",
+   "relation": "similar",
+   "auto": true
+  },
+  "blissful": {
+   "sign": "happy",
+   "via": "happy",
+   "relation": "similar",
+   "auto": true
+  },
+  "blocker": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "blond": {
+   "sign": "blonde",
+   "via": "blonde",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bloodstream": {
+   "sign": "blood",
+   "via": "blood",
+   "relation": "definition",
+   "auto": true
+  },
+  "blueprint": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "blunder": {
+   "sign": "blooper",
+   "via": "blooper",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bodyguard": {
+   "sign": "escort",
+   "via": "escort",
+   "relation": "synonym",
+   "auto": true
+  },
+  "boiler": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "bollywood": {
+   "sign": "industry",
+   "via": "industry",
+   "relation": "broader",
+   "auto": false
+  },
+  "boner": {
+   "sign": "blooper",
+   "via": "blooper",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bonnet": {
+   "sign": "hat",
+   "via": "hat",
+   "relation": "definition",
+   "auto": true
+  },
+  "bonnie": {
+   "sign": "beautiful",
+   "via": "beautiful",
+   "relation": "similar",
+   "auto": true
+  },
+  "booker": {
+   "sign": "representative",
+   "via": "representative",
+   "relation": "broader",
+   "auto": false
+  },
+  "booklet": {
+   "sign": "brochure",
+   "via": "brochure",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bookmark": {
+   "sign": "marker",
+   "via": "marker",
+   "relation": "definition",
+   "auto": true
+  },
+  "boomerang": {
+   "sign": "return",
+   "via": "return",
+   "relation": "broader",
+   "auto": false
+  },
+  "booming": {
+   "sign": "successful",
+   "via": "successful",
+   "relation": "similar",
+   "auto": true
+  },
+  "boost": {
+   "sign": "lift",
+   "via": "lift",
+   "relation": "broader",
+   "auto": false
+  },
+  "booth": {
+   "sign": "furniture",
+   "via": "furniture",
+   "relation": "broader",
+   "auto": false
+  },
+  "borough": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "bosom": {
+   "sign": "isolation",
+   "via": "isolation",
+   "relation": "broader",
+   "auto": false
+  },
+  "boyfriend": {
+   "sign": "man",
+   "via": "man",
+   "relation": "definition",
+   "auto": true
+  },
+  "boyhood": {
+   "sign": "childhood",
+   "via": "childhood",
+   "relation": "definition",
+   "auto": true
+  },
+  "brace": {
+   "sign": "prepare",
+   "via": "prepare",
+   "relation": "broader",
+   "auto": false
+  },
+  "brag": {
+   "sign": "boast",
+   "via": "boast",
+   "relation": "synonym",
+   "auto": true
+  },
+  "brand": {
+   "sign": "name",
+   "via": "name",
+   "relation": "definition",
+   "auto": true
+  },
+  "breakers": {
+   "sign": "surf",
+   "via": "surf",
+   "relation": "synonym",
+   "auto": true
+  },
+  "breezy": {
+   "sign": "lively",
+   "via": "lively",
+   "relation": "similar",
+   "auto": true
+  },
+  "brent": {
+   "sign": "goose",
+   "via": "goose",
+   "relation": "broader",
+   "auto": false
+  },
+  "brethren": {
+   "sign": "sect",
+   "via": "sect",
+   "relation": "broader",
+   "auto": false
+  },
+  "bridesmaid": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "brine": {
+   "sign": "water",
+   "via": "water",
+   "relation": "definition",
+   "auto": true
+  },
+  "brisk": {
+   "sign": "energetic",
+   "via": "energetic",
+   "relation": "similar",
+   "auto": true
+  },
+  "broad": {
+   "sign": "wide",
+   "via": "wide",
+   "relation": "synonym",
+   "auto": true
+  },
+  "broadway": {
+   "sign": "street",
+   "via": "street",
+   "relation": "definition",
+   "auto": true
+  },
+  "brow": {
+   "sign": "forehead",
+   "via": "forehead",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bulky": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "bullish": {
+   "sign": "optimistic",
+   "via": "optimistic",
+   "relation": "similar",
+   "auto": true
+  },
+  "bullshit": {
+   "sign": "pretend",
+   "via": "pretend",
+   "relation": "broader",
+   "auto": false
+  },
+  "bungalow": {
+   "sign": "cottage",
+   "via": "cottage",
+   "relation": "synonym",
+   "auto": true
+  },
+  "bunk": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "burberry": {
+   "sign": "raincoat",
+   "via": "raincoat",
+   "relation": "broader",
+   "auto": false
+  },
+  "buster": {
+   "sign": "man",
+   "via": "man",
+   "relation": "broader",
+   "auto": false
+  },
+  "buttocks": {
+   "sign": "behind",
+   "via": "behind",
+   "relation": "synonym",
+   "auto": true
+  },
+  "buzzer": {
+   "sign": "electric-switch",
+   "via": "electric switch",
+   "relation": "broader",
+   "auto": false
+  },
+  "buzzing": {
+   "sign": "noisy",
+   "via": "noisy",
+   "relation": "similar",
+   "auto": true
+  },
+  "bypass": {
+   "sign": "avoid",
+   "via": "avoid",
+   "relation": "broader",
+   "auto": false
+  },
+  "calculate": {
+   "sign": "compute",
+   "via": "compute",
+   "relation": "synonym",
+   "auto": true
+  },
+  "calculus": {
+   "sign": "stone",
+   "via": "stone",
+   "relation": "broader",
+   "auto": false
+  },
+  "calif": {
+   "sign": "muslim",
+   "via": "muslim",
+   "relation": "broader",
+   "auto": false
+  },
+  "cameraman": {
+   "sign": "camera-operator",
+   "via": "camera operator",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cancellation": {
+   "sign": "cancel",
+   "via": "cancel",
+   "relation": "verb form",
+   "auto": true
+  },
+  "canine": {
+   "sign": "tooth",
+   "via": "tooth",
+   "relation": "broader",
+   "auto": false
+  },
+  "cantor": {
+   "sign": "artist",
+   "via": "artist",
+   "relation": "broader",
+   "auto": false
+  },
+  "capsule": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "captivated": {
+   "sign": "loving",
+   "via": "loving",
+   "relation": "similar",
+   "auto": true
+  },
+  "cardiology": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "caregiver": {
+   "sign": "professional",
+   "via": "professional",
+   "relation": "broader",
+   "auto": false
+  },
+  "carousel": {
+   "sign": "belt",
+   "via": "belt",
+   "relation": "broader",
+   "auto": false
+  },
+  "carte": {
+   "sign": "menu",
+   "via": "menu",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cartilage": {
+   "sign": "tissue",
+   "via": "tissue",
+   "relation": "broader",
+   "auto": false
+  },
+  "cash": {
+   "sign": "money",
+   "via": "money",
+   "relation": "definition",
+   "auto": true
+  },
+  "casket": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "cassette": {
+   "sign": "container",
+   "via": "container",
+   "relation": "definition",
+   "auto": true
+  },
+  "cast": {
+   "sign": "send",
+   "via": "send",
+   "relation": "broader",
+   "auto": false
+  },
+  "caster": {
+   "sign": "worker",
+   "via": "worker",
+   "relation": "definition",
+   "auto": true
+  },
+  "catalog": {
+   "sign": "book",
+   "via": "book",
+   "relation": "definition",
+   "auto": true
+  },
+  "catchy": {
+   "sign": "difficult",
+   "via": "difficult",
+   "relation": "similar",
+   "auto": true
+  },
+  "catholicism": {
+   "sign": "religion",
+   "via": "religion",
+   "relation": "broader",
+   "auto": false
+  },
+  "caucasian": {
+   "sign": "white",
+   "via": "white",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cause": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "causeway": {
+   "sign": "supply",
+   "via": "supply",
+   "relation": "broader",
+   "auto": false
+  },
+  "cellar": {
+   "sign": "basement",
+   "via": "basement",
+   "relation": "synonym",
+   "auto": true
+  },
+  "centennial": {
+   "sign": "anniversary",
+   "via": "anniversary",
+   "relation": "broader",
+   "auto": false
+  },
+  "centerpiece": {
+   "sign": "feature",
+   "via": "feature",
+   "relation": "broader",
+   "auto": false
+  },
+  "certain": {
+   "sign": "definite",
+   "via": "definite",
+   "relation": "similar",
+   "auto": true
+  },
+  "cervix": {
+   "sign": "neck",
+   "via": "neck",
+   "relation": "synonym",
+   "auto": true
+  },
+  "chalice": {
+   "sign": "bowl",
+   "via": "bowl",
+   "relation": "definition",
+   "auto": true
+  },
+  "champ": {
+   "sign": "champion",
+   "via": "champion",
+   "relation": "synonym",
+   "auto": true
+  },
+  "chapter": {
+   "sign": "section",
+   "via": "section",
+   "relation": "broader",
+   "auto": false
+  },
+  "characteristic": {
+   "sign": "feature",
+   "via": "feature",
+   "relation": "synonym",
+   "auto": true
+  },
+  "charles": {
+   "sign": "king",
+   "via": "king",
+   "relation": "definition",
+   "auto": true
+  },
+  "charmed": {
+   "sign": "loving",
+   "via": "loving",
+   "relation": "similar",
+   "auto": true
+  },
+  "checker": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "checkout": {
+   "sign": "examination",
+   "via": "examination",
+   "relation": "broader",
+   "auto": false
+  },
+  "cheery": {
+   "sign": "cheerful",
+   "via": "cheerful",
+   "relation": "similar",
+   "auto": true
+  },
+  "chevron": {
+   "sign": "stripes",
+   "via": "stripes",
+   "relation": "synonym",
+   "auto": true
+  },
+  "chevy": {
+   "sign": "annoy",
+   "via": "annoy",
+   "relation": "broader",
+   "auto": false
+  },
+  "chic": {
+   "sign": "stylish",
+   "via": "stylish",
+   "relation": "similar",
+   "auto": true
+  },
+  "chick": {
+   "sign": "poultry",
+   "via": "poultry",
+   "relation": "broader",
+   "auto": false
+  },
+  "chit": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "broader",
+   "auto": false
+  },
+  "choke": {
+   "sign": "breathe",
+   "via": "breathe",
+   "relation": "broader",
+   "auto": false
+  },
+  "chute": {
+   "sign": "parachute",
+   "via": "parachute",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cinderella": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "definition",
+   "auto": true
+  },
+  "circuit": {
+   "sign": "electric-circuit",
+   "via": "electric circuit",
+   "relation": "synonym",
+   "auto": true
+  },
+  "circulating": {
+   "sign": "current",
+   "via": "current",
+   "relation": "similar",
+   "auto": true
+  },
+  "circumvent": {
+   "sign": "attack",
+   "via": "attack",
+   "relation": "broader",
+   "auto": false
+  },
+  "citation": {
+   "sign": "honor",
+   "via": "honor",
+   "relation": "broader",
+   "auto": false
+  },
+  "clarification": {
+   "sign": "clarify",
+   "via": "clarify",
+   "relation": "verb form",
+   "auto": true
+  },
+  "classification": {
+   "sign": "classify",
+   "via": "classify",
+   "relation": "verb form",
+   "auto": true
+  },
+  "classy": {
+   "sign": "stylish",
+   "via": "stylish",
+   "relation": "similar",
+   "auto": true
+  },
+  "cleaners": {
+   "sign": "shop",
+   "via": "shop",
+   "relation": "definition",
+   "auto": true
+  },
+  "clearance": {
+   "sign": "distance",
+   "via": "distance",
+   "relation": "definition",
+   "auto": true
+  },
+  "clinched": {
+   "sign": "tight",
+   "via": "tight",
+   "relation": "similar",
+   "auto": true
+  },
+  "cluster": {
+   "sign": "bunch",
+   "via": "bunch",
+   "relation": "synonym",
+   "auto": true
+  },
+  "clustering": {
+   "sign": "bunch",
+   "via": "bunch",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cm": {
+   "sign": "centimeter",
+   "via": "centimeter",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cocoa": {
+   "sign": "chocolate",
+   "via": "chocolate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "coffin": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "cohesive": {
+   "sign": "adhesive",
+   "via": "adhesive",
+   "relation": "similar",
+   "auto": true
+  },
+  "coin": {
+   "sign": "currency",
+   "via": "currency",
+   "relation": "broader",
+   "auto": false
+  },
+  "coinage": {
+   "sign": "currency",
+   "via": "currency",
+   "relation": "broader",
+   "auto": false
+  },
+  "collect": {
+   "sign": "compile",
+   "via": "compile",
+   "relation": "synonym",
+   "auto": true
+  },
+  "colleen": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "broader",
+   "auto": false
+  },
+  "collier": {
+   "sign": "miner",
+   "via": "miner",
+   "relation": "broader",
+   "auto": false
+  },
+  "colossal": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "columnist": {
+   "sign": "journalist",
+   "via": "journalist",
+   "relation": "definition",
+   "auto": true
+  },
+  "comforts": {
+   "sign": "resource",
+   "via": "resource",
+   "relation": "broader",
+   "auto": false
+  },
+  "comic": {
+   "sign": "humorous",
+   "via": "humorous",
+   "relation": "similar",
+   "auto": true
+  },
+  "comical": {
+   "sign": "humorous",
+   "via": "humorous",
+   "relation": "similar",
+   "auto": true
+  },
+  "commandant": {
+   "sign": "commander",
+   "via": "commander",
+   "relation": "synonym",
+   "auto": true
+  },
+  "commemorate": {
+   "sign": "celebrate",
+   "via": "celebrate",
+   "relation": "broader",
+   "auto": false
+  },
+  "commendable": {
+   "sign": "worthy",
+   "via": "worthy",
+   "relation": "similar",
+   "auto": true
+  },
+  "commendation": {
+   "sign": "honor",
+   "via": "honor",
+   "relation": "broader",
+   "auto": false
+  },
+  "commission": {
+   "sign": "committee",
+   "via": "committee",
+   "relation": "synonym",
+   "auto": true
+  },
+  "commit": {
+   "sign": "dedicate",
+   "via": "dedicate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "commonplace": {
+   "sign": "ordinary",
+   "via": "ordinary",
+   "relation": "similar",
+   "auto": true
+  },
+  "commonwealth": {
+   "sign": "province",
+   "via": "province",
+   "relation": "broader",
+   "auto": false
+  },
+  "commune": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "communication": {
+   "sign": "communicate",
+   "via": "communicate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "commuter": {
+   "sign": "train",
+   "via": "train",
+   "relation": "broader",
+   "auto": false
+  },
+  "companion": {
+   "sign": "friend-female",
+   "via": "friend",
+   "relation": "definition",
+   "auto": true
+  },
+  "comparison": {
+   "sign": "examination",
+   "via": "examination",
+   "relation": "broader",
+   "auto": false
+  },
+  "compensate": {
+   "sign": "balance",
+   "via": "balance",
+   "relation": "broader",
+   "auto": false
+  },
+  "compilation": {
+   "sign": "compile",
+   "via": "compile",
+   "relation": "verb form",
+   "auto": true
+  },
+  "compliment": {
+   "sign": "congratulations!",
+   "via": "congratulations",
+   "relation": "broader",
+   "auto": false
+  },
+  "composure": {
+   "sign": "calm-weather",
+   "via": "calm",
+   "relation": "synonym",
+   "auto": true
+  },
+  "comprise": {
+   "sign": "contain",
+   "via": "contain",
+   "relation": "synonym",
+   "auto": true
+  },
+  "comptroller": {
+   "sign": "accountant",
+   "via": "accountant",
+   "relation": "synonym",
+   "auto": true
+  },
+  "computation": {
+   "sign": "compute",
+   "via": "compute",
+   "relation": "verb form",
+   "auto": true
+  },
+  "comrade": {
+   "sign": "friend-female",
+   "via": "friend",
+   "relation": "definition",
+   "auto": true
+  },
+  "conceal": {
+   "sign": "hide",
+   "via": "hide",
+   "relation": "synonym",
+   "auto": true
+  },
+  "concealed": {
+   "sign": "invisible",
+   "via": "invisible",
+   "relation": "similar",
+   "auto": true
+  },
+  "concede": {
+   "sign": "acknowledge",
+   "via": "acknowledge",
+   "relation": "broader",
+   "auto": false
+  },
+  "concentration": {
+   "sign": "concentrate",
+   "via": "concentrate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "concept": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "conception": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "concession": {
+   "sign": "contract",
+   "via": "contract",
+   "relation": "definition",
+   "auto": true
+  },
+  "conclude": {
+   "sign": "reason",
+   "via": "reason",
+   "relation": "synonym",
+   "auto": true
+  },
+  "conclusion": {
+   "sign": "opinion",
+   "via": "opinion",
+   "relation": "broader",
+   "auto": false
+  },
+  "concur": {
+   "sign": "agree",
+   "via": "agree",
+   "relation": "synonym",
+   "auto": true
+  },
+  "concurrent": {
+   "sign": "coincidental",
+   "via": "coincidental",
+   "relation": "synonym",
+   "auto": true
+  },
+  "condemnation": {
+   "sign": "condemn",
+   "via": "condemn",
+   "relation": "verb form",
+   "auto": true
+  },
+  "condone": {
+   "sign": "forgive",
+   "via": "forgive",
+   "relation": "broader",
+   "auto": false
+  },
+  "conductor": {
+   "sign": "artist",
+   "via": "artist",
+   "relation": "broader",
+   "auto": false
+  },
+  "confidentiality": {
+   "sign": "isolation",
+   "via": "isolation",
+   "relation": "broader",
+   "auto": false
+  },
+  "configure": {
+   "sign": "assemble-gathering",
+   "via": "assemble",
+   "relation": "broader",
+   "auto": false
+  },
+  "confrontation": {
+   "sign": "confront",
+   "via": "confront",
+   "relation": "verb form",
+   "auto": true
+  },
+  "conjure": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "conscientious": {
+   "sign": "careful",
+   "via": "careful",
+   "relation": "similar",
+   "auto": true
+  },
+  "consequence": {
+   "sign": "effect",
+   "via": "effect",
+   "relation": "synonym",
+   "auto": true
+  },
+  "consolidate": {
+   "sign": "merge",
+   "via": "merge",
+   "relation": "broader",
+   "auto": false
+  },
+  "conspiracy": {
+   "sign": "agreement",
+   "via": "agreement",
+   "relation": "broader",
+   "auto": false
+  },
+  "constantine": {
+   "sign": "emperor",
+   "via": "emperor",
+   "relation": "definition",
+   "auto": true
+  },
+  "constitute": {
+   "sign": "appoint",
+   "via": "appoint",
+   "relation": "synonym",
+   "auto": true
+  },
+  "construction": {
+   "sign": "construct",
+   "via": "construct",
+   "relation": "verb form",
+   "auto": true
+  },
+  "consul": {
+   "sign": "diplomat",
+   "via": "diplomat",
+   "relation": "definition",
+   "auto": true
+  },
+  "consult": {
+   "sign": "ask",
+   "via": "ask",
+   "relation": "broader",
+   "auto": false
+  },
+  "consume": {
+   "sign": "eat",
+   "via": "eat",
+   "relation": "broader",
+   "auto": false
+  },
+  "consuming": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "consummate": {
+   "sign": "accomplish",
+   "via": "accomplish",
+   "relation": "broader",
+   "auto": false
+  },
+  "consumption": {
+   "sign": "ingestion",
+   "via": "ingestion",
+   "relation": "synonym",
+   "auto": true
+  },
+  "contagion": {
+   "sign": "disease",
+   "via": "disease",
+   "relation": "definition",
+   "auto": true
+  },
+  "contemplation": {
+   "sign": "reflection",
+   "via": "reflection",
+   "relation": "synonym",
+   "auto": true
+  },
+  "contemporary": {
+   "sign": "modern",
+   "via": "modern",
+   "relation": "similar",
+   "auto": true
+  },
+  "continuation": {
+   "sign": "continue",
+   "via": "continue",
+   "relation": "verb form",
+   "auto": true
+  },
+  "contour": {
+   "sign": "shape",
+   "via": "shape",
+   "relation": "synonym",
+   "auto": true
+  },
+  "contraception": {
+   "sign": "birth-control",
+   "via": "birth control",
+   "relation": "definition",
+   "auto": true
+  },
+  "contrary": {
+   "sign": "different",
+   "via": "different",
+   "relation": "similar",
+   "auto": true
+  },
+  "contribution": {
+   "sign": "effort",
+   "via": "effort",
+   "relation": "broader",
+   "auto": false
+  },
+  "controller": {
+   "sign": "accountant",
+   "via": "accountant",
+   "relation": "synonym",
+   "auto": true
+  },
+  "conundrum": {
+   "sign": "riddle",
+   "via": "riddle",
+   "relation": "synonym",
+   "auto": true
+  },
+  "convertible": {
+   "sign": "car",
+   "via": "car",
+   "relation": "definition",
+   "auto": true
+  },
+  "conveyor": {
+   "sign": "conveyor-belt",
+   "via": "conveyor belt",
+   "relation": "synonym",
+   "auto": true
+  },
+  "convinced": {
+   "sign": "sure",
+   "via": "sure",
+   "relation": "similar",
+   "auto": true
+  },
+  "cookbook": {
+   "sign": "book",
+   "via": "book",
+   "relation": "definition",
+   "auto": true
+  },
+  "cooler": {
+   "sign": "refrigerator",
+   "via": "refrigerator",
+   "relation": "definition",
+   "auto": true
+  },
+  "cordial": {
+   "sign": "friendly",
+   "via": "friendly",
+   "relation": "similar",
+   "auto": true
+  },
+  "cornerback": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "corp": {
+   "sign": "business",
+   "via": "business",
+   "relation": "definition",
+   "auto": true
+  },
+  "correction": {
+   "sign": "correct",
+   "via": "correct",
+   "relation": "verb form",
+   "auto": true
+  },
+  "corrections": {
+   "sign": "department",
+   "via": "department",
+   "relation": "definition",
+   "auto": true
+  },
+  "correlate": {
+   "sign": "match",
+   "via": "match",
+   "relation": "broader",
+   "auto": false
+  },
+  "correspond": {
+   "sign": "match",
+   "via": "match",
+   "relation": "synonym",
+   "auto": true
+  },
+  "corvette": {
+   "sign": "ship",
+   "via": "ship",
+   "relation": "broader",
+   "auto": false
+  },
+  "cosmos": {
+   "sign": "universe",
+   "via": "universe",
+   "relation": "synonym",
+   "auto": true
+  },
+  "couch": {
+   "sign": "sofa",
+   "via": "sofa",
+   "relation": "synonym",
+   "auto": true
+  },
+  "counsel": {
+   "sign": "lawyer",
+   "via": "lawyer",
+   "relation": "definition",
+   "auto": true
+  },
+  "counselor": {
+   "sign": "consultant",
+   "via": "consultant",
+   "relation": "broader",
+   "auto": false
+  },
+  "coupe": {
+   "sign": "car",
+   "via": "car",
+   "relation": "definition",
+   "auto": true
+  },
+  "courteous": {
+   "sign": "polite",
+   "via": "polite",
+   "relation": "similar",
+   "auto": true
+  },
+  "covenant": {
+   "sign": "agreement",
+   "via": "agreement",
+   "relation": "broader",
+   "auto": false
+  },
+  "coyote": {
+   "sign": "wolf",
+   "via": "wolf",
+   "relation": "broader",
+   "auto": false
+  },
+  "cracker": {
+   "sign": "bread",
+   "via": "bread",
+   "relation": "broader",
+   "auto": false
+  },
+  "craftsman": {
+   "sign": "professional",
+   "via": "professional",
+   "relation": "definition",
+   "auto": true
+  },
+  "crate": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "creature": {
+   "sign": "create",
+   "via": "create",
+   "relation": "verb form",
+   "auto": true
+  },
+  "credible": {
+   "sign": "believable",
+   "via": "believable",
+   "relation": "synonym",
+   "auto": true
+  },
+  "creed": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "broader",
+   "auto": false
+  },
+  "creep": {
+   "sign": "crawl",
+   "via": "crawl",
+   "relation": "synonym",
+   "auto": true
+  },
+  "creeps": {
+   "sign": "disease",
+   "via": "disease",
+   "relation": "definition",
+   "auto": true
+  },
+  "cricketer": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "definition",
+   "auto": true
+  },
+  "critic": {
+   "sign": "professional",
+   "via": "professional",
+   "relation": "broader",
+   "auto": false
+  },
+  "criticize": {
+   "sign": "criticise",
+   "via": "criticise",
+   "relation": "synonym",
+   "auto": true
+  },
+  "crook": {
+   "sign": "criminal",
+   "via": "criminal",
+   "relation": "synonym",
+   "auto": true
+  },
+  "crop": {
+   "sign": "harvest",
+   "via": "harvest",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cross": {
+   "sign": "pass",
+   "via": "pass",
+   "relation": "broader",
+   "auto": false
+  },
+  "crossroads": {
+   "sign": "community",
+   "via": "community",
+   "relation": "definition",
+   "auto": true
+  },
+  "crucible": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "crucifixion": {
+   "sign": "corporal-punishment",
+   "via": "corporal punishment",
+   "relation": "broader",
+   "auto": false
+  },
+  "cruiser": {
+   "sign": "police-car",
+   "via": "police car",
+   "relation": "synonym",
+   "auto": true
+  },
+  "crusade": {
+   "sign": "project",
+   "via": "project",
+   "relation": "broader",
+   "auto": false
+  },
+  "cryptic": {
+   "sign": "mysterious",
+   "via": "mysterious",
+   "relation": "synonym",
+   "auto": true
+  },
+  "culmination": {
+   "sign": "stage",
+   "via": "stage",
+   "relation": "broader",
+   "auto": false
+  },
+  "curate": {
+   "sign": "minister-government",
+   "via": "minister",
+   "relation": "synonym",
+   "auto": true
+  },
+  "curling": {
+   "sign": "game",
+   "via": "game",
+   "relation": "definition",
+   "auto": true
+  },
+  "curriculum": {
+   "sign": "syllabus",
+   "via": "syllabus",
+   "relation": "synonym",
+   "auto": true
+  },
+  "cutler": {
+   "sign": "trader",
+   "via": "trader",
+   "relation": "broader",
+   "auto": false
+  },
+  "cyclone": {
+   "sign": "weather",
+   "via": "weather",
+   "relation": "broader",
+   "auto": false
+  },
+  "cyril": {
+   "sign": "teacher",
+   "via": "teacher",
+   "relation": "broader",
+   "auto": false
+  },
+  "dame": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "broader",
+   "auto": false
+  },
+  "damon": {
+   "sign": "friend-female",
+   "via": "friend",
+   "relation": "definition",
+   "auto": true
+  },
+  "damp": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "dandy": {
+   "sign": "man",
+   "via": "man",
+   "relation": "definition",
+   "auto": true
+  },
+  "dank": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "darkened": {
+   "sign": "old",
+   "via": "old",
+   "relation": "similar",
+   "auto": true
+  },
+  "darn": {
+   "sign": "repair",
+   "via": "repair",
+   "relation": "broader",
+   "auto": false
+  },
+  "darts": {
+   "sign": "game",
+   "via": "game",
+   "relation": "definition",
+   "auto": true
+  },
+  "daybreak": {
+   "sign": "dawn",
+   "via": "dawn",
+   "relation": "synonym",
+   "auto": true
+  },
+  "daycare": {
+   "sign": "childcare",
+   "via": "childcare",
+   "relation": "definition",
+   "auto": true
+  },
+  "dealer": {
+   "sign": "trader",
+   "via": "trader",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dealership": {
+   "sign": "business",
+   "via": "business",
+   "relation": "definition",
+   "auto": true
+  },
+  "debatable": {
+   "sign": "questionable",
+   "via": "questionable",
+   "relation": "similar",
+   "auto": true
+  },
+  "deceased": {
+   "sign": "dead",
+   "via": "dead",
+   "relation": "similar",
+   "auto": true
+  },
+  "deception": {
+   "sign": "deceive",
+   "via": "deceive",
+   "relation": "verb form",
+   "auto": true
+  },
+  "decision": {
+   "sign": "decide",
+   "via": "decide",
+   "relation": "verb form",
+   "auto": true
+  },
+  "declaration": {
+   "sign": "declare",
+   "via": "declare",
+   "relation": "verb form",
+   "auto": true
+  },
+  "decoy": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "dedication": {
+   "sign": "dedicate",
+   "via": "dedicate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "deduct": {
+   "sign": "compute",
+   "via": "compute",
+   "relation": "broader",
+   "auto": false
+  },
+  "deem": {
+   "sign": "consider",
+   "via": "consider",
+   "relation": "broader",
+   "auto": false
+  },
+  "deepen": {
+   "sign": "increase",
+   "via": "increase",
+   "relation": "broader",
+   "auto": false
+  },
+  "defer": {
+   "sign": "postpone",
+   "via": "postpone",
+   "relation": "synonym",
+   "auto": true
+  },
+  "degenerative": {
+   "sign": "chronic",
+   "via": "chronic",
+   "relation": "similar",
+   "auto": true
+  },
+  "delegation": {
+   "sign": "delegate",
+   "via": "delegate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "deli": {
+   "sign": "shop",
+   "via": "shop",
+   "relation": "definition",
+   "auto": true
+  },
+  "delinquent": {
+   "sign": "guilty",
+   "via": "guilty",
+   "relation": "similar",
+   "auto": true
+  },
+  "deliver": {
+   "sign": "speak",
+   "via": "speak",
+   "relation": "broader",
+   "auto": false
+  },
+  "delve": {
+   "sign": "dig",
+   "via": "dig",
+   "relation": "synonym",
+   "auto": true
+  },
+  "demonstration": {
+   "sign": "demonstrate",
+   "via": "demonstrate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "denomination": {
+   "sign": "ngo",
+   "via": "ngo",
+   "relation": "broader",
+   "auto": false
+  },
+  "denounce": {
+   "sign": "criticise",
+   "via": "criticise",
+   "relation": "broader",
+   "auto": false
+  },
+  "dentistry": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "depart": {
+   "sign": "go-out",
+   "via": "go out",
+   "relation": "broader",
+   "auto": false
+  },
+  "deployment": {
+   "sign": "preparation",
+   "via": "preparation",
+   "relation": "broader",
+   "auto": false
+  },
+  "depot": {
+   "sign": "terminal",
+   "via": "terminal",
+   "relation": "synonym",
+   "auto": true
+  },
+  "derby": {
+   "sign": "hat",
+   "via": "hat",
+   "relation": "broader",
+   "auto": false
+  },
+  "derivation": {
+   "sign": "source",
+   "via": "source",
+   "relation": "definition",
+   "auto": true
+  },
+  "derive": {
+   "sign": "reason",
+   "via": "reason",
+   "relation": "broader",
+   "auto": false
+  },
+  "dermatologist": {
+   "sign": "doctor",
+   "via": "doctor",
+   "relation": "definition",
+   "auto": true
+  },
+  "designer": {
+   "sign": "specialist",
+   "via": "specialist",
+   "relation": "broader",
+   "auto": false
+  },
+  "destiny": {
+   "sign": "fate",
+   "via": "fate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "destruction": {
+   "sign": "destroy",
+   "via": "destroy",
+   "relation": "verb form",
+   "auto": true
+  },
+  "detail": {
+   "sign": "fact",
+   "via": "fact",
+   "relation": "broader",
+   "auto": false
+  },
+  "detailed": {
+   "sign": "careful",
+   "via": "careful",
+   "relation": "similar",
+   "auto": true
+  },
+  "detect": {
+   "sign": "observe",
+   "via": "observe",
+   "relation": "synonym",
+   "auto": true
+  },
+  "development": {
+   "sign": "develop",
+   "via": "develop",
+   "relation": "verb form",
+   "auto": true
+  },
+  "deviant": {
+   "sign": "abnormal",
+   "via": "abnormal",
+   "relation": "similar",
+   "auto": true
+  },
+  "devise": {
+   "sign": "invent",
+   "via": "invent",
+   "relation": "synonym",
+   "auto": true
+  },
+  "devote": {
+   "sign": "dedicate",
+   "via": "dedicate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "diagnostics": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "dialog": {
+   "sign": "dialogue",
+   "via": "dialogue",
+   "relation": "synonym",
+   "auto": true
+  },
+  "diarrhoea": {
+   "sign": "diarrhea",
+   "via": "diarrhea",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dick": {
+   "sign": "detective",
+   "via": "detective",
+   "relation": "broader",
+   "auto": false
+  },
+  "digger": {
+   "sign": "laborer",
+   "via": "laborer",
+   "relation": "definition",
+   "auto": true
+  },
+  "dignity": {
+   "sign": "pride",
+   "via": "pride",
+   "relation": "broader",
+   "auto": false
+  },
+  "diminutive": {
+   "sign": "tiny",
+   "via": "tiny",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dining": {
+   "sign": "ingestion",
+   "via": "ingestion",
+   "relation": "broader",
+   "auto": false
+  },
+  "diocese": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "directorate": {
+   "sign": "board-of-directors",
+   "via": "board of directors",
+   "relation": "synonym",
+   "auto": true
+  },
+  "directory": {
+   "sign": "book",
+   "via": "book",
+   "relation": "broader",
+   "auto": false
+  },
+  "discard": {
+   "sign": "throw-away",
+   "via": "throw away",
+   "relation": "synonym",
+   "auto": true
+  },
+  "discovery": {
+   "sign": "discover",
+   "via": "discover",
+   "relation": "verb form",
+   "auto": true
+  },
+  "discredit": {
+   "sign": "dismiss",
+   "via": "dismiss",
+   "relation": "broader",
+   "auto": false
+  },
+  "discrepancy": {
+   "sign": "difference",
+   "via": "difference",
+   "relation": "definition",
+   "auto": true
+  },
+  "discussion": {
+   "sign": "discuss",
+   "via": "discuss",
+   "relation": "verb form",
+   "auto": true
+  },
+  "disdain": {
+   "sign": "despise",
+   "via": "despise",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dishwasher": {
+   "sign": "dish-washer",
+   "via": "dish washer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dismay": {
+   "sign": "alarm",
+   "via": "alarm",
+   "relation": "synonym",
+   "auto": true
+  },
+  "disparate": {
+   "sign": "different",
+   "via": "different",
+   "relation": "similar",
+   "auto": true
+  },
+  "dispenser": {
+   "sign": "container",
+   "via": "container",
+   "relation": "definition",
+   "auto": true
+  },
+  "dispose": {
+   "sign": "sell",
+   "via": "sell",
+   "relation": "broader",
+   "auto": false
+  },
+  "disposed": {
+   "sign": "willing",
+   "via": "willing",
+   "relation": "similar",
+   "auto": true
+  },
+  "disrupt": {
+   "sign": "interrupt",
+   "via": "interrupt",
+   "relation": "synonym",
+   "auto": true
+  },
+  "diss": {
+   "sign": "insult",
+   "via": "insult",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dissuade": {
+   "sign": "advise",
+   "via": "advise",
+   "relation": "broader",
+   "auto": false
+  },
+  "distinct": {
+   "sign": "different",
+   "via": "different",
+   "relation": "similar",
+   "auto": true
+  },
+  "disturb": {
+   "sign": "impress",
+   "via": "impress",
+   "relation": "broader",
+   "auto": false
+  },
+  "disturbed": {
+   "sign": "worried",
+   "via": "worried",
+   "relation": "synonym",
+   "auto": true
+  },
+  "divergent": {
+   "sign": "different",
+   "via": "different",
+   "relation": "similar",
+   "auto": true
+  },
+  "divers": {
+   "sign": "different",
+   "via": "different",
+   "relation": "similar",
+   "auto": true
+  },
+  "diverse": {
+   "sign": "different",
+   "via": "different",
+   "relation": "similar",
+   "auto": true
+  },
+  "diverting": {
+   "sign": "interesting",
+   "via": "interesting",
+   "relation": "similar",
+   "auto": true
+  },
+  "doable": {
+   "sign": "possible",
+   "via": "possible",
+   "relation": "similar",
+   "auto": true
+  },
+  "doc": {
+   "sign": "doctor",
+   "via": "doctor",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dodgy": {
+   "sign": "dangerous",
+   "via": "dangerous",
+   "relation": "similar",
+   "auto": true
+  },
+  "dogma": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "broader",
+   "auto": false
+  },
+  "dominique": {
+   "sign": "poultry",
+   "via": "poultry",
+   "relation": "broader",
+   "auto": false
+  },
+  "donna": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "doodle": {
+   "sign": "scrabble",
+   "via": "scrabble",
+   "relation": "synonym",
+   "auto": true
+  },
+  "doomed": {
+   "sign": "dead",
+   "via": "dead",
+   "relation": "similar",
+   "auto": true
+  },
+  "doorbell": {
+   "sign": "electric-switch",
+   "via": "electric switch",
+   "relation": "broader",
+   "auto": false
+  },
+  "dormant": {
+   "sign": "asleep",
+   "via": "asleep",
+   "relation": "similar",
+   "auto": true
+  },
+  "dory": {
+   "sign": "boat",
+   "via": "boat",
+   "relation": "broader",
+   "auto": false
+  },
+  "doubtful": {
+   "sign": "questionable",
+   "via": "questionable",
+   "relation": "similar",
+   "auto": true
+  },
+  "douche": {
+   "sign": "syringe",
+   "via": "syringe",
+   "relation": "broader",
+   "auto": false
+  },
+  "downward": {
+   "sign": "down",
+   "via": "down",
+   "relation": "synonym",
+   "auto": true
+  },
+  "downwards": {
+   "sign": "down",
+   "via": "down",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dozen": {
+   "sign": "twelve",
+   "via": "twelve",
+   "relation": "synonym",
+   "auto": true
+  },
+  "drab": {
+   "sign": "dull",
+   "via": "dull",
+   "relation": "similar",
+   "auto": true
+  },
+  "draper": {
+   "sign": "trader",
+   "via": "trader",
+   "relation": "broader",
+   "auto": false
+  },
+  "drawer": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "drawn": {
+   "sign": "tired",
+   "via": "tired",
+   "relation": "similar",
+   "auto": true
+  },
+  "dreaded": {
+   "sign": "terrible",
+   "via": "terrible",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dreadful": {
+   "sign": "terrible",
+   "via": "terrible",
+   "relation": "synonym",
+   "auto": true
+  },
+  "dreary": {
+   "sign": "dull",
+   "via": "dull",
+   "relation": "similar",
+   "auto": true
+  },
+  "dresser": {
+   "sign": "furniture",
+   "via": "furniture",
+   "relation": "definition",
+   "auto": true
+  },
+  "duel": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "duet": {
+   "sign": "two",
+   "via": "two",
+   "relation": "definition",
+   "auto": true
+  },
+  "dugout": {
+   "sign": "shelter",
+   "via": "shelter",
+   "relation": "broader",
+   "auto": false
+  },
+  "dumpster": {
+   "sign": "container",
+   "via": "container",
+   "relation": "definition",
+   "auto": true
+  },
+  "dunk": {
+   "sign": "dip",
+   "via": "dip",
+   "relation": "synonym",
+   "auto": true
+  },
+  "duplex": {
+   "sign": "house",
+   "via": "house",
+   "relation": "definition",
+   "auto": true
+  },
+  "duress": {
+   "sign": "influence",
+   "via": "influence",
+   "relation": "broader",
+   "auto": false
+  },
+  "dynamics": {
+   "sign": "physics",
+   "via": "physics",
+   "relation": "broader",
+   "auto": false
+  },
+  "dynamo": {
+   "sign": "engine",
+   "via": "engine",
+   "relation": "broader",
+   "auto": false
+  },
+  "dynasty": {
+   "sign": "lineage",
+   "via": "lineage",
+   "relation": "broader",
+   "auto": false
+  },
+  "earliest": {
+   "sign": "early",
+   "via": "early",
+   "relation": "similar",
+   "auto": true
+  },
+  "earnest": {
+   "sign": "serious",
+   "via": "serious",
+   "relation": "similar",
+   "auto": true
+  },
+  "earnings": {
+   "sign": "profit",
+   "via": "profit",
+   "relation": "synonym",
+   "auto": true
+  },
+  "economical": {
+   "sign": "efficient",
+   "via": "efficient",
+   "relation": "similar",
+   "auto": true
+  },
+  "economics": {
+   "sign": "science",
+   "via": "science",
+   "relation": "broader",
+   "auto": false
+  },
+  "educate": {
+   "sign": "improve",
+   "via": "improve",
+   "relation": "broader",
+   "auto": false
+  },
+  "educator": {
+   "sign": "professional",
+   "via": "professional",
+   "relation": "broader",
+   "auto": false
+  },
+  "edward": {
+   "sign": "king",
+   "via": "king",
+   "relation": "definition",
+   "auto": true
+  },
+  "edwin": {
+   "sign": "king",
+   "via": "king",
+   "relation": "definition",
+   "auto": true
+  },
+  "egalitarian": {
+   "sign": "philosopher",
+   "via": "philosopher",
+   "relation": "broader",
+   "auto": false
+  },
+  "eighties": {
+   "sign": "decade",
+   "via": "decade",
+   "relation": "definition",
+   "auto": true
+  },
+  "elderly": {
+   "sign": "old",
+   "via": "old",
+   "relation": "similar",
+   "auto": true
+  },
+  "electronics": {
+   "sign": "physics",
+   "via": "physics",
+   "relation": "broader",
+   "auto": false
+  },
+  "elementary": {
+   "sign": "easy",
+   "via": "easy",
+   "relation": "similar",
+   "auto": true
+  },
+  "elevation": {
+   "sign": "summit",
+   "via": "summit",
+   "relation": "synonym",
+   "auto": true
+  },
+  "elicit": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "elimination": {
+   "sign": "eliminate",
+   "via": "eliminate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "elitist": {
+   "sign": "philosopher",
+   "via": "philosopher",
+   "relation": "broader",
+   "auto": false
+  },
+  "embodiment": {
+   "sign": "avatar",
+   "via": "avatar",
+   "relation": "synonym",
+   "auto": true
+  },
+  "embrace": {
+   "sign": "include",
+   "via": "include",
+   "relation": "broader",
+   "auto": false
+  },
+  "emergent": {
+   "sign": "sudden",
+   "via": "sudden",
+   "relation": "similar",
+   "auto": true
+  },
+  "emeritus": {
+   "sign": "old",
+   "via": "old",
+   "relation": "similar",
+   "auto": true
+  },
+  "emigration": {
+   "sign": "emigrate",
+   "via": "emigrate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "emmy": {
+   "sign": "honor",
+   "via": "honor",
+   "relation": "broader",
+   "auto": false
+  },
+  "employ": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "synonym",
+   "auto": true
+  },
+  "emulation": {
+   "sign": "ambition",
+   "via": "ambition",
+   "relation": "definition",
+   "auto": true
+  },
+  "enclave": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "encompass": {
+   "sign": "include",
+   "via": "include",
+   "relation": "broader",
+   "auto": false
+  },
+  "encounter": {
+   "sign": "meet",
+   "via": "meet",
+   "relation": "synonym",
+   "auto": true
+  },
+  "endeavour": {
+   "sign": "project",
+   "via": "project",
+   "relation": "broader",
+   "auto": false
+  },
+  "endorse": {
+   "sign": "approve",
+   "via": "approve",
+   "relation": "broader",
+   "auto": false
+  },
+  "engagement": {
+   "sign": "battle",
+   "via": "battle",
+   "relation": "synonym",
+   "auto": true
+  },
+  "enigma": {
+   "sign": "mystery",
+   "via": "mystery",
+   "relation": "synonym",
+   "auto": true
+  },
+  "enjoyment": {
+   "sign": "enjoy",
+   "via": "enjoy",
+   "relation": "verb form",
+   "auto": true
+  },
+  "enormous": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "enquiry": {
+   "sign": "question",
+   "via": "question",
+   "relation": "synonym",
+   "auto": true
+  },
+  "enrich": {
+   "sign": "improve",
+   "via": "improve",
+   "relation": "broader",
+   "auto": false
+  },
+  "ensure": {
+   "sign": "assure",
+   "via": "assure",
+   "relation": "synonym",
+   "auto": true
+  },
+  "enterprise": {
+   "sign": "project",
+   "via": "project",
+   "relation": "broader",
+   "auto": false
+  },
+  "envious": {
+   "sign": "jealous",
+   "via": "jealous",
+   "relation": "synonym",
+   "auto": true
+  },
+  "envoy": {
+   "sign": "diplomat",
+   "via": "diplomat",
+   "relation": "definition",
+   "auto": true
+  },
+  "epic": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "epidemiology": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "epilogue": {
+   "sign": "section",
+   "via": "section",
+   "relation": "broader",
+   "auto": false
+  },
+  "epoxy": {
+   "sign": "polymer",
+   "via": "polymer",
+   "relation": "broader",
+   "auto": false
+  },
+  "ernst": {
+   "sign": "painter-house",
+   "via": "painter",
+   "relation": "definition",
+   "auto": true
+  },
+  "errand": {
+   "sign": "journey",
+   "via": "journey",
+   "relation": "broader",
+   "auto": false
+  },
+  "escrow": {
+   "sign": "agreement",
+   "via": "agreement",
+   "relation": "broader",
+   "auto": false
+  },
+  "esquire": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "establishment": {
+   "sign": "establish",
+   "via": "establish",
+   "relation": "verb form",
+   "auto": true
+  },
+  "esteem": {
+   "sign": "honour-esteem",
+   "via": "honour",
+   "relation": "broader",
+   "auto": false
+  },
+  "eulogy": {
+   "sign": "congratulations!",
+   "via": "congratulations",
+   "relation": "broader",
+   "auto": false
+  },
+  "eureka": {
+   "sign": "alloy",
+   "via": "alloy",
+   "relation": "definition",
+   "auto": true
+  },
+  "evade": {
+   "sign": "avoid",
+   "via": "avoid",
+   "relation": "broader",
+   "auto": false
+  },
+  "evaluation": {
+   "sign": "evaluate",
+   "via": "evaluate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "everlasting": {
+   "sign": "eternal",
+   "via": "eternal",
+   "relation": "synonym",
+   "auto": true
+  },
+  "everyday": {
+   "sign": "routine",
+   "via": "routine",
+   "relation": "synonym",
+   "auto": true
+  },
+  "evidently": {
+   "sign": "obviously",
+   "via": "obviously",
+   "relation": "synonym",
+   "auto": true
+  },
+  "evoke": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "exaggeration": {
+   "sign": "exaggerate",
+   "via": "exaggerate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "examine": {
+   "sign": "analyze",
+   "via": "analyze",
+   "relation": "synonym",
+   "auto": true
+  },
+  "except": {
+   "sign": "exclude",
+   "via": "exclude",
+   "relation": "synonym",
+   "auto": true
+  },
+  "exceptional": {
+   "sign": "exceeding",
+   "via": "exceeding",
+   "relation": "synonym",
+   "auto": true
+  },
+  "excerpt": {
+   "sign": "section",
+   "via": "section",
+   "relation": "broader",
+   "auto": false
+  },
+  "exchequer": {
+   "sign": "treasury",
+   "via": "treasury",
+   "relation": "synonym",
+   "auto": true
+  },
+  "excursion": {
+   "sign": "journey",
+   "via": "journey",
+   "relation": "definition",
+   "auto": true
+  },
+  "execution": {
+   "sign": "execute",
+   "via": "execute",
+   "relation": "verb form",
+   "auto": true
+  },
+  "exemplary": {
+   "sign": "worthy",
+   "via": "worthy",
+   "relation": "similar",
+   "auto": true
+  },
+  "exemption": {
+   "sign": "exempt",
+   "via": "exempt",
+   "relation": "verb form",
+   "auto": true
+  },
+  "exert": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "broader",
+   "auto": false
+  },
+  "existence": {
+   "sign": "universe",
+   "via": "universe",
+   "relation": "synonym",
+   "auto": true
+  },
+  "expanse": {
+   "sign": "surface-area",
+   "via": "surface area",
+   "relation": "synonym",
+   "auto": true
+  },
+  "expat": {
+   "sign": "exile",
+   "via": "exile",
+   "relation": "synonym",
+   "auto": true
+  },
+  "expectation": {
+   "sign": "expect",
+   "via": "expect",
+   "relation": "verb form",
+   "auto": true
+  },
+  "expedite": {
+   "sign": "help",
+   "via": "help",
+   "relation": "broader",
+   "auto": false
+  },
+  "expire": {
+   "sign": "die",
+   "via": "die",
+   "relation": "synonym",
+   "auto": true
+  },
+  "exploit": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "broader",
+   "auto": false
+  },
+  "exploration": {
+   "sign": "journey",
+   "via": "journey",
+   "relation": "broader",
+   "auto": false
+  },
+  "explosion": {
+   "sign": "explode",
+   "via": "explode",
+   "relation": "verb form",
+   "auto": true
+  },
+  "exponential": {
+   "sign": "function",
+   "via": "function",
+   "relation": "definition",
+   "auto": true
+  },
+  "exporting": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "exposure": {
+   "sign": "expose",
+   "via": "expose",
+   "relation": "verb form",
+   "auto": true
+  },
+  "exquisite": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "extended": {
+   "sign": "long-time",
+   "via": "long",
+   "relation": "similar",
+   "auto": true
+  },
+  "extinguish": {
+   "sign": "eliminate",
+   "via": "eliminate",
+   "relation": "broader",
+   "auto": false
+  },
+  "extreme": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "fabrication": {
+   "sign": "fable",
+   "via": "fable",
+   "relation": "synonym",
+   "auto": true
+  },
+  "facet": {
+   "sign": "feature",
+   "via": "feature",
+   "relation": "broader",
+   "auto": false
+  },
+  "facial": {
+   "sign": "nerve",
+   "via": "nerve",
+   "relation": "broader",
+   "auto": false
+  },
+  "facilitate": {
+   "sign": "help",
+   "via": "help",
+   "relation": "broader",
+   "auto": false
+  },
+  "fairy": {
+   "sign": "sprite",
+   "via": "sprite",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fallacy": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "famine": {
+   "sign": "deficiency",
+   "via": "deficiency",
+   "relation": "broader",
+   "auto": false
+  },
+  "fanny": {
+   "sign": "behind",
+   "via": "behind",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fare": {
+   "sign": "agenda",
+   "via": "agenda",
+   "relation": "definition",
+   "auto": true
+  },
+  "fascination": {
+   "sign": "fascinate",
+   "via": "fascinate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "fathom": {
+   "sign": "understand",
+   "via": "understand",
+   "relation": "broader",
+   "auto": false
+  },
+  "favourable": {
+   "sign": "favorable",
+   "via": "favorable",
+   "relation": "synonym",
+   "auto": true
+  },
+  "feasible": {
+   "sign": "possible",
+   "via": "possible",
+   "relation": "similar",
+   "auto": true
+  },
+  "fedora": {
+   "sign": "hat",
+   "via": "hat",
+   "relation": "definition",
+   "auto": true
+  },
+  "feeble": {
+   "sign": "weak",
+   "via": "weak",
+   "relation": "similar",
+   "auto": true
+  },
+  "felon": {
+   "sign": "criminal",
+   "via": "criminal",
+   "relation": "synonym",
+   "auto": true
+  },
+  "feminism": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "definition",
+   "auto": true
+  },
+  "fence": {
+   "sign": "fencing",
+   "via": "fencing",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fender": {
+   "sign": "barrier",
+   "via": "barrier",
+   "relation": "definition",
+   "auto": true
+  },
+  "ferdinand": {
+   "sign": "king",
+   "via": "king",
+   "relation": "definition",
+   "auto": true
+  },
+  "feud": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "fibre": {
+   "sign": "fiber",
+   "via": "fiber",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fiddle": {
+   "sign": "violin",
+   "via": "violin",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fielder": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "fifties": {
+   "sign": "decade",
+   "via": "decade",
+   "relation": "definition",
+   "auto": true
+  },
+  "filthy": {
+   "sign": "dirty",
+   "via": "dirty",
+   "relation": "similar",
+   "auto": true
+  },
+  "finale": {
+   "sign": "section",
+   "via": "section",
+   "relation": "broader",
+   "auto": false
+  },
+  "fiscal": {
+   "sign": "financial",
+   "via": "financial",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fisher": {
+   "sign": "fisherman",
+   "via": "fisherman",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fitch": {
+   "sign": "carnivore",
+   "via": "carnivore",
+   "relation": "broader",
+   "auto": false
+  },
+  "fitter": {
+   "sign": "tailor",
+   "via": "tailor",
+   "relation": "broader",
+   "auto": false
+  },
+  "flavor": {
+   "sign": "atmosphere",
+   "via": "atmosphere",
+   "relation": "broader",
+   "auto": false
+  },
+  "flavour": {
+   "sign": "atmosphere",
+   "via": "atmosphere",
+   "relation": "broader",
+   "auto": false
+  },
+  "flawless": {
+   "sign": "perfect",
+   "via": "perfect",
+   "relation": "similar",
+   "auto": true
+  },
+  "flesh": {
+   "sign": "tissue",
+   "via": "tissue",
+   "relation": "broader",
+   "auto": false
+  },
+  "flimsy": {
+   "sign": "weak",
+   "via": "weak",
+   "relation": "similar",
+   "auto": true
+  },
+  "flirt": {
+   "sign": "talk",
+   "via": "talk",
+   "relation": "broader",
+   "auto": false
+  },
+  "floppy": {
+   "sign": "floppy-disk",
+   "via": "floppy disk",
+   "relation": "synonym",
+   "auto": true
+  },
+  "florist": {
+   "sign": "shopkeeper",
+   "via": "shopkeeper",
+   "relation": "broader",
+   "auto": false
+  },
+  "flourishing": {
+   "sign": "successful",
+   "via": "successful",
+   "relation": "similar",
+   "auto": true
+  },
+  "flyer": {
+   "sign": "circular",
+   "via": "circular",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fodder": {
+   "sign": "soldier",
+   "via": "soldier",
+   "relation": "broader",
+   "auto": false
+  },
+  "foliage": {
+   "sign": "leaf",
+   "via": "leaf",
+   "relation": "synonym",
+   "auto": true
+  },
+  "folk": {
+   "sign": "tribe",
+   "via": "tribe",
+   "relation": "synonym",
+   "auto": true
+  },
+  "footballer": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "definition",
+   "auto": true
+  },
+  "force": {
+   "sign": "influence",
+   "via": "influence",
+   "relation": "broader",
+   "auto": false
+  },
+  "foreword": {
+   "sign": "section",
+   "via": "section",
+   "relation": "broader",
+   "auto": false
+  },
+  "forfeit": {
+   "sign": "abandon",
+   "via": "abandon",
+   "relation": "broader",
+   "auto": false
+  },
+  "formulate": {
+   "sign": "invent",
+   "via": "invent",
+   "relation": "synonym",
+   "auto": true
+  },
+  "foster": {
+   "sign": "encourage",
+   "via": "encourage",
+   "relation": "broader",
+   "auto": false
+  },
+  "foundry": {
+   "sign": "factory",
+   "via": "factory",
+   "relation": "definition",
+   "auto": true
+  },
+  "fowl": {
+   "sign": "poultry",
+   "via": "poultry",
+   "relation": "synonym",
+   "auto": true
+  },
+  "foyer": {
+   "sign": "lobby",
+   "via": "lobby",
+   "relation": "synonym",
+   "auto": true
+  },
+  "franchise": {
+   "sign": "contract",
+   "via": "contract",
+   "relation": "broader",
+   "auto": false
+  },
+  "freaky": {
+   "sign": "strange",
+   "via": "strange",
+   "relation": "similar",
+   "auto": true
+  },
+  "freshwater": {
+   "sign": "water",
+   "via": "water",
+   "relation": "definition",
+   "auto": true
+  },
+  "fret": {
+   "sign": "worry",
+   "via": "worry",
+   "relation": "broader",
+   "auto": false
+  },
+  "frustration": {
+   "sign": "disappointment",
+   "via": "disappointment",
+   "relation": "broader",
+   "auto": false
+  },
+  "fulfil": {
+   "sign": "accomplish",
+   "via": "accomplish",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fulfill": {
+   "sign": "accomplish",
+   "via": "accomplish",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fumble": {
+   "sign": "search",
+   "via": "search",
+   "relation": "broader",
+   "auto": false
+  },
+  "funk": {
+   "sign": "depression",
+   "via": "depression",
+   "relation": "broader",
+   "auto": false
+  },
+  "funny": {
+   "sign": "humorous",
+   "via": "humorous",
+   "relation": "similar",
+   "auto": true
+  },
+  "furnish": {
+   "sign": "supply",
+   "via": "supply",
+   "relation": "synonym",
+   "auto": true
+  },
+  "fuss": {
+   "sign": "worry",
+   "via": "worry",
+   "relation": "broader",
+   "auto": false
+  },
+  "fussy": {
+   "sign": "grumpy",
+   "via": "grumpy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "gable": {
+   "sign": "wall",
+   "via": "wall",
+   "relation": "broader",
+   "auto": false
+  },
+  "gabriel": {
+   "sign": "angel",
+   "via": "angel",
+   "relation": "broader",
+   "auto": false
+  },
+  "gaga": {
+   "sign": "old",
+   "via": "old",
+   "relation": "similar",
+   "auto": true
+  },
+  "gall": {
+   "sign": "disease",
+   "via": "disease",
+   "relation": "broader",
+   "auto": false
+  },
+  "gallant": {
+   "sign": "brave",
+   "via": "brave",
+   "relation": "similar",
+   "auto": true
+  },
+  "galloway": {
+   "sign": "district",
+   "via": "district",
+   "relation": "definition",
+   "auto": true
+  },
+  "garrison": {
+   "sign": "fort",
+   "via": "fort",
+   "relation": "synonym",
+   "auto": true
+  },
+  "gasp": {
+   "sign": "blow",
+   "via": "blow",
+   "relation": "broader",
+   "auto": false
+  },
+  "gauge": {
+   "sign": "compute",
+   "via": "compute",
+   "relation": "broader",
+   "auto": false
+  },
+  "gaze": {
+   "sign": "stare",
+   "via": "stare",
+   "relation": "synonym",
+   "auto": true
+  },
+  "gazette": {
+   "sign": "newspaper",
+   "via": "newspaper",
+   "relation": "definition",
+   "auto": true
+  },
+  "gene": {
+   "sign": "sequence",
+   "via": "sequence",
+   "relation": "broader",
+   "auto": false
+  },
+  "genealogy": {
+   "sign": "family-tree",
+   "via": "family tree",
+   "relation": "synonym",
+   "auto": true
+  },
+  "geology": {
+   "sign": "science",
+   "via": "science",
+   "relation": "definition",
+   "auto": true
+  },
+  "gesture": {
+   "sign": "motion",
+   "via": "motion",
+   "relation": "synonym",
+   "auto": true
+  },
+  "giddy": {
+   "sign": "dizzy",
+   "via": "dizzy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "gigantic": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "girlfriend": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "glitter": {
+   "sign": "appear",
+   "via": "appear",
+   "relation": "broader",
+   "auto": false
+  },
+  "gloomy": {
+   "sign": "dark",
+   "via": "dark",
+   "relation": "similar",
+   "auto": true
+  },
+  "glowing": {
+   "sign": "enthusiastic",
+   "via": "enthusiastic",
+   "relation": "similar",
+   "auto": true
+  },
+  "gnome": {
+   "sign": "sprite",
+   "via": "sprite",
+   "relation": "broader",
+   "auto": false
+  },
+  "goalie": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "goldsmith": {
+   "sign": "jeweler",
+   "via": "jeweler",
+   "relation": "broader",
+   "auto": false
+  },
+  "govern": {
+   "sign": "decide",
+   "via": "decide",
+   "relation": "broader",
+   "auto": false
+  },
+  "gran": {
+   "sign": "grandmother-maternal",
+   "via": "grandmother",
+   "relation": "synonym",
+   "auto": true
+  },
+  "grandchild": {
+   "sign": "offspring",
+   "via": "offspring",
+   "relation": "broader",
+   "auto": false
+  },
+  "grandma": {
+   "sign": "grandmother-maternal",
+   "via": "grandmother",
+   "relation": "synonym",
+   "auto": true
+  },
+  "grandpa": {
+   "sign": "grandfather-maternal",
+   "via": "grandfather",
+   "relation": "synonym",
+   "auto": true
+  },
+  "granger": {
+   "sign": "farmer",
+   "via": "farmer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "granny": {
+   "sign": "grandmother-maternal",
+   "via": "grandmother",
+   "relation": "synonym",
+   "auto": true
+  },
+  "graphics": {
+   "sign": "artwork",
+   "via": "artwork",
+   "relation": "synonym",
+   "auto": true
+  },
+  "grating": {
+   "sign": "barrier",
+   "via": "barrier",
+   "relation": "definition",
+   "auto": true
+  },
+  "griffin": {
+   "sign": "monster",
+   "via": "monster",
+   "relation": "broader",
+   "auto": false
+  },
+  "grinder": {
+   "sign": "sandwich",
+   "via": "sandwich",
+   "relation": "broader",
+   "auto": false
+  },
+  "gripping": {
+   "sign": "interesting",
+   "via": "interesting",
+   "relation": "similar",
+   "auto": true
+  },
+  "grocery": {
+   "sign": "grocery-store",
+   "via": "grocery store",
+   "relation": "synonym",
+   "auto": true
+  },
+  "grooming": {
+   "sign": "training",
+   "via": "training",
+   "relation": "synonym",
+   "auto": true
+  },
+  "groovy": {
+   "sign": "good",
+   "via": "good",
+   "relation": "similar",
+   "auto": true
+  },
+  "grotesque": {
+   "sign": "ugly",
+   "via": "ugly",
+   "relation": "similar",
+   "auto": true
+  },
+  "grove": {
+   "sign": "orchard",
+   "via": "orchard",
+   "relation": "synonym",
+   "auto": true
+  },
+  "guangdong": {
+   "sign": "province",
+   "via": "province",
+   "relation": "definition",
+   "auto": true
+  },
+  "guess": {
+   "sign": "expect",
+   "via": "expect",
+   "relation": "broader",
+   "auto": false
+  },
+  "guessing": {
+   "sign": "estimate",
+   "via": "estimate",
+   "relation": "definition",
+   "auto": true
+  },
+  "guitarist": {
+   "sign": "musician",
+   "via": "musician",
+   "relation": "definition",
+   "auto": true
+  },
+  "gull": {
+   "sign": "deceive",
+   "via": "deceive",
+   "relation": "broader",
+   "auto": false
+  },
+  "gunfire": {
+   "sign": "shooting",
+   "via": "shooting",
+   "relation": "broader",
+   "auto": false
+  },
+  "gunman": {
+   "sign": "torpedo",
+   "via": "torpedo",
+   "relation": "synonym",
+   "auto": true
+  },
+  "gunshot": {
+   "sign": "shooting",
+   "via": "shooting",
+   "relation": "broader",
+   "auto": false
+  },
+  "gymnast": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "definition",
+   "auto": true
+  },
+  "gypsy": {
+   "sign": "laborer",
+   "via": "laborer",
+   "relation": "definition",
+   "auto": true
+  },
+  "hairstyle": {
+   "sign": "hair-style",
+   "via": "hair style",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hallelujah": {
+   "sign": "worship",
+   "via": "worship",
+   "relation": "broader",
+   "auto": false
+  },
+  "hallowed": {
+   "sign": "holy",
+   "via": "holy",
+   "relation": "similar",
+   "auto": true
+  },
+  "hamburger": {
+   "sign": "sandwich",
+   "via": "sandwich",
+   "relation": "definition",
+   "auto": true
+  },
+  "hamlet": {
+   "sign": "community",
+   "via": "community",
+   "relation": "definition",
+   "auto": true
+  },
+  "handball": {
+   "sign": "ball",
+   "via": "ball",
+   "relation": "broader",
+   "auto": false
+  },
+  "handle": {
+   "sign": "control",
+   "via": "control",
+   "relation": "broader",
+   "auto": false
+  },
+  "handler": {
+   "sign": "trainer",
+   "via": "trainer",
+   "relation": "broader",
+   "auto": false
+  },
+  "handset": {
+   "sign": "telephone",
+   "via": "telephone",
+   "relation": "definition",
+   "auto": true
+  },
+  "harass": {
+   "sign": "annoy",
+   "via": "annoy",
+   "relation": "broader",
+   "auto": false
+  },
+  "hardcore": {
+   "sign": "loyal",
+   "via": "loyal",
+   "relation": "similar",
+   "auto": true
+  },
+  "harlem": {
+   "sign": "district",
+   "via": "district",
+   "relation": "definition",
+   "auto": true
+  },
+  "harness": {
+   "sign": "attach",
+   "via": "attach",
+   "relation": "broader",
+   "auto": false
+  },
+  "harper": {
+   "sign": "musician",
+   "via": "musician",
+   "relation": "broader",
+   "auto": false
+  },
+  "harry": {
+   "sign": "annoy",
+   "via": "annoy",
+   "relation": "broader",
+   "auto": false
+  },
+  "hassle": {
+   "sign": "disturbance",
+   "via": "disturbance",
+   "relation": "broader",
+   "auto": false
+  },
+  "hathaway": {
+   "sign": "wife",
+   "via": "wife",
+   "relation": "definition",
+   "auto": true
+  },
+  "haven": {
+   "sign": "shelter",
+   "via": "shelter",
+   "relation": "definition",
+   "auto": true
+  },
+  "hawk": {
+   "sign": "bird",
+   "via": "bird",
+   "relation": "broader",
+   "auto": false
+  },
+  "haze": {
+   "sign": "aerosol",
+   "via": "aerosol",
+   "relation": "broader",
+   "auto": false
+  },
+  "headphone": {
+   "sign": "earphone",
+   "via": "earphone",
+   "relation": "synonym",
+   "auto": true
+  },
+  "healer": {
+   "sign": "therapist",
+   "via": "therapist",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hearsay": {
+   "sign": "rumour",
+   "via": "rumour",
+   "relation": "synonym",
+   "auto": true
+  },
+  "heartfelt": {
+   "sign": "sincere",
+   "via": "sincere",
+   "relation": "similar",
+   "auto": true
+  },
+  "heathen": {
+   "sign": "infidel",
+   "via": "infidel",
+   "relation": "synonym",
+   "auto": true
+  },
+  "heavyweight": {
+   "sign": "boxer",
+   "via": "boxer",
+   "relation": "broader",
+   "auto": false
+  },
+  "hedge": {
+   "sign": "fencing",
+   "via": "fencing",
+   "relation": "broader",
+   "auto": false
+  },
+  "hedgehog": {
+   "sign": "porcupine",
+   "via": "porcupine",
+   "relation": "synonym",
+   "auto": true
+  },
+  "helper": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "synonym",
+   "auto": true
+  },
+  "herbal": {
+   "sign": "tea",
+   "via": "tea",
+   "relation": "definition",
+   "auto": true
+  },
+  "hernia": {
+   "sign": "harm",
+   "via": "harm",
+   "relation": "broader",
+   "auto": false
+  },
+  "heroic": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "herr": {
+   "sign": "man",
+   "via": "man",
+   "relation": "broader",
+   "auto": false
+  },
+  "hickey": {
+   "sign": "acne",
+   "via": "acne",
+   "relation": "broader",
+   "auto": false
+  },
+  "hidden": {
+   "sign": "invisible",
+   "via": "invisible",
+   "relation": "similar",
+   "auto": true
+  },
+  "hideous": {
+   "sign": "outrageous",
+   "via": "outrageous",
+   "relation": "synonym",
+   "auto": true
+  },
+  "higher": {
+   "sign": "high",
+   "via": "high",
+   "relation": "similar",
+   "auto": true
+  },
+  "hilarious": {
+   "sign": "humorous",
+   "via": "humorous",
+   "relation": "similar",
+   "auto": true
+  },
+  "hitch": {
+   "sign": "attach",
+   "via": "attach",
+   "relation": "broader",
+   "auto": false
+  },
+  "hitler": {
+   "sign": "adolf-hitler",
+   "via": "adolf hitler",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hitman": {
+   "sign": "torpedo",
+   "via": "torpedo",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hitter": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "hoarding": {
+   "sign": "billboard",
+   "via": "billboard",
+   "relation": "synonym",
+   "auto": true
+  },
+  "holding": {
+   "sign": "retention",
+   "via": "retention",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hollywood": {
+   "sign": "industry",
+   "via": "industry",
+   "relation": "broader",
+   "auto": false
+  },
+  "hooked": {
+   "sign": "crooked",
+   "via": "crooked",
+   "relation": "similar",
+   "auto": true
+  },
+  "hooking": {
+   "sign": "stroke",
+   "via": "stroke",
+   "relation": "broader",
+   "auto": false
+  },
+  "hooks": {
+   "sign": "hand",
+   "via": "hand",
+   "relation": "broader",
+   "auto": false
+  },
+  "hoops": {
+   "sign": "basketball",
+   "via": "basketball",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hopper": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "horrendous": {
+   "sign": "terrible",
+   "via": "terrible",
+   "relation": "synonym",
+   "auto": true
+  },
+  "horrific": {
+   "sign": "outrageous",
+   "via": "outrageous",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hose": {
+   "sign": "socks",
+   "via": "socks",
+   "relation": "definition",
+   "auto": true
+  },
+  "housekeeper": {
+   "sign": "servant",
+   "via": "servant",
+   "relation": "definition",
+   "auto": true
+  },
+  "housewife": {
+   "sign": "wife",
+   "via": "wife",
+   "relation": "definition",
+   "auto": true
+  },
+  "howdy": {
+   "sign": "hello",
+   "via": "hello",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hr": {
+   "sign": "hour",
+   "via": "hour",
+   "relation": "synonym",
+   "auto": true
+  },
+  "hubby": {
+   "sign": "husband",
+   "via": "husband",
+   "relation": "synonym",
+   "auto": true
+  },
+  "humanoid": {
+   "sign": "android",
+   "via": "android",
+   "relation": "synonym",
+   "auto": true
+  },
+  "humid": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "hunch": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "hunk": {
+   "sign": "man",
+   "via": "man",
+   "relation": "broader",
+   "auto": false
+  },
+  "hunting": {
+   "sign": "sport",
+   "via": "sport",
+   "relation": "broader",
+   "auto": false
+  },
+  "hurtful": {
+   "sign": "unkind",
+   "via": "unkind",
+   "relation": "similar",
+   "auto": true
+  },
+  "hutch": {
+   "sign": "cage",
+   "via": "cage",
+   "relation": "definition",
+   "auto": true
+  },
+  "hybrid": {
+   "sign": "word",
+   "via": "word",
+   "relation": "definition",
+   "auto": true
+  },
+  "hydra": {
+   "sign": "monster",
+   "via": "monster",
+   "relation": "definition",
+   "auto": true
+  },
+  "hydrate": {
+   "sign": "supply",
+   "via": "supply",
+   "relation": "broader",
+   "auto": false
+  },
+  "ideal": {
+   "sign": "perfect",
+   "via": "perfect",
+   "relation": "similar",
+   "auto": true
+  },
+  "idealism": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "broader",
+   "auto": false
+  },
+  "idyllic": {
+   "sign": "perfect",
+   "via": "perfect",
+   "relation": "similar",
+   "auto": true
+  },
+  "illness": {
+   "sign": "sickness",
+   "via": "sickness",
+   "relation": "synonym",
+   "auto": true
+  },
+  "illusion": {
+   "sign": "fancy",
+   "via": "fancy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "illustrator": {
+   "sign": "artist",
+   "via": "artist",
+   "relation": "definition",
+   "auto": true
+  },
+  "imitation": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "definition",
+   "auto": true
+  },
+  "immense": {
+   "sign": "huge",
+   "via": "huge",
+   "relation": "synonym",
+   "auto": true
+  },
+  "immunology": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "impacted": {
+   "sign": "compact",
+   "via": "compact",
+   "relation": "similar",
+   "auto": true
+  },
+  "impala": {
+   "sign": "antelope",
+   "via": "antelope",
+   "relation": "broader",
+   "auto": false
+  },
+  "impeccable": {
+   "sign": "perfect",
+   "via": "perfect",
+   "relation": "similar",
+   "auto": true
+  },
+  "implement": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "broader",
+   "auto": false
+  },
+  "importation": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "impression": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "improvise": {
+   "sign": "perform",
+   "via": "perform",
+   "relation": "broader",
+   "auto": false
+  },
+  "improvised": {
+   "sign": "temporary",
+   "via": "temporary",
+   "relation": "similar",
+   "auto": true
+  },
+  "incarnation": {
+   "sign": "avatar",
+   "via": "avatar",
+   "relation": "synonym",
+   "auto": true
+  },
+  "inclination": {
+   "sign": "attitude",
+   "via": "attitude",
+   "relation": "definition",
+   "auto": true
+  },
+  "incorporate": {
+   "sign": "contain",
+   "via": "contain",
+   "relation": "synonym",
+   "auto": true
+  },
+  "inexpensive": {
+   "sign": "cheap",
+   "via": "cheap",
+   "relation": "synonym",
+   "auto": true
+  },
+  "infant": {
+   "sign": "baby",
+   "via": "baby",
+   "relation": "synonym",
+   "auto": true
+  },
+  "infer": {
+   "sign": "reason",
+   "via": "reason",
+   "relation": "broader",
+   "auto": false
+  },
+  "infirmary": {
+   "sign": "hospital",
+   "via": "hospital",
+   "relation": "synonym",
+   "auto": true
+  },
+  "informatics": {
+   "sign": "science",
+   "via": "science",
+   "relation": "broader",
+   "auto": false
+  },
+  "inhabit": {
+   "sign": "live",
+   "via": "live",
+   "relation": "synonym",
+   "auto": true
+  },
+  "inhibit": {
+   "sign": "conquer",
+   "via": "conquer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "injury": {
+   "sign": "harm",
+   "via": "harm",
+   "relation": "synonym",
+   "auto": true
+  },
+  "inner": {
+   "sign": "inward",
+   "via": "inward",
+   "relation": "similar",
+   "auto": true
+  },
+  "inquire": {
+   "sign": "ask",
+   "via": "ask",
+   "relation": "synonym",
+   "auto": true
+  },
+  "inquiry": {
+   "sign": "question",
+   "via": "question",
+   "relation": "synonym",
+   "auto": true
+  },
+  "insert": {
+   "sign": "attach",
+   "via": "attach",
+   "relation": "broader",
+   "auto": false
+  },
+  "insider": {
+   "sign": "executive",
+   "via": "executive",
+   "relation": "broader",
+   "auto": false
+  },
+  "insignia": {
+   "sign": "badge",
+   "via": "badge",
+   "relation": "definition",
+   "auto": true
+  },
+  "insistence": {
+   "sign": "insist",
+   "via": "insist",
+   "relation": "verb form",
+   "auto": true
+  },
+  "inspection": {
+   "sign": "examination",
+   "via": "examination",
+   "relation": "broader",
+   "auto": false
+  },
+  "inspiration": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "inspirational": {
+   "sign": "sacred",
+   "via": "sacred",
+   "relation": "similar",
+   "auto": true
+  },
+  "instance": {
+   "sign": "example",
+   "via": "example",
+   "relation": "synonym",
+   "auto": true
+  },
+  "instant": {
+   "sign": "moment",
+   "via": "moment",
+   "relation": "synonym",
+   "auto": true
+  },
+  "instantaneous": {
+   "sign": "fast",
+   "via": "fast",
+   "relation": "similar",
+   "auto": true
+  },
+  "instruct": {
+   "sign": "inform",
+   "via": "inform",
+   "relation": "broader",
+   "auto": false
+  },
+  "instruction": {
+   "sign": "education",
+   "via": "education",
+   "relation": "synonym",
+   "auto": true
+  },
+  "insure": {
+   "sign": "assure",
+   "via": "assure",
+   "relation": "synonym",
+   "auto": true
+  },
+  "insurgency": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "insurrection": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "intake": {
+   "sign": "ingestion",
+   "via": "ingestion",
+   "relation": "synonym",
+   "auto": true
+  },
+  "intensified": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "intensive": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "intentionally": {
+   "sign": "deliberately",
+   "via": "deliberately",
+   "relation": "synonym",
+   "auto": true
+  },
+  "interim": {
+   "sign": "temporary",
+   "via": "temporary",
+   "relation": "similar",
+   "auto": true
+  },
+  "interior": {
+   "sign": "inside",
+   "via": "inside",
+   "relation": "synonym",
+   "auto": true
+  },
+  "intermediary": {
+   "sign": "mediator",
+   "via": "mediator",
+   "relation": "synonym",
+   "auto": true
+  },
+  "interpretation": {
+   "sign": "interpret",
+   "via": "interpret",
+   "relation": "verb form",
+   "auto": true
+  },
+  "interrogation": {
+   "sign": "sentence",
+   "via": "sentence",
+   "relation": "definition",
+   "auto": true
+  },
+  "interruption": {
+   "sign": "interrupt",
+   "via": "interrupt",
+   "relation": "verb form",
+   "auto": true
+  },
+  "intolerable": {
+   "sign": "unbearable",
+   "via": "unbearable",
+   "relation": "synonym",
+   "auto": true
+  },
+  "intrepid": {
+   "sign": "bold",
+   "via": "bold",
+   "relation": "similar",
+   "auto": true
+  },
+  "intrigue": {
+   "sign": "scheme",
+   "via": "scheme",
+   "relation": "broader",
+   "auto": false
+  },
+  "invention": {
+   "sign": "invent",
+   "via": "invent",
+   "relation": "verb form",
+   "auto": true
+  },
+  "invoke": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "ironic": {
+   "sign": "humorous",
+   "via": "humorous",
+   "relation": "similar",
+   "auto": true
+  },
+  "ironman": {
+   "sign": "man",
+   "via": "man",
+   "relation": "broader",
+   "auto": false
+  },
+  "irony": {
+   "sign": "sarcasm",
+   "via": "sarcasm",
+   "relation": "synonym",
+   "auto": true
+  },
+  "irritation": {
+   "sign": "irritate",
+   "via": "irritate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "islam": {
+   "sign": "civilization",
+   "via": "civilization",
+   "relation": "definition",
+   "auto": true
+  },
+  "italia": {
+   "sign": "italy",
+   "via": "italy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "jean": {
+   "sign": "denim",
+   "via": "denim",
+   "relation": "synonym",
+   "auto": true
+  },
+  "jerk": {
+   "sign": "pull",
+   "via": "pull",
+   "relation": "broader",
+   "auto": false
+  },
+  "jetty": {
+   "sign": "barrier",
+   "via": "barrier",
+   "relation": "broader",
+   "auto": false
+  },
+  "jock": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "synonym",
+   "auto": true
+  },
+  "johnny": {
+   "sign": "soldier",
+   "via": "soldier",
+   "relation": "broader",
+   "auto": false
+  },
+  "jolly": {
+   "sign": "merry",
+   "via": "merry",
+   "relation": "synonym",
+   "auto": true
+  },
+  "jonathan": {
+   "sign": "apple",
+   "via": "apple",
+   "relation": "broader",
+   "auto": false
+  },
+  "journal": {
+   "sign": "diary",
+   "via": "diary",
+   "relation": "synonym",
+   "auto": true
+  },
+  "judgment": {
+   "sign": "opinion",
+   "via": "opinion",
+   "relation": "definition",
+   "auto": true
+  },
+  "jumbo": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "kaiser": {
+   "sign": "emperor",
+   "via": "emperor",
+   "relation": "broader",
+   "auto": false
+  },
+  "kale": {
+   "sign": "money",
+   "via": "money",
+   "relation": "broader",
+   "auto": false
+  },
+  "karma": {
+   "sign": "fate",
+   "via": "fate",
+   "relation": "broader",
+   "auto": false
+  },
+  "keep": {
+   "sign": "continue",
+   "via": "continue",
+   "relation": "synonym",
+   "auto": true
+  },
+  "kg": {
+   "sign": "kilogram",
+   "via": "kilogram",
+   "relation": "synonym",
+   "auto": true
+  },
+  "kicker": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "kilo": {
+   "sign": "kilogram",
+   "via": "kilogram",
+   "relation": "synonym",
+   "auto": true
+  },
+  "kilometre": {
+   "sign": "kilometer",
+   "via": "kilometer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "kindred": {
+   "sign": "similar",
+   "via": "similar",
+   "relation": "similar",
+   "auto": true
+  },
+  "kinky": {
+   "sign": "abnormal",
+   "via": "abnormal",
+   "relation": "similar",
+   "auto": true
+  },
+  "km": {
+   "sign": "kilometer",
+   "via": "kilometer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "knockout": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "kudos": {
+   "sign": "congratulations!",
+   "via": "congratulations",
+   "relation": "synonym",
+   "auto": true
+  },
+  "lab": {
+   "sign": "laboratory",
+   "via": "laboratory",
+   "relation": "synonym",
+   "auto": true
+  },
+  "labour": {
+   "sign": "labor",
+   "via": "labor",
+   "relation": "synonym",
+   "auto": true
+  },
+  "lack": {
+   "sign": "deficiency",
+   "via": "deficiency",
+   "relation": "synonym",
+   "auto": true
+  },
+  "laguna": {
+   "sign": "lagoon",
+   "via": "lagoon",
+   "relation": "synonym",
+   "auto": true
+  },
+  "large": {
+   "sign": "big",
+   "via": "big",
+   "relation": "synonym",
+   "auto": true
+  },
+  "larger": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "lashing": {
+   "sign": "corporal-punishment",
+   "via": "corporal punishment",
+   "relation": "broader",
+   "auto": false
+  },
+  "lass": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "definition",
+   "auto": true
+  },
+  "latent": {
+   "sign": "potential",
+   "via": "potential",
+   "relation": "similar",
+   "auto": true
+  },
+  "laughable": {
+   "sign": "foolish",
+   "via": "foolish",
+   "relation": "similar",
+   "auto": true
+  },
+  "launch": {
+   "sign": "establish",
+   "via": "establish",
+   "relation": "synonym",
+   "auto": true
+  },
+  "lavish": {
+   "sign": "generous",
+   "via": "generous",
+   "relation": "similar",
+   "auto": true
+  },
+  "lb": {
+   "sign": "pound",
+   "via": "pound",
+   "relation": "synonym",
+   "auto": true
+  },
+  "leak": {
+   "sign": "hole",
+   "via": "hole",
+   "relation": "broader",
+   "auto": false
+  },
+  "leap": {
+   "sign": "jump",
+   "via": "jump",
+   "relation": "synonym",
+   "auto": true
+  },
+  "lecturer": {
+   "sign": "professional",
+   "via": "professional",
+   "relation": "broader",
+   "auto": false
+  },
+  "lengthy": {
+   "sign": "long-time",
+   "via": "long",
+   "relation": "similar",
+   "auto": true
+  },
+  "lethal": {
+   "sign": "fatal",
+   "via": "fatal",
+   "relation": "similar",
+   "auto": true
+  },
+  "letterman": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "definition",
+   "auto": true
+  },
+  "leveraging": {
+   "sign": "finance",
+   "via": "finance",
+   "relation": "broader",
+   "auto": false
+  },
+  "lifeless": {
+   "sign": "dead",
+   "via": "dead",
+   "relation": "similar",
+   "auto": true
+  },
+  "lifelong": {
+   "sign": "long-time",
+   "via": "long",
+   "relation": "similar",
+   "auto": true
+  },
+  "lightweight": {
+   "sign": "boxer",
+   "via": "boxer",
+   "relation": "broader",
+   "auto": false
+  },
+  "likewise": {
+   "sign": "also",
+   "via": "also",
+   "relation": "synonym",
+   "auto": true
+  },
+  "limo": {
+   "sign": "limousine",
+   "via": "limousine",
+   "relation": "synonym",
+   "auto": true
+  },
+  "linebacker": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "lineman": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "linguistics": {
+   "sign": "science",
+   "via": "science",
+   "relation": "broader",
+   "auto": false
+  },
+  "literal": {
+   "sign": "TRUE",
+   "via": "true",
+   "relation": "similar",
+   "auto": true
+  },
+  "litre": {
+   "sign": "liter",
+   "via": "liter",
+   "relation": "synonym",
+   "auto": true
+  },
+  "littered": {
+   "sign": "untidy",
+   "via": "untidy",
+   "relation": "similar",
+   "auto": true
+  },
+  "livelihood": {
+   "sign": "resource",
+   "via": "resource",
+   "relation": "broader",
+   "auto": false
+  },
+  "loader": {
+   "sign": "laborer",
+   "via": "laborer",
+   "relation": "definition",
+   "auto": true
+  },
+  "locating": {
+   "sign": "positioning",
+   "via": "positioning",
+   "relation": "synonym",
+   "auto": true
+  },
+  "lodge": {
+   "sign": "live",
+   "via": "live",
+   "relation": "broader",
+   "auto": false
+  },
+  "loft": {
+   "sign": "attic",
+   "via": "attic",
+   "relation": "synonym",
+   "auto": true
+  },
+  "lolita": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "broader",
+   "auto": false
+  },
+  "lone": {
+   "sign": "lonely",
+   "via": "lonely",
+   "relation": "synonym",
+   "auto": true
+  },
+  "loneliness": {
+   "sign": "isolation",
+   "via": "isolation",
+   "relation": "broader",
+   "auto": false
+  },
+  "lonesome": {
+   "sign": "only",
+   "via": "only",
+   "relation": "synonym",
+   "auto": true
+  },
+  "longstanding": {
+   "sign": "long-time",
+   "via": "long",
+   "relation": "similar",
+   "auto": true
+  },
+  "lookout": {
+   "sign": "scout",
+   "via": "scout",
+   "relation": "synonym",
+   "auto": true
+  },
+  "loom": {
+   "sign": "appear",
+   "via": "appear",
+   "relation": "broader",
+   "auto": false
+  },
+  "lorry": {
+   "sign": "wagon",
+   "via": "wagon",
+   "relation": "broader",
+   "auto": false
+  },
+  "lotto": {
+   "sign": "game",
+   "via": "game",
+   "relation": "definition",
+   "auto": true
+  },
+  "ludicrous": {
+   "sign": "humorous",
+   "via": "humorous",
+   "relation": "similar",
+   "auto": true
+  },
+  "lulu": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "luncheon": {
+   "sign": "lunch",
+   "via": "lunch",
+   "relation": "synonym",
+   "auto": true
+  },
+  "lurk": {
+   "sign": "hide",
+   "via": "hide",
+   "relation": "broader",
+   "auto": false
+  },
+  "macaroni": {
+   "sign": "man",
+   "via": "man",
+   "relation": "broader",
+   "auto": false
+  },
+  "macbeth": {
+   "sign": "king",
+   "via": "king",
+   "relation": "definition",
+   "auto": true
+  },
+  "mack": {
+   "sign": "raincoat",
+   "via": "raincoat",
+   "relation": "broader",
+   "auto": false
+  },
+  "madame": {
+   "sign": "madam",
+   "via": "madam",
+   "relation": "broader",
+   "auto": false
+  },
+  "madonna": {
+   "sign": "mother",
+   "via": "mother",
+   "relation": "definition",
+   "auto": true
+  },
+  "maestro": {
+   "sign": "master",
+   "via": "master",
+   "relation": "synonym",
+   "auto": true
+  },
+  "magneto": {
+   "sign": "engine",
+   "via": "engine",
+   "relation": "broader",
+   "auto": false
+  },
+  "maiden": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "broader",
+   "auto": false
+  },
+  "mailbox": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "maize": {
+   "sign": "corn",
+   "via": "corn",
+   "relation": "synonym",
+   "auto": true
+  },
+  "makeshift": {
+   "sign": "temporary",
+   "via": "temporary",
+   "relation": "similar",
+   "auto": true
+  },
+  "malaya": {
+   "sign": "malaysia",
+   "via": "malaysia",
+   "relation": "synonym",
+   "auto": true
+  },
+  "malnutrition": {
+   "sign": "disease",
+   "via": "disease",
+   "relation": "broader",
+   "auto": false
+  },
+  "mammoth": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "mandela": {
+   "sign": "nelson-mandela",
+   "via": "nelson mandela",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mane": {
+   "sign": "hair",
+   "via": "hair",
+   "relation": "broader",
+   "auto": false
+  },
+  "manic": {
+   "sign": "wild",
+   "via": "wild",
+   "relation": "similar",
+   "auto": true
+  },
+  "manner": {
+   "sign": "mode",
+   "via": "mode",
+   "relation": "synonym",
+   "auto": true
+  },
+  "manor": {
+   "sign": "house",
+   "via": "house",
+   "relation": "broader",
+   "auto": false
+  },
+  "mantra": {
+   "sign": "motto",
+   "via": "motto",
+   "relation": "broader",
+   "auto": false
+  },
+  "manufacturer": {
+   "sign": "business",
+   "via": "business",
+   "relation": "definition",
+   "auto": true
+  },
+  "mapping": {
+   "sign": "function",
+   "via": "function",
+   "relation": "synonym",
+   "auto": true
+  },
+  "marcel": {
+   "sign": "hair",
+   "via": "hair",
+   "relation": "broader",
+   "auto": false
+  },
+  "mark": {
+   "sign": "attach",
+   "via": "attach",
+   "relation": "broader",
+   "auto": false
+  },
+  "marquee": {
+   "sign": "shelter",
+   "via": "shelter",
+   "relation": "broader",
+   "auto": false
+  },
+  "mary": {
+   "sign": "mother",
+   "via": "mother",
+   "relation": "definition",
+   "auto": true
+  },
+  "masse": {
+   "sign": "stroke",
+   "via": "stroke",
+   "relation": "broader",
+   "auto": false
+  },
+  "massive": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "mater": {
+   "sign": "mother",
+   "via": "mother",
+   "relation": "broader",
+   "auto": false
+  },
+  "maternity": {
+   "sign": "pregnancy",
+   "via": "pregnancy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "matron": {
+   "sign": "wife",
+   "via": "wife",
+   "relation": "broader",
+   "auto": false
+  },
+  "matter": {
+   "sign": "concern",
+   "via": "concern",
+   "relation": "broader",
+   "auto": false
+  },
+  "mayo": {
+   "sign": "mayonnaise",
+   "via": "mayonnaise",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mcintosh": {
+   "sign": "apple",
+   "via": "apple",
+   "relation": "broader",
+   "auto": false
+  },
+  "meanwhile": {
+   "sign": "meantime",
+   "via": "meantime",
+   "relation": "synonym",
+   "auto": true
+  },
+  "memoir": {
+   "sign": "account",
+   "via": "account",
+   "relation": "definition",
+   "auto": true
+  },
+  "memorandum": {
+   "sign": "memo",
+   "via": "memo",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mend": {
+   "sign": "repair",
+   "via": "repair",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mercer": {
+   "sign": "trader",
+   "via": "trader",
+   "relation": "broader",
+   "auto": false
+  },
+  "merchandise": {
+   "sign": "product",
+   "via": "product",
+   "relation": "synonym",
+   "auto": true
+  },
+  "merchandising": {
+   "sign": "marketing",
+   "via": "marketing",
+   "relation": "synonym",
+   "auto": true
+  },
+  "meridian": {
+   "sign": "summit",
+   "via": "summit",
+   "relation": "synonym",
+   "auto": true
+  },
+  "messy": {
+   "sign": "untidy",
+   "via": "untidy",
+   "relation": "similar",
+   "auto": true
+  },
+  "metadata": {
+   "sign": "data",
+   "via": "data",
+   "relation": "definition",
+   "auto": true
+  },
+  "meticulous": {
+   "sign": "precise",
+   "via": "precise",
+   "relation": "similar",
+   "auto": true
+  },
+  "metre": {
+   "sign": "meter",
+   "via": "meter",
+   "relation": "synonym",
+   "auto": true
+  },
+  "metric": {
+   "sign": "function",
+   "via": "function",
+   "relation": "definition",
+   "auto": true
+  },
+  "metro": {
+   "sign": "subway",
+   "via": "subway",
+   "relation": "synonym",
+   "auto": true
+  },
+  "metropolis": {
+   "sign": "city",
+   "via": "city",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mg": {
+   "sign": "milligram",
+   "via": "milligram",
+   "relation": "synonym",
+   "auto": true
+  },
+  "michael": {
+   "sign": "angel",
+   "via": "angel",
+   "relation": "broader",
+   "auto": false
+  },
+  "midday": {
+   "sign": "noon_time",
+   "via": "noon",
+   "relation": "synonym",
+   "auto": true
+  },
+  "middleweight": {
+   "sign": "boxer",
+   "via": "boxer",
+   "relation": "broader",
+   "auto": false
+  },
+  "midfield": {
+   "sign": "middle",
+   "via": "middle",
+   "relation": "definition",
+   "auto": true
+  },
+  "midget": {
+   "sign": "dwarf",
+   "via": "dwarf",
+   "relation": "synonym",
+   "auto": true
+  },
+  "midst": {
+   "sign": "inside",
+   "via": "inside",
+   "relation": "broader",
+   "auto": false
+  },
+  "mike": {
+   "sign": "microphone",
+   "via": "microphone",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mileage": {
+   "sign": "distance",
+   "via": "distance",
+   "relation": "definition",
+   "auto": true
+  },
+  "milkshake": {
+   "sign": "milk-shake",
+   "via": "milk shake",
+   "relation": "synonym",
+   "auto": true
+  },
+  "minimise": {
+   "sign": "inform",
+   "via": "inform",
+   "relation": "broader",
+   "auto": false
+  },
+  "miscellaneous": {
+   "sign": "mixed",
+   "via": "mixed",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mischievous": {
+   "sign": "playful",
+   "via": "playful",
+   "relation": "similar",
+   "auto": true
+  },
+  "misconception": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "misguided": {
+   "sign": "foolish",
+   "via": "foolish",
+   "relation": "similar",
+   "auto": true
+  },
+  "missionary": {
+   "sign": "teacher",
+   "via": "teacher",
+   "relation": "broader",
+   "auto": false
+  },
+  "missy": {
+   "sign": "girl",
+   "via": "girl",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mist": {
+   "sign": "aerosol",
+   "via": "aerosol",
+   "relation": "broader",
+   "auto": false
+  },
+  "mistress": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "broader",
+   "auto": false
+  },
+  "misunderstand": {
+   "sign": "interpret",
+   "via": "interpret",
+   "relation": "broader",
+   "auto": false
+  },
+  "misuse": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "broader",
+   "auto": false
+  },
+  "mitt": {
+   "sign": "hand",
+   "via": "hand",
+   "relation": "synonym",
+   "auto": true
+  },
+  "ml": {
+   "sign": "millilitre",
+   "via": "millilitre",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mm": {
+   "sign": "millimeter",
+   "via": "millimeter",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mobilize": {
+   "sign": "gather",
+   "via": "gather",
+   "relation": "broader",
+   "auto": false
+  },
+  "modernist": {
+   "sign": "artist",
+   "via": "artist",
+   "relation": "definition",
+   "auto": true
+  },
+  "module": {
+   "sign": "faculty",
+   "via": "faculty",
+   "relation": "synonym",
+   "auto": true
+  },
+  "moist": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "mojo": {
+   "sign": "magic",
+   "via": "magic",
+   "relation": "definition",
+   "auto": true
+  },
+  "molasses": {
+   "sign": "syrup",
+   "via": "syrup",
+   "relation": "broader",
+   "auto": false
+  },
+  "momentary": {
+   "sign": "short-time",
+   "via": "short",
+   "relation": "similar",
+   "auto": true
+  },
+  "monarch": {
+   "sign": "representative",
+   "via": "representative",
+   "relation": "broader",
+   "auto": false
+  },
+  "monolithic": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "monsieur": {
+   "sign": "man",
+   "via": "man",
+   "relation": "broader",
+   "auto": false
+  },
+  "monstrous": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "montage": {
+   "sign": "collage",
+   "via": "collage",
+   "relation": "synonym",
+   "auto": true
+  },
+  "monte": {
+   "sign": "cards",
+   "via": "cards",
+   "relation": "broader",
+   "auto": false
+  },
+  "morals": {
+   "sign": "ethics",
+   "via": "ethics",
+   "relation": "synonym",
+   "auto": true
+  },
+  "moreover": {
+   "sign": "furthermore",
+   "via": "furthermore",
+   "relation": "synonym",
+   "auto": true
+  },
+  "morn": {
+   "sign": "morning",
+   "via": "morning",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mount": {
+   "sign": "attach",
+   "via": "attach",
+   "relation": "broader",
+   "auto": false
+  },
+  "moustache": {
+   "sign": "mustache",
+   "via": "mustache",
+   "relation": "synonym",
+   "auto": true
+  },
+  "mover": {
+   "sign": "employee",
+   "via": "employee",
+   "relation": "broader",
+   "auto": false
+  },
+  "mrna": {
+   "sign": "polymer",
+   "via": "polymer",
+   "relation": "broader",
+   "auto": false
+  },
+  "multiculturalism": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "definition",
+   "auto": true
+  },
+  "mundane": {
+   "sign": "routine",
+   "via": "routine",
+   "relation": "synonym",
+   "auto": true
+  },
+  "municipality": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "murphy": {
+   "sign": "potato",
+   "via": "potato",
+   "relation": "synonym",
+   "auto": true
+  },
+  "muster": {
+   "sign": "gather",
+   "via": "gather",
+   "relation": "broader",
+   "auto": false
+  },
+  "mysticism": {
+   "sign": "religion",
+   "via": "religion",
+   "relation": "definition",
+   "auto": true
+  },
+  "nada": {
+   "sign": "nothing",
+   "via": "nothing",
+   "relation": "synonym",
+   "auto": true
+  },
+  "nafta": {
+   "sign": "trade",
+   "via": "trade",
+   "relation": "broader",
+   "auto": false
+  },
+  "nameless": {
+   "sign": "anonymous",
+   "via": "anonymous",
+   "relation": "similar",
+   "auto": true
+  },
+  "nanny": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "definition",
+   "auto": true
+  },
+  "naomi": {
+   "sign": "mother",
+   "via": "mother",
+   "relation": "definition",
+   "auto": true
+  },
+  "narcissistic": {
+   "sign": "selfish",
+   "via": "selfish",
+   "relation": "similar",
+   "auto": true
+  },
+  "naturalist": {
+   "sign": "philosopher",
+   "via": "philosopher",
+   "relation": "broader",
+   "auto": false
+  },
+  "needless": {
+   "sign": "unnecessary",
+   "via": "unnecessary",
+   "relation": "similar",
+   "auto": true
+  },
+  "ness": {
+   "sign": "cape",
+   "via": "cape",
+   "relation": "synonym",
+   "auto": true
+  },
+  "newborn": {
+   "sign": "young",
+   "via": "young",
+   "relation": "similar",
+   "auto": true
+  },
+  "newfound": {
+   "sign": "new",
+   "via": "new",
+   "relation": "similar",
+   "auto": true
+  },
+  "newfoundland": {
+   "sign": "dog",
+   "via": "dog",
+   "relation": "broader",
+   "auto": false
+  },
+  "nifty": {
+   "sign": "good",
+   "via": "good",
+   "relation": "similar",
+   "auto": true
+  },
+  "nightfall": {
+   "sign": "dusk",
+   "via": "dusk",
+   "relation": "synonym",
+   "auto": true
+  },
+  "nightlife": {
+   "sign": "entertainment",
+   "via": "entertainment",
+   "relation": "definition",
+   "auto": true
+  },
+  "nighttime": {
+   "sign": "night",
+   "via": "night",
+   "relation": "synonym",
+   "auto": true
+  },
+  "nineties": {
+   "sign": "decade",
+   "via": "decade",
+   "relation": "definition",
+   "auto": true
+  },
+  "nomination": {
+   "sign": "appointment",
+   "via": "appointment",
+   "relation": "broader",
+   "auto": false
+  },
+  "nonetheless": {
+   "sign": "however",
+   "via": "however",
+   "relation": "synonym",
+   "auto": true
+  },
+  "nonstop": {
+   "sign": "direct",
+   "via": "direct",
+   "relation": "similar",
+   "auto": true
+  },
+  "norm": {
+   "sign": "average",
+   "via": "average",
+   "relation": "synonym",
+   "auto": true
+  },
+  "normally": {
+   "sign": "usually",
+   "via": "usually",
+   "relation": "synonym",
+   "auto": true
+  },
+  "notable": {
+   "sign": "worthy",
+   "via": "worthy",
+   "relation": "similar",
+   "auto": true
+  },
+  "noteworthy": {
+   "sign": "worthy",
+   "via": "worthy",
+   "relation": "similar",
+   "auto": true
+  },
+  "notice": {
+   "sign": "observe",
+   "via": "observe",
+   "relation": "synonym",
+   "auto": true
+  },
+  "notion": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "notwithstanding": {
+   "sign": "however",
+   "via": "however",
+   "relation": "synonym",
+   "auto": true
+  },
+  "nursery": {
+   "sign": "bedroom",
+   "via": "bedroom",
+   "relation": "broader",
+   "auto": false
+  },
+  "nylon": {
+   "sign": "polymer",
+   "via": "polymer",
+   "relation": "broader",
+   "auto": false
+  },
+  "objectionable": {
+   "sign": "obnoxious",
+   "via": "obnoxious",
+   "relation": "synonym",
+   "auto": true
+  },
+  "obscure": {
+   "sign": "hide",
+   "via": "hide",
+   "relation": "broader",
+   "auto": false
+  },
+  "observation": {
+   "sign": "observe",
+   "via": "observe",
+   "relation": "verb form",
+   "auto": true
+  },
+  "obstetrics": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "obtainable": {
+   "sign": "available-item",
+   "via": "available",
+   "relation": "similar",
+   "auto": true
+  },
+  "occur": {
+   "sign": "happen",
+   "via": "happen",
+   "relation": "synonym",
+   "auto": true
+  },
+  "octave": {
+   "sign": "festival",
+   "via": "festival",
+   "relation": "broader",
+   "auto": false
+  },
+  "oculus": {
+   "sign": "eye",
+   "via": "eye",
+   "relation": "synonym",
+   "auto": true
+  },
+  "odyssey": {
+   "sign": "journey",
+   "via": "journey",
+   "relation": "broader",
+   "auto": false
+  },
+  "offer": {
+   "sign": "supply",
+   "via": "supply",
+   "relation": "broader",
+   "auto": false
+  },
+  "offset": {
+   "sign": "balance",
+   "via": "balance",
+   "relation": "broader",
+   "auto": false
+  },
+  "oftentimes": {
+   "sign": "often",
+   "via": "often",
+   "relation": "synonym",
+   "auto": true
+  },
+  "older": {
+   "sign": "old",
+   "via": "old",
+   "relation": "similar",
+   "auto": true
+  },
+  "omit": {
+   "sign": "exclude",
+   "via": "exclude",
+   "relation": "synonym",
+   "auto": true
+  },
+  "ongoing": {
+   "sign": "current",
+   "via": "current",
+   "relation": "similar",
+   "auto": true
+  },
+  "oppression": {
+   "sign": "abuse",
+   "via": "abuse",
+   "relation": "broader",
+   "auto": false
+  },
+  "optical": {
+   "sign": "visual",
+   "via": "visual",
+   "relation": "synonym",
+   "auto": true
+  },
+  "optics": {
+   "sign": "physics",
+   "via": "physics",
+   "relation": "broader",
+   "auto": false
+  },
+  "organiser": {
+   "sign": "representative",
+   "via": "representative",
+   "relation": "broader",
+   "auto": false
+  },
+  "organize": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "origin": {
+   "sign": "source",
+   "via": "source",
+   "relation": "synonym",
+   "auto": true
+  },
+  "oscar": {
+   "sign": "honor",
+   "via": "honor",
+   "relation": "broader",
+   "auto": false
+  },
+  "outcome": {
+   "sign": "effect",
+   "via": "effect",
+   "relation": "synonym",
+   "auto": true
+  },
+  "outlaw": {
+   "sign": "forbid",
+   "via": "forbid",
+   "relation": "broader",
+   "auto": false
+  },
+  "outline": {
+   "sign": "describe",
+   "via": "describe",
+   "relation": "broader",
+   "auto": false
+  },
+  "outperform": {
+   "sign": "beat",
+   "via": "beat",
+   "relation": "broader",
+   "auto": false
+  },
+  "output": {
+   "sign": "yield",
+   "via": "yield",
+   "relation": "synonym",
+   "auto": true
+  },
+  "overcast": {
+   "sign": "weather",
+   "via": "weather",
+   "relation": "broader",
+   "auto": false
+  },
+  "overpriced": {
+   "sign": "expensive",
+   "via": "expensive",
+   "relation": "similar",
+   "auto": true
+  },
+  "overrun": {
+   "sign": "invade",
+   "via": "invade",
+   "relation": "broader",
+   "auto": false
+  },
+  "oversized": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "pacific": {
+   "sign": "pacific-ocean",
+   "via": "pacific ocean",
+   "relation": "synonym",
+   "auto": true
+  },
+  "packet": {
+   "sign": "bundle",
+   "via": "bundle",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pact": {
+   "sign": "agreement",
+   "via": "agreement",
+   "relation": "broader",
+   "auto": false
+  },
+  "pagan": {
+   "sign": "infidel",
+   "via": "infidel",
+   "relation": "synonym",
+   "auto": true
+  },
+  "palace": {
+   "sign": "castle",
+   "via": "castle",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pallet": {
+   "sign": "palette",
+   "via": "palette",
+   "relation": "synonym",
+   "auto": true
+  },
+  "palsy": {
+   "sign": "paralysis",
+   "via": "paralysis",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pamphlet": {
+   "sign": "brochure",
+   "via": "brochure",
+   "relation": "synonym",
+   "auto": true
+  },
+  "panoramic": {
+   "sign": "wide",
+   "via": "wide",
+   "relation": "similar",
+   "auto": true
+  },
+  "pant": {
+   "sign": "blow",
+   "via": "blow",
+   "relation": "broader",
+   "auto": false
+  },
+  "para": {
+   "sign": "pregnancy",
+   "via": "pregnancy",
+   "relation": "broader",
+   "auto": false
+  },
+  "paragon": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "paramedic": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "parcel": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "parent": {
+   "sign": "father",
+   "via": "father",
+   "relation": "definition",
+   "auto": true
+  },
+  "parish": {
+   "sign": "community",
+   "via": "community",
+   "relation": "broader",
+   "auto": false
+  },
+  "parity": {
+   "sign": "pregnancy",
+   "via": "pregnancy",
+   "relation": "broader",
+   "auto": false
+  },
+  "parlor": {
+   "sign": "living-room",
+   "via": "living room",
+   "relation": "synonym",
+   "auto": true
+  },
+  "partake": {
+   "sign": "share",
+   "via": "share",
+   "relation": "broader",
+   "auto": false
+  },
+  "participation": {
+   "sign": "participate",
+   "via": "participate",
+   "relation": "verb form",
+   "auto": true
+  },
+  "particular": {
+   "sign": "special",
+   "via": "special",
+   "relation": "synonym",
+   "auto": true
+  },
+  "partnership": {
+   "sign": "business",
+   "via": "business",
+   "relation": "broader",
+   "auto": false
+  },
+  "pastor": {
+   "sign": "minister-government",
+   "via": "minister",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pathetic": {
+   "sign": "poor",
+   "via": "poor",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pathologist": {
+   "sign": "diagnostician",
+   "via": "diagnostician",
+   "relation": "synonym",
+   "auto": true
+  },
+  "patron": {
+   "sign": "customer",
+   "via": "customer",
+   "relation": "broader",
+   "auto": false
+  },
+  "pavilion": {
+   "sign": "shelter",
+   "via": "shelter",
+   "relation": "broader",
+   "auto": false
+  },
+  "payment": {
+   "sign": "pay-money",
+   "via": "pay",
+   "relation": "verb form",
+   "auto": true
+  },
+  "peculiar": {
+   "sign": "curious",
+   "via": "curious",
+   "relation": "synonym",
+   "auto": true
+  },
+  "peddling": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "pediatrics": {
+   "sign": "paediatrics",
+   "via": "paediatrics",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pedigree": {
+   "sign": "lineage",
+   "via": "lineage",
+   "relation": "synonym",
+   "auto": true
+  },
+  "peeing": {
+   "sign": "excretion",
+   "via": "excretion",
+   "relation": "broader",
+   "auto": false
+  },
+  "pembroke": {
+   "sign": "dog",
+   "via": "dog",
+   "relation": "broader",
+   "auto": false
+  },
+  "penetrating": {
+   "sign": "keen",
+   "via": "keen",
+   "relation": "synonym",
+   "auto": true
+  },
+  "penthouse": {
+   "sign": "apartment",
+   "via": "apartment",
+   "relation": "definition",
+   "auto": true
+  },
+  "perilous": {
+   "sign": "dangerous",
+   "via": "dangerous",
+   "relation": "similar",
+   "auto": true
+  },
+  "perish": {
+   "sign": "die",
+   "via": "die",
+   "relation": "synonym",
+   "auto": true
+  },
+  "perk": {
+   "sign": "benefit",
+   "via": "benefit",
+   "relation": "broader",
+   "auto": false
+  },
+  "permit": {
+   "sign": "allow",
+   "via": "allow",
+   "relation": "synonym",
+   "auto": true
+  },
+  "perpetual": {
+   "sign": "eternal",
+   "via": "eternal",
+   "relation": "synonym",
+   "auto": true
+  },
+  "persecution": {
+   "sign": "persecute",
+   "via": "persecute",
+   "relation": "verb form",
+   "auto": true
+  },
+  "persia": {
+   "sign": "empire",
+   "via": "empire",
+   "relation": "definition",
+   "auto": true
+  },
+  "perverted": {
+   "sign": "abnormal",
+   "via": "abnormal",
+   "relation": "similar",
+   "auto": true
+  },
+  "pesky": {
+   "sign": "annoying",
+   "via": "annoying",
+   "relation": "synonym",
+   "auto": true
+  },
+  "petite": {
+   "sign": "tiny",
+   "via": "tiny",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pharmacology": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "phase": {
+   "sign": "stage",
+   "via": "stage",
+   "relation": "synonym",
+   "auto": true
+  },
+  "philosophy": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "synonym",
+   "auto": true
+  },
+  "phoebe": {
+   "sign": "five",
+   "via": "five",
+   "relation": "synonym",
+   "auto": true
+  },
+  "physicist": {
+   "sign": "scientist",
+   "via": "scientist",
+   "relation": "definition",
+   "auto": true
+  },
+  "pic": {
+   "sign": "film",
+   "via": "film",
+   "relation": "synonym",
+   "auto": true
+  },
+  "picket": {
+   "sign": "scout",
+   "via": "scout",
+   "relation": "synonym",
+   "auto": true
+  },
+  "picturesque": {
+   "sign": "beautiful",
+   "via": "beautiful",
+   "relation": "similar",
+   "auto": true
+  },
+  "pike": {
+   "sign": "highway",
+   "via": "highway",
+   "relation": "broader",
+   "auto": false
+  },
+  "piling": {
+   "sign": "stilt",
+   "via": "stilt",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pinch": {
+   "sign": "nip",
+   "via": "nip",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pinky": {
+   "sign": "finger",
+   "via": "finger",
+   "relation": "definition",
+   "auto": true
+  },
+  "pinto": {
+   "sign": "horse",
+   "via": "horse",
+   "relation": "broader",
+   "auto": false
+  },
+  "pissing": {
+   "sign": "excretion",
+   "via": "excretion",
+   "relation": "broader",
+   "auto": false
+  },
+  "pitcher": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "pixie": {
+   "sign": "sprite",
+   "via": "sprite",
+   "relation": "broader",
+   "auto": false
+  },
+  "plainly": {
+   "sign": "obviously",
+   "via": "obviously",
+   "relation": "synonym",
+   "auto": true
+  },
+  "plant": {
+   "sign": "buildings",
+   "via": "buildings",
+   "relation": "definition",
+   "auto": true
+  },
+  "playbook": {
+   "sign": "notebook",
+   "via": "notebook",
+   "relation": "definition",
+   "auto": true
+  },
+  "player": {
+   "sign": "musician",
+   "via": "musician",
+   "relation": "synonym",
+   "auto": true
+  },
+  "playoff": {
+   "sign": "final",
+   "via": "final",
+   "relation": "definition",
+   "auto": true
+  },
+  "pleasurable": {
+   "sign": "enjoyable",
+   "via": "enjoyable",
+   "relation": "synonym",
+   "auto": true
+  },
+  "plot": {
+   "sign": "scheme",
+   "via": "scheme",
+   "relation": "broader",
+   "auto": false
+  },
+  "plume": {
+   "sign": "cheat",
+   "via": "cheat",
+   "relation": "broader",
+   "auto": false
+  },
+  "plump": {
+   "sign": "chubby",
+   "via": "chubby",
+   "relation": "synonym",
+   "auto": true
+  },
+  "plunge": {
+   "sign": "dive",
+   "via": "dive",
+   "relation": "synonym",
+   "auto": true
+  },
+  "poignant": {
+   "sign": "touching",
+   "via": "touching",
+   "relation": "synonym",
+   "auto": true
+  },
+  "polyester": {
+   "sign": "polymer",
+   "via": "polymer",
+   "relation": "broader",
+   "auto": false
+  },
+  "pool": {
+   "sign": "pond",
+   "via": "pond",
+   "relation": "synonym",
+   "auto": true
+  },
+  "popcorn": {
+   "sign": "corn",
+   "via": "corn",
+   "relation": "definition",
+   "auto": true
+  },
+  "populism": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "broader",
+   "auto": false
+  },
+  "porter": {
+   "sign": "laborer",
+   "via": "laborer",
+   "relation": "broader",
+   "auto": false
+  },
+  "portrayal": {
+   "sign": "portrait",
+   "via": "portrait",
+   "relation": "synonym",
+   "auto": true
+  },
+  "posh": {
+   "sign": "stylish",
+   "via": "stylish",
+   "relation": "similar",
+   "auto": true
+  },
+  "postgraduate": {
+   "sign": "student",
+   "via": "student",
+   "relation": "definition",
+   "auto": true
+  },
+  "posting": {
+   "sign": "poster",
+   "via": "poster",
+   "relation": "synonym",
+   "auto": true
+  },
+  "postmaster": {
+   "sign": "employer",
+   "via": "employer",
+   "relation": "broader",
+   "auto": false
+  },
+  "potty": {
+   "sign": "loving",
+   "via": "loving",
+   "relation": "similar",
+   "auto": true
+  },
+  "pouch": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "practise": {
+   "sign": "perform",
+   "via": "perform",
+   "relation": "broader",
+   "auto": false
+  },
+  "practitioner": {
+   "sign": "professional",
+   "via": "professional",
+   "relation": "broader",
+   "auto": false
+  },
+  "praise": {
+   "sign": "evaluate",
+   "via": "evaluate",
+   "relation": "broader",
+   "auto": false
+  },
+  "precedent": {
+   "sign": "example",
+   "via": "example",
+   "relation": "definition",
+   "auto": true
+  },
+  "precinct": {
+   "sign": "district",
+   "via": "district",
+   "relation": "definition",
+   "auto": true
+  },
+  "predominant": {
+   "sign": "frequent",
+   "via": "frequent",
+   "relation": "similar",
+   "auto": true
+  },
+  "preface": {
+   "sign": "section",
+   "via": "section",
+   "relation": "broader",
+   "auto": false
+  },
+  "prefecture": {
+   "sign": "district",
+   "via": "district",
+   "relation": "definition",
+   "auto": true
+  },
+  "preference": {
+   "sign": "prefer",
+   "via": "prefer",
+   "relation": "verb form",
+   "auto": true
+  },
+  "premier": {
+   "sign": "prime-minister",
+   "via": "prime minister",
+   "relation": "synonym",
+   "auto": true
+  },
+  "prentice": {
+   "sign": "apprentice",
+   "via": "apprentice",
+   "relation": "synonym",
+   "auto": true
+  },
+  "prep": {
+   "sign": "homework",
+   "via": "homework",
+   "relation": "synonym",
+   "auto": true
+  },
+  "preposterous": {
+   "sign": "foolish",
+   "via": "foolish",
+   "relation": "similar",
+   "auto": true
+  },
+  "prerequisite": {
+   "sign": "duty",
+   "via": "duty",
+   "relation": "broader",
+   "auto": false
+  },
+  "press": {
+   "sign": "touch",
+   "via": "touch",
+   "relation": "broader",
+   "auto": false
+  },
+  "presume": {
+   "sign": "assume",
+   "via": "assume",
+   "relation": "synonym",
+   "auto": true
+  },
+  "pretense": {
+   "sign": "dissimulation",
+   "via": "dissimulation",
+   "relation": "broader",
+   "auto": false
+  },
+  "prevail": {
+   "sign": "dominate",
+   "via": "dominate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "prevailing": {
+   "sign": "frequent",
+   "via": "frequent",
+   "relation": "similar",
+   "auto": true
+  },
+  "prevalent": {
+   "sign": "frequent",
+   "via": "frequent",
+   "relation": "similar",
+   "auto": true
+  },
+  "pricey": {
+   "sign": "expensive",
+   "via": "expensive",
+   "relation": "similar",
+   "auto": true
+  },
+  "prima": {
+   "sign": "apple",
+   "via": "apple",
+   "relation": "broader",
+   "auto": false
+  },
+  "primed": {
+   "sign": "ready",
+   "via": "ready",
+   "relation": "similar",
+   "auto": true
+  },
+  "primer": {
+   "sign": "textbook",
+   "via": "textbook",
+   "relation": "broader",
+   "auto": false
+  },
+  "primordial": {
+   "sign": "early",
+   "via": "early",
+   "relation": "similar",
+   "auto": true
+  },
+  "probate": {
+   "sign": "certificate",
+   "via": "certificate",
+   "relation": "broader",
+   "auto": false
+  },
+  "problematic": {
+   "sign": "questionable",
+   "via": "questionable",
+   "relation": "similar",
+   "auto": true
+  },
+  "proceed": {
+   "sign": "talk",
+   "via": "talk",
+   "relation": "broader",
+   "auto": false
+  },
+  "proctor": {
+   "sign": "monitor",
+   "via": "monitor",
+   "relation": "synonym",
+   "auto": true
+  },
+  "prodigy": {
+   "sign": "genius",
+   "via": "genius",
+   "relation": "broader",
+   "auto": false
+  },
+  "prof": {
+   "sign": "professor",
+   "via": "professor",
+   "relation": "synonym",
+   "auto": true
+  },
+  "proficient": {
+   "sign": "expert",
+   "via": "expert",
+   "relation": "synonym",
+   "auto": true
+  },
+  "profitability": {
+   "sign": "advantage",
+   "via": "advantage",
+   "relation": "broader",
+   "auto": false
+  },
+  "progeny": {
+   "sign": "offspring",
+   "via": "offspring",
+   "relation": "synonym",
+   "auto": true
+  },
+  "prohibit": {
+   "sign": "forbid",
+   "via": "forbid",
+   "relation": "synonym",
+   "auto": true
+  },
+  "prologue": {
+   "sign": "section",
+   "via": "section",
+   "relation": "broader",
+   "auto": false
+  },
+  "prolonged": {
+   "sign": "long-time",
+   "via": "long",
+   "relation": "similar",
+   "auto": true
+  },
+  "promote": {
+   "sign": "encourage",
+   "via": "encourage",
+   "relation": "synonym",
+   "auto": true
+  },
+  "propagation": {
+   "sign": "multiplication",
+   "via": "multiplication",
+   "relation": "synonym",
+   "auto": true
+  },
+  "propose": {
+   "sign": "declare",
+   "via": "declare",
+   "relation": "broader",
+   "auto": false
+  },
+  "prostate": {
+   "sign": "gland",
+   "via": "gland",
+   "relation": "broader",
+   "auto": false
+  },
+  "prostitute": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "definition",
+   "auto": true
+  },
+  "protagonist": {
+   "sign": "booster",
+   "via": "booster",
+   "relation": "synonym",
+   "auto": true
+  },
+  "protest": {
+   "sign": "complain",
+   "via": "complain",
+   "relation": "broader",
+   "auto": false
+  },
+  "proto": {
+   "sign": "early",
+   "via": "early",
+   "relation": "similar",
+   "auto": true
+  },
+  "protracted": {
+   "sign": "long-time",
+   "via": "long",
+   "relation": "similar",
+   "auto": true
+  },
+  "provenance": {
+   "sign": "source",
+   "via": "source",
+   "relation": "broader",
+   "auto": false
+  },
+  "provoke": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "proxy": {
+   "sign": "representative",
+   "via": "representative",
+   "relation": "broader",
+   "auto": false
+  },
+  "psychoanalysis": {
+   "sign": "therapy",
+   "via": "therapy",
+   "relation": "broader",
+   "auto": false
+  },
+  "psychotherapy": {
+   "sign": "psychiatry",
+   "via": "psychiatry",
+   "relation": "broader",
+   "auto": false
+  },
+  "publish": {
+   "sign": "print",
+   "via": "print",
+   "relation": "synonym",
+   "auto": true
+  },
+  "publisher": {
+   "sign": "firm",
+   "via": "firm",
+   "relation": "definition",
+   "auto": true
+  },
+  "publishing": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "puck": {
+   "sign": "sprite",
+   "via": "sprite",
+   "relation": "broader",
+   "auto": false
+  },
+  "puffy": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "punishable": {
+   "sign": "guilty",
+   "via": "guilty",
+   "relation": "similar",
+   "auto": true
+  },
+  "punt": {
+   "sign": "kick",
+   "via": "kick",
+   "relation": "broader",
+   "auto": false
+  },
+  "purchase": {
+   "sign": "buy",
+   "via": "buy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "purify": {
+   "sign": "improve",
+   "via": "improve",
+   "relation": "broader",
+   "auto": false
+  },
+  "putting": {
+   "sign": "stroke",
+   "via": "stroke",
+   "relation": "broader",
+   "auto": false
+  },
+  "quack": {
+   "sign": "doctor",
+   "via": "doctor",
+   "relation": "broader",
+   "auto": false
+  },
+  "quaint": {
+   "sign": "strange",
+   "via": "strange",
+   "relation": "similar",
+   "auto": true
+  },
+  "quartet": {
+   "sign": "four_number",
+   "via": "four",
+   "relation": "synonym",
+   "auto": true
+  },
+  "quasi": {
+   "sign": "similar",
+   "via": "similar",
+   "relation": "similar",
+   "auto": true
+  },
+  "queer": {
+   "sign": "curious",
+   "via": "curious",
+   "relation": "synonym",
+   "auto": true
+  },
+  "quell": {
+   "sign": "conquer",
+   "via": "conquer",
+   "relation": "broader",
+   "auto": false
+  },
+  "quote": {
+   "sign": "repeat",
+   "via": "repeat",
+   "relation": "broader",
+   "auto": false
+  },
+  "radio": {
+   "sign": "medium",
+   "via": "medium",
+   "relation": "definition",
+   "auto": true
+  },
+  "raging": {
+   "sign": "violent",
+   "via": "violent",
+   "relation": "similar",
+   "auto": true
+  },
+  "raid": {
+   "sign": "attack",
+   "via": "attack",
+   "relation": "broader",
+   "auto": false
+  },
+  "rail": {
+   "sign": "barrier",
+   "via": "barrier",
+   "relation": "definition",
+   "auto": true
+  },
+  "railing": {
+   "sign": "barrier",
+   "via": "barrier",
+   "relation": "definition",
+   "auto": true
+  },
+  "rails": {
+   "sign": "runway",
+   "via": "runway",
+   "relation": "synonym",
+   "auto": true
+  },
+  "raise": {
+   "sign": "lift",
+   "via": "lift",
+   "relation": "synonym",
+   "auto": true
+  },
+  "raja": {
+   "sign": "prince",
+   "via": "prince",
+   "relation": "definition",
+   "auto": true
+  },
+  "rambling": {
+   "sign": "untidy",
+   "via": "untidy",
+   "relation": "similar",
+   "auto": true
+  },
+  "rank": {
+   "sign": "line",
+   "via": "line",
+   "relation": "broader",
+   "auto": false
+  },
+  "raptor": {
+   "sign": "bird",
+   "via": "bird",
+   "relation": "broader",
+   "auto": false
+  },
+  "realise": {
+   "sign": "earn",
+   "via": "earn",
+   "relation": "synonym",
+   "auto": true
+  },
+  "realist": {
+   "sign": "philosopher",
+   "via": "philosopher",
+   "relation": "definition",
+   "auto": true
+  },
+  "realization": {
+   "sign": "realize",
+   "via": "realize",
+   "relation": "verb form",
+   "auto": true
+  },
+  "realtor": {
+   "sign": "broker",
+   "via": "broker",
+   "relation": "broader",
+   "auto": false
+  },
+  "reaper": {
+   "sign": "harvester",
+   "via": "harvester",
+   "relation": "synonym",
+   "auto": true
+  },
+  "reassured": {
+   "sign": "confident",
+   "via": "confident",
+   "relation": "similar",
+   "auto": true
+  },
+  "rebecca": {
+   "sign": "wife",
+   "via": "wife",
+   "relation": "definition",
+   "auto": true
+  },
+  "rebound": {
+   "sign": "bounce",
+   "via": "bounce",
+   "relation": "synonym",
+   "auto": true
+  },
+  "rebuke": {
+   "sign": "scold",
+   "via": "scold",
+   "relation": "synonym",
+   "auto": true
+  },
+  "recall": {
+   "sign": "remember",
+   "via": "remember",
+   "relation": "synonym",
+   "auto": true
+  },
+  "recap": {
+   "sign": "summary",
+   "via": "summary",
+   "relation": "definition",
+   "auto": true
+  },
+  "receipts": {
+   "sign": "revenue",
+   "via": "revenue",
+   "relation": "synonym",
+   "auto": true
+  },
+  "recite": {
+   "sign": "perform",
+   "via": "perform",
+   "relation": "broader",
+   "auto": false
+  },
+  "reckon": {
+   "sign": "expect",
+   "via": "expect",
+   "relation": "broader",
+   "auto": false
+  },
+  "recollection": {
+   "sign": "faculty",
+   "via": "faculty",
+   "relation": "broader",
+   "auto": false
+  },
+  "reconsider": {
+   "sign": "consider",
+   "via": "consider",
+   "relation": "broader",
+   "auto": false
+  },
+  "recount": {
+   "sign": "inform",
+   "via": "inform",
+   "relation": "broader",
+   "auto": false
+  },
+  "rector": {
+   "sign": "minister-government",
+   "via": "minister",
+   "relation": "synonym",
+   "auto": true
+  },
+  "recurrent": {
+   "sign": "repeated",
+   "via": "repeated",
+   "relation": "synonym",
+   "auto": true
+  },
+  "redefine": {
+   "sign": "define",
+   "via": "define",
+   "relation": "broader",
+   "auto": false
+  },
+  "redemption": {
+   "sign": "salvation",
+   "via": "salvation",
+   "relation": "synonym",
+   "auto": true
+  },
+  "redirect": {
+   "sign": "send",
+   "via": "send",
+   "relation": "broader",
+   "auto": false
+  },
+  "redundant": {
+   "sign": "extra",
+   "via": "extra",
+   "relation": "synonym",
+   "auto": true
+  },
+  "ref": {
+   "sign": "referee",
+   "via": "referee",
+   "relation": "synonym",
+   "auto": true
+  },
+  "refine": {
+   "sign": "improve",
+   "via": "improve",
+   "relation": "broader",
+   "auto": false
+  },
+  "refugee": {
+   "sign": "exile",
+   "via": "exile",
+   "relation": "definition",
+   "auto": true
+  },
+  "regard": {
+   "sign": "consider",
+   "via": "consider",
+   "relation": "synonym",
+   "auto": true
+  },
+  "regimen": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "registrar": {
+   "sign": "employee",
+   "via": "employee",
+   "relation": "broader",
+   "auto": false
+  },
+  "regulate": {
+   "sign": "adjust",
+   "via": "adjust",
+   "relation": "broader",
+   "auto": false
+  },
+  "rehearsal": {
+   "sign": "training",
+   "via": "training",
+   "relation": "broader",
+   "auto": false
+  },
+  "reign": {
+   "sign": "dominate",
+   "via": "dominate",
+   "relation": "synonym",
+   "auto": true
+  },
+  "reiterate": {
+   "sign": "repeat",
+   "via": "repeat",
+   "relation": "synonym",
+   "auto": true
+  },
+  "rejection": {
+   "sign": "reject",
+   "via": "reject",
+   "relation": "verb form",
+   "auto": true
+  },
+  "relentless": {
+   "sign": "persistent",
+   "via": "persistent",
+   "relation": "synonym",
+   "auto": true
+  },
+  "reliant": {
+   "sign": "dependent",
+   "via": "dependent",
+   "relation": "similar",
+   "auto": true
+  },
+  "relieve": {
+   "sign": "improve",
+   "via": "improve",
+   "relation": "broader",
+   "auto": false
+  },
+  "religious": {
+   "sign": "sacred",
+   "via": "sacred",
+   "relation": "similar",
+   "auto": true
+  },
+  "remain": {
+   "sign": "stay",
+   "via": "stay",
+   "relation": "synonym",
+   "auto": true
+  },
+  "remembrance": {
+   "sign": "remember",
+   "via": "remember",
+   "relation": "verb form",
+   "auto": true
+  },
+  "remuneration": {
+   "sign": "salary",
+   "via": "salary",
+   "relation": "synonym",
+   "auto": true
+  },
+  "rename": {
+   "sign": "call",
+   "via": "call",
+   "relation": "broader",
+   "auto": false
+  },
+  "render": {
+   "sign": "supply",
+   "via": "supply",
+   "relation": "synonym",
+   "auto": true
+  },
+  "renounce": {
+   "sign": "resign",
+   "via": "resign",
+   "relation": "broader",
+   "auto": false
+  },
+  "renown": {
+   "sign": "honour-esteem",
+   "via": "honour",
+   "relation": "broader",
+   "auto": false
+  },
+  "repayment": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "repel": {
+   "sign": "push",
+   "via": "push",
+   "relation": "broader",
+   "auto": false
+  },
+  "reputation": {
+   "sign": "honour-esteem",
+   "via": "honour",
+   "relation": "broader",
+   "auto": false
+  },
+  "request": {
+   "sign": "communicate",
+   "via": "communicate",
+   "relation": "broader",
+   "auto": false
+  },
+  "requirement": {
+   "sign": "require",
+   "via": "require",
+   "relation": "verb form",
+   "auto": true
+  },
+  "resale": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "researcher": {
+   "sign": "investigator",
+   "via": "investigator",
+   "relation": "synonym",
+   "auto": true
+  },
+  "resemble": {
+   "sign": "match",
+   "via": "match",
+   "relation": "broader",
+   "auto": false
+  },
+  "reservation": {
+   "sign": "district",
+   "via": "district",
+   "relation": "definition",
+   "auto": true
+  },
+  "resettlement": {
+   "sign": "relocation",
+   "via": "relocation",
+   "relation": "synonym",
+   "auto": true
+  },
+  "resort": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "broader",
+   "auto": false
+  },
+  "respective": {
+   "sign": "individual",
+   "via": "individual",
+   "relation": "similar",
+   "auto": true
+  },
+  "respite": {
+   "sign": "time-out",
+   "via": "time out",
+   "relation": "synonym",
+   "auto": true
+  },
+  "respond": {
+   "sign": "answer",
+   "via": "answer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "responsiveness": {
+   "sign": "reactivity",
+   "via": "reactivity",
+   "relation": "synonym",
+   "auto": true
+  },
+  "retaliate": {
+   "sign": "revenge",
+   "via": "revenge",
+   "relation": "synonym",
+   "auto": true
+  },
+  "reusable": {
+   "sign": "useful",
+   "via": "useful",
+   "relation": "similar",
+   "auto": true
+  },
+  "reuse": {
+   "sign": "apply",
+   "via": "apply",
+   "relation": "broader",
+   "auto": false
+  },
+  "revision": {
+   "sign": "revise",
+   "via": "revise",
+   "relation": "verb form",
+   "auto": true
+  },
+  "revoke": {
+   "sign": "play-game",
+   "via": "play",
+   "relation": "broader",
+   "auto": false
+  },
+  "revolutionary": {
+   "sign": "new",
+   "via": "new",
+   "relation": "similar",
+   "auto": true
+  },
+  "rhapsody": {
+   "sign": "poem",
+   "via": "poem",
+   "relation": "broader",
+   "auto": false
+  },
+  "rhino": {
+   "sign": "rhinoceros",
+   "via": "rhinoceros",
+   "relation": "synonym",
+   "auto": true
+  },
+  "rhodesia": {
+   "sign": "zimbabwe",
+   "via": "zimbabwe",
+   "relation": "synonym",
+   "auto": true
+  },
+  "rife": {
+   "sign": "frequent",
+   "via": "frequent",
+   "relation": "similar",
+   "auto": true
+  },
+  "rightful": {
+   "sign": "just",
+   "via": "just",
+   "relation": "similar",
+   "auto": true
+  },
+  "rigorous": {
+   "sign": "exact",
+   "via": "exact",
+   "relation": "similar",
+   "auto": true
+  },
+  "rinse": {
+   "sign": "wash-clothes",
+   "via": "wash",
+   "relation": "synonym",
+   "auto": true
+  },
+  "risk": {
+   "sign": "gamble",
+   "via": "gamble",
+   "relation": "synonym",
+   "auto": true
+  },
+  "risky": {
+   "sign": "dangerous",
+   "via": "dangerous",
+   "relation": "similar",
+   "auto": true
+  },
+  "roach": {
+   "sign": "hair",
+   "via": "hair",
+   "relation": "broader",
+   "auto": false
+  },
+  "roam": {
+   "sign": "stray",
+   "via": "stray",
+   "relation": "synonym",
+   "auto": true
+  },
+  "rocker": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "rocky": {
+   "sign": "rough",
+   "via": "rough",
+   "relation": "similar",
+   "auto": true
+  },
+  "rooms": {
+   "sign": "apartment",
+   "via": "apartment",
+   "relation": "definition",
+   "auto": true
+  },
+  "roost": {
+   "sign": "sit",
+   "via": "sit",
+   "relation": "broader",
+   "auto": false
+  },
+  "rosy": {
+   "sign": "optimistic",
+   "via": "optimistic",
+   "relation": "similar",
+   "auto": true
+  },
+  "rowdy": {
+   "sign": "bully",
+   "via": "bully",
+   "relation": "synonym",
+   "auto": true
+  },
+  "ruddy": {
+   "sign": "healthy",
+   "via": "healthy",
+   "relation": "similar",
+   "auto": true
+  },
+  "rundown": {
+   "sign": "summary",
+   "via": "summary",
+   "relation": "broader",
+   "auto": false
+  },
+  "rupture": {
+   "sign": "tear",
+   "via": "tear",
+   "relation": "synonym",
+   "auto": true
+  },
+  "rustic": {
+   "sign": "rural",
+   "via": "rural",
+   "relation": "similar",
+   "auto": true
+  },
+  "sack": {
+   "sign": "paper-bag",
+   "via": "paper bag",
+   "relation": "synonym",
+   "auto": true
+  },
+  "salah": {
+   "sign": "worship",
+   "via": "worship",
+   "relation": "broader",
+   "auto": false
+  },
+  "sale": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "salesman": {
+   "sign": "employee",
+   "via": "employee",
+   "relation": "broader",
+   "auto": false
+  },
+  "salon": {
+   "sign": "art-gallery",
+   "via": "art gallery",
+   "relation": "broader",
+   "auto": false
+  },
+  "saltwater": {
+   "sign": "water",
+   "via": "water",
+   "relation": "definition",
+   "auto": true
+  },
+  "salvage": {
+   "sign": "rescue",
+   "via": "rescue",
+   "relation": "broader",
+   "auto": false
+  },
+  "sample": {
+   "sign": "example",
+   "via": "example",
+   "relation": "broader",
+   "auto": false
+  },
+  "sampler": {
+   "sign": "station",
+   "via": "station",
+   "relation": "broader",
+   "auto": false
+  },
+  "samson": {
+   "sign": "judge",
+   "via": "judge",
+   "relation": "definition",
+   "auto": true
+  },
+  "sanction": {
+   "sign": "approve",
+   "via": "approve",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sandbox": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "sandy": {
+   "sign": "blonde",
+   "via": "blonde",
+   "relation": "similar",
+   "auto": true
+  },
+  "sarah": {
+   "sign": "wife",
+   "via": "wife",
+   "relation": "definition",
+   "auto": true
+  },
+  "savage": {
+   "sign": "brutal",
+   "via": "brutal",
+   "relation": "synonym",
+   "auto": true
+  },
+  "save": {
+   "sign": "rescue",
+   "via": "rescue",
+   "relation": "broader",
+   "auto": false
+  },
+  "savvy": {
+   "sign": "understand",
+   "via": "understand",
+   "relation": "broader",
+   "auto": false
+  },
+  "sawyer": {
+   "sign": "laborer",
+   "via": "laborer",
+   "relation": "broader",
+   "auto": false
+  },
+  "scavenger": {
+   "sign": "chemical-agent",
+   "via": "chemical agent",
+   "relation": "definition",
+   "auto": true
+  },
+  "scenic": {
+   "sign": "beautiful",
+   "via": "beautiful",
+   "relation": "similar",
+   "auto": true
+  },
+  "schoolboy": {
+   "sign": "boy",
+   "via": "boy",
+   "relation": "definition",
+   "auto": true
+  },
+  "schooner": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "scissors": {
+   "sign": "lever",
+   "via": "lever",
+   "relation": "broader",
+   "auto": false
+  },
+  "scooter": {
+   "sign": "boat",
+   "via": "boat",
+   "relation": "broader",
+   "auto": false
+  },
+  "scorched": {
+   "sign": "dry",
+   "via": "dry",
+   "relation": "similar",
+   "auto": true
+  },
+  "scots": {
+   "sign": "english",
+   "via": "english",
+   "relation": "broader",
+   "auto": false
+  },
+  "scottish": {
+   "sign": "english",
+   "via": "english",
+   "relation": "broader",
+   "auto": false
+  },
+  "scrappy": {
+   "sign": "aggressive",
+   "via": "aggressive",
+   "relation": "similar",
+   "auto": true
+  },
+  "scrimmage": {
+   "sign": "training",
+   "via": "training",
+   "relation": "broader",
+   "auto": false
+  },
+  "scrutiny": {
+   "sign": "examination",
+   "via": "examination",
+   "relation": "synonym",
+   "auto": true
+  },
+  "seat": {
+   "sign": "behind",
+   "via": "behind",
+   "relation": "synonym",
+   "auto": true
+  },
+  "seatbelt": {
+   "sign": "seat-belt",
+   "via": "seat belt",
+   "relation": "synonym",
+   "auto": true
+  },
+  "seawater": {
+   "sign": "water",
+   "via": "water",
+   "relation": "definition",
+   "auto": true
+  },
+  "secularism": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "definition",
+   "auto": true
+  },
+  "sedan": {
+   "sign": "car",
+   "via": "car",
+   "relation": "definition",
+   "auto": true
+  },
+  "select": {
+   "sign": "decide",
+   "via": "decide",
+   "relation": "broader",
+   "auto": false
+  },
+  "semantics": {
+   "sign": "science",
+   "via": "science",
+   "relation": "broader",
+   "auto": false
+  },
+  "sensitivity": {
+   "sign": "faculty",
+   "via": "faculty",
+   "relation": "broader",
+   "auto": false
+  },
+  "sensual": {
+   "sign": "physical",
+   "via": "physical",
+   "relation": "similar",
+   "auto": true
+  },
+  "sentiment": {
+   "sign": "opinion",
+   "via": "opinion",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sentimental": {
+   "sign": "tender",
+   "via": "tender",
+   "relation": "similar",
+   "auto": true
+  },
+  "sentinel": {
+   "sign": "scout",
+   "via": "scout",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sentry": {
+   "sign": "scout",
+   "via": "scout",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sept": {
+   "sign": "september",
+   "via": "september",
+   "relation": "synonym",
+   "auto": true
+  },
+  "serenity": {
+   "sign": "calm-weather",
+   "via": "calm",
+   "relation": "broader",
+   "auto": false
+  },
+  "serpent": {
+   "sign": "snake",
+   "via": "snake",
+   "relation": "synonym",
+   "auto": true
+  },
+  "setup": {
+   "sign": "apparatus",
+   "via": "apparatus",
+   "relation": "synonym",
+   "auto": true
+  },
+  "seventies": {
+   "sign": "decade",
+   "via": "decade",
+   "relation": "definition",
+   "auto": true
+  },
+  "severe": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "sham": {
+   "sign": "fake",
+   "via": "fake",
+   "relation": "synonym",
+   "auto": true
+  },
+  "shattering": {
+   "sign": "loud",
+   "via": "loud",
+   "relation": "similar",
+   "auto": true
+  },
+  "sheik": {
+   "sign": "sheikh",
+   "via": "sheikh",
+   "relation": "synonym",
+   "auto": true
+  },
+  "shia": {
+   "sign": "sect",
+   "via": "sect",
+   "relation": "broader",
+   "auto": false
+  },
+  "shifter": {
+   "sign": "employee",
+   "via": "employee",
+   "relation": "broader",
+   "auto": false
+  },
+  "shipwreck": {
+   "sign": "ship",
+   "via": "ship",
+   "relation": "broader",
+   "auto": false
+  },
+  "shire": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "shitting": {
+   "sign": "excretion",
+   "via": "excretion",
+   "relation": "broader",
+   "auto": false
+  },
+  "shiva": {
+   "sign": "week",
+   "via": "week",
+   "relation": "broader",
+   "auto": false
+  },
+  "shoemaker": {
+   "sign": "cobbler",
+   "via": "cobbler",
+   "relation": "synonym",
+   "auto": true
+  },
+  "shoot": {
+   "sign": "injure",
+   "via": "injure",
+   "relation": "broader",
+   "auto": false
+  },
+  "shooter": {
+   "sign": "ball",
+   "via": "ball",
+   "relation": "broader",
+   "auto": false
+  },
+  "shootout": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "shot": {
+   "sign": "shooting",
+   "via": "shooting",
+   "relation": "synonym",
+   "auto": true
+  },
+  "shrewd": {
+   "sign": "smart",
+   "via": "smart",
+   "relation": "similar",
+   "auto": true
+  },
+  "shudder": {
+   "sign": "shiver",
+   "via": "shiver",
+   "relation": "synonym",
+   "auto": true
+  },
+  "shun": {
+   "sign": "avoid",
+   "via": "avoid",
+   "relation": "broader",
+   "auto": false
+  },
+  "siam": {
+   "sign": "thailand",
+   "via": "thailand",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sickle": {
+   "sign": "cutlery",
+   "via": "cutlery",
+   "relation": "broader",
+   "auto": false
+  },
+  "sieve": {
+   "sign": "filter",
+   "via": "filter",
+   "relation": "broader",
+   "auto": false
+  },
+  "signature": {
+   "sign": "sign-language",
+   "via": "sign",
+   "relation": "verb form",
+   "auto": true
+  },
+  "significant": {
+   "sign": "substantial",
+   "via": "substantial",
+   "relation": "synonym",
+   "auto": true
+  },
+  "silicone": {
+   "sign": "polymer",
+   "via": "polymer",
+   "relation": "broader",
+   "auto": false
+  },
+  "simplistic": {
+   "sign": "simple",
+   "via": "simple",
+   "relation": "similar",
+   "auto": true
+  },
+  "simultaneous": {
+   "sign": "coincidental",
+   "via": "coincidental",
+   "relation": "synonym",
+   "auto": true
+  },
+  "singularity": {
+   "sign": "uniqueness",
+   "via": "uniqueness",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sire": {
+   "sign": "create",
+   "via": "create",
+   "relation": "broader",
+   "auto": false
+  },
+  "sis": {
+   "sign": "sister",
+   "via": "sister",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sixties": {
+   "sign": "decade",
+   "via": "decade",
+   "relation": "definition",
+   "auto": true
+  },
+  "sizable": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "sizeable": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "skateboard": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "skateboarding": {
+   "sign": "sport",
+   "via": "sport",
+   "relation": "definition",
+   "auto": true
+  },
+  "skating": {
+   "sign": "sport",
+   "via": "sport",
+   "relation": "definition",
+   "auto": true
+  },
+  "skepticism": {
+   "sign": "disbelief",
+   "via": "disbelief",
+   "relation": "synonym",
+   "auto": true
+  },
+  "skiing": {
+   "sign": "sport",
+   "via": "sport",
+   "relation": "definition",
+   "auto": true
+  },
+  "skillet": {
+   "sign": "frying-pan",
+   "via": "frying pan",
+   "relation": "synonym",
+   "auto": true
+  },
+  "skip": {
+   "sign": "neglect",
+   "via": "neglect",
+   "relation": "broader",
+   "auto": false
+  },
+  "skipper": {
+   "sign": "student",
+   "via": "student",
+   "relation": "definition",
+   "auto": true
+  },
+  "skirmish": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "slaying": {
+   "sign": "murder",
+   "via": "murder",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sleepless": {
+   "sign": "awake",
+   "via": "awake",
+   "relation": "similar",
+   "auto": true
+  },
+  "sleepy": {
+   "sign": "asleep",
+   "via": "asleep",
+   "relation": "similar",
+   "auto": true
+  },
+  "slicing": {
+   "sign": "stroke",
+   "via": "stroke",
+   "relation": "broader",
+   "auto": false
+  },
+  "slight": {
+   "sign": "offense",
+   "via": "offense",
+   "relation": "broader",
+   "auto": false
+  },
+  "slightly": {
+   "sign": "somewhat",
+   "via": "somewhat",
+   "relation": "synonym",
+   "auto": true
+  },
+  "slogan": {
+   "sign": "motto",
+   "via": "motto",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sloppy": {
+   "sign": "untidy",
+   "via": "untidy",
+   "relation": "similar",
+   "auto": true
+  },
+  "slough": {
+   "sign": "gangrene",
+   "via": "gangrene",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sluggish": {
+   "sign": "slow",
+   "via": "slow",
+   "relation": "similar",
+   "auto": true
+  },
+  "slum": {
+   "sign": "district",
+   "via": "district",
+   "relation": "definition",
+   "auto": true
+  },
+  "slumber": {
+   "sign": "sleep",
+   "via": "sleep",
+   "relation": "synonym",
+   "auto": true
+  },
+  "smoke": {
+   "sign": "aerosol",
+   "via": "aerosol",
+   "relation": "broader",
+   "auto": false
+  },
+  "smoothie": {
+   "sign": "hypocrite",
+   "via": "hypocrite",
+   "relation": "broader",
+   "auto": false
+  },
+  "snap": {
+   "sign": "speak",
+   "via": "speak",
+   "relation": "broader",
+   "auto": false
+  },
+  "snitch": {
+   "sign": "steal",
+   "via": "steal",
+   "relation": "broader",
+   "auto": false
+  },
+  "snow": {
+   "sign": "weather",
+   "via": "weather",
+   "relation": "broader",
+   "auto": false
+  },
+  "snowfall": {
+   "sign": "weather",
+   "via": "weather",
+   "relation": "broader",
+   "auto": false
+  },
+  "soaring": {
+   "sign": "high",
+   "via": "high",
+   "relation": "similar",
+   "auto": true
+  },
+  "soccer": {
+   "sign": "football",
+   "via": "football",
+   "relation": "definition",
+   "auto": true
+  },
+  "sociology": {
+   "sign": "science",
+   "via": "science",
+   "relation": "broader",
+   "auto": false
+  },
+  "softball": {
+   "sign": "ball",
+   "via": "ball",
+   "relation": "definition",
+   "auto": true
+  },
+  "soggy": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "soho": {
+   "sign": "district",
+   "via": "district",
+   "relation": "definition",
+   "auto": true
+  },
+  "soil": {
+   "sign": "dirt",
+   "via": "dirt",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sole": {
+   "sign": "bottom",
+   "via": "bottom",
+   "relation": "broader",
+   "auto": false
+  },
+  "solemn": {
+   "sign": "serious",
+   "via": "serious",
+   "relation": "similar",
+   "auto": true
+  },
+  "solid": {
+   "sign": "good",
+   "via": "good",
+   "relation": "similar",
+   "auto": true
+  },
+  "solitude": {
+   "sign": "isolation",
+   "via": "isolation",
+   "relation": "broader",
+   "auto": false
+  },
+  "soloist": {
+   "sign": "musician",
+   "via": "musician",
+   "relation": "definition",
+   "auto": true
+  },
+  "solve": {
+   "sign": "understand",
+   "via": "understand",
+   "relation": "broader",
+   "auto": false
+  },
+  "someplace": {
+   "sign": "somewhere",
+   "via": "somewhere",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sonny": {
+   "sign": "boy",
+   "via": "boy",
+   "relation": "broader",
+   "auto": false
+  },
+  "sorcery": {
+   "sign": "magic",
+   "via": "magic",
+   "relation": "broader",
+   "auto": false
+  },
+  "sovereign": {
+   "sign": "free-price",
+   "via": "free",
+   "relation": "similar",
+   "auto": true
+  },
+  "sovereignty": {
+   "sign": "liberty",
+   "via": "liberty",
+   "relation": "broader",
+   "auto": false
+  },
+  "spacious": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "spade": {
+   "sign": "card",
+   "via": "card",
+   "relation": "broader",
+   "auto": false
+  },
+  "spar": {
+   "sign": "equip",
+   "via": "equip",
+   "relation": "broader",
+   "auto": false
+  },
+  "sparkly": {
+   "sign": "lively",
+   "via": "lively",
+   "relation": "similar",
+   "auto": true
+  },
+  "specimen": {
+   "sign": "example",
+   "via": "example",
+   "relation": "definition",
+   "auto": true
+  },
+  "spectator": {
+   "sign": "viewer",
+   "via": "viewer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "speculate": {
+   "sign": "expect",
+   "via": "expect",
+   "relation": "broader",
+   "auto": false
+  },
+  "spiegel": {
+   "sign": "iron-diet",
+   "via": "iron",
+   "relation": "broader",
+   "auto": false
+  },
+  "spinal": {
+   "sign": "anesthesia",
+   "via": "anesthesia",
+   "relation": "definition",
+   "auto": true
+  },
+  "spiritual": {
+   "sign": "sacred",
+   "via": "sacred",
+   "relation": "similar",
+   "auto": true
+  },
+  "splendid": {
+   "sign": "beautiful",
+   "via": "beautiful",
+   "relation": "similar",
+   "auto": true
+  },
+  "sprawling": {
+   "sign": "posture",
+   "via": "posture",
+   "relation": "broader",
+   "auto": false
+  },
+  "springtime": {
+   "sign": "spring",
+   "via": "spring",
+   "relation": "synonym",
+   "auto": true
+  },
+  "squire": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "stabilizing": {
+   "sign": "helpful",
+   "via": "helpful",
+   "relation": "similar",
+   "auto": true
+  },
+  "staffer": {
+   "sign": "employee",
+   "via": "employee",
+   "relation": "definition",
+   "auto": true
+  },
+  "stalk": {
+   "sign": "walk",
+   "via": "walk",
+   "relation": "broader",
+   "auto": false
+  },
+  "stalls": {
+   "sign": "stable",
+   "via": "stable",
+   "relation": "synonym",
+   "auto": true
+  },
+  "stamina": {
+   "sign": "endurance",
+   "via": "endurance",
+   "relation": "broader",
+   "auto": false
+  },
+  "stance": {
+   "sign": "stand",
+   "via": "stand",
+   "relation": "verb form",
+   "auto": true
+  },
+  "starship": {
+   "sign": "spaceship",
+   "via": "spaceship",
+   "relation": "synonym",
+   "auto": true
+  },
+  "startled": {
+   "sign": "surprised",
+   "via": "surprised",
+   "relation": "similar",
+   "auto": true
+  },
+  "state": {
+   "sign": "province",
+   "via": "province",
+   "relation": "synonym",
+   "auto": true
+  },
+  "stature": {
+   "sign": "honour-esteem",
+   "via": "honour",
+   "relation": "broader",
+   "auto": false
+  },
+  "steamboat": {
+   "sign": "boat",
+   "via": "boat",
+   "relation": "definition",
+   "auto": true
+  },
+  "steamship": {
+   "sign": "ship",
+   "via": "ship",
+   "relation": "definition",
+   "auto": true
+  },
+  "steamy": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "steer": {
+   "sign": "control",
+   "via": "control",
+   "relation": "broader",
+   "auto": false
+  },
+  "stepfather": {
+   "sign": "man",
+   "via": "man",
+   "relation": "broader",
+   "auto": false
+  },
+  "stifle": {
+   "sign": "conquer",
+   "via": "conquer",
+   "relation": "broader",
+   "auto": false
+  },
+  "still": {
+   "sign": "however",
+   "via": "however",
+   "relation": "synonym",
+   "auto": true
+  },
+  "sting": {
+   "sign": "hurt",
+   "via": "hurt",
+   "relation": "broader",
+   "auto": false
+  },
+  "stoic": {
+   "sign": "philosopher",
+   "via": "philosopher",
+   "relation": "broader",
+   "auto": false
+  },
+  "stony": {
+   "sign": "rough",
+   "via": "rough",
+   "relation": "similar",
+   "auto": true
+  },
+  "stops": {
+   "sign": "cards",
+   "via": "cards",
+   "relation": "broader",
+   "auto": false
+  },
+  "storage": {
+   "sign": "retention",
+   "via": "retention",
+   "relation": "broader",
+   "auto": false
+  },
+  "streamlined": {
+   "sign": "efficient",
+   "via": "efficient",
+   "relation": "similar",
+   "auto": true
+  },
+  "streetcar": {
+   "sign": "trolley",
+   "via": "trolley",
+   "relation": "synonym",
+   "auto": true
+  },
+  "strenuous": {
+   "sign": "energetic",
+   "via": "energetic",
+   "relation": "similar",
+   "auto": true
+  },
+  "strict": {
+   "sign": "exact",
+   "via": "exact",
+   "relation": "similar",
+   "auto": true
+  },
+  "strike": {
+   "sign": "touch",
+   "via": "touch",
+   "relation": "broader",
+   "auto": false
+  },
+  "striker": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "striving": {
+   "sign": "effort",
+   "via": "effort",
+   "relation": "broader",
+   "auto": false
+  },
+  "struggle": {
+   "sign": "effort",
+   "via": "effort",
+   "relation": "broader",
+   "auto": false
+  },
+  "stunned": {
+   "sign": "surprised",
+   "via": "surprised",
+   "relation": "similar",
+   "auto": true
+  },
+  "style": {
+   "sign": "mode",
+   "via": "mode",
+   "relation": "synonym",
+   "auto": true
+  },
+  "stylist": {
+   "sign": "artist",
+   "via": "artist",
+   "relation": "definition",
+   "auto": true
+  },
+  "subdue": {
+   "sign": "crush",
+   "via": "crush",
+   "relation": "broader",
+   "auto": false
+  },
+  "submission": {
+   "sign": "submit",
+   "via": "submit",
+   "relation": "verb form",
+   "auto": true
+  },
+  "subordinate": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "definition",
+   "auto": true
+  },
+  "subscribe": {
+   "sign": "bid",
+   "via": "bid",
+   "relation": "broader",
+   "auto": false
+  },
+  "subsidiary": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "definition",
+   "auto": true
+  },
+  "subsistence": {
+   "sign": "resource",
+   "via": "resource",
+   "relation": "broader",
+   "auto": false
+  },
+  "subtitle": {
+   "sign": "supply",
+   "via": "supply",
+   "relation": "broader",
+   "auto": false
+  },
+  "subtract": {
+   "sign": "compute",
+   "via": "compute",
+   "relation": "broader",
+   "auto": false
+  },
+  "suburb": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "suck": {
+   "sign": "drink",
+   "via": "drink",
+   "relation": "broader",
+   "auto": false
+  },
+  "sucking": {
+   "sign": "ingestion",
+   "via": "ingestion",
+   "relation": "broader",
+   "auto": false
+  },
+  "suction": {
+   "sign": "pressure",
+   "via": "pressure",
+   "relation": "broader",
+   "auto": false
+  },
+  "suggest": {
+   "sign": "declare",
+   "via": "declare",
+   "relation": "broader",
+   "auto": false
+  },
+  "suicidal": {
+   "sign": "dangerous",
+   "via": "dangerous",
+   "relation": "similar",
+   "auto": true
+  },
+  "suited": {
+   "sign": "suitable",
+   "via": "suitable",
+   "relation": "synonym",
+   "auto": true
+  },
+  "summoning": {
+   "sign": "magic",
+   "via": "magic",
+   "relation": "broader",
+   "auto": false
+  },
+  "summons": {
+   "sign": "letter",
+   "via": "letter",
+   "relation": "broader",
+   "auto": false
+  },
+  "sunken": {
+   "sign": "hollow",
+   "via": "hollow",
+   "relation": "similar",
+   "auto": true
+  },
+  "sunni": {
+   "sign": "muslim",
+   "via": "muslim",
+   "relation": "broader",
+   "auto": false
+  },
+  "sunrise": {
+   "sign": "dawn",
+   "via": "dawn",
+   "relation": "synonym",
+   "auto": true
+  },
+  "supermodel": {
+   "sign": "assistant",
+   "via": "assistant",
+   "relation": "broader",
+   "auto": false
+  },
+  "supporter": {
+   "sign": "booster",
+   "via": "booster",
+   "relation": "synonym",
+   "auto": true
+  },
+  "suppress": {
+   "sign": "conquer",
+   "via": "conquer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "surname": {
+   "sign": "name",
+   "via": "name",
+   "relation": "definition",
+   "auto": true
+  },
+  "surprise": {
+   "sign": "impress",
+   "via": "impress",
+   "relation": "broader",
+   "auto": false
+  },
+  "surveyor": {
+   "sign": "engineer",
+   "via": "engineer",
+   "relation": "definition",
+   "auto": true
+  },
+  "survival": {
+   "sign": "survive",
+   "via": "survive",
+   "relation": "verb form",
+   "auto": true
+  },
+  "suspicion": {
+   "sign": "thought",
+   "via": "thought",
+   "relation": "broader",
+   "auto": false
+  },
+  "swag": {
+   "sign": "treasure",
+   "via": "treasure",
+   "relation": "broader",
+   "auto": false
+  },
+  "swagger": {
+   "sign": "walk",
+   "via": "walk",
+   "relation": "broader",
+   "auto": false
+  },
+  "swain": {
+   "sign": "man",
+   "via": "man",
+   "relation": "definition",
+   "auto": true
+  },
+  "swell": {
+   "sign": "increase",
+   "via": "increase",
+   "relation": "broader",
+   "auto": false
+  },
+  "swelled": {
+   "sign": "proud",
+   "via": "proud",
+   "relation": "similar",
+   "auto": true
+  },
+  "swift": {
+   "sign": "fast",
+   "via": "fast",
+   "relation": "similar",
+   "auto": true
+  },
+  "swimwear": {
+   "sign": "swimsuit",
+   "via": "swimsuit",
+   "relation": "synonym",
+   "auto": true
+  },
+  "swollen": {
+   "sign": "proud",
+   "via": "proud",
+   "relation": "similar",
+   "auto": true
+  },
+  "sync": {
+   "sign": "adjust",
+   "via": "adjust",
+   "relation": "broader",
+   "auto": false
+  },
+  "synopsis": {
+   "sign": "summary",
+   "via": "summary",
+   "relation": "broader",
+   "auto": false
+  },
+  "syphilis": {
+   "sign": "sexually-transmitted-disease",
+   "via": "sexually transmitted disease",
+   "relation": "broader",
+   "auto": false
+  },
+  "tacky": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "tailgate": {
+   "sign": "gate",
+   "via": "gate",
+   "relation": "definition",
+   "auto": true
+  },
+  "taker": {
+   "sign": "customer",
+   "via": "customer",
+   "relation": "broader",
+   "auto": false
+  },
+  "tanker": {
+   "sign": "oil-tanker",
+   "via": "oil tanker",
+   "relation": "synonym",
+   "auto": true
+  },
+  "tapered": {
+   "sign": "narrow",
+   "via": "narrow",
+   "relation": "similar",
+   "auto": true
+  },
+  "tapering": {
+   "sign": "narrow",
+   "via": "narrow",
+   "relation": "similar",
+   "auto": true
+  },
+  "tarot": {
+   "sign": "card",
+   "via": "card",
+   "relation": "broader",
+   "auto": false
+  },
+  "tarzan": {
+   "sign": "man",
+   "via": "man",
+   "relation": "definition",
+   "auto": true
+  },
+  "tasting": {
+   "sign": "example",
+   "via": "example",
+   "relation": "broader",
+   "auto": false
+  },
+  "taunting": {
+   "sign": "mocking",
+   "via": "mocking",
+   "relation": "synonym",
+   "auto": true
+  },
+  "teach": {
+   "sign": "inform",
+   "via": "inform",
+   "relation": "broader",
+   "auto": false
+  },
+  "teal": {
+   "sign": "blue",
+   "via": "blue",
+   "relation": "definition",
+   "auto": true
+  },
+  "teaser": {
+   "sign": "worker",
+   "via": "worker",
+   "relation": "definition",
+   "auto": true
+  },
+  "tech": {
+   "sign": "school",
+   "via": "school",
+   "relation": "definition",
+   "auto": true
+  },
+  "tedious": {
+   "sign": "boring",
+   "via": "boring",
+   "relation": "synonym",
+   "auto": true
+  },
+  "teen": {
+   "sign": "young",
+   "via": "young",
+   "relation": "similar",
+   "auto": true
+  },
+  "teenage": {
+   "sign": "young",
+   "via": "young",
+   "relation": "similar",
+   "auto": true
+  },
+  "temp": {
+   "sign": "worker",
+   "via": "worker",
+   "relation": "definition",
+   "auto": true
+  },
+  "temporal": {
+   "sign": "temporary",
+   "via": "temporary",
+   "relation": "similar",
+   "auto": true
+  },
+  "tendency": {
+   "sign": "attitude",
+   "via": "attitude",
+   "relation": "definition",
+   "auto": true
+  },
+  "tenet": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "broader",
+   "auto": false
+  },
+  "term": {
+   "sign": "word",
+   "via": "word",
+   "relation": "definition",
+   "auto": true
+  },
+  "terribly": {
+   "sign": "awfully",
+   "via": "awfully",
+   "relation": "synonym",
+   "auto": true
+  },
+  "terrific": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "territory": {
+   "sign": "district",
+   "via": "district",
+   "relation": "synonym",
+   "auto": true
+  },
+  "terror": {
+   "sign": "panic",
+   "via": "panic",
+   "relation": "synonym",
+   "auto": true
+  },
+  "testament": {
+   "sign": "doctrine",
+   "via": "doctrine",
+   "relation": "broader",
+   "auto": false
+  },
+  "textured": {
+   "sign": "rough",
+   "via": "rough",
+   "relation": "similar",
+   "auto": true
+  },
+  "theatre": {
+   "sign": "theater",
+   "via": "theater",
+   "relation": "synonym",
+   "auto": true
+  },
+  "therapeutics": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "therefore": {
+   "sign": "hence",
+   "via": "hence",
+   "relation": "synonym",
+   "auto": true
+  },
+  "thermodynamics": {
+   "sign": "physics",
+   "via": "physics",
+   "relation": "broader",
+   "auto": false
+  },
+  "thou": {
+   "sign": "one-thousand",
+   "via": "one thousand",
+   "relation": "synonym",
+   "auto": true
+  },
+  "thousand": {
+   "sign": "one-thousand",
+   "via": "one thousand",
+   "relation": "synonym",
+   "auto": true
+  },
+  "threesome": {
+   "sign": "three",
+   "via": "three",
+   "relation": "synonym",
+   "auto": true
+  },
+  "thriving": {
+   "sign": "successful",
+   "via": "successful",
+   "relation": "similar",
+   "auto": true
+  },
+  "thrust": {
+   "sign": "push",
+   "via": "push",
+   "relation": "broader",
+   "auto": false
+  },
+  "thumbnail": {
+   "sign": "finger-nail",
+   "via": "nail",
+   "relation": "definition",
+   "auto": true
+  },
+  "thunderstorm": {
+   "sign": "storm",
+   "via": "storm",
+   "relation": "definition",
+   "auto": true
+  },
+  "thus": {
+   "sign": "hence",
+   "via": "hence",
+   "relation": "synonym",
+   "auto": true
+  },
+  "thyroid": {
+   "sign": "gland",
+   "via": "gland",
+   "relation": "broader",
+   "auto": false
+  },
+  "tireless": {
+   "sign": "energetic",
+   "via": "energetic",
+   "relation": "similar",
+   "auto": true
+  },
+  "tiresome": {
+   "sign": "boring",
+   "via": "boring",
+   "relation": "synonym",
+   "auto": true
+  },
+  "titanic": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "toast": {
+   "sign": "salute",
+   "via": "salute",
+   "relation": "synonym",
+   "auto": true
+  },
+  "tolerance": {
+   "sign": "endurance",
+   "via": "endurance",
+   "relation": "broader",
+   "auto": false
+  },
+  "tolerate": {
+   "sign": "endure",
+   "via": "endure",
+   "relation": "synonym",
+   "auto": true
+  },
+  "toon": {
+   "sign": "film",
+   "via": "film",
+   "relation": "definition",
+   "auto": true
+  },
+  "topology": {
+   "sign": "geography",
+   "via": "geography",
+   "relation": "broader",
+   "auto": false
+  },
+  "topper": {
+   "sign": "worker",
+   "via": "worker",
+   "relation": "definition",
+   "auto": true
+  },
+  "tote": {
+   "sign": "container",
+   "via": "container",
+   "relation": "broader",
+   "auto": false
+  },
+  "totem": {
+   "sign": "clan",
+   "via": "clan",
+   "relation": "definition",
+   "auto": true
+  },
+  "touchscreen": {
+   "sign": "touch-screen",
+   "via": "touch screen",
+   "relation": "synonym",
+   "auto": true
+  },
+  "toughness": {
+   "sign": "endurance",
+   "via": "endurance",
+   "relation": "broader",
+   "auto": false
+  },
+  "tour": {
+   "sign": "journey",
+   "via": "journey",
+   "relation": "definition",
+   "auto": true
+  },
+  "tourism": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "township": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "toxicology": {
+   "sign": "medicine",
+   "via": "medicine",
+   "relation": "broader",
+   "auto": false
+  },
+  "trace": {
+   "sign": "analyze",
+   "via": "analyze",
+   "relation": "broader",
+   "auto": false
+  },
+  "tracer": {
+   "sign": "detective",
+   "via": "detective",
+   "relation": "broader",
+   "auto": false
+  },
+  "tracker": {
+   "sign": "hunter",
+   "via": "hunter",
+   "relation": "broader",
+   "auto": false
+  },
+  "tragic": {
+   "sign": "sad",
+   "via": "sad",
+   "relation": "similar",
+   "auto": true
+  },
+  "trail": {
+   "sign": "chase",
+   "via": "chase",
+   "relation": "synonym",
+   "auto": true
+  },
+  "transfusion": {
+   "sign": "blood-transfusion",
+   "via": "blood transfusion",
+   "relation": "synonym",
+   "auto": true
+  },
+  "translate": {
+   "sign": "repeat",
+   "via": "repeat",
+   "relation": "broader",
+   "auto": false
+  },
+  "transmitting": {
+   "sign": "transmission",
+   "via": "transmission",
+   "relation": "synonym",
+   "auto": true
+  },
+  "transport": {
+   "sign": "carry",
+   "via": "carry",
+   "relation": "synonym",
+   "auto": true
+  },
+  "trauma": {
+   "sign": "harm",
+   "via": "harm",
+   "relation": "synonym",
+   "auto": true
+  },
+  "traverse": {
+   "sign": "pass",
+   "via": "pass",
+   "relation": "broader",
+   "auto": false
+  },
+  "treacherous": {
+   "sign": "dangerous",
+   "via": "dangerous",
+   "relation": "similar",
+   "auto": true
+  },
+  "treaty": {
+   "sign": "agreement",
+   "via": "agreement",
+   "relation": "broader",
+   "auto": false
+  },
+  "trek": {
+   "sign": "journey",
+   "via": "journey",
+   "relation": "definition",
+   "auto": true
+  },
+  "tremendous": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "trendy": {
+   "sign": "fashionable",
+   "via": "fashionable",
+   "relation": "similar",
+   "auto": true
+  },
+  "trey": {
+   "sign": "three",
+   "via": "three",
+   "relation": "synonym",
+   "auto": true
+  },
+  "triad": {
+   "sign": "three",
+   "via": "three",
+   "relation": "synonym",
+   "auto": true
+  },
+  "trigger": {
+   "sign": "lever",
+   "via": "lever",
+   "relation": "definition",
+   "auto": true
+  },
+  "trinity": {
+   "sign": "three",
+   "via": "three",
+   "relation": "synonym",
+   "auto": true
+  },
+  "trio": {
+   "sign": "three",
+   "via": "three",
+   "relation": "synonym",
+   "auto": true
+  },
+  "trip": {
+   "sign": "journey",
+   "via": "journey",
+   "relation": "definition",
+   "auto": true
+  },
+  "troll": {
+   "sign": "monster",
+   "via": "monster",
+   "relation": "broader",
+   "auto": false
+  },
+  "trooper": {
+   "sign": "soldier",
+   "via": "soldier",
+   "relation": "definition",
+   "auto": true
+  },
+  "troublesome": {
+   "sign": "difficult",
+   "via": "difficult",
+   "relation": "similar",
+   "auto": true
+  },
+  "trove": {
+   "sign": "treasure",
+   "via": "treasure",
+   "relation": "definition",
+   "auto": true
+  },
+  "truncated": {
+   "sign": "short-time",
+   "via": "short",
+   "relation": "similar",
+   "auto": true
+  },
+  "truss": {
+   "sign": "bandage",
+   "via": "bandage",
+   "relation": "definition",
+   "auto": true
+  },
+  "tubular": {
+   "sign": "hollow",
+   "via": "hollow",
+   "relation": "similar",
+   "auto": true
+  },
+  "tumbling": {
+   "sign": "gymnastics",
+   "via": "gymnastics",
+   "relation": "broader",
+   "auto": false
+  },
+  "tumour": {
+   "sign": "tumor",
+   "via": "tumor",
+   "relation": "synonym",
+   "auto": true
+  },
+  "tune": {
+   "sign": "melody",
+   "via": "melody",
+   "relation": "synonym",
+   "auto": true
+  },
+  "tunnel": {
+   "sign": "dig",
+   "via": "dig",
+   "relation": "broader",
+   "auto": false
+  },
+  "turnpike": {
+   "sign": "gate",
+   "via": "gate",
+   "relation": "broader",
+   "auto": false
+  },
+  "twain": {
+   "sign": "two",
+   "via": "two",
+   "relation": "definition",
+   "auto": true
+  },
+  "tweak": {
+   "sign": "nip",
+   "via": "nip",
+   "relation": "broader",
+   "auto": false
+  },
+  "twilight": {
+   "sign": "dusk",
+   "via": "dusk",
+   "relation": "synonym",
+   "auto": true
+  },
+  "typo": {
+   "sign": "misprint",
+   "via": "misprint",
+   "relation": "synonym",
+   "auto": true
+  },
+  "tyranny": {
+   "sign": "dictatorship",
+   "via": "dictatorship",
+   "relation": "synonym",
+   "auto": true
+  },
+  "ultimatum": {
+   "sign": "demand",
+   "via": "demand",
+   "relation": "broader",
+   "auto": false
+  },
+  "umbilical": {
+   "sign": "umbilical-cord",
+   "via": "umbilical cord",
+   "relation": "synonym",
+   "auto": true
+  },
+  "unannounced": {
+   "sign": "unexpected",
+   "via": "unexpected",
+   "relation": "similar",
+   "auto": true
+  },
+  "unbiased": {
+   "sign": "impartial",
+   "via": "impartial",
+   "relation": "similar",
+   "auto": true
+  },
+  "unclean": {
+   "sign": "dirty",
+   "via": "dirty",
+   "relation": "synonym",
+   "auto": true
+  },
+  "underside": {
+   "sign": "bottom",
+   "via": "bottom",
+   "relation": "synonym",
+   "auto": true
+  },
+  "undertaking": {
+   "sign": "project",
+   "via": "project",
+   "relation": "synonym",
+   "auto": true
+  },
+  "underway": {
+   "sign": "current",
+   "via": "current",
+   "relation": "similar",
+   "auto": true
+  },
+  "unhinged": {
+   "sign": "crazy",
+   "via": "crazy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "unify": {
+   "sign": "merge",
+   "via": "merge",
+   "relation": "synonym",
+   "auto": true
+  },
+  "unintentional": {
+   "sign": "unwilling",
+   "via": "unwilling",
+   "relation": "similar",
+   "auto": true
+  },
+  "unionist": {
+   "sign": "worker",
+   "via": "worker",
+   "relation": "definition",
+   "auto": true
+  },
+  "unleash": {
+   "sign": "release",
+   "via": "release",
+   "relation": "broader",
+   "auto": false
+  },
+  "unnamed": {
+   "sign": "anonymous",
+   "via": "anonymous",
+   "relation": "similar",
+   "auto": true
+  },
+  "unsure": {
+   "sign": "shy",
+   "via": "shy",
+   "relation": "synonym",
+   "auto": true
+  },
+  "untrue": {
+   "sign": "FALSE",
+   "via": "false",
+   "relation": "similar",
+   "auto": true
+  },
+  "unusual": {
+   "sign": "strange",
+   "via": "strange",
+   "relation": "synonym",
+   "auto": true
+  },
+  "unwise": {
+   "sign": "foolish",
+   "via": "foolish",
+   "relation": "similar",
+   "auto": true
+  },
+  "uprising": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "uptake": {
+   "sign": "ingestion",
+   "via": "ingestion",
+   "relation": "synonym",
+   "auto": true
+  },
+  "uptown": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "urge": {
+   "sign": "advise",
+   "via": "advise",
+   "relation": "broader",
+   "auto": false
+  },
+  "usable": {
+   "sign": "useful",
+   "via": "useful",
+   "relation": "similar",
+   "auto": true
+  },
+  "ussr": {
+   "sign": "russia",
+   "via": "russia",
+   "relation": "synonym",
+   "auto": true
+  },
+  "utmost": {
+   "sign": "intense",
+   "via": "intense",
+   "relation": "similar",
+   "auto": true
+  },
+  "utopia": {
+   "sign": "book",
+   "via": "book",
+   "relation": "definition",
+   "auto": true
+  },
+  "utterly": {
+   "sign": "absolutely",
+   "via": "absolutely",
+   "relation": "synonym",
+   "auto": true
+  },
+  "vacate": {
+   "sign": "resign",
+   "via": "resign",
+   "relation": "synonym",
+   "auto": true
+  },
+  "vain": {
+   "sign": "proud",
+   "via": "proud",
+   "relation": "similar",
+   "auto": true
+  },
+  "valiant": {
+   "sign": "brave",
+   "via": "brave",
+   "relation": "similar",
+   "auto": true
+  },
+  "vandalism": {
+   "sign": "mischief",
+   "via": "mischief",
+   "relation": "broader",
+   "auto": false
+  },
+  "vanity": {
+   "sign": "pride",
+   "via": "pride",
+   "relation": "broader",
+   "auto": false
+  },
+  "vapour": {
+   "sign": "suspension",
+   "via": "suspension",
+   "relation": "broader",
+   "auto": false
+  },
+  "variety": {
+   "sign": "diversity",
+   "via": "diversity",
+   "relation": "synonym",
+   "auto": true
+  },
+  "vast": {
+   "sign": "huge",
+   "via": "huge",
+   "relation": "synonym",
+   "auto": true
+  },
+  "vendetta": {
+   "sign": "conflict",
+   "via": "conflict",
+   "relation": "broader",
+   "auto": false
+  },
+  "vending": {
+   "sign": "commerce",
+   "via": "commerce",
+   "relation": "broader",
+   "auto": false
+  },
+  "venerable": {
+   "sign": "old",
+   "via": "old",
+   "relation": "similar",
+   "auto": true
+  },
+  "venomous": {
+   "sign": "toxic",
+   "via": "toxic",
+   "relation": "similar",
+   "auto": true
+  },
+  "verbatim": {
+   "sign": "exact",
+   "via": "exact",
+   "relation": "similar",
+   "auto": true
+  },
+  "vet": {
+   "sign": "veterinarian",
+   "via": "veterinarian",
+   "relation": "synonym",
+   "auto": true
+  },
+  "viceroy": {
+   "sign": "governor",
+   "via": "governor",
+   "relation": "definition",
+   "auto": true
+  },
+  "victorious": {
+   "sign": "successful",
+   "via": "successful",
+   "relation": "similar",
+   "auto": true
+  },
+  "vigilance": {
+   "sign": "faculty",
+   "via": "faculty",
+   "relation": "broader",
+   "auto": false
+  },
+  "vigilant": {
+   "sign": "alert",
+   "via": "alert",
+   "relation": "similar",
+   "auto": true
+  },
+  "vigorous": {
+   "sign": "energetic",
+   "via": "energetic",
+   "relation": "similar",
+   "auto": true
+  },
+  "viii": {
+   "sign": "eight",
+   "via": "eight",
+   "relation": "synonym",
+   "auto": true
+  },
+  "violinist": {
+   "sign": "musician",
+   "via": "musician",
+   "relation": "definition",
+   "auto": true
+  },
+  "vivid": {
+   "sign": "realistic",
+   "via": "realistic",
+   "relation": "similar",
+   "auto": true
+  },
+  "vocalist": {
+   "sign": "singer",
+   "via": "singer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "vocation": {
+   "sign": "career",
+   "via": "career",
+   "relation": "synonym",
+   "auto": true
+  },
+  "volunteer": {
+   "sign": "inform",
+   "via": "inform",
+   "relation": "broader",
+   "auto": false
+  },
+  "vouch": {
+   "sign": "testify",
+   "via": "testify",
+   "relation": "broader",
+   "auto": false
+  },
+  "wacky": {
+   "sign": "silly",
+   "via": "silly",
+   "relation": "synonym",
+   "auto": true
+  },
+  "wade": {
+   "sign": "walk",
+   "via": "walk",
+   "relation": "broader",
+   "auto": false
+  },
+  "wage": {
+   "sign": "salary",
+   "via": "salary",
+   "relation": "synonym",
+   "auto": true
+  },
+  "wander": {
+   "sign": "stray",
+   "via": "stray",
+   "relation": "synonym",
+   "auto": true
+  },
+  "warfare": {
+   "sign": "war",
+   "via": "war",
+   "relation": "synonym",
+   "auto": true
+  },
+  "warn": {
+   "sign": "inform",
+   "via": "inform",
+   "relation": "broader",
+   "auto": false
+  },
+  "warped": {
+   "sign": "crooked",
+   "via": "crooked",
+   "relation": "similar",
+   "auto": true
+  },
+  "watcher": {
+   "sign": "viewer",
+   "via": "viewer",
+   "relation": "synonym",
+   "auto": true
+  },
+  "watchful": {
+   "sign": "alert",
+   "via": "alert",
+   "relation": "synonym",
+   "auto": true
+  },
+  "waterfront": {
+   "sign": "district",
+   "via": "district",
+   "relation": "broader",
+   "auto": false
+  },
+  "watery": {
+   "sign": "wet",
+   "via": "wet",
+   "relation": "similar",
+   "auto": true
+  },
+  "wavelength": {
+   "sign": "distance",
+   "via": "distance",
+   "relation": "definition",
+   "auto": true
+  },
+  "weary": {
+   "sign": "tired",
+   "via": "tired",
+   "relation": "similar",
+   "auto": true
+  },
+  "weir": {
+   "sign": "barrier",
+   "via": "barrier",
+   "relation": "broader",
+   "auto": false
+  },
+  "welch": {
+   "sign": "cheat",
+   "via": "cheat",
+   "relation": "broader",
+   "auto": false
+  },
+  "wellness": {
+   "sign": "health",
+   "via": "health",
+   "relation": "synonym",
+   "auto": true
+  },
+  "werewolf": {
+   "sign": "monster",
+   "via": "monster",
+   "relation": "definition",
+   "auto": true
+  },
+  "wharf": {
+   "sign": "pier",
+   "via": "pier",
+   "relation": "synonym",
+   "auto": true
+  },
+  "whiff": {
+   "sign": "wind",
+   "via": "wind",
+   "relation": "broader",
+   "auto": false
+  },
+  "whiplash": {
+   "sign": "harm",
+   "via": "harm",
+   "relation": "broader",
+   "auto": false
+  },
+  "whipping": {
+   "sign": "corporal-punishment",
+   "via": "corporal punishment",
+   "relation": "broader",
+   "auto": false
+  },
+  "wholly": {
+   "sign": "totally",
+   "via": "totally",
+   "relation": "synonym",
+   "auto": true
+  },
+  "whoop": {
+   "sign": "cry",
+   "via": "cry",
+   "relation": "broader",
+   "auto": false
+  },
+  "whopping": {
+   "sign": "big",
+   "via": "big",
+   "relation": "similar",
+   "auto": true
+  },
+  "whore": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "definition",
+   "auto": true
+  },
+  "widen": {
+   "sign": "increase",
+   "via": "increase",
+   "relation": "broader",
+   "auto": false
+  },
+  "widow": {
+   "sign": "woman",
+   "via": "woman",
+   "relation": "definition",
+   "auto": true
+  },
+  "widower": {
+   "sign": "man",
+   "via": "man",
+   "relation": "definition",
+   "auto": true
+  },
+  "wilton": {
+   "sign": "carpet",
+   "via": "carpet",
+   "relation": "definition",
+   "auto": true
+  },
+  "winger": {
+   "sign": "athlete",
+   "via": "athlete",
+   "relation": "broader",
+   "auto": false
+  },
+  "wireless": {
+   "sign": "medium",
+   "via": "medium",
+   "relation": "definition",
+   "auto": true
+  },
+  "witchcraft": {
+   "sign": "magic",
+   "via": "magic",
+   "relation": "broader",
+   "auto": false
+  },
+  "wither": {
+   "sign": "shrink",
+   "via": "shrink",
+   "relation": "synonym",
+   "auto": true
+  },
+  "witty": {
+   "sign": "humorous",
+   "via": "humorous",
+   "relation": "similar",
+   "auto": true
+  },
+  "wondering": {
+   "sign": "inquisitive",
+   "via": "inquisitive",
+   "relation": "synonym",
+   "auto": true
+  },
+  "workable": {
+   "sign": "possible",
+   "via": "possible",
+   "relation": "similar",
+   "auto": true
+  },
+  "worth": {
+   "sign": "worthy",
+   "via": "worthy",
+   "relation": "similar",
+   "auto": true
+  },
+  "worthwhile": {
+   "sign": "worthy",
+   "via": "worthy",
+   "relation": "similar",
+   "auto": true
+  },
+  "xiii": {
+   "sign": "thirteen",
+   "via": "thirteen",
+   "relation": "synonym",
+   "auto": true
+  },
+  "yearbook": {
+   "sign": "book",
+   "via": "book",
+   "relation": "definition",
+   "auto": true
+  },
+  "yell": {
+   "sign": "cry",
+   "via": "cry",
+   "relation": "synonym",
+   "auto": true
+  },
+  "yelled": {
+   "sign": "loud",
+   "via": "loud",
+   "relation": "similar",
+   "auto": true
+  },
+  "yoga": {
+   "sign": "religion",
+   "via": "religion",
+   "relation": "broader",
+   "auto": false
+  },
+  "yr": {
+   "sign": "year",
+   "via": "year",
+   "relation": "synonym",
+   "auto": true
+  }
+ }
+}

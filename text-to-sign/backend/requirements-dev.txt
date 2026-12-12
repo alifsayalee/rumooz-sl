@@ -1,3 +1,7 @@
 # test tools (on top of requirements.txt):  pip install -r backend/requirements-dev.txt
 pytest>=8
 jsonschema>=4
+# only for backend/tools/build_wordnet_synonyms.py (rebuilding the synonym table), plus once:
+#   python -c "import nltk; nltk.download('wordnet')"
+nltk>=3.8
+wordfreq>=3.0
