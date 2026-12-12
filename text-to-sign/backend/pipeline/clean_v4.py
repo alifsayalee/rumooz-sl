@@ -182,8 +182,10 @@ def clean(raw, log=print):
         "face_blend": resample(face_blend[sl], t_crop, t_dst) if face_blend.shape[1] else face_blend[:0],
         "face_matrix": resample(face_matrix[sl], t_crop, t_dst),
         "blend_names": list(raw["blend_names"]),
-        "active": [int(round((t[a] - t[start]) * config.CLIP_FPS)),
-                   int(round((t[min(e, len(t) - 1)] - t[start]) * config.CLIP_FPS))],
+        # clamped to the clip: when two repetitions touch (split by motion) the sign ends on the last
+        # kept frame, and rounding could put "active" past the end (defect D-09, Dec 2026)
+        "active": [min(int(round((t[a] - t[start]) * config.CLIP_FPS)), len(t_dst) - 2),
+                   min(int(round((t[min(e, len(t) - 1)] - t[start]) * config.CLIP_FPS)), len(t_dst) - 1)],
         "source_range_s": [round(float(t[start]), 3), round(float(t[end - 1]), 3)],
         "rep_ranges_s": [[round(float(t[x]), 2), round(float(t[min(y, len(t) - 1)]), 2)] for x, y in reps],
         "reps_found": len(reps),

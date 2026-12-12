@@ -20,6 +20,13 @@ const HFAD_CLIPS_DIR = path.resolve(import.meta.dirname, process.env.PSL_HFAD_CL
 // source videos (for the "Video vs avatar" page), served at /videos/<category>/<video>.mp4
 const VIDEOS_DIR = path.resolve(import.meta.dirname, process.env.PSL_VIDEOS_DIR ?? '../data/raw/psl_dictionary/videos')
 
+/** true if file is inside dir. A plain startsWith(dir) also let '/clips/../clips_v3/...' through to sibling
+ *  folders whose names start the same (defect D-11, Dec 2026). */
+export function inside(dir: string, file: string) {
+  const rel = path.relative(dir, file)
+  return !!rel && !rel.startsWith('..') && !path.isAbsolute(rel)
+}
+
 function serveClips(route = '/clips', dir = CLIPS_DIR): Plugin {
   return {
     name: `serve-clips${route === '/clips' ? '' : route.replace('/', '-')}`,
@@ -27,7 +34,7 @@ function serveClips(route = '/clips', dir = CLIPS_DIR): Plugin {
       server.middlewares.use(route, (req, res, next) => {
         const rel = decodeURIComponent((req.url ?? '/').split('?')[0])
         const file = path.join(dir, rel)
-        if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return next()
+        if (!inside(dir, file) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return next()
         res.setHeader('Content-Type', 'application/json; charset=utf-8')
         res.setHeader('Cache-Control', 'no-cache')
         fs.createReadStream(file).pipe(res)
@@ -44,7 +51,7 @@ function serveVideos(): Plugin {
       server.middlewares.use('/videos', (req, res, next) => {
         const rel = decodeURIComponent((req.url ?? '/').split('?')[0])
         const file = path.join(VIDEOS_DIR, rel)
-        if (!file.startsWith(VIDEOS_DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+        if (!inside(VIDEOS_DIR, file) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
           res.statusCode = 404
           res.end('video not found')
           return

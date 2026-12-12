@@ -1,0 +1,30 @@
+{
+ "run_at": "2026-12-12T18:43:32.439Z",
+ "base": "http://localhost:5174",
+ "pass": 0,
+ "fail": 2,
+ "results": [
+  {
+   "id": "ST-02",
+   "title": "Typed sentence is signed in PSL order on the avatar (fresh browser uses v4 clips)",
+   "requirements": [
+    "FR-01",
+    "FR-06",
+    "FR-12"
+   ],
+   "result": "FAIL",
+   "seconds": 28.08,
+   "error": "order: i went"
+  },
+  {
+   "id": "ST-15",
+   "title": "Clip server only serves files inside its own folder",
+   "requirements": [
+    "NFR-09"
+   ],
+   "result": "FAIL",
+   "seconds": 0.102,
+   "error": "/clips/..%2Fclips_v3%2Fclips_index.json -> 200 {\r\n \"able\": [\r\n  {\r\n   \"file\": \"1-adject"
+  }
+ ]
+}

@@ -126,6 +126,19 @@ Open <http://localhost:5173>.
 
 * **Sign player** — type a word (e.g. `ali`) and press *Sign*, or click a letter.
   Choose one-handed (v1) or two-handed (v2) alphabet and the speed.
+* **Document reader** — upload a PDF, Word (.docx) or .txt file (or paste text). The document
+  shows on the left and the avatar signs it on the right, one sentence at a time, highlighting the
+  word being signed. Click a sentence to sign from there; space = play/pause, arrows = previous/next.
+  Text is read in the browser (nothing is uploaded). Old .doc files
+  are not supported. After pulling this, run `npm install` once (adds `pdfjs-dist`).
+  **Photos and scanned PDFs** (JPG/PNG, or a PDF with no text layer) are read with OCR (Tesseract.js,
+  free, runs in the browser; `npm install` adds `tesseract.js`). The first OCR downloads the engine and
+  ~10 MB of English data from the jsdelivr CDN (cached after). OCR text opens in a box to correct before
+  signing. Options → OCR language: English or English + Urdu. Scanned PDFs: first 30 pages.
+* **HFAD signs in both pages** — the Sign player and Document reader sign words psl.org.pk has no
+  sign for with HFAD signs (blue chips) instead of fingerspelling them; psl.org.pk always wins when it
+  has the word. Option "Fill gaps with HFAD signs". Needs `data/hfad/clips`
+  (`python backend/hfad/build_clips_hfad.py`); without it only psl.org.pk is used. Logic: `src/signSources.ts`.
 * **Avatar rig test** — checks that the avatar has all the bones the clips need.
 * Look at one frame of one clip:
   `http://localhost:5173/?clip=101-english-alphabet/134-a_v1.json&frame=40`
@@ -159,7 +172,8 @@ text-to-sign/
 │   ├── public/avatar/jensen1.vrm   the avatar (made in VRoid Studio)
 │   └── src/
 │       ├── player/            ★ plain TypeScript + three.js, no React → reused in the mobile app
-│       └── pages/             LetterPlayer (sign player), AvatarTest (rig check)
+│       ├── document/          text from PDF/DOCX/TXT, sentence splitting, word ↔ sign mapping
+│       └── pages/             LetterPlayer (sign player), DocumentReader, AvatarTest (rig check)
 └── data/                      NOT in git (see step 4)
     ├── raw/psl_dictionary/    videos + manifest.csv from the scraper
     ├── landmarks/             MediaPipe output (cache)
