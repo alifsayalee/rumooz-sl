@@ -1,0 +1,7 @@
+{
+  "name": "rumooz-text-to-sign-system-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser system tests (tests/system/system_test.mjs). npm install && npx playwright install chromium && node system_test.mjs",
+  "devDependencies": { "playwright": "^1.50.0" }
+}

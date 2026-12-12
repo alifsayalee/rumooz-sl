@@ -1,0 +1,238 @@
+{
+ "run_at": "2026-12-12T19:33:07.034Z",
+ "base": "http://localhost:5174",
+ "pass": 15,
+ "fail": 0,
+ "results": [
+  {
+   "id": "ST-01",
+   "title": "App opens and the avatar loads with no errors",
+   "requirements": [
+    "FR-01",
+    "NFR-10"
+   ],
+   "result": "PASS",
+   "seconds": 0.211
+  },
+  {
+   "id": "ST-02",
+   "title": "Typed sentence is signed in PSL order on the avatar (fresh browser uses v4 clips)",
+   "requirements": [
+    "FR-01",
+    "FR-06",
+    "FR-12"
+   ],
+   "result": "PASS",
+   "seconds": 13.387,
+   "chips": [
+    [
+     "word",
+     "yesterday"
+    ],
+    [
+     "word hfad",
+     "i"
+    ],
+    [
+     "word",
+     "hospital"
+    ],
+    [
+     "word",
+     "went"
+    ],
+    [
+     "drop",
+     "to"
+    ],
+    [
+     "drop",
+     "the"
+    ]
+   ],
+   "startMs": 362,
+   "endMs": 11611
+  },
+  {
+   "id": "ST-03",
+   "title": "A name with no sign is fingerspelled letter by letter",
+   "requirements": [
+    "FR-04"
+   ],
+   "result": "PASS",
+   "seconds": 13.015,
+   "chips": [
+    [
+     "spell",
+     "Z-A-I-N-A-B"
+    ]
+   ],
+   "startMs": 478,
+   "endMs": 12123
+  },
+  {
+   "id": "ST-04",
+   "title": "HFAD sign fills a gap and the HFAD credit is shown",
+   "requirements": [
+    "FR-07",
+    "NFR-14"
+   ],
+   "result": "PASS",
+   "seconds": 8.9,
+   "chips": [
+    [
+     "word hfad",
+     "i"
+    ],
+    [
+     "word",
+     "water"
+    ],
+    [
+     "word",
+     "want"
+    ]
+   ]
+  },
+  {
+   "id": "ST-05",
+   "title": "Speech input without a saved key asks for the key and never shows one",
+   "requirements": [
+    "FR-09",
+    "NFR-09"
+   ],
+   "result": "PASS",
+   "seconds": 0.054
+  },
+  {
+   "id": "ST-06",
+   "title": "Response time: click \"Sign\" -> avatar moves, 10 new sentences (median <= 1.5 s)",
+   "requirements": [
+    "NFR-06"
+   ],
+   "result": "PASS",
+   "seconds": 105.601,
+   "start_ms": [
+    475,
+    650,
+    294,
+    510,
+    171,
+    166,
+    132,
+    145,
+    70,
+    187
+   ],
+   "median_ms": 187,
+   "max_ms": 650
+  },
+  {
+   "id": "ST-07",
+   "title": "Document reader opens a TXT file and shows its sentences",
+   "requirements": [
+    "FR-10"
+   ],
+   "result": "PASS",
+   "seconds": 0.059,
+   "sentences": [
+    "The school will be closed tomorrow.",
+    "Children do not need to come to class.",
+    "Classes start again on Monday."
+   ]
+  },
+  {
+   "id": "ST-08",
+   "title": "Document reader opens a DOCX file and shows its sentences",
+   "requirements": [
+    "FR-10"
+   ],
+   "result": "PASS",
+   "seconds": 0.028,
+   "sentences": [
+    "The school will be closed tomorrow.",
+    "Children do not need to come to class.",
+    "Classes start again on Monday."
+   ]
+  },
+  {
+   "id": "ST-09",
+   "title": "Document reader opens a PDF file and shows its sentences",
+   "requirements": [
+    "FR-10"
+   ],
+   "result": "PASS",
+   "seconds": 0.037,
+   "sentences": [
+    "The school will be closed tomorrow.",
+    "Children do not need to come to class.",
+    "Classes start again on Monday."
+   ]
+  },
+  {
+   "id": "ST-10",
+   "title": "Document is signed sentence by sentence with the current sentence highlighted",
+   "requirements": [
+    "FR-10"
+   ],
+   "result": "PASS",
+   "seconds": 0.433,
+   "playing": true,
+   "cur": "The school will be closed tomorrow."
+  },
+  {
+   "id": "ST-11",
+   "title": "Privacy: reading and signing a document sends nothing off the computer",
+   "requirements": [
+    "NFR-08"
+   ],
+   "result": "PASS",
+   "seconds": 0.001,
+   "requests": 74
+  },
+  {
+   "id": "ST-12",
+   "title": "Old .doc and empty files get a clear message (no crash)",
+   "requirements": [
+    "NFR-10"
+   ],
+   "result": "PASS",
+   "seconds": 1.041,
+   "doc_message": "Old Word .doc files are not supported. Open it in Word and \"Save as\" .docx, then upload that.",
+   "empty_message": "reading page 1 of 1…"
+  },
+  {
+   "id": "ST-13",
+   "title": "A 2,000-word pasted text is ready to sign in under 3 s",
+   "requirements": [
+    "NFR-10"
+   ],
+   "result": "PASS",
+   "seconds": 0.55,
+   "ms": 366
+  },
+  {
+   "id": "ST-14",
+   "title": "Choosing Miko loads Miko and the clips made for Miko's hands",
+   "requirements": [
+    "FR-13"
+   ],
+   "result": "PASS",
+   "seconds": 5.409
+  },
+  {
+   "id": "ST-15",
+   "title": "Clip server only serves files inside its own folder",
+   "requirements": [
+    "NFR-09"
+   ],
+   "result": "PASS",
+   "seconds": 0.029,
+   "probes": [
+    "/clips/..%2Fclips_v3%2Fclips_index.json",
+    "/clips_v4/..%2F..%2Fbackend%2Fconfig.py",
+    "/videos/..%2F..%2F..%2Fbackend%2Fconfig.py"
+   ]
+  }
+ ]
+}

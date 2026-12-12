@@ -160,6 +160,7 @@ const IRREGULAR: Record<string, string> = {
   meant: 'mean', rode: 'ride', rang: 'ring', sang: 'sing', swam: 'swim', threw: 'throw',
   thrown: 'throw', wore: 'wear', won: 'win', children: 'child', men: 'man', women: 'woman', feet: 'foot',
   teeth: 'tooth', mice: 'mouse', people: 'person', better: 'good', best: 'good', worse: 'bad', worst: 'bad',
+  being: 'be', clothing: 'clothes',
 }
 
 // Pronoun forms the dictionary has under another form. ASSUMPTION (check with a PSL signer): subject and
@@ -173,15 +174,19 @@ const ALIASES: Record<string, string> = {
   phone: 'mobile phone', mobile: 'mobile phone', cellphone: 'mobile phone',
 }
 
-/** possible base forms by suffix: studies -> study, going -> go, liked -> like, slowly -> slow */
+/**
+ * possible base forms by suffix: studies -> study, going -> go, liked -> like, slowly -> slow.
+ * The "+e" form is tried before the bare stem (using -> use, not US; hated -> hate, not HAT; notes -> note,
+ * not NOT), and a one-letter stem is never extended (wing -> spelled, not WE). Defect D-08, Dec 2026.
+ */
 function stems(w: string): string[] {
   const out: string[] = []
   const add = (s: string) => { if (s.length >= 2 && !out.includes(s)) out.push(s) }
   const undouble = (b: string) => { if (/([b-df-hj-np-tv-z])\1$/.test(b)) add(b.slice(0, -1)) }
   if (/(ies|ied)$/.test(w)) add(w.slice(0, -3) + 'y')
-  if (w.endsWith('ing')) { const b = w.slice(0, -3); add(b); add(b + 'e'); undouble(b) }
-  if (w.endsWith('ed')) { const b = w.slice(0, -2); add(b); add(w.slice(0, -1)); undouble(b) }
-  if (w.endsWith('es')) add(w.slice(0, -2))
+  if (w.endsWith('ing')) { const b = w.slice(0, -3); if (b.length >= 2) { add(b + 'e'); add(b) } undouble(b) }
+  if (w.endsWith('ed')) { const b = w.slice(0, -2); add(w.slice(0, -1)); add(b); undouble(b) }
+  if (w.endsWith('es')) { add(w.slice(0, -1)); add(w.slice(0, -2)) }
   if (w.endsWith('s') && !w.endsWith('ss')) add(w.slice(0, -1))
   if (w.endsWith('ily')) add(w.slice(0, -3) + 'y')
   if (w.endsWith('ly')) add(w.slice(0, -2))

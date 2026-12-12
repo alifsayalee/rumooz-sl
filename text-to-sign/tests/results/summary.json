@@ -1,0 +1,427 @@
+{
+ "generated": "2026-12-13 00:33",
+ "tests": {
+  "IT-10": {
+   "result": "PASS",
+   "title": "everyday sentences: at least 75% of words are signed as whole signs (psl.org.pk only)"
+  },
+  "IT-11": {
+   "result": "PASS",
+   "title": "with HFAD filling the gaps, coverage goes up and pronoun gaps go down"
+  },
+  "IT-12": {
+   "result": "PASS",
+   "title": "everyday paragraphs (document reader): at least 75% signed, every planned clip exists"
+  },
+  "IT-13": {
+   "result": "PASS",
+   "title": "every letter a-z can be fingerspelled in both alphabets (one- and two-handed)"
+  },
+  "UT-80": {
+   "result": "PASS",
+   "title": "src/player and src/document import no React (reusable outside the web page)"
+  },
+  "UT-40": {
+   "result": "PASS",
+   "title": "the clip index is loaded"
+  },
+  "UT-41": {
+   "result": "PASS",
+   "title": "missing index gives a clear message (not a crash on HTML)"
+  },
+  "UT-42": {
+   "result": "PASS",
+   "title": "avatar folder not built -> falls back to the default clips"
+  },
+  "UT-43": {
+   "result": "PASS",
+   "title": "one clip missing for this avatar -> that clip comes from the fallback folder"
+  },
+  "UT-44": {
+   "result": "PASS",
+   "title": "a clip is downloaded once and then cached"
+  },
+  "UT-45": {
+   "result": "PASS",
+   "title": "a failed download is not cached, so it can be retried"
+  },
+  "UT-50": {
+   "result": "PASS",
+   "title": "a clip is sampled between frames (smooth slow motion)"
+  },
+  "UT-51": {
+   "result": "PASS",
+   "title": "two poses are blended; a bone missing from one pose counts as rest"
+  },
+  "UT-52": {
+   "result": "PASS",
+   "title": "signs play one after another with a cross-fade; timing matches the plan"
+  },
+  "UT-53": {
+   "result": "PASS",
+   "title": "the avatar ends on the last frame of the last sign"
+  },
+  "UT-54": {
+   "result": "PASS",
+   "title": "speed 2x halves the playing time; letters can have their own speed"
+  },
+  "UT-55": {
+   "result": "PASS",
+   "title": "playing an empty list does nothing (no crash)"
+  },
+  "UT-30": {
+   "result": "PASS",
+   "title": "paragraphs are split into sentences, keeping the paragraph number"
+  },
+  "UT-31": {
+   "result": "PASS",
+   "title": "a very long sentence (85 words) is cut into pieces of at most 30 words"
+  },
+  "UT-32": {
+   "result": "PASS",
+   "title": "every document word maps to the normalized words it became (&quot;don't&quot; = 2 words)"
+  },
+  "UT-33": {
+   "result": "PASS",
+   "title": "each sign knows which words it came from, so the right word is highlighted"
+  },
+  "UT-34": {
+   "result": "PASS",
+   "title": "clicking a word starts signing from that word"
+  },
+  "UT-35": {
+   "result": "PASS",
+   "title": "pasted / .txt text: blank lines separate paragraphs, single line breaks are joined"
+  },
+  "UT-36": {
+   "result": "PASS",
+   "title": "OCR clean-up keeps real text lines and drops photo noise"
+  },
+  "UT-20": {
+   "result": "PASS",
+   "title": "HFAD fills a word psl.org.pk has no sign for"
+  },
+  "UT-21": {
+   "result": "PASS",
+   "title": "psl.org.pk always wins when both sources have the word"
+  },
+  "UT-22": {
+   "result": "PASS",
+   "title": "HFAD is not used for filler words or for words psl.org.pk signs by base form"
+  },
+  "UT-23": {
+   "result": "PASS",
+   "title": "a sentence mixes both sources; HFAD fills the pronoun gap"
+  },
+  "UT-24": {
+   "result": "PASS",
+   "title": "without HFAD clips only psl.org.pk is used"
+  },
+  "UT-25": {
+   "result": "PASS",
+   "title": "HFAD clips are loaded from the HFAD folder, psl.org.pk clips from the main folder"
+  },
+  "UT-60": {
+   "result": "PASS",
+   "title": "Whisper output that is still Urdu is detected"
+  },
+  "UT-61": {
+   "result": "PASS",
+   "title": "English speech: the text comes back as is"
+  },
+  "UT-62": {
+   "result": "PASS",
+   "title": "Roman Urdu left untranslated by Whisper is translated once more"
+  },
+  "UT-63": {
+   "result": "PASS",
+   "title": "the API key is never sent to the browser"
+  },
+  "UT-64": {
+   "result": "PASS",
+   "title": "bad requests get clear errors: no key, no audio, over 25 MB, wrong method, Groq down"
+  },
+  "UT-65": {
+   "result": "PASS",
+   "title": "a pasted key that is not a Groq key is refused before anything is saved"
+  },
+  "UT-01": {
+   "result": "PASS",
+   "title": "normalize: case, contractions, possessives, punctuation, Urdu marks"
+  },
+  "UT-02": {
+   "result": "PASS",
+   "title": "longest dictionary phrase wins (&quot;absent minded&quot; = one sign)"
+  },
+  "UT-03": {
+   "result": "PASS",
+   "title": "inflected words use the base-form sign"
+  },
+  "UT-04": {
+   "result": "PASS",
+   "title": "synonyms map to a sign; a real dictionary label always beats a synonym"
+  },
+  "UT-05": {
+   "result": "PASS",
+   "title": "words with no sign are fingerspelled letter by letter"
+  },
+  "UT-06": {
+   "result": "PASS",
+   "title": "filler words with no sign are left out (and kept when the option is off)"
+  },
+  "UT-07": {
+   "result": "PASS",
+   "title": "pronouns with no sign are gaps, not fingerspelled; my -> MINE"
+  },
+  "UT-08": {
+   "result": "PASS",
+   "title": "helper &quot;do&quot; is dropped (&quot;Do you understand?&quot;)"
+  },
+  "UT-09": {
+   "result": "PASS",
+   "title": "&quot;have to&quot; is signed NEED; modal &quot;can&quot; is signed ABLE"
+  },
+  "UT-10": {
+   "result": "PASS",
+   "title": "PSL word order: time first, verb last, want/need after the verb, NOT and question word last"
+  },
+  "UT-11": {
+   "result": "PASS",
+   "title": "PSL order can be switched off (English order kept)"
+  },
+  "UT-12": {
+   "result": "PASS",
+   "title": "each sentence/clause is reordered on its own"
+  },
+  "UT-13": {
+   "result": "PASS",
+   "title": "label clashes: everyday category beats specialist, exact label beats bracketed one"
+  },
+  "UT-14": {
+   "result": "PASS",
+   "title": "one-handed / two-handed variant is chosen when the sign has both"
+  },
+  "UT-15": {
+   "result": "PASS",
+   "title": "Urdu text is matched to the Urdu label"
+  },
+  "UT-16": {
+   "result": "PASS",
+   "title": "plan -> clip files in playing order"
+  },
+  "UT-17": {
+   "result": "PASS",
+   "title": "empty, symbol-only and emoji input give an empty plan (no crash)"
+  },
+  "UT-18": {
+   "result": "PASS",
+   "title": "a 5,000-word text is planned in under 1 second"
+  },
+  "UT-19": {
+   "result": "PASS",
+   "title": "regression D-08: suffix stripping does not turn words into a different sign"
+  },
+  "IT-01": {
+   "result": "PASS",
+   "title": "every index entry has a clip and every clip is indexed"
+  },
+  "IT-02": {
+   "result": "PASS",
+   "title": "clips match the shared clip contract"
+  },
+  "IT-03": {
+   "result": "PASS",
+   "title": "miko has a clip for every jensen sign"
+  },
+  "IT-04": {
+   "result": "PASS",
+   "title": "hfad has the credit category"
+  },
+  "IT-05": {
+   "result": "PASS",
+   "title": "rebuilding a sign from its landmarks gives the stored clip"
+  },
+  "IT-06": {
+   "result": "PASS",
+   "title": "every clip active range lies inside the clip"
+  },
+  "UT-70": {
+   "result": "PASS",
+   "title": "two repetitions with a pause are found"
+  },
+  "UT-71": {
+   "result": "PASS",
+   "title": "repetitions without a pause are split by motion"
+  },
+  "UT-72": {
+   "result": "PASS",
+   "title": "no movement keeps the whole video and says so"
+  },
+  "UT-73": {
+   "result": "PASS",
+   "title": "finger joint is kept in human range"
+  },
+  "UT-74": {
+   "result": "PASS",
+   "title": "single frame spike removed real motion kept"
+  },
+  "UT-75": {
+   "result": "PASS",
+   "title": "forearm twist wrapped into allowed range"
+  },
+  "UT-76": {
+   "result": "PASS",
+   "title": "hand detected far from the arm is rejected"
+  },
+  "ST-01": {
+   "result": "PASS",
+   "title": "App opens and the avatar loads with no errors"
+  },
+  "ST-02": {
+   "result": "PASS",
+   "title": "Typed sentence is signed in PSL order on the avatar (fresh browser uses v4 clips)"
+  },
+  "ST-03": {
+   "result": "PASS",
+   "title": "A name with no sign is fingerspelled letter by letter"
+  },
+  "ST-04": {
+   "result": "PASS",
+   "title": "HFAD sign fills a gap and the HFAD credit is shown"
+  },
+  "ST-05": {
+   "result": "PASS",
+   "title": "Speech input without a saved key asks for the key and never shows one"
+  },
+  "ST-06": {
+   "result": "PASS",
+   "title": "Response time: click \"Sign\" -> avatar moves, 10 new sentences (median <= 1.5 s)"
+  },
+  "ST-07": {
+   "result": "PASS",
+   "title": "Document reader opens a TXT file and shows its sentences"
+  },
+  "ST-08": {
+   "result": "PASS",
+   "title": "Document reader opens a DOCX file and shows its sentences"
+  },
+  "ST-09": {
+   "result": "PASS",
+   "title": "Document reader opens a PDF file and shows its sentences"
+  },
+  "ST-10": {
+   "result": "PASS",
+   "title": "Document is signed sentence by sentence with the current sentence highlighted"
+  },
+  "ST-11": {
+   "result": "PASS",
+   "title": "Privacy: reading and signing a document sends nothing off the computer"
+  },
+  "ST-12": {
+   "result": "PASS",
+   "title": "Old .doc and empty files get a clear message (no crash)"
+  },
+  "ST-13": {
+   "result": "PASS",
+   "title": "A 2,000-word pasted text is ready to sign in under 3 s"
+  },
+  "ST-14": {
+   "result": "PASS",
+   "title": "Choosing Miko loads Miko and the clips made for Miko's hands"
+  },
+  "ST-15": {
+   "result": "PASS",
+   "title": "Clip server only serves files inside its own folder"
+  }
+ },
+ "quality": [
+  {
+   "id": "QT-01",
+   "requirements": "NFR-01",
+   "what": "Words signed as whole signs (47 everyday sentences, psl.org.pk only)",
+   "value": "82.2%",
+   "threshold": ">= 75%",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-01b",
+   "requirements": "NFR-01",
+   "what": "Same, psl.org.pk + HFAD / 10 everyday paragraphs (document reader)",
+   "value": "95.3% / 96.3%",
+   "threshold": ">= 75%",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-02",
+   "requirements": "NFR-02",
+   "what": "Jensen: bone steps > 45 deg in one frame (all 6464 clips)",
+   "value": "0.007% of steps; 94.9% of clips glitch-free",
+   "threshold": "<= 0.1% of steps and >= 90% clips glitch-free",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-03",
+   "requirements": "NFR-03",
+   "what": "Jensen: finger poses outside the human joint range",
+   "value": "0.0% of 13,363,728 finger-frames",
+   "threshold": "0%",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-04",
+   "requirements": "NFR-04",
+   "what": "Jensen: clips where the hands pass > 1 cm into each other (random 500, seed 42)",
+   "value": "15.8% (worst 5.9 cm)",
+   "threshold": "<= 20% of clips",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-02m",
+   "requirements": "NFR-02",
+   "what": "Miko: bone steps > 45 deg in one frame (all 6464 clips)",
+   "value": "0.007% of steps; 94.9% of clips glitch-free",
+   "threshold": "<= 0.1% of steps and >= 90% clips glitch-free",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-03m",
+   "requirements": "NFR-03",
+   "what": "Miko: finger poses outside the human joint range",
+   "value": "0.0% of 13,363,728 finger-frames",
+   "threshold": "0%",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-04m",
+   "requirements": "NFR-04",
+   "what": "Miko: clips where the hands pass > 1 cm into each other (random 500, seed 42)",
+   "value": "31.8% (worst 8.01 cm)",
+   "threshold": "<= 20% of clips",
+   "result": "FAIL"
+  },
+  {
+   "id": "QT-05",
+   "requirements": "NFR-05",
+   "what": "Complete signs: the two repetitions agree in length (+-25%) / a whole repetition is kept",
+   "value": "97.786% / 100.0%",
+   "threshold": ">= 95% / 100%",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-07",
+   "requirements": "NFR-07",
+   "what": "Download for a 10-sign sentence (95th-percentile clip size x 10)",
+   "value": "1.50 MB (median clip 106.6 KB)",
+   "threshold": "<= 2 MB",
+   "result": "PASS"
+  },
+  {
+   "id": "QT-06",
+   "requirements": "NFR-06",
+   "what": "Time from pressing Sign to the avatar moving (10 new sentences)",
+   "value": "median 187 ms, max 650 ms",
+   "threshold": "median <= 1.5 s (proposal), target 0.8 s",
+   "result": "PASS"
+  }
+ ]
+}

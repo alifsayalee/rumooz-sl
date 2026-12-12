@@ -1,0 +1,42 @@
+{
+ "measured_at": "2026-12-12T19:29:11.889Z",
+ "sentences_psl": {
+  "words": 216,
+  "sign": 139,
+  "hfad": 0,
+  "spell": 13,
+  "drop": 47,
+  "gap": 17,
+  "kept": 169,
+  "signedPct": 82.2,
+  "spelledPct": 7.7,
+  "gapPct": 10.1,
+  "sentences": 47
+ },
+ "sentences_psl_hfad": {
+  "words": 216,
+  "sign": 139,
+  "hfad": 22,
+  "spell": 8,
+  "drop": 47,
+  "gap": 0,
+  "kept": 169,
+  "signedPct": 95.3,
+  "spelledPct": 4.7,
+  "gapPct": 0,
+  "hfad_words_added": 983
+ },
+ "paragraphs_psl_hfad": {
+  "words": 225,
+  "sign": 131,
+  "hfad": 27,
+  "spell": 4,
+  "drop": 61,
+  "gap": 2,
+  "kept": 164,
+  "signedPct": 96.3,
+  "spelledPct": 2.4,
+  "gapPct": 1.2,
+  "paragraphs": 10
+ }
+}

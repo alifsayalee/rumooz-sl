@@ -25,7 +25,7 @@ function initialPipeline(): PipelineKey {
     const saved = localStorage.getItem('psl-pipeline')
     if (saved && saved in PIPELINES) return saved as PipelineKey
   } catch { /* storage not available */ }
-  return 'v1'
+  return 'v4'   // complete signs, whole library (was 'v1' = 835 clips on a fresh browser: defect D-10, Dec 2026)
 }
 
 export default function LetterPlayer() {

@@ -25,6 +25,12 @@ frontend/*.local
 frontend/.vite/
 frontend/vite.config.ts.timestamp-*
 npm-debug.log*
+# tests: Playwright install for the browser system tests (tests/system), and its own reports.
+# tests/results/ IS committed: it is the recorded evidence for the mid-defence test report.
+tests/system/node_modules/
+tests/system/package-lock.json
+test-results/
+playwright-report/
 # secrets / local settings
 # frontend/.env.local holds GROQ_API_KEY (saved by the key box on the Sign player page) - never commit it
 .env
