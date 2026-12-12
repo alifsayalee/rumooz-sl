@@ -1,0 +1,7 @@
+# Line endings for files where they matter (Windows git converts LF to CRLF on checkout otherwise)
+*.sh   text eol=lf
+*.bat  text eol=crlf
+# test documents: a PDF's internal byte offsets break if its line endings are changed
+*.pdf  binary
+*.docx binary
+*.doc  binary

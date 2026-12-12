@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import { buildLookup, planFiles, planSigns } from '../../src/player/textToSigns.ts'
+import { FILLERS, PRONOUN_GAPS, buildLookup, planFiles, planSigns } from '../../src/player/textToSigns.ts'
 import { signLibrary } from '../../src/signSources.ts'
 import { coverage, planSentence, toSentences } from '../../src/document/readAlong.ts'
 import { textParagraphs } from '../../src/document/extractText.ts'
@@ -62,6 +62,32 @@ test('IT-12 everyday paragraphs (document reader): at least 75% signed, every pl
   assert.ok(m.signedPct >= 75, `${m.signedPct}% signed`)
   const missing = m.files.filter((f) => !fs.existsSync(f.startsWith('hfad:') ? path.join(HFAD, f.slice(5)) : path.join(V4, f)))
   assert.deepEqual(missing, [])
+})
+
+test('IT-14 everyday words with no sign of their own use a sign with the same meaning', { skip }, () => {
+  const syn = read(path.join(HERE, '../../src/player/signSynonyms.json'))
+  const psl = read(path.join(V4, 'clips_index.json'))
+  const lib = signLibrary(psl, fs.existsSync(path.join(HFAD, 'clips_index.json')) ? read(path.join(HFAD, 'clips_index.json')) : null, syn)
+  const words = (t: string) => planSigns(t, lib.index, lib.lookup, 1).filter((s: any) => s.kind === 'word').map((s: any) => s.gloss)
+  const cases: [string, string][] = [
+    ['I am going to get cash', 'money'], ['I want to purchase a couch', 'buy'], ['I want to purchase a couch', 'sofa'],
+    ['my granny is in the infirmary', 'hospital'], ['a huge automobile', 'car'], ['thanks', 'thank-you'],
+    ['the payment is late', 'pay-money'], ['a large house', 'big'], ['call the police', 'police-officer'],
+  ]
+  const missed = cases.filter(([t, g]) => !words(t).includes(g)).map(([t, g]) => `${t} (no ${g})`)
+  assert.deepEqual(missed, [])
+})
+
+test('IT-15 the synonym table is safe: every target sign exists, no synonym hides a real sign, fillers or pronouns', { skip }, () => {
+  const syn: Record<string, string> = read(path.join(HERE, '../../src/player/signSynonyms.json'))
+  const psl = read(path.join(V4, 'clips_index.json'))
+  const plain = buildLookup(psl)
+  const bad = Object.entries(syn).filter(([w, g]) => !psl[g] || plain.phrases.has(w) || FILLERS.has(w) || PRONOUN_GAPS.has(w))
+  assert.deepEqual(bad, [])
+  const manual = read(path.resolve(HERE, '../../../shared/sign_synonyms_manual.json'))
+  const removedButUsed = (manual.remove as string[]).filter((w) => w in syn && !(w in manual.add))
+  assert.deepEqual(removedButUsed, [])
+  out.synonyms = { in_use: Object.keys(syn).length }
 })
 
 test('IT-13 every letter a-z can be fingerspelled in both alphabets (one- and two-handed)', { skip }, () => {
