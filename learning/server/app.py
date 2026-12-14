@@ -1,0 +1,97 @@
+r"""Local server of the learning module (FastAPI). Runs on the learner's own computer only (127.0.0.1).
+
+    cd learning
+    <python of sign-to-text\.venv-tasks> -m uvicorn server.app:app --port 8765
+
+Endpoints
+    GET  /api/status          what is installed: MediaPipe model, word model, reference videos
+    GET  /api/course          units -> lessons -> words (with Urdu, video link, tested or not)
+    GET  /api/video/{gloss}   HFAD reference video of one word
+    POST /api/try             form: gloss + video (one try, webm/mp4) [+ session] -> verdict and message
+Everything else is the built web page (learning/web/dist), when it exists.
+"""
+from __future__ import annotations
+
+import tempfile
+import threading
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from scorer import attempt
+from scorer.config import LEARNING, Settings, load_settings
+from scorer.recogniser import Recogniser
+
+from .course import Course
+
+MAX_UPLOAD_BYTES = 30 * 1024 * 1024     # a 10 s webcam clip is a few MB
+# "learn" = normal use. In a test recording session (page opened with ?test=sign or ?test=non_sign) every try is
+# labelled with what the person really did, so evaluation/score_tries.py can measure the scorer.
+SESSIONS = {"learn", "sign", "non_sign"}
+
+
+def create_app(settings: Settings | None = None, recogniser: Recogniser | None = None,
+               course: Course | None = None, points=attempt.points_from_video) -> FastAPI:
+    s = settings or load_settings()
+    rec = recogniser or Recogniser.from_settings(s)
+    crs = course or Course()
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        threading.Thread(target=rec.start, daemon=True).start()   # loading torch takes a while; serve meanwhile
+        yield
+        rec.close()
+
+    app = FastAPI(title="Rumooz learning", lifespan=lifespan)
+
+    @app.get("/api/status")
+    def status() -> dict:
+        return {"recogniser": rec.status(),
+                "landmark_model": Path(s.task_model).exists(),
+                "reference_videos": Path(s.hfad_videos).is_dir(),
+                "not_sure_pct": s.not_sure_pct}
+
+    @app.get("/api/course")
+    def get_course() -> dict:
+        out = crs.as_dict()
+        for u in out["units"]:
+            for lesson in u["lessons"]:
+                for w in lesson["words"] + lesson["watch"]:
+                    w["video_available"] = (Path(s.hfad_videos) / crs.words[w["gloss"]]["video"]).exists()
+        return out
+
+    @app.get("/api/video/{gloss}")
+    def video(gloss: str) -> FileResponse:
+        if gloss not in crs.words:                 # only names from words.csv: no paths from the request
+            raise HTTPException(404, "no such word")
+        path = Path(s.hfad_videos) / crs.words[gloss]["video"]
+        if not path.exists():
+            raise HTTPException(404, "reference video not downloaded (text-to-sign/backend/hfad/prepare_hfad.py)")
+        return FileResponse(path, media_type="video/mp4")
+
+    @app.post("/api/try")
+    def try_sign(gloss: str = Form(...), video: UploadFile = File(...), session: str = Form("learn")) -> dict:
+        if gloss not in crs.words or not crs.words[gloss]["model_label"]:
+            raise HTTPException(404, "no such word")
+        if session not in SESSIONS:
+            raise HTTPException(422, f"session must be one of {sorted(SESSIONS)}")
+        data = video.file.read(MAX_UPLOAD_BYTES + 1)
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(413, "recording too large")
+        suffix = ".mp4" if (video.content_type or "").endswith("mp4") else ".webm"
+        with tempfile.TemporaryDirectory() as tmp:  # the video is deleted as soon as its points are taken
+            path = Path(tmp) / f"try{suffix}"
+            path.write_bytes(data)
+            w = crs.words[gloss]
+            return attempt.run(path, w["word"], w["model_label"], s, rec, points=points, session=session)
+
+    dist = LEARNING / "web" / "dist"
+    if dist.is_dir():
+        app.mount("/", StaticFiles(directory=dist, html=True), name="web")
+    return app
+
+
+app = create_app()
