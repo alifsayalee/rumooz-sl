@@ -1,0 +1,24 @@
+import type { Course, Status, TryResult } from './types'
+
+async function json<T>(r: Response): Promise<T> {
+  if (!r.ok) throw new Error(`${r.status}: ${await r.text()}`)
+  return r.json() as Promise<T>
+}
+
+export const getCourse = () => fetch('/api/course').then(json<Course>)
+export const getStatus = () => fetch('/api/status').then(json<Status>)
+
+/** In a test recording session the page is opened with ?test=sign or ?test=non_sign (learning/README.md). */
+export function testSession(): string | null {
+  const t = new URLSearchParams(window.location.search).get('test')
+  return t === 'sign' || t === 'non_sign' ? t : null
+}
+
+/** Sends one recorded try. The server keeps only the points, never the video. */
+export function sendTry(gloss: string, video: Blob): Promise<TryResult> {
+  const form = new FormData()
+  form.append('gloss', gloss)
+  form.append('session', testSession() ?? 'learn')
+  form.append('video', video, video.type.includes('mp4') ? 'try.mp4' : 'try.webm')
+  return fetch('/api/try', { method: 'POST', body: form }).then(json<TryResult>)
+}
