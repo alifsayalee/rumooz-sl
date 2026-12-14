@@ -1,0 +1,78 @@
+"""One try, start to end: video -> points -> framing check -> movement check -> recogniser -> decision.
+
+The video itself is never kept: only the points file (data/tries/<time>_<word>.npz) and one log line
+(data/tries/tries.jsonl) are written. The log is what the scorer evaluation reads later.
+"""
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+from typing import Callable
+
+from . import checks
+from .config import Settings
+from .decide import decide, load_groups
+from .points import Clip, as_overlay, extract, read_video, save_npz
+from .recogniser import Recogniser
+
+NO_SIGN, NO_MODEL, ERROR = "no_sign", "no_model", "error"
+
+
+def points_from_video(video: Path, s: Settings) -> Clip:
+    frames, t_ms, fps = read_video(video)
+    return extract(frames, t_ms, fps, s.task_model)
+
+
+def run(video: Path, word: str, target_label: str, s: Settings, recogniser: Recogniser,
+        points: Callable[[Path, Settings], Clip] = points_from_video, session: str = "learn") -> dict:
+    """word: what the learner sees (e.g. "mother"); target_label: the recogniser's label for that sign;
+    session: "learn" (normal use) or, in a test recording session, "sign" / "non_sign" (what the person did)."""
+    t0 = time.perf_counter()
+    out: dict = {"word": word, "target_label": target_label, "session": session, "verdict": ERROR, "message": "",
+                 "checks": {},
+                 "top": [], "decision": None, "points_file": None, "ms": {}}
+    try:
+        clip = points(video, s)
+        out["ms"]["points"] = round((time.perf_counter() - t0) * 1000)
+        stamp = time.strftime("%Y%m%d_%H%M%S")
+        safe = "".join(ch if ch.isalnum() else "-" for ch in word)[:40]
+        npz = save_npz(clip, Path(s.tries_dir) / f"{stamp}_{safe}.npz")
+        out["points_file"] = npz.name
+        out["overlay"] = as_overlay(clip)
+
+        for name, check in (("framing", checks.framing), ("movement", checks.movement)):
+            c = check(clip)
+            out["checks"][name] = c.as_dict()
+            if not c.ok:
+                out.update(verdict=NO_SIGN, message=c.message)
+                return _finish(out, s, t0)
+
+        if not recogniser.ready:
+            out.update(verdict=NO_MODEL, message="Your sign was recorded and the checks passed, but the word "
+                                                 "model is not installed on this computer, so it was not scored.")
+            return _finish(out, s, t0)
+
+        t1 = time.perf_counter()
+        answer = recogniser.score(npz)
+        out["ms"]["model"] = round((time.perf_counter() - t1) * 1000)
+        if not answer.get("ok"):
+            raise RuntimeError(answer.get("error", "the recogniser gave no answer"))
+        out["top"] = answer["top"]
+        d = decide(answer["top"], target_label, word, s.not_sure_pct, load_groups(s.same_sign))
+        out.update(verdict=d.verdict, message=d.message, decision=d.as_dict())
+    except Exception as e:  # noqa: BLE001  (the learner sees a plain message; the log keeps the error)
+        out.update(verdict=ERROR, message="Something went wrong reading that try. Please try again.",
+                   error=f"{type(e).__name__}: {e}")
+    return _finish(out, s, t0)
+
+
+def _finish(out: dict, s: Settings, t0: float) -> dict:
+    out["ms"]["total"] = round((time.perf_counter() - t0) * 1000)
+    out["not_sure_pct"] = s.not_sure_pct
+    log = Path(s.tries_dir) / "tries.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    line = {k: v for k, v in out.items() if k != "overlay"}       # the points are in the .npz already
+    with log.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"), **line}, ensure_ascii=False) + "\n")
+    return out

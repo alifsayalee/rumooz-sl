@@ -1,0 +1,11 @@
+# points of learner tries (data/tries) and research notes stay on the laptop
+data/
+research/
+# web build output and packages
+web/node_modules/
+web/dist/
+__pycache__/
+.pytest_cache/
+.venv*/
+models/
+web/*.tsbuildinfo

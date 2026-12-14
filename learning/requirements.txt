@@ -1,0 +1,10 @@
+# learning module, one environment (Python 3.12): reads the points and runs the local server.
+# MediaPipe as in sign-to-text's .venv-tasks (docs/ml/HFAD_REP_PLAN.md), so the points match the training points.
+mediapipe==1.2.3
+opencv-contrib-python==4.11.0.86
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+requests>=2.31        # text-to-sign/backend/hfad/prepare_hfad.py (reference videos)
+pytest>=8
+httpx>=0.27           # FastAPI's test client
