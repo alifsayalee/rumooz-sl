@@ -1,0 +1,188 @@
+{
+  "status": "Draft order, built from beginner sign courses (BSL Level 1, Signing Naturally, ISLRTC basic course: meeting people first, then everyday life) and the parent studies (lessons around daily routines). Only signs with an HFAD reference video and a recogniser label are used; HFAD has no video for salaam or thank you. 'Tested on new people' marks the 45 signs Ali tested on 8 people the model never saw; every word still needs our own recordings (content/tested.csv) before it counts as tested in the app.",
+  "units": [
+    {
+      "id": "meeting",
+      "title": "Meeting people",
+      "goal": "Ask someone's name and say who you are.",
+      "lessons": [
+        {
+          "id": "meeting-1",
+          "title": "You and me",
+          "words": [
+            "aap",
+            "i(me)",
+            "name",
+            "what"
+          ],
+          "watch": [
+            "aap-ka-nam-kya(what)-hy"
+          ]
+        },
+        {
+          "id": "meeting-2",
+          "title": "Who is it?",
+          "words": [
+            "who",
+            "friend",
+            "teacher",
+            "student",
+            "good"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "My family",
+      "goal": "Name the people at home.",
+      "lessons": [
+        {
+          "id": "family-1",
+          "title": "Parents and siblings",
+          "words": [
+            "mother",
+            "papa",
+            "sister",
+            "brother"
+          ]
+        },
+        {
+          "id": "family-2",
+          "title": "Children",
+          "words": [
+            "son",
+            "daughter",
+            "boy",
+            "girl"
+          ]
+        },
+        {
+          "id": "family-3",
+          "title": "Husband, wife and we",
+          "words": [
+            "husband",
+            "wife",
+            "family",
+            "we"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mealtime",
+      "title": "Mealtime",
+      "goal": "Name food and drink at the table.",
+      "lessons": [
+        {
+          "id": "mealtime-1",
+          "title": "At the table",
+          "words": [
+            "milk",
+            "roti",
+            "rice",
+            "bread"
+          ]
+        },
+        {
+          "id": "mealtime-2",
+          "title": "Hot or cold?",
+          "words": [
+            "hot",
+            "cold",
+            "apple",
+            "banana"
+          ]
+        },
+        {
+          "id": "mealtime-3",
+          "title": "More fruit",
+          "words": [
+            "mango",
+            "grape",
+            "melon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colours",
+      "title": "Colours",
+      "goal": "Say what colour something is.",
+      "lessons": [
+        {
+          "id": "colours-1",
+          "title": "First colours",
+          "words": [
+            "color",
+            "red",
+            "blue",
+            "yellow"
+          ]
+        },
+        {
+          "id": "colours-2",
+          "title": "Light and dark",
+          "words": [
+            "white",
+            "black",
+            "pink"
+          ]
+        },
+        {
+          "id": "colours-3",
+          "title": "More colours",
+          "words": [
+            "purple",
+            "grey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "title": "Through the day",
+      "goal": "Ask someone to come, go, look and help.",
+      "lessons": [
+        {
+          "id": "day-1",
+          "title": "Come, go, see",
+          "words": [
+            "aao",
+            "jao",
+            "dekho",
+            "help"
+          ],
+          "watch": [
+            "tm-aao",
+            "main(i)-aaun",
+            "hm(we)-jaein-gy",
+            "wo-aaia(came)"
+          ]
+        },
+        {
+          "id": "day-2",
+          "title": "Doing things",
+          "words": [
+            "make",
+            "find",
+            "use"
+          ],
+          "watch": [
+            "apna(zati)-kam-kro"
+          ]
+        },
+        {
+          "id": "day-3",
+          "title": "How was it?",
+          "words": [
+            "new",
+            "easy",
+            "difficult",
+            "wrong"
+          ]
+        }
+      ]
+    }
+  ]
+}

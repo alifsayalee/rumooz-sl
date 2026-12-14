@@ -1,0 +1,789 @@
+gloss,video,word,meanings,urdu,roman_urdu,kind,pos,model_label,people_in_training,in_unseen_people_test,videos_for_label
+1,pk-hfad-1_1.mp4,one,1 | one | a(article) | an,۱,,number,number,one,4,0,1
+10,pk-hfad-1_10.mp4,10,10 | ten,۱۰,Das,number,number,10,4,0,1
+100,pk-hfad-1_100.mp4,100,100 | one hundred | a hundred,۱۰۰,,number,number,100,4,0,1
+1000,pk-hfad-1_1000.mp4,one thousand,"1000 | 1,000 | one thousand | a thousand",۱۰۰۰,,number,number,one thousand,4,0,1
+10000,pk-hfad-1_10000.mp4,ten thousand,"10000 | 10,000 | ten thousand",۱۰۰۰۰,,number,number,ten thousand,4,0,1
+100000,pk-hfad-1_100000.mp4,100000,"100000 | 1,00,000 | 100,000 | one lakh",۱۰۰۰۰۰,,number,number,100000,3,0,1
+10000000,pk-hfad-1_10000000.mp4,10000000,"10000000 | 1,00,00,000 | 10,000,000 | one crore",۱۰۰۰۰۰۰۰,,number,number,10000000,3,0,1
+4,pk-hfad-1_4.mp4,four [numbers],4 | four,۴,,number,number,four [numbers],4,0,1
+5,pk-hfad-1_5.mp4,five,5 | five,۵,,number,number,five,4,0,1
+500,pk-hfad-1_500.mp4,500,500 | five hundred,۵۰۰,,number,number,500,4,0,1
+6,pk-hfad-1_6.mp4,six [numbers],6 | six,۶,,number,number,six [numbers],4,0,1
+7,pk-hfad-1_7.mp4,seven,7 | seven,۷,,number,number,seven,4,0,1
+8,pk-hfad-1_8.mp4,eight,8 | eight,۸,,number,number,eight,4,0,1
+9,pk-hfad-1_9.mp4,nine,9 | nine,۹,,number,number,nine,4,0,1
+a(double-handed-letter),pk-hfad-1_a(double-handed-letter).mp4,a,a(double-handed-letter) | answered | answer | answering,اے,,letter,other,a,4,0,2
+a(single-handed-letter),pk-hfad-1_a(single-handed-letter).mp4,a,a(single-handed-letter) | ا,اے,,letter,other,a,4,0,2
+aaei(came),pk-hfad-1_aaei(came).mp4,aaei,came(آئی),آئی,,word,verb,aaei,3,0,1
+aaein,pk-hfad-1_aaein.mp4,come,come(آئیں),آئیں,Aana,word,verb,come,26,1,3
+aaey,pk-hfad-1_aaey.mp4,aaey,came(آئے),آئے,,word,verb,aaey,3,0,1
+aaia(came),pk-hfad-1_aaia(came).mp4,aaia,came(آیا),آیا,,word,verb,aaia,3,0,1
+aao,pk-hfad-1_aao.mp4,come,come(آؤ),آؤ,Aana,word,verb,come,26,1,3
+aap,pk-hfad-1_aap.mp4,you,you(formal-آپ),آپ,Tum / Aap,word,pronoun,you,26,1,3
+aap-ka-nam-kya(what)-hy,pk-hfad-1_aap-ka-nam-kya(what)-hy.mp4,aap-ka-nam-kya(what)-hy,What is your name? | What's your name? | Your name happens to be what exactly?,آپ کا نام کیا ہے,,sentence,other,,,0,0
+aaun,pk-hfad-1_aaun.mp4,come,come(آؤں),آؤں,Aana,word,verb,come,26,1,3
+ab,pk-hfad-1_ab.mp4,now,now(اب),اب,Abhi,word,adverb,now,4,0,1
+accounting,pk-hfad-1_accounting.mp4,accounting,accounting | math | maths | mathematics,حساب,,word,noun,accounting,3,0,1
+ache,pk-hfad-1_ache.mp4,ache,ache | pain | suffer | suffering,تکلیف,,word,noun,ache,3,0,1
+achievement,pk-hfad-1_achievement.mp4,achievement,achievement | conquest | success | succeed | succeeded | successful | victory,کامیابی,,word,noun,achievement,3,0,1
+act-upon,pk-hfad-1_act-upon.mp4,act upon,act upon | process,عمل,,word,noun,act upon,3,0,1
+address(noun),pk-hfad-1_address(noun).mp4,address,address(noun),ایڈریس,,word,noun,address,4,0,1
+admire,pk-hfad-1_admire.mp4,admire,admire | like(admire) | liked | likes(admires) | liking | keenness,پسند,,word,verb,admire,4,0,1
+advertisement,pk-hfad-1_advertisement.mp4,advertisement,advertisement | advertising | advertise,اشتہار,,word,noun,advertisement,3,0,1
+aein,pk-hfad-1_aein.mp4,aein,ع,ع,,letter,other,aein,3,0,1
+afghanistan,pk-hfad-1_afghanistan.mp4,afghanistan,afghanistan,افغانستان,,word,noun,afghanistan,4,0,1
+again,pk-hfad-1_again.mp4,again,again,دوبارہ,,word,adverb,again,4,0,1
+age,pk-hfad-1_age.mp4,age,age,عمر,,word,noun,age,4,0,1
+air,pk-hfad-1_air.mp4,air,air,ہوا,,word,noun,air,3,0,1
+airplane,pk-hfad-1_airplane.mp4,airplane,airplane | aeroplane | plane(aeroplane) | aircraft,طیارہ,Hawaai jahaaz,word,noun,airplane,4,0,1
+airport,pk-hfad-1_airport.mp4,airport,airport | airfield,ہوائی اڈہ,,word,noun,airport,3,0,1
+alarm(clock),pk-hfad-1_alarm(clock).mp4,alarm,alarm(clock),الارم,,word,noun,alarm,4,0,1
+alayhe-assallam,pk-hfad-1_alayhe-assallam.mp4,alayhe assallam,alayhe assallam,ؑ,,word,noun,alayhe assallam,3,0,1
+alhamra,pk-hfad-1_alhamra.mp4,alhamra,alhamra,الحمرا,,word,noun,alhamra,3,0,1
+alif-mad,pk-hfad-1_alif-mad.mp4,alif mad,آ,آ,,letter,other,alif mad,3,0,1
+all,pk-hfad-1_all.mp4,all,all | every | entire,سب,Sab,word,pronoun,all,4,0,1
+allah,pk-hfad-1_allah.mp4,allah,allah | god,اللہ,,word,noun,allah,3,0,1
+allah-hm(us)-pr-rehm-amen,pk-hfad-1_allah-hm(us)-pr-rehm-amen.mp4,allah-hm(us)-pr-rehm-amen,"God have mercy on us, amen. | Allah have mercy on us, amen.",اللہ ہم پر رحم آمین,,sentence,other,,,0,0
+allama-iqbal,pk-hfad-1_allama-iqbal.mp4,allama iqbal,allama iqbal | allama mohammad iqbal | allama muhammad iqbal,علامہ اقبال,,name-or-brand,noun,,,0,0
+always,pk-hfad-1_always.mp4,always,always | forever,ہمیشہ,,word,adverb,always,4,0,1
+am,pk-hfad-1_am.mp4,am,am,ہوں,,word,verb,am,3,0,1
+ambulance,pk-hfad-1_ambulance.mp4,ambulance,ambulance,ایمبولینس,,word,noun,ambulance,4,0,1
+america(country),pk-hfad-1_america(country).mp4,america,america(country) | american(country) | united states of america | usa | us(country),امریکہ,,word,noun,america,4,0,1
+anarkali,pk-hfad-1_anarkali.mp4,anarkali,anarkali,انارکلی,,word,noun,anarkali,3,0,1
+and,pk-hfad-1_and.mp4,and,and,اور,,word,noun,and,3,0,1
+angel,pk-hfad-1_angel.mp4,angel,angel,فرشتہ,,word,noun,angel,4,0,1
+anger,pk-hfad-1_anger.mp4,anger,anger | angry(furious) | furious | wrath,غصہ,,word,noun,anger,3,0,1
+angry(displeased),pk-hfad-1_angry(displeased).mp4,angry,angry(displeased) | offended | annoyed,ناراض,,word,noun,angry,8,0,1
+antonym,pk-hfad-1_antonym.mp4,antonym,antonym,متضاد,,word,noun,antonym,3,0,1
+anxious,pk-hfad-1_anxious.mp4,anxious,anxious | restless | restlessness | anxiety,بےچین,,word,adjective,anxious,4,0,1
+apna(zati),pk-hfad-1_apna(zati).mp4,apna,own(adjective-اپنا),اپنا,,word,pronoun,apna,3,0,1
+apna(zati)-kam-kro,pk-hfad-1_apna(zati)-kam-kro.mp4,apna(zati)-kam-kro,Do your work. | Do your own work.,اپنا کام کرو,,sentence,other,,,0,0
+apni,pk-hfad-1_apni.mp4,apni,own(adjective-اپنی),اپنی,,word,pronoun,apni,3,0,1
+apny,pk-hfad-1_apny.mp4,apny,own(adjective-اپنے),اپنے,,word,pronoun,apny,3,0,1
+apostle,pk-hfad-1_apostle.mp4,apostle,apostle,رسول,,word,noun,apostle,3,0,1
+apple,pk-hfad-1_apple.mp4,apple,apple,سیب,,word,noun,apple,20,1,1
+application(request),pk-hfad-1_application(request).mp4,application,application(request),درخواست,,word,noun,application,3,0,1
+approval,pk-hfad-1_approval.mp4,approval,approval | approve | consent | permission,اجازت,,word,noun,approval,3,0,1
+apricot,pk-hfad-1_apricot.mp4,apricot,apricot,خوبانی,,word,noun,apricot,4,0,1
+april(month),pk-hfad-1_april(month).mp4,april,april(month),اپریل,,word,noun,april,4,0,1
+are,pk-hfad-1_are.mp4,are,are,ہیں,,word,verb,are,3,0,1
+arrogance,pk-hfad-1_arrogance.mp4,arrogance,arrogance | arrogant,غرور,,word,noun,arrogance,4,0,1
+art,pk-hfad-1_art.mp4,art,art | arts,فن,,word,noun,art,3,0,1
+asr,pk-hfad-1_asr.mp4,asr,asr,عصر,,word,noun,asr,3,0,1
+assembly(congregation),pk-hfad-1_assembly(congregation).mp4,assembly,assembly(congregation),اسمبلی,,word,noun,assembly,3,0,1
+at,pk-hfad-1_at.mp4,at,on(at) | at,پر,,word,preposition,at,3,0,1
+august(month),pk-hfad-1_august(month).mp4,august,august(month),اگست,,word,noun,august,4,0,1
+australia,pk-hfad-1_australia.mp4,australia,australia | australian,آسٹریلیا,,word,noun,australia,4,0,1
+autumn,pk-hfad-1_autumn.mp4,autumn,autumn,خزاں,,word,noun,autumn,9,0,1
+b(double-handed-letter),pk-hfad-1_b(double-handed-letter).mp4,b,b(double-handed-letter),بی,,letter,other,b,4,0,2
+b(single-handed-letter),pk-hfad-1_b(single-handed-letter).mp4,b,b(single-handed-letter) | ب,بی,,letter,other,b,4,0,2
+backbiting,pk-hfad-1_backbiting.mp4,backbiting,backbiting,چغلی,,word,noun,backbiting,3,0,1
+badshahi-mosque,pk-hfad-1_badshahi-mosque.mp4,badshahi mosque,badshahi mosque | badshahi masjid,بادشاہی مسجد,,word,noun,badshahi mosque,4,0,1
+bag(noun),pk-hfad-1_bag(noun).mp4,bag,bag(noun),بیگ,,word,noun,bag,3,0,1
+ballpoint,pk-hfad-1_ballpoint.mp4,ballpoint,ball point | ballpoint | ball point pen | ballpoint pen,بال پوائنٹ,,word,noun,ballpoint,3,0,1
+balochistan,pk-hfad-1_balochistan.mp4,balochistan,balochistan,بلوچستان,,word,noun,balochistan,4,0,1
+banana,pk-hfad-1_banana.mp4,banana,banana | bananas,کیلا,,word,noun,banana,20,1,1
+bangladesh,pk-hfad-1_bangladesh.mp4,bangladesh,bangladesh,بنگلہ دیش,,word,noun,bangladesh,4,0,1
+bank(institution),pk-hfad-1_bank(institution).mp4,bank,bank(institution),بینک,,word,noun,bank,9,0,1
+beautiful,pk-hfad-1_beautiful.mp4,beautiful,beautiful | beauty | handsome | gorgeous,خوبصورت,khoobsurat,word,adjective,beautiful,4,0,1
+before,pk-hfad-1_before.mp4,before,before | prior | previous,پہلے,,word,preposition,before,4,0,1
+beg,pk-hfad-1_beg.mp4,beg,beg,مانگ,,word,verb,beg,4,0,1
+beggar,pk-hfad-1_beggar.mp4,beggar,beggar | mendicant,فقیر,,word,noun,beggar,4,0,1
+bell,pk-hfad-1_bell.mp4,bell,bell,گھنٹی,,word,noun,bell,3,0,1
+benefit,pk-hfad-1_benefit.mp4,benefit,beneficial | benefit | utility | helpful | advantage | advantageous | useful | usefulness | convenience | convenient,فائدہ,,word,noun,benefit,4,0,1
+beverage,pk-hfad-1_beverage.mp4,beverage,beverage,شربت,,word,noun,beverage,3,0,1
+birthday,pk-hfad-1_birthday.mp4,birthday,birthday | anniversary,سالگرہ,,word,noun,birthday,4,0,1
+biscuit,pk-hfad-1_biscuit.mp4,biscuit,biscuit | cookie | biscuits | cookies,بسکٹ,,word,noun,biscuit,3,0,1
+black,pk-hfad-1_black.mp4,black,black,کالا,Kala,word,noun,black,16,1,1
+blessing,pk-hfad-1_blessing.mp4,blessing,blessing,نعمت,,word,noun,blessing,3,0,1
+blue,pk-hfad-1_blue.mp4,blue,blue,نیلا,nila,word,noun,blue,14,1,1
+book,pk-hfad-1_book.mp4,book,book | textbook,کتاب,Kitaab,word,noun,book,9,0,1
+bookshop,pk-hfad-1_bookshop.mp4,bookstore,bookstore | bookshop,بک شاپ,,word,noun,bookstore,4,0,1
+bottle(noun),pk-hfad-1_bottle(noun).mp4,bottle,bottle(noun),بوتل,,word,noun,bottle,3,0,1
+boy,pk-hfad-1_boy.mp4,boy,boy,لڑکا,Larka,word,noun,boy,14,1,1
+bread,pk-hfad-1_bread.mp4,bread,bread,ڈبل روٹی,,word,noun,bread,21,1,1
+break(pause),pk-hfad-1_break(pause).mp4,break,break(pause),بریک,,word,verb,break,4,0,1
+bribery,pk-hfad-1_bribery.mp4,bribery,bribery | bribe,رشوت,,word,noun,bribery,3,0,1
+brother,pk-hfad-1_brother.mp4,brother,brother,بھائی,Bhai,word,noun,brother,18,1,1
+brothers-daughter,pk-hfad-1_brothers-daughter.mp4,brothers daughter,brother's daughter | niece(brother's-daughter),بھتیجی,,word,noun,brothers daughter,3,0,1
+brothers-son,pk-hfad-1_brothers-son.mp4,brothers son,brother's son | nephew(brother's-son),بھتیجا,,word,noun,brothers son,3,0,1
+brothers-wife,pk-hfad-1_brothers-wife.mp4,brothers wife,brother's wife | sister-in-law(brother's-wife),بھابھی,,word,noun,brothers wife,3,0,1
+brown,pk-hfad-1_brown.mp4,brown,brown,براؤن,Bhoora,word,noun,brown,4,0,1
+bunny,pk-hfad-1_bunny.mp4,bunny,bunny | rabbit | hare,خرگوش,,word,noun,bunny,3,0,1
+burger,pk-hfad-1_burger.mp4,burger,burger,برگر,,word,noun,burger,4,0,1
+bus,pk-hfad-1_bus.mp4,bus,bus,بس,,word,noun,bus,4,0,1
+bus-stop,pk-hfad-1_bus-stop.mp4,bus stop,bus stop | busstop | bus station | bus stand,بس اسٹاپ,,word,noun,bus stop,4,0,1
+busy,pk-hfad-1_busy.mp4,busy,busy | preoccupied,مصروف,Masroof,word,adjective,busy,4,0,1
+butter,pk-hfad-1_butter.mp4,butter,butter,مکھن,,word,noun,butter,4,0,1
+c(double-handed-letter),pk-hfad-1_c(double-handed-letter).mp4,c,c(double-handed-letter),سی,,letter,other,c,4,0,2
+c(single-handed-letter),pk-hfad-1_c(single-handed-letter).mp4,c,c(single-handed-letter) | ث,سی,,letter,other,c,4,0,2
+cake,pk-hfad-1_cake.mp4,cake,cake,کیک,,word,noun,cake,4,0,1
+calculator,pk-hfad-1_calculator.mp4,calculator,calculator,کیلکولیٹر,Calculator,word,noun,calculator,4,0,1
+calendar,pk-hfad-1_calendar.mp4,calendar,calendar,کیلنڈر,,word,noun,calendar,4,0,1
+calm,pk-hfad-1_calm.mp4,calm,calm | calmness | peace of mind | tranquility,سکون,,word,noun,calm,9,0,1
+came-and-went,pk-hfad-1_came-and-went.mp4,came and went,come and go | transportation | came and went | coming and going,آمدورفت,,word,noun,came and went,3,0,1
+camel,pk-hfad-1_camel.mp4,camel,camel,اونٹ,,word,noun,camel,4,0,1
+camera,pk-hfad-1_camera.mp4,camera,camera,کیمرا,,word,noun,camera,4,0,1
+canal,pk-hfad-1_canal.mp4,canal,canal,نہر,,word,noun,canal,4,0,1
+car,pk-hfad-1_car.mp4,car,car,کار,,word,noun,car,4,0,1
+carrot,pk-hfad-1_carrot.mp4,carrot,carrot,گاجر,,word,noun,carrot,4,0,1
+cartoon,pk-hfad-1_cartoon.mp4,cartoon,cartoon | cartoonish,کارٹون,cartoon,word,noun,cartoon,4,0,1
+castle,pk-hfad-1_castle.mp4,castle,castle | fort | fortress,قلعہ,,word,noun,castle,4,0,1
+cat,pk-hfad-1_cat.mp4,cat,cat,بلی,,word,noun,cat,4,0,1
+cauliflower,pk-hfad-1_cauliflower.mp4,cauliflower,cauliflower,گوبھی,,word,noun,cauliflower,4,0,1
+celebration,pk-hfad-1_celebration.mp4,celebration,celebration | celebrate,جشن,,word,noun,celebration,4,0,1
+cey,pk-hfad-1_cey.mp4,cey,ژ,ژ,,letter,other,cey,3,0,1
+chair,pk-hfad-1_chair.mp4,chair,chair,کرسی,,word,noun,chair,3,0,1
+chairman,pk-hfad-1_chairman.mp4,chairman,chairman | chairperson | chairwoman,چیئرمین,,word,noun,chairman,3,0,1
+chakwal,pk-hfad-1_chakwal.mp4,chakwal,chakwal,چکوال,,word,noun,chakwal,3,0,1
+chana-chaat,pk-hfad-1_chana-chaat.mp4,chana chaat,chana chaat,چنا چاٹ,,word,noun,chana chaat,4,0,1
+chauburji,pk-hfad-1_chauburji.mp4,chauburji,chauburji,چوبرجی,,word,noun,chauburji,3,0,1
+chaudhary,pk-hfad-1_chaudhary.mp4,chaudhary,chaudhary,چوہدری,,word,noun,chaudhary,3,0,1
+chcha,pk-hfad-1_chcha.mp4,uncle (chacha),uncle(father's-younger-brother-چچا),چچا,,word,noun,uncle (chacha),4,0,1
+chchi,pk-hfad-1_chchi.mp4,chchi,aunt(father's-younger-brother's-wife-چچی) | aunty(father's-younger-brother's-wife-چچی),چچی,,word,noun,chchi,3,0,1
+cheif,pk-hfad-1_cheif.mp4,cheif,cheif,سربراہ,,word,noun,cheif,3,0,1
+chey,pk-hfad-1_chey.mp4,chey,چ,چ,,letter,other,chey,3,0,1
+chicken,pk-hfad-1_chicken.mp4,chicken,chicken | hen | cock | rooster,مرغی,,word,noun,chicken,4,0,1
+chicken-meat,pk-hfad-1_chicken-meat.mp4,chicken meat,chicken meat,مرغی کا گوشت,,word,noun,chicken meat,3,0,1
+china,pk-hfad-1_china.mp4,china,china,چین,,word,noun,china,4,0,1
+china-clay,pk-hfad-1_china-clay.mp4,china clay,china clay,چینی مٹی,,word,noun,china clay,3,0,1
+chips(fries),pk-hfad-1_chips(fries).mp4,chips,chips(fries) | fries(chips),چپس,,word,noun,chips,4,0,1
+christian,pk-hfad-1_christian.mp4,christian,christian | christians | christianity,عیسائی,,word,noun,christian,3,0,1
+chuky(have),pk-hfad-1_chuky(have).mp4,chuky,have(چکے) | had(چکے),چکے,,word,verb,chuky,3,0,1
+city,pk-hfad-1_city.mp4,city,city,شہر,,word,noun,city,4,0,1
+classroom,pk-hfad-1_classroom.mp4,classroom,classroom,کلاس روم,kamra-e-jamaat,word,noun,classroom,4,0,1
+clay,pk-hfad-1_clay.mp4,clay,clay,چکنی مٹی,,word,noun,clay,4,0,1
+closet,pk-hfad-1_closet.mp4,closet,closet | cupboard,الماری,,word,noun,closet,4,0,1
+coal,pk-hfad-1_coal.mp4,coal,coal | charcoal,کوئلہ,,word,noun,coal,3,0,1
+coconut,pk-hfad-1_coconut.mp4,coconut,coconut,ناریل,,word,noun,coconut,3,0,1
+coffee,pk-hfad-1_coffee.mp4,coffee,coffee,کافی,,word,noun,coffee,3,0,1
+cold,pk-hfad-1_cold.mp4,cold,cold | cool | chill | chilled | chilly | winter,سردی,,word,noun,cold,22,1,1
+collection,pk-hfad-1_collection.mp4,collection,collection,مجموعہ,,word,noun,collection,3,0,1
+college,pk-hfad-1_college.mp4,college,college,کالج,,word,noun,college,4,0,1
+color,pk-hfad-1_color.mp4,color,color | colour | complexion,رنگ,,word,verb,color,17,1,1
+company(corporation),pk-hfad-1_company(corporation).mp4,company,company(corporation) | corporation | corporate,کمپنی,,word,noun,company,3,0,1
+competition,pk-hfad-1_competition.mp4,competition,competition | competitiveness | rivalry,مقابلہ,,word,noun,competition,4,0,1
+complaint,pk-hfad-1_complaint.mp4,complaint,complaint | complain | complaining,شکایت,,word,noun,complaint,3,0,1
+complete,pk-hfad-1_complete.mp4,complete,complete | completed | full,مکمل,,word,noun,complete,8,0,1
+continent,pk-hfad-1_continent.mp4,continent,continent | continental,براعظم,,word,noun,continent,4,0,1
+conversation,pk-hfad-1_conversation.mp4,conversation,conversation | talk | chat | gossip,بات,,word,noun,conversation,3,0,1
+coriander,pk-hfad-1_coriander.mp4,coriander,coriander | parsley,دھنیا,,word,noun,coriander,4,0,1
+country(homeland),pk-hfad-1_country(homeland).mp4,country,country(homeland),ملک,,word,noun,country,4,0,1
+cow,pk-hfad-1_cow.mp4,cow,cow,گائے,Gaaye,word,noun,cow,4,0,1
+cow-meat,pk-hfad-1_cow-meat.mp4,cow meat,cow meat | beef,بیف,,word,noun,cow meat,3,0,1
+crocodile,pk-hfad-1_crocodile.mp4,crocodile,crocodile | alligator,مگرمچھ,,word,noun,crocodile,4,0,1
+crow,pk-hfad-1_crow.mp4,crow,crow | raven,کوا,Kawwa,word,noun,crow,4,0,1
+crowd,pk-hfad-1_crowd.mp4,crowd,crowd | crowded | horde | swarm,رش,,word,noun,crowd,3,0,1
+cruelty,pk-hfad-1_cruelty.mp4,cruelty,cruelty | brutal | cruel | coercion | brutality | merciless,ظلم,,word,noun,cruelty,3,0,1
+cucumber,pk-hfad-1_cucumber.mp4,cucumber,cucumber,کھیرا,,word,noun,cucumber,4,0,1
+cunning,pk-hfad-1_cunning.mp4,cunning,cunning | clever,چالاک,,word,noun,cunning,3,0,1
+d(double-handed-letter),pk-hfad-1_d(double-handed-letter).mp4,d,d(double-handed-letter),ڈی,,letter,other,d,4,0,2
+d(single-handed-letter),pk-hfad-1_d(single-handed-letter).mp4,d,d(single-handed-letter) | ڈ,ڈی,,letter,other,d,4,0,2
+dacoit,pk-hfad-1_dacoit.mp4,dacoit,dacoit | robber | robbery | bandit,ڈاکو,,word,noun,dacoit,4,0,1
+dahi-bhally,pk-hfad-1_dahi-bhally.mp4,dahi bhally,dahi bhally | dahi bhale,دہی بھلے,,word,noun,dahi bhally,3,0,1
+damage,pk-hfad-1_damage.mp4,damage,damage | loss,نقصان,,word,verb,damage,4,0,1
+date(calendar),pk-hfad-1_date(calendar).mp4,date,date(calendar),تاریخ,,word,noun,date,3,0,1
+daughter,pk-hfad-1_daughter.mp4,daughter,daughter,بیٹی,Beti,word,noun,daughter,14,1,1
+day,pk-hfad-1_day.mp4,day,day,دن,din,word,noun,day,4,0,1
+day-after-tomorrow,pk-hfad-1_day-after-tomorrow.mp4,day after tomorrow,day after tomorrow,پرسوں,,word,noun,day after tomorrow,3,0,1
+december,pk-hfad-1_december.mp4,december,december,دسمبر,,word,noun,december,4,0,1
+decent,pk-hfad-1_decent.mp4,decent,decent | gentleman | honourable | well mannered,شریف,,word,adjective,decent,5,0,1
+decorated,pk-hfad-1_decorated.mp4,decorated,decorated | decoration | decorate,سجاوٹ,,word,noun,decorated,3,0,1
+defamation,pk-hfad-1_defamation.mp4,defamation,defamation | dishonoured | humiliation | humiliated | insult | disgrace | insulted | defamed | disgraced,ذلت,,word,noun,defamation,3,0,1
+dekhein,pk-hfad-1_dekhein.mp4,see,see(دیکھیں) | look(دیکھیں) | watch(look-دیکھیں),دیکھیں,,word,verb,see,26,1,4
+dekhi,pk-hfad-1_dekhi.mp4,dekhi,seen(دیکھی) | saw(looked-دیکھی) | looked(دیکھی) | watch(look-دیکھی) | watched(دیکھی),دیکھی,,word,verb,dekhi,3,0,1
+dekho,pk-hfad-1_dekho.mp4,see,see(دیکھو) | look(دیکھو) | watch(look-دیکھو),دیکھو,,word,verb,see,26,1,4
+dekhun,pk-hfad-1_dekhun.mp4,see,see(دیکھوں) | look(دیکھوں) | watch(look-دیکھوں),دیکھوں,,word,verb,see,26,1,4
+dekhy,pk-hfad-1_dekhy.mp4,see,see(دیکھے) | saw(looked-دیکھے) | look(دیکھے) | looked(دیکھے) | watch(look-دیکھے) | watched(دیکھے),دیکھے,,word,verb,see,26,1,4
+deserted,pk-hfad-1_deserted.mp4,deserted,deserted | uninhabited | desolate | abandoned,سنسان,,word,noun,deserted,3,0,1
+desire,pk-hfad-1_desire.mp4,desire,desire | wish,خواہش,,word,noun,desire,3,0,1
+desk,pk-hfad-1_desk.mp4,desk,table(furniture) | desk,میز,Desk,word,noun,desk,4,0,1
+diary,pk-hfad-1_diary.mp4,diary,diary,ڈائری,,word,noun,diary,4,0,1
+difficult,pk-hfad-1_difficult.mp4,difficult,difficult | difficulty | hardship,مشکل,Mushkil,word,adjective,difficult,21,1,1
+dikha,pk-hfad-1_dikha.mp4,dikha,seen(دیکھا) | saw(looked-دیکھا) | looked(دیکھا) | watch(looked-دیکھا) | watched(دیکھا),دیکھا,,word,verb,dikha,3,0,1
+discipline,pk-hfad-1_discipline.mp4,discipline,discipline,نظم و ضبط,,word,noun,discipline,4,0,1
+do-chashmi-heh,pk-hfad-1_do-chashmi-heh.mp4,do chashmi heh,ھ,ھ,,letter,other,do chashmi heh,3,0,1
+doctor(physician),pk-hfad-1_doctor(physician).mp4,doctor,doctor(physician) | physician | therapist,طبیب,Doctor,word,noun,doctor,9,0,1
+does(krta),pk-hfad-1_does(krta).mp4,does (krta),does(masculine-کرتا) | do(masculine-کرتا),کرتا,,word,verb,does (krta),3,0,1
+does(krti),pk-hfad-1_does(krti).mp4,does (krti),does(feminine-کرتی) | do(feminine-کرتی),کرتی,,word,verb,does (krti),3,0,1
+dog,pk-hfad-1_dog.mp4,dog,dog | doggy | bitch,کتا,Kutta,word,noun,dog,4,0,1
+donkey,pk-hfad-1_donkey.mp4,donkey,donkey,گدھا,,word,noun,donkey,4,0,1
+donkey-cart,pk-hfad-1_donkey-cart.mp4,donkey cart,donkey cart | donkey carriage | donkey chariot,گدھا گاڑی,,word,noun,donkey cart,4,0,1
+drama,pk-hfad-1_drama.mp4,drama,drama | drama serial | drama series,ڈرامہ,,word,noun,drama,4,0,1
+dream,pk-hfad-1_dream.mp4,dream,dream,خواب,,word,verb,dream,4,0,1
+dubai,pk-hfad-1_dubai.mp4,dubai,dubai,دبئی,,word,noun,dubai,4,0,1
+duck,pk-hfad-1_duck.mp4,duck,duck,بطخ,,word,noun,duck,4,0,1
+duplicate,pk-hfad-1_duplicate.mp4,duplicate,duplicate | plagiarize | plagiarism | copy(clone) | copying,نقل,,word,adjective,duplicate,4,0,1
+duty,pk-hfad-1_duty.mp4,duty,job | duty,ڈیوٹی,,word,noun,duty,4,0,1
+e(double-handed-letter),pk-hfad-1_e(double-handed-letter).mp4,e,e(double-handed-letter),ای,,letter,other,e,4,0,2
+e(single-handed-letter),pk-hfad-1_e(single-handed-letter).mp4,e,e(single-handed-letter) | ی,ای,,letter,other,e,4,0,2
+easy,pk-hfad-1_easy.mp4,easy,easy | ease | easiness | easily,آسان,asaan,word,adjective,easy,16,1,1
+egg,pk-hfad-1_egg.mp4,egg,egg,انڈا,,word,noun,egg,4,0,1
+eggplant,pk-hfad-1_eggplant.mp4,eggplant,eggplant | brinjal | aubergine,بینگن,,word,noun,eggplant,4,0,1
+election,pk-hfad-1_election.mp4,election,election | elections | vote | voting,انتخابات,,word,noun,election,4,0,1
+elephant,pk-hfad-1_elephant.mp4,elephant,elephant,ہاتھی,Haathi,word,noun,elephant,4,0,1
+embarrassed,pk-hfad-1_embarrassed.mp4,embarrassed,embarrassed | embarrassing | embarrassment | ashamed,شرمندگی,,word,noun,embarrassed,3,0,1
+emergency,pk-hfad-1_emergency.mp4,emergency,emergency,ایمرجنسی,,word,noun,emergency,4,0,1
+enemy,pk-hfad-1_enemy.mp4,enemy,enemy | hostility | enmity | animosity,دشمنی,,word,noun,enemy,4,0,1
+england,pk-hfad-1_england.mp4,england,england,انگلینڈ,,word,noun,england,3,0,1
+english(language),pk-hfad-1_english(language).mp4,english,english(language),انگریزی,Angrezi,word,noun,english,4,0,1
+eraser,pk-hfad-1_eraser.mp4,eraser,eraser | rubber(eraser),ربڑ,,word,noun,eraser,3,0,1
+ethnicity,pk-hfad-1_ethnicity.mp4,ethnicity,ethnicity | ethnic,نسل,,word,noun,ethnicity,3,0,1
+eve(first-woman),pk-hfad-1_eve(first-woman).mp4,eve,eve(first-woman) | hazrat hawa,حضرت حوا,,word,noun,eve,3,0,1
+evening,pk-hfad-1_evening.mp4,evening,evening,شام,Shaam,word,noun,evening,4,0,1
+examination,pk-hfad-1_examination.mp4,examination [classroom],examination | exam | test,امتحان,Imtihaan,word,noun,examination [classroom],4,0,1
+excuse(justification),pk-hfad-1_excuse(justification).mp4,excuse,excuse(justification),بہانہ,,word,verb,excuse,4,0,1
+exhibition,pk-hfad-1_exhibition.mp4,exhibition,exhibition,نمائش,,word,noun,exhibition,3,0,1
+extravagant,pk-hfad-1_extravagant.mp4,extravagant,extravagant | wasteful spending | waste of money | unnecessary expense,فضول خرچ,,word,noun,extravagant,3,0,1
+f(double-handed-letter),pk-hfad-1_f(double-handed-letter).mp4,f,f(double-handed-letter),ایف,,letter,other,f,4,0,2
+f(single-handed-letter),pk-hfad-1_f(single-handed-letter).mp4,f,f(single-handed-letter),ایف,,letter,other,f,4,0,2
+factory,pk-hfad-1_factory.mp4,factory,factory,فیکٹری,,word,noun,factory,4,0,1
+fail,pk-hfad-1_fail.mp4,fail,fail | failed | failure,فیل,Feel,word,noun,fail,9,0,1
+faisal-mosque,pk-hfad-1_faisal-mosque.mp4,faisal mosque,faisal mosque | faisal masjid,فیصل مسجد,,word,noun,faisal mosque,3,0,1
+faisalabad,pk-hfad-1_faisalabad.mp4,faisalabad,faisalabad,فیصل آباد,,word,noun,faisalabad,4,0,1
+faith,pk-hfad-1_faith.mp4,faith,faith | belief,ایمان,,word,noun,faith,3,0,1
+fajr,pk-hfad-1_fajr.mp4,fajr,fajr | fajar,فجر,,word,noun,fajr,3,0,1
+family,pk-hfad-1_family.mp4,family,family,خاندان,,word,noun,family,13,1,1
+famous,pk-hfad-1_famous.mp4,famous,famous | fame | popular,مشہور,,word,noun,famous,3,0,1
+far,pk-hfad-1_far.mp4,far,far | distant | away | far away,دور,,word,noun,far,4,0,1
+farmer,pk-hfad-1_farmer.mp4,farmer,farmer,کسان,,word,noun,farmer,4,0,1
+fashion,pk-hfad-1_fashion.mp4,fashion,fashion,فیشن,,word,noun,fashion,4,0,1
+fashionable,pk-hfad-1_fashionable.mp4,fashionable,fashionable,فیشن ایبل,,word,adjective,fashionable,4,0,1
+fasting,pk-hfad-1_fasting.mp4,fasting,fasting,روزہ,,word,noun,fasting,3,0,1
+fate,pk-hfad-1_fate.mp4,fate,fate | luck,قسمت,,word,noun,fate,4,0,1
+fearsome,pk-hfad-1_fearsome.mp4,fearsome,fearsome | scary | terrifying | frightening | horrifying,بھیانک,,word,noun,fearsome,3,0,1
+feast,pk-hfad-1_feast.mp4,feast,feast,دعوت,,word,noun,feast,3,0,1
+february,pk-hfad-1_february.mp4,february,february,فروری,,word,noun,february,4,0,1
+feminine,pk-hfad-1_feminine.mp4,feminine,feminine,مونث,,word,noun,feminine,3,0,1
+few,pk-hfad-1_few.mp4,few,few | some,چند,,word,pronoun,few,4,0,1
+fighter-jet,pk-hfad-1_fighter-jet.mp4,fighter jet,fighter jet | fighter plane(airplane) | military aircraft,جنگی جہاز,,word,noun,fighter jet,3,0,1
+final,pk-hfad-1_final.mp4,final,last(final) | final,آخری,,word,noun,final,4,0,1
+find,pk-hfad-1_find.mp4,find,find | found(find) | finding(verb),ڈھونڈ,,word,verb,find,21,1,1
+first,pk-hfad-1_first.mp4,first,first,پہلا,Pehla,number,number,first,4,0,1
+fish,pk-hfad-1_fish.mp4,fish,fish,مچھلی,,word,noun,fish,4,0,1
+fit,pk-hfad-1_fit.mp4,fit,fit | fitness | agility(physical) | agile(physically),چست,,word,noun,fit,3,0,1
+flour,pk-hfad-1_flour.mp4,flour,flour,آٹا,,word,noun,flour,3,0,1
+flower,pk-hfad-1_flower.mp4,flower,flower,پھول,,word,noun,flower,4,0,1
+focus,pk-hfad-1_focus.mp4,focus,concentrate(focus) | focus | consider | consideration | attention,غور,,word,verb,focus,4,0,1
+fool,pk-hfad-1_fool.mp4,fool,fool | foolish | stupid | idiot | idiotic,بےوقوف,,word,noun,fool,3,0,1
+forgive,pk-hfad-1_forgive.mp4,forgive,forgive | forgiveness | pardon | amnesty | apology | apologize,معاف,,word,verb,forgive,4,0,1
+foundation,pk-hfad-1_foundation.mp4,foundation [hfad],foundation | basis,بنیاد,,word,noun,foundation [hfad],3,0,1
+founder,pk-hfad-1_founder.mp4,founder,founder | creator,بانی,,word,noun,founder,3,0,1
+fraud,pk-hfad-1_fraud.mp4,fraud,fraud,فراڈ,,word,noun,fraud,3,0,1
+free(at-liberty),pk-hfad-1_free(at-liberty).mp4,free (at liberty),free(at-liberty) | liberate | liberated | freed,آزاد,,word,noun,free (at liberty),15,1,1
+freedom,pk-hfad-1_freedom.mp4,freedom,freedom | independence | liberty(freedom),آزادی,,word,noun,freedom,3,0,1
+friday,pk-hfad-1_friday.mp4,friday,friday,جمعہ,Jummah,word,noun,friday,4,0,1
+friend,pk-hfad-1_friend.mp4,friend,friend,دوست,,word,noun,friend,4,0,1
+frock,pk-hfad-1_frock.mp4,frock,frock,فراک,,word,noun,frock,4,0,1
+frog,pk-hfad-1_frog.mp4,frog,frog | toad,مینڈک,,word,noun,frog,4,0,1
+from,pk-hfad-1_from.mp4,from,from,سے,,word,preposition,from,4,0,1
+fruit,pk-hfad-1_fruit.mp4,fruit,fruit | fruits,پھل,,word,noun,fruit,4,0,1
+fun,pk-hfad-1_fun.mp4,fun,fun | entertaining | entertainment,مزہ,,word,noun,fun,3,0,1
+g(double-handed-letter),pk-hfad-1_g(double-handed-letter).mp4,g,g(double-handed-letter),جی,,letter,other,g,4,0,2
+g(single-handed-letter),pk-hfad-1_g(single-handed-letter).mp4,g,g(single-handed-letter) | گ,جی,,letter,other,g,4,0,2
+ga(will),pk-hfad-1_ga(will).mp4,ga,will(masculine-گا) | shall(masculine-گا),گا,,word,verb,ga,3,0,1
+gaein,pk-hfad-1_gaein.mp4,gaein,غ,غ,,letter,other,gaein,3,0,1
+gangster,pk-hfad-1_gangster.mp4,gangster,gangster | rascal | bully | scoundrel,بدمعاش,,word,noun,gangster,4,0,1
+garden,pk-hfad-1_garden.mp4,garden,garden,باغ,bagh,word,noun,garden,4,0,1
+garlic,pk-hfad-1_garlic.mp4,garlic,garlic,لہسن,,word,noun,garlic,4,0,1
+gate(noun),pk-hfad-1_gate(noun).mp4,gate,gate(noun) | door,گیٹ,,word,noun,gate,4,0,1
+gei,pk-hfad-1_gei.mp4,gei,went(feminine-گئی) | gone(feminine-گئی),گئی,,word,verb,gei,3,0,1
+gey,pk-hfad-1_gey.mp4,gey,went(گئے) | gone(گئے),گئے,,word,verb,gey,3,0,1
+gi,pk-hfad-1_gi.mp4,gi,will(feminine-گی),گی,,word,verb,gi,3,0,1
+gia,pk-hfad-1_gia.mp4,gia,went(masculine-گیا) | gone(masculine-گیا),گیا,,word,verb,gia,3,0,1
+ginger,pk-hfad-1_ginger.mp4,ginger,ginger,ادرک,,word,noun,ginger,4,0,1
+giraffe,pk-hfad-1_giraffe.mp4,giraffe,giraffe,زرافہ,,word,noun,giraffe,4,0,1
+girl,pk-hfad-1_girl.mp4,girl,girl,لڑکی,Larki,word,noun,girl,14,1,1
+give,pk-hfad-1_give.mp4,give,give | given | gave,دو,Dena,word,verb,give,4,0,1
+goat,pk-hfad-1_goat.mp4,goat,goat,بکرا,,word,noun,goat,4,0,1
+goat-meat,pk-hfad-1_goat-meat.mp4,goat meat,goat meat | mutton,بکری کا گوشت,,word,noun,goat meat,3,0,1
+gol-heh,pk-hfad-1_gol-heh.mp4,gol heh,ہ,ہ,,letter,other,gol heh,3,0,1
+gold,pk-hfad-1_gold.mp4,gold,gold | golden,سونا,,word,noun,gold,4,0,1
+good,pk-hfad-1_good.mp4,good,good | great | 👍,اچھا,,word,adjective,good,17,1,1
+government,pk-hfad-1_government.mp4,government,government | govt | governmental,گورنمنٹ,,word,noun,government,3,0,1
+grape,pk-hfad-1_grape.mp4,grape,grape | grapes,انگور,,word,noun,grape,20,1,1
+grave(burial),pk-hfad-1_grave(burial).mp4,grave,grave(burial),قبر,,word,noun,grave,4,0,1
+graveyard,pk-hfad-1_graveyard.mp4,graveyard,graveyard | cemetery,قبرستان,,word,noun,graveyard,4,0,1
+greed,pk-hfad-1_greed.mp4,greed,greed | greedy,لالچی,,word,noun,greed,3,0,1
+green-chilli,pk-hfad-1_green-chilli.mp4,green chilli,green chilli,ہری مرچ,,word,noun,green chilli,3,0,1
+grey,pk-hfad-1_grey.mp4,grey,grey | gray,گرے,Surmayi,word,noun,grey,17,1,1
+ground(land),pk-hfad-1_ground(land).mp4,ground,ground(land) | land(ground),میدان,,word,noun,ground,3,0,1
+guardianship,pk-hfad-1_guardianship.mp4,guardianship,guardianship | entrust | entrusted,امانت,,word,noun,guardianship,3,0,1
+guava,pk-hfad-1_guava.mp4,guava,guava,امرود,,word,noun,guava,4,0,1
+gujarat,pk-hfad-1_gujarat.mp4,gujarat,gujarat,گجرات,,word,noun,gujarat,3,0,1
+gujranwala,pk-hfad-1_gujranwala.mp4,gujranwala,gujranwala,گوجرانوالہ,,word,noun,gujranwala,4,0,1
+gy,pk-hfad-1_gy.mp4,gy,will(گے),گے,,word,verb,gy,3,0,1
+h(double-handed-letter),pk-hfad-1_h(double-handed-letter).mp4,h,h(double-handed-letter),ایچ,,letter,other,h,4,0,2
+h(single-handed-letter),pk-hfad-1_h(single-handed-letter).mp4,h,h(single-handed-letter) | ح,ایچ,,letter,other,h,4,0,2
+habit,pk-hfad-1_habit.mp4,habit,habit | habitually,عادت,,word,noun,habit,3,0,1
+hadith,pk-hfad-1_hadith.mp4,hadith,hadith,حدیث,,word,noun,hadith,4,0,1
+hailstorm,pk-hfad-1_hailstorm.mp4,hailstorm,hailstorm,ژالہ باری,,word,noun,hailstorm,3,0,1
+hajj,pk-hfad-1_hajj.mp4,hajj,hajj | pilgrimage,حج,,word,noun,hajj,4,0,1
+half-an-hour,pk-hfad-1_half-an-hour.mp4,half an hour,half an hour | half hour,آدھا گھنٹہ,,word,noun,half an hour,3,0,1
+happiness,pk-hfad-1_happiness.mp4,happiness,happiness | happy | joy,خوش,,word,noun,happiness,3,0,1
+happy-talk,pk-hfad-1_happy-talk.mp4,happy talk,happy talk | happytalk | banter,خوش کلامی,,word,noun,happy talk,3,0,1
+hard-work,pk-hfad-1_hard-work.mp4,hard work,hard work | hard worker | hardwork | hardworking,محنت,,word,noun,hard work,3,0,1
+has(chuka),pk-hfad-1_has(chuka).mp4,has (chuka),has(masculine-چکا) | had(masculine-چکا),چکا,,word,verb,has (chuka),3,0,1
+has(chuki),pk-hfad-1_has(chuki).mp4,has (chuki),has(feminine-چکی) | had(feminine-چکی),چکی,,word,verb,has (chuki),3,0,1
+hate,pk-hfad-1_hate.mp4,hate,hate | hatred | loathing | loathe,نفرت,,word,verb,hate,4,0,1
+hazrat-abu-bakr,pk-hfad-1_hazrat-abu-bakr.mp4,hazrat abu bakr,hazrat abu bakr | hazrat abu bakr siddique | hazrat abubakr | abu bakr siddique,حضرت ابوبکر,,name-or-brand,noun,,,0,0
+hazrat-adam,pk-hfad-1_hazrat-adam.mp4,hazrat adam,adam(first-man) | hazrat adam,آدم,,name-or-brand,noun,,,0,0
+hazrat-ali,pk-hfad-1_hazrat-ali.mp4,hazrat ali,hazrat ali | hazrat ali ibn abi talib | imam ali,حضرت علی,,name-or-brand,noun,,,0,0
+hazrat-muhammad,pk-hfad-1_hazrat-muhammad.mp4,hazrat muhammad,hazrat mohammad | hazrat muhammad,حضرت محمد,,name-or-brand,noun,,,0,0
+hazrat-omar,pk-hfad-1_hazrat-omar.mp4,hazrat omar,hazrat omar | hazrat omar bin khattab | hazrat omer farooq | hazrat umer | hazrat umer bin khattab | hazrat umer farooq,حضرت عمر,,name-or-brand,noun,,,0,0
+hazrat-osman,pk-hfad-1_hazrat-osman.mp4,hazrat osman,hazrat osman | hazrat uthman | hazrat usman | hazrat usman ghani,حضرت عثمان,,name-or-brand,noun,,,0,0
+heart-broken,pk-hfad-1_heart-broken.mp4,heart broken,heart broken | broken heart | broken hearted | heartbroken | heartbreaking | heart breaking,غمگین,,word,noun,heart broken,3,0,1
+heat(noun),pk-hfad-1_heat(noun).mp4,heat,heat(noun) | warmth | summer,گرمی,,word,noun,heat,4,0,1
+heaven,pk-hfad-1_heaven.mp4,heaven,heaven | paradise,جنت,,word,noun,heaven,4,0,1
+hell,pk-hfad-1_hell.mp4,hell,hell,جہنم,,word,noun,hell,4,0,1
+help,pk-hfad-1_help.mp4,help,help | aid | assistance,مدد,Madad,word,verb,help,21,1,1
+here,pk-hfad-1_here.mp4,here,here,یہاں,Yahan,word,adverb,here,4,0,1
+hindu,pk-hfad-1_hindu.mp4,hindu,hindu,ہندو,,word,noun,hindu,4,0,1
+hm(we)-aaein,pk-hfad-1_hm(we)-aaein.mp4,hm(we)-aaein,We come,ہم آئیں,,sentence,other,,,0,0
+hm(we)-jaein-gy,pk-hfad-1_hm(we)-jaein-gy.mp4,hm(we)-jaein-gy,We will go. | We'll go.,ہم جائیں گے,,sentence,other,,,0,0
+hmara,pk-hfad-1_hmara.mp4,our,our(masculine-ہمارا),ہمارا,Hamara,word,pronoun,our,4,0,3
+hmari,pk-hfad-1_hmari.mp4,our,our(feminine-ہماری),ہماری,Hamara,word,pronoun,our,4,0,3
+hmari-zban-ki-grh-khol,pk-hfad-1_hmari-zban-ki-grh-khol.mp4,hmari-zban-ki-grh-khol,Open the knot of our tongue. | Untie our tongue. | Open our tongue's knot.,ہماری زبان کی گرہ کھول,,sentence,other,,,0,0
+hmary,pk-hfad-1_hmary.mp4,our,our(ہمارے),ہمارے,Hamara,word,pronoun,our,4,0,3
+hmary-ilm-mein(in)-azafh-amen,pk-hfad-1_hmary-ilm-mein(in)-azafh-amen.mp4,hmary-ilm-mein(in)-azafh-amen,"Increase our knowledge, Amen.",ہمارے علم میں اضافہ آمین,,sentence,other,,,0,0
+holiday,pk-hfad-1_holiday.mp4,holiday,holiday | off time | time off | day off,چھٹی,,word,noun,holiday,3,0,1
+horse,pk-hfad-1_horse.mp4,horse,horse,گھوڑا,,word,noun,horse,4,0,1
+hospital,pk-hfad-1_hospital.mp4,hospital,hospital,ہسپتال,,word,noun,hospital,4,0,1
+hostel,pk-hfad-1_hostel.mp4,hostel,hostel,ہاسٹل,,word,noun,hostel,4,0,1
+hot,pk-hfad-1_hot.mp4,hot,hot | warm,گرم,,word,noun,hot,20,1,1
+hotel,pk-hfad-1_hotel.mp4,hotel,hotel,ہوٹل,,word,noun,hotel,4,0,1
+house,pk-hfad-1_house.mp4,house,house | home | residence,گھر,,word,noun,house,4,0,1
+hurry,pk-hfad-1_hurry.mp4,hurry,hurry | early | haste | soon,جلدی,,word,noun,hurry,4,0,1
+husband,pk-hfad-1_husband.mp4,husband,husband,شوہر,Shohar,word,noun,husband,14,1,1
+i(double-handed-letter),pk-hfad-1_i(double-handed-letter).mp4,i,i(double-handed-letter),آئی,,letter,other,i,4,0,2
+i(me),pk-hfad-1_i(me).mp4,i (me),i(me),میں,,word,pronoun,i (me),3,0,1
+i(single-handed-letter),pk-hfad-1_i(single-handed-letter).mp4,i,i(single-handed-letter),آئی,,letter,other,i,4,0,2
+icecream,pk-hfad-1_icecream.mp4,icecream,icecream | ice cream,آئس کریم,,word,noun,icecream,3,0,1
+identity-card,pk-hfad-1_identity-card.mp4,identity card,identity card | identification card | id card | cnic,شناختی کارڈ,,word,noun,identity card,3,0,1
+ignore,pk-hfad-1_ignore.mp4,ignore,ignore | ignored | disregard,نظر انداز,,word,noun,ignore,3,0,1
+ill,pk-hfad-1_ill.mp4,ill,ill | sick,بیمار,,word,noun,ill,4,0,1
+illiterate,pk-hfad-1_illiterate.mp4,illiterate,illiteracy | illiterate | uneducated,ان پڑھ,,word,noun,illiterate,3,0,1
+imam,pk-hfad-1_imam.mp4,imam,imam,امام,,word,noun,imam,3,0,1
+in,pk-hfad-1_in.mp4,in,in | inside,میں,,word,preposition,in,3,0,1
+include,pk-hfad-1_include.mp4,include,include | including | inclusive | included | contains | containing | contained | consist,شامل,,word,verb,include,4,0,1
+indeed,pk-hfad-1_indeed.mp4,indeed,indeed | surely | definitely,یقینا,,word,noun,indeed,3,0,1
+india,pk-hfad-1_india.mp4,india,india | indian | hindustan,انڈیا,,word,noun,india,4,0,1
+infidel,pk-hfad-1_infidel.mp4,infidel,infidel,کافر,,word,noun,infidel,4,0,1
+inflation(economic),pk-hfad-1_inflation(economic).mp4,inflation,inflation(economic),مہنگائی,,word,noun,inflation,3,0,1
+information,pk-hfad-1_information.mp4,information,information | knowledge,معلومات,,word,noun,information,4,0,1
+ink,pk-hfad-1_ink.mp4,ink,ink,سیاہی,,word,noun,ink,4,0,1
+interesting,pk-hfad-1_interesting.mp4,interesting,interesting | interested | interest(fondness) | fondness,دلچسپی,,word,adjective,interesting,5,0,1
+iran,pk-hfad-1_iran.mp4,iran,iran | iranian,ایران,,word,noun,iran,4,0,1
+iraq,pk-hfad-1_iraq.mp4,iraq,iraq | iraqi,عراق,,word,noun,iraq,4,0,1
+iron(metal),pk-hfad-1_iron(metal).mp4,iron,iron(metal),لوہا,,word,noun,iron,4,0,1
+irrigation,pk-hfad-1_irrigation.mp4,irrigation,irrigation | irrigate,آب پاشی,,word,noun,irrigation,4,0,1
+is,pk-hfad-1_is.mp4,is,is,ہے,,word,verb,is,3,0,1
+isha,pk-hfad-1_isha.mp4,isha,isha,عشاء,,word,noun,isha,3,0,1
+islamabad,pk-hfad-1_islamabad.mp4,islamabad,islamabad,اسلام آباد,,word,noun,islamabad,4,0,1
+islamiat,pk-hfad-1_islamiat.mp4,islamiat,islamiat | islamiyat,اسلامیات,,word,noun,islamiat,4,0,1
+it,pk-hfad-1_it.mp4,it,it | this,یہ,,word,pronoun,it,3,0,1
+j(double-handed-letter),pk-hfad-1_j(double-handed-letter).mp4,j,j(double-handed-letter),جے,,letter,other,j,5,0,2
+j(single-handed-letter),pk-hfad-1_j(single-handed-letter).mp4,j,j(single-handed-letter),جے,,letter,other,j,5,0,2
+jaein,pk-hfad-1_jaein.mp4,go,go(جائیں),جائیں,jana,word,verb,go,21,1,4
+jaey,pk-hfad-1_jaey.mp4,go,go(جائے),جائے,jana,word,verb,go,21,1,4
+jamun,pk-hfad-1_jamun.mp4,jamun,jamun | jambul | java plum,جامن,,word,noun,jamun,3,0,1
+january,pk-hfad-1_january.mp4,january,january,جنوری,,word,noun,january,4,0,1
+jao,pk-hfad-1_jao.mp4,go,go(جاؤ),جاؤ,jana,word,verb,go,21,1,4
+japan,pk-hfad-1_japan.mp4,japan,japan | japanese,جاپان,,word,noun,japan,4,0,1
+jaun,pk-hfad-1_jaun.mp4,go,go(جاؤں),جاؤں,jana,word,verb,go,21,1,4
+jeans-pants,pk-hfad-1_jeans-pants.mp4,jeans pants,jeans pants | denim pants | jeans,جینز کی پتلون,,word,noun,jeans pants,3,0,1
+jeem,pk-hfad-1_jeem.mp4,jeem,ج,ج,,letter,other,jeem,4,0,1
+jhelum,pk-hfad-1_jhelum.mp4,jhelum,jhelum,جہلم,,word,noun,jhelum,3,0,1
+jihad,pk-hfad-1_jihad.mp4,jihad,jihad,جہاد,,word,noun,jihad,3,0,1
+joke,pk-hfad-1_joke.mp4,joke,joke,لطیفہ,,word,noun,joke,3,0,1
+judge(noun),pk-hfad-1_judge(noun).mp4,judge,judge(noun),جج,,word,noun,judge,4,0,1
+juice,pk-hfad-1_juice.mp4,juice,juice,جوس,,word,noun,juice,4,0,1
+july,pk-hfad-1_july.mp4,july,july,جولائی,,word,noun,july,4,0,1
+june,pk-hfad-1_june.mp4,june,june,جون,,word,noun,june,4,0,1
+jungle,pk-hfad-1_jungle.mp4,jungle,jungle | forest,جنگل,,word,noun,jungle,3,0,1
+k(double-handed-letter),pk-hfad-1_k(double-handed-letter).mp4,k,k(double-handed-letter) | karachi,کے,,letter,other,k,4,0,2
+k(single-handed-letter),pk-hfad-1_k(single-handed-letter).mp4,k,k(single-handed-letter) | ک,کے,,letter,other,k,4,0,2
+ka,pk-hfad-1_ka.mp4,ka,of(masculine-کا),کا,,word,preposition,ka,3,0,1
+kalma-chowk,pk-hfad-1_kalma-chowk.mp4,kalma chowk,kalma chowk,کلمہ چوک,,word,noun,kalma chowk,3,0,1
+kalmah,pk-hfad-1_kalmah.mp4,kalmah,kalmah,کلمہ,,word,noun,kalmah,3,0,1
+kameez,pk-hfad-1_kameez.mp4,kameez,kameez,قمیض,,word,noun,kameez,4,0,1
+kebab,pk-hfad-1_kebab.mp4,kebab,kebab,کباب,,word,noun,kebab,3,0,1
+kesa,pk-hfad-1_kesa.mp4,how [sentences] #4324,how(masculine-کیسا),کیسا,kaise?,word,question,how [sentences] #4324,3,0,3
+kesi,pk-hfad-1_kesi.mp4,how [sentences] #4324,how(feminine-کیسی),کیسی,kaise?,word,question,how [sentences] #4324,3,0,3
+kesy,pk-hfad-1_kesy.mp4,how [sentences] #4324,how(کیسے),کیسے,kaise?,word,question,how [sentences] #4324,3,0,3
+khalh,pk-hfad-1_khalh.mp4,aunt (khala),aunt(mother's-sister-خالہ) | aunty(mother's-sister-خالہ),خالہ,,word,noun,aunt (khala),4,0,1
+khalu,pk-hfad-1_khalu.mp4,khalu,uncle(mother's-sister's-husband-خالو),خالو,,word,noun,khalu,3,0,1
+khhey,pk-hfad-1_khhey.mp4,khhey,خ,خ,,letter,other,khhey,3,0,1
+khyber-pakhtunkhwa,pk-hfad-1_khyber-pakhtunkhwa.mp4,khyber pakhtunkhwa,khyber pakhtunkhwa,خیبر پختونخوا,,word,noun,khyber pakhtunkhwa,4,0,1
+krein,pk-hfad-1_krein.mp4,do,do(کریں),کریں,Karna,word,verb,do,4,0,5
+kro,pk-hfad-1_kro.mp4,do,do(کرو),کرو,Karna,word,verb,do,4,0,5
+krty(do),pk-hfad-1_krty(do).mp4,do,do(کرتے),کرتے,Karna,word,verb,do,4,0,5
+krun,pk-hfad-1_krun.mp4,do,do(کروں),کروں,Karna,word,verb,do,4,0,5
+kry,pk-hfad-1_kry.mp4,do,do(کرے),کرے,Karna,word,verb,do,4,0,5
+kuwait,pk-hfad-1_kuwait.mp4,kuwait,kuwait,کویت,,word,noun,kuwait,3,0,1
+l(single-handed-letter),pk-hfad-1_l(single-handed-letter).mp4,l,l(single-handed-letter) | l(double-handed-letter) | ل,ایل,,letter,other,l,4,0,1
+laborer,pk-hfad-1_laborer.mp4,laborer,laborer | labourer,مزدور,,word,noun,laborer,4,0,1
+lahore,pk-hfad-1_lahore.mp4,lahore,lahore,لاہور,,word,noun,lahore,4,0,1
+law,pk-hfad-1_law.mp4,law,law | legal,قانون,,word,noun,law,3,0,1
+lawyer,pk-hfad-1_lawyer.mp4,lawyer,lawyer | attorney,وکیل,,word,noun,lawyer,4,0,1
+lazy,pk-hfad-1_lazy.mp4,lazy,lazy | laziness | lazily,سست,,word,adjective,lazy,4,0,1
+lemon,pk-hfad-1_lemon.mp4,lemon,lemon,لیموں,,word,noun,lemon,4,0,1
+lentil,pk-hfad-1_lentil.mp4,lentil,lentil | lentils | pulses(lentils),دال,,word,noun,lentil,3,0,1
+liberty(place),pk-hfad-1_liberty(place).mp4,liberty,liberty(place),لیبرٹی,,word,noun,liberty,4,0,1
+library,pk-hfad-1_library.mp4,library,library,لائبریری,Kutub khanah,word,noun,library,4,0,1
+limestone,pk-hfad-1_limestone.mp4,limestone,limestone,چونا پتھر,,word,noun,limestone,3,0,1
+lion,pk-hfad-1_lion.mp4,lion,lion | lioness,شیر,,word,noun,lion,4,0,1
+liy(for),pk-hfad-1_liy(for).mp4,for,for(لئے),لیے,,word,preposition,for,4,0,1
+loan,pk-hfad-1_loan.mp4,loan,loan | debt | borrow,ادھار,,word,noun,loan,4,0,1
+m(double-handed-letter),pk-hfad-1_m(double-handed-letter).mp4,m,m(double-handed-letter) | monday,ایم,,letter,other,m,4,0,2
+m(single-handed-letter),pk-hfad-1_m(single-handed-letter).mp4,m,m(single-handed-letter) | م,ایم,,letter,other,m,4,0,2
+maghrib,pk-hfad-1_maghrib.mp4,maghrib,maghrib,مغرب,,word,noun,maghrib,3,0,1
+main(i)-aaun,pk-hfad-1_main(i)-aaun.mp4,main(i)-aaun,I come,میں آؤں,,sentence,other,,,0,0
+make,pk-hfad-1_make.mp4,make,make | made | create | created | become | built | build | manufacture | manufactured | construct | constructed,بن,Banana,word,verb,make,21,1,1
+male,pk-hfad-1_male.mp4,male,man(noun) | male | manly,مرد,,word,adjective,male,4,0,1
+mamon,pk-hfad-1_mamon.mp4,uncle (maamoo),uncle(mother's-brother-ماموں),ماموں,,word,noun,uncle (maamoo),4,0,1
+mango,pk-hfad-1_mango.mp4,mango,mango | mangos | mangoes,آم,,word,noun,mango,20,1,1
+march(month),pk-hfad-1_march(month).mp4,march [calendar-time],march(month),مارچ,,word,noun,march [calendar-time],4,0,1
+market,pk-hfad-1_market.mp4,market,market,بازار,,word,noun,market,4,0,1
+masculine,pk-hfad-1_masculine.mp4,masculine,masculine,مذکر,,word,noun,masculine,3,0,1
+maternal-grandfather,pk-hfad-1_maternal-grandfather.mp4,maternal grandfather,maternal grandfather | grandfather(maternal),نانا,,word,noun,maternal grandfather,3,0,1
+maternal-grandmother,pk-hfad-1_maternal-grandmother.mp4,maternal grandmother,maternal grandmother | grandmother(maternal),نانی,,word,noun,maternal grandmother,3,0,1
+may(month),pk-hfad-1_may(month).mp4,may,may(month),مئی,,word,noun,may,4,0,1
+me,pk-hfad-1_me.mp4,me,me,مجھے,,word,pronoun,,,0,0
+medication,pk-hfad-1_medication.mp4,medicine,medicine(drug) | medication,دوا,,word,noun,medicine,4,0,1
+meeting(noun),pk-hfad-1_meeting(noun).mp4,meeting,meeting(noun),میٹنگ,,word,noun,meeting,3,0,1
+melon,pk-hfad-1_melon.mp4,melon,melon,خربوزہ,,word,noun,melon,20,1,1
+mera,pk-hfad-1_mera.mp4,mine [pronouns],mine(masculine-میرا) | my(masculine-میرا),میرا,mera,word,pronoun,mine [pronouns],4,0,3
+mercy,pk-hfad-1_mercy.mp4,mercy,mercy,رحم,,word,noun,mercy,4,0,1
+meri,pk-hfad-1_meri.mp4,mine [pronouns],mine(feminine-میری) | my(feminine-میری),میری,mera,word,pronoun,mine [pronouns],4,0,3
+mery,pk-hfad-1_mery.mp4,mine [pronouns],mine(میرے) | my(میرے),میرے,mera,word,pronoun,mine [pronouns],4,0,3
+meter-rod,pk-hfad-1_meter-rod.mp4,meter rod,scale(ruler) | ruler(scale) | meter rod,سکیل,,word,noun,meter rod,3,0,1
+middle,pk-hfad-1_middle.mp4,middle,middle | center | centre | between,درمیان,,word,preposition,middle,4,0,1
+milk,pk-hfad-1_milk.mp4,milk,milk,دودھ,,word,noun,milk,21,1,1
+minar-e-pakistan,pk-hfad-1_minar-e-pakistan.mp4,minar e pakistan,minar e pakistan | minar-e-pakistan,مینار پاکستان,,word,noun,minar e pakistan,4,0,1
+minute(unit-of-time),pk-hfad-1_minute(unit-of-time).mp4,minute,minute(unit-of-time) | minutes(unit-of-time),منٹ,Minute,word,noun,minute,4,0,1
+miser,pk-hfad-1_miser.mp4,miser,miser | pinchpenny | stingy,کنجوس,,word,noun,miser,3,0,1
+mmani,pk-hfad-1_mmani.mp4,mmani,aunt(mother's-brother's-wife-ممانی) | aunty(mother's-brother's-wife-ممانی),ممانی,,word,noun,mmani,3,0,1
+monitor(prefect),pk-hfad-1_monitor(prefect).mp4,monitor,monitor(prefect),مانیٹر,,word,noun,monitor,4,0,1
+monkey,pk-hfad-1_monkey.mp4,monkey,monkey,بندر,,word,noun,monkey,4,0,1
+monotheism,pk-hfad-1_monotheism.mp4,monotheism,monotheism | monotheistic,توحید,,word,noun,monotheism,3,0,1
+month,pk-hfad-1_month.mp4,month,month | monthly,مہینہ,Mahina,word,noun,month,4,0,1
+moon,pk-hfad-1_moon.mp4,moon,moon | lunar,چاند,,word,noun,moon,4,0,1
+morning,pk-hfad-1_morning.mp4,morning,morning,صبح,Subah,word,noun,morning,4,0,1
+mosque,pk-hfad-1_mosque.mp4,mosque,mosque | masjid,مسجد,,word,noun,mosque,4,0,1
+mother,pk-hfad-1_mother.mp4,mother,mother | mom | mama | mommy,ماں,Maan. Walida,word,noun,mother,14,1,1
+motorcycle,pk-hfad-1_motorcycle.mp4,motorcycle,motorcycle | motorbike,موٹرسائیکل,,word,noun,motorcycle,4,0,1
+mountain,pk-hfad-1_mountain.mp4,mountain,mountain | mountains | hills | hilly | mountainous,پہاڑ,,word,noun,mountain,4,0,1
+movie,pk-hfad-1_movie.mp4,movie,movie | film(movie),فلم,,word,noun,movie,4,0,1
+multan,pk-hfad-1_multan.mp4,multan,multan,ملتان,,word,noun,multan,4,0,1
+murree,pk-hfad-1_murree.mp4,murree,murree,مری,,word,noun,murree,3,0,1
+museum,pk-hfad-1_museum.mp4,museum,museum | historic sites | historic places,عجائب گھر,,word,noun,museum,4,0,1
+muslim,pk-hfad-1_muslim.mp4,muslim,muslim | muslims,مسلمان,,word,noun,muslim,4,0,1
+n(double-handed-letter),pk-hfad-1_n(double-handed-letter).mp4,n,n(double-handed-letter) | november,این,,letter,other,n,4,0,2
+n(single-handed-letter),pk-hfad-1_n(single-handed-letter).mp4,n,n(single-handed-letter) | ن,این,,letter,other,n,4,0,2
+naan,pk-hfad-1_naan.mp4,naan,naan | flatbread(naan),نان,,word,noun,naan,4,0,1
+name,pk-hfad-1_name.mp4,name,name | named,نام,Naam,word,noun,name,4,0,1
+nawab,pk-hfad-1_nawab.mp4,nawab,nawab,نواب,,word,noun,nawab,3,0,1
+near,pk-hfad-1_near.mp4,near,near | nearby | close(near),نزدیک,,word,preposition,near,4,0,1
+necessary,pk-hfad-1_necessary.mp4,necessary,necessary | essential | important,ضروری,,word,adjective,necessary,4,0,1
+neighbors,pk-hfad-1_neighbors.mp4,neighbors,neighbors | neighbor | neighborhood | neighbours | neighbour | neighbourhood,ہمسایہ,,word,noun,neighbors,3,0,1
+new,pk-hfad-1_new.mp4,new,new | latest,نیا,Naya,word,adjective,new,17,1,1
+newspaper,pk-hfad-1_newspaper.mp4,newspaper,newspaper,اخبار,,word,noun,newspaper,4,0,1
+next,pk-hfad-1_next.mp4,next,next | front | forward | ahead,اگلا,,word,noun,next,3,0,1
+night,pk-hfad-1_night.mp4,night,night,رات,Raat,word,noun,night,9,0,1
+noise,pk-hfad-1_noise.mp4,noise,noise | noisy,شور,,word,noun,noise,3,0,1
+nonsense,pk-hfad-1_nonsense.mp4,nonsense,nonsense | senseless | absurd,بکواس,,word,noun,nonsense,3,0,1
+noodles,pk-hfad-1_noodles.mp4,noodles,noodles,نوڈلز,,word,noun,noodles,3,0,1
+noon,pk-hfad-1_noon.mp4,noon [calendar-time],noon | afternoon,دوپہر,,word,noun,noon [calendar-time],4,0,1
+noon-guna,pk-hfad-1_noon-guna.mp4,noon guna,ں,ں,,letter,other,noon guna,3,0,1
+not,pk-hfad-1_not.mp4,no,no | not | green | greenish | leaf,نہیں,,word,other,no,4,0,1
+notebook,pk-hfad-1_notebook.mp4,notebook,notebook,کاپی,Kaapi,word,noun,notebook,4,0,1
+ny,pk-hfad-1_ny.mp4,ny,by(active-voice-نے),نے,,word,noun,ny,3,0,1
+o(single-handed-letter),pk-hfad-1_o(single-handed-letter).mp4,o,o(single-handed-letter) | o(double-handed-letter) | october | و,او,,letter,other,o,4,0,1
+obedience,pk-hfad-1_obedience.mp4,obedience,obedience | obedient | comply | obey,اطاعت,,word,noun,obedience,3,0,1
+of(ki),pk-hfad-1_of(ki).mp4,of (ki),of(feminine-کی),کی,,word,preposition,of (ki),3,0,1
+of(ky),pk-hfad-1_of(ky).mp4,of (ky),of(کے),کے,,word,preposition,of (ky),3,0,1
+office,pk-hfad-1_office.mp4,office,office | workplace,آفس,,word,noun,office,4,0,1
+okra,pk-hfad-1_okra.mp4,okra,okra | lady finger,بھنڈی,,word,noun,okra,3,0,1
+old-man,pk-hfad-1_old-man.mp4,old man,old man | elderly man,بوڑھا,,word,noun,old man,3,0,1
+old-woman,pk-hfad-1_old-woman.mp4,old woman,old woman | elderly woman,بوڑھی,,word,noun,old woman,3,0,1
+onion,pk-hfad-1_onion.mp4,onion,onion,پیاز,,word,noun,onion,4,0,1
+orange(color),pk-hfad-1_orange(color).mp4,orange [colors],orange(color),نارنجی,,word,noun,orange [colors],4,0,1
+orange(fruit),pk-hfad-1_orange(fruit).mp4,orange [fruits],orange(fruit),مالٹا,,word,noun,orange [fruits],4,0,1
+owl,pk-hfad-1_owl.mp4,owl,owl,الو,,word,noun,owl,4,0,1
+owner,pk-hfad-1_owner.mp4,owner,owner | boss,مالک,,word,noun,owner,3,0,1
+p(double-handed-letter),pk-hfad-1_p(double-handed-letter).mp4,p,p(double-handed-letter) | pakistan | pakistani,پی,,letter,other,p,4,0,2
+p(single-handed-letter),pk-hfad-1_p(single-handed-letter).mp4,p,p(single-handed-letter) | پ,پی,,letter,other,p,4,0,2
+pakistan-studies,pk-hfad-1_pakistan-studies.mp4,pakistan studies,pak study | pak studies | pakistan studies,مطالعہ پاکستان,,word,noun,pakistan studies,3,0,1
+papa,pk-hfad-1_papa.mp4,papa,papa | father | dad | daddy,باپ,,word,noun,papa,3,0,1
+parrot,pk-hfad-1_parrot.mp4,parrot,parrot,طوطا,,word,noun,parrot,4,0,1
+pass(succeed),pk-hfad-1_pass(succeed).mp4,pass,pass(succeed),پاس,,word,verb,pass,9,0,1
+paternal-grandfather,pk-hfad-1_paternal-grandfather.mp4,grandfather (paternal),grandfather(paternal) | paternal grandfather,دادا,,word,noun,grandfather (paternal),4,0,1
+paternal-grandmother,pk-hfad-1_paternal-grandmother.mp4,grandmother (paternal),grandmother(paternal) | paternal grandmother,دادی,,word,noun,grandmother (paternal),4,0,1
+patient(sick),pk-hfad-1_patient(sick).mp4,patient (hospital),patient(sick),مریض,,word,noun,patient (hospital),4,0,1
+peacock,pk-hfad-1_peacock.mp4,peacock,peacock,مور,Mor,word,noun,peacock,4,0,1
+pen,pk-hfad-1_pen.mp4,pen,pen,قلم,Qalam,word,noun,pen,4,0,1
+penalty,pk-hfad-1_penalty.mp4,penalty,penalty | fine(penalty) | fined(penalty),جرمانہ,,word,noun,penalty,3,0,1
+pencil,pk-hfad-1_pencil.mp4,pencil,pencil,پینسل,Pencil,word,noun,pencil,4,0,1
+people,pk-hfad-1_people.mp4,people,people,لوگ,Log,word,noun,people,4,0,1
+perhaps,pk-hfad-1_perhaps.mp4,perhaps,perhaps | maybe,شاید,,word,noun,perhaps,3,0,1
+peshawar,pk-hfad-1_peshawar.mp4,peshawar,peshawar,پشاور,,word,noun,peshawar,4,0,1
+photo,pk-hfad-1_photo.mp4,photo,photo | photograph | picture | image,تصویر,,word,noun,photo,3,0,1
+phupha,pk-hfad-1_phupha.mp4,phupha,uncle(father's-sister's-husband-پھوپھا),پھوپھا,,word,noun,phupha,3,0,1
+phuphi,pk-hfad-1_phuphi.mp4,aunt (phuppi),aunt(father's-sister-پھوپھی) | aunty(father's-sister-پھوپھی),پھوپھی,,word,noun,aunt (phuppi),4,0,1
+pigeon,pk-hfad-1_pigeon.mp4,pigeon,pigeon,کبوتر,,word,noun,pigeon,4,0,1
+pineapple,pk-hfad-1_pineapple.mp4,pineapple,pineapple,انناس,,word,noun,pineapple,4,0,1
+pink,pk-hfad-1_pink.mp4,pink,pink,گلابی,Gulaabi,word,noun,pink,16,1,1
+place,pk-hfad-1_place.mp4,place,place | location | position | area | locality,جگہ,,word,noun,place,3,0,1
+plants,pk-hfad-1_plants.mp4,plants,plants,پودے,,word,noun,plants,3,0,1
+play(sports),pk-hfad-1_play(sports).mp4,play,play(sports) | plays(sports) | played(sports) | playing(sports),کھیل,,word,verb,play,4,0,1
+pleasant,pk-hfad-1_pleasant.mp4,pleasant,pleasant | pleasing | delightful,خوشگوار,,word,adjective,pleasant,4,0,1
+plural,pk-hfad-1_plural.mp4,plural,plural,جمع,,word,noun,plural,4,0,1
+poet,pk-hfad-1_poet.mp4,poet,poet | poetess | poetry,شاعر,,word,noun,poet,4,0,1
+police-officer,pk-hfad-1_police-officer.mp4,police officer,police man | police woman | police officer | policeman | sepoy,سپاہی,,word,noun,police officer,4,0,1
+pomegranate,pk-hfad-1_pomegranate.mp4,pomegranate,pomegranate,انار,,word,noun,pomegranate,4,0,1
+population,pk-hfad-1_population.mp4,population,population,آبادی,,word,noun,population,3,0,1
+post-office,pk-hfad-1_post-office.mp4,post office,post office,پوسٹ آفس,,word,noun,post office,4,0,1
+potato,pk-hfad-1_potato.mp4,potato,potato,آلو,,word,noun,potato,4,0,1
+poverty,pk-hfad-1_poverty.mp4,poverty,poverty | poor(penniless) | penniless | impoverished,غریب,,word,noun,poverty,3,0,1
+preach,pk-hfad-1_preach.mp4,preach,preach | preaching | preachment,تبلیغ,,word,noun,preach,3,0,1
+prime-minister,pk-hfad-1_prime-minister.mp4,prime minister,prime minister,وزیراعظم,,word,noun,prime minister,4,0,1
+principal,pk-hfad-1_principal.mp4,principal,principal,پرنسپل,Principal,word,noun,principal,4,0,1
+principle,pk-hfad-1_principle.mp4,principle,principle | rule(principle),اصول,,word,noun,principle,3,0,1
+procession,pk-hfad-1_procession.mp4,procession,procession | parade,جلوس,,word,noun,procession,4,0,1
+program,pk-hfad-1_program.mp4,program,programme | program | programed,پروگرام,,word,noun,program,3,0,1
+promise,pk-hfad-1_promise.mp4,promise,promise | promised | pledge | pledged,وعدہ,,word,noun,promise,3,0,1
+prophet,pk-hfad-1_prophet.mp4,prophet,prophet,پیغمبر,,word,noun,prophet,3,0,1
+proud,pk-hfad-1_proud.mp4,proud,pride | proud,فخر,,word,adjective,proud,4,0,1
+province,pk-hfad-1_province.mp4,province,province | provincial,صوبہ,,word,noun,province,4,0,1
+punctuality,pk-hfad-1_punctuality.mp4,punctuality,punctuality | punctual,وقت کی پابندی,,word,noun,punctuality,3,0,1
+punish,pk-hfad-1_punish.mp4,punish,punish | punishment,سزا,,word,verb,punish,4,0,1
+punjab,pk-hfad-1_punjab.mp4,punjab,punjab,پنجاب,,word,noun,punjab,4,0,1
+purple,pk-hfad-1_purple.mp4,purple,purple,جامنی,,word,noun,purple,17,1,1
+purpose,pk-hfad-1_purpose.mp4,purpose,purpose | intention,مقصد,,word,noun,purpose,3,0,1
+q(double-handed-letter),pk-hfad-1_q(double-handed-letter).mp4,q,q(double-handed-letter) | quetta | question,کیو,,letter,other,q,4,0,2
+q(single-handed-letter),pk-hfad-1_q(single-handed-letter).mp4,q,q(single-handed-letter) | ق,کیو,,letter,other,q,4,0,2
+quaid-e-azam,pk-hfad-1_quaid-e-azam.mp4,quaid e azam,quaid-e-azam | quaid e azam | muhammad ali jinnah | quaid e azam muhammad ali jinnah | quaid-e-azam muhammad ali jinnah,قائد اعظم,,name-or-brand,noun,,,0,0
+quick,pk-hfad-1_quick.mp4,quick,quick | fast(quick) | quickly | rapid(quick) | speedy | rapidly | swiftly,تیز,,word,adjective,quick,4,0,1
+quran,pk-hfad-1_quran.mp4,quran,quran | koran | holy quran | qur'an | holy qur'an | quranic,قرآن,,word,noun,quran,3,0,1
+r(double-handed-letter),pk-hfad-1_r(double-handed-letter).mp4,r,r(double-handed-letter),آر,,letter,other,r,4,0,2
+r(single-handed-letter),pk-hfad-1_r(single-handed-letter).mp4,r,r(single-handed-letter) | ر,آر,,letter,other,r,4,0,2
+radish,pk-hfad-1_radish.mp4,radish,radish,مولی,,word,noun,radish,4,0,1
+railway-station,pk-hfad-1_railway-station.mp4,railway station,railway station | train station,ریلوے اسٹیشن,,word,noun,railway station,3,0,1
+rain,pk-hfad-1_rain.mp4,rain,rain | rained | rainy | raining | rainfall,بارش,,word,noun,rain,4,0,1
+rainbow,pk-hfad-1_rainbow.mp4,rainbow,rainbow,قوس قزح,,word,noun,rainbow,3,0,1
+rat,pk-hfad-1_rat.mp4,rat,rat | mouse,چوہا,,word,noun,rat,3,0,1
+rawalpindi,pk-hfad-1_rawalpindi.mp4,rawalpindi,rawalpindi,راولپنڈی,,word,noun,rawalpindi,4,0,1
+rebellion,pk-hfad-1_rebellion.mp4,rebellion,rebellion | rebelliousness | rebel | revolt | mutiny,بغاوت,,word,noun,rebellion,3,0,1
+reconcile,pk-hfad-1_reconcile.mp4,reconcile,reconcile | reconciled | reconciliation,صلح,,word,noun,reconcile,3,0,1
+red,pk-hfad-1_red.mp4,red,red,لال,Laal,word,noun,red,17,1,1
+red-chilli,pk-hfad-1_red-chilli.mp4,red chilli,red chilli,لال مرچ,,word,noun,red chilli,3,0,1
+relative(family),pk-hfad-1_relative(family).mp4,relative,relative(family),رشتہ دار,,word,noun,relative,4,0,1
+relax,pk-hfad-1_relax.mp4,relax,relax | relaxed | relaxing | rest(relax) | rested | resting,آرام,,word,noun,relax,3,0,1
+respect,pk-hfad-1_respect.mp4,respect,respect | respectful,عزت,,word,noun,respect,3,0,1
+responsible,pk-hfad-1_responsible.mp4,responsible,responsible | responsibility | responsibly,ذمہ دار,,word,adjective,responsible,4,0,1
+restaurant,pk-hfad-1_restaurant.mp4,restaurant,restaurant,ریسٹورینٹ,,word,noun,restaurant,4,0,1
+result,pk-hfad-1_result.mp4,result,result,رزلٹ,,word,noun,result,3,0,1
+reward(spiritual),pk-hfad-1_reward(spiritual).mp4,reward,reward(spiritual),ثواب,,word,noun,reward,3,0,1
+rha(-ing-auxiliary-verb),pk-hfad-1_rha(-ing-auxiliary-verb).mp4,rha,ing(رہا),رہا,,word,verb,rha,3,0,1
+rhi(-ing-auxiliary-verb),pk-hfad-1_rhi(-ing-auxiliary-verb).mp4,rhi,ing(رہی),رہی,,word,verb,rhi,3,0,1
+rhin(-ing-auxiliary-verb),pk-hfad-1_rhin(-ing-auxiliary-verb).mp4,rhin,ing(رہیں),رہیں,,word,verb,rhin,3,0,1
+rho(-ing-auxiliary-verb),pk-hfad-1_rho(-ing-auxiliary-verb).mp4,rho,ing(رہو),رہو,,word,verb,rho,3,0,1
+rhy(-ing-auxiliary-verb),pk-hfad-1_rhy(-ing-auxiliary-verb).mp4,rhy,ing(رہے),رہے,,word,verb,rhy,3,0,1
+rice,pk-hfad-1_rice.mp4,rice,rice,چاول,,word,noun,rice,21,1,1
+rickshaw,pk-hfad-1_rickshaw.mp4,rickshaw,rickshaw | chingchi,رکشہ,,word,noun,rickshaw,4,0,1
+right(entitlement),pk-hfad-1_right(entitlement).mp4,right (entitlement),right(entitlement),حق,,word,adjective,right (entitlement),3,0,1
+right-now,pk-hfad-1_right-now.mp4,right now,right now(ابھی),ابھی,,word,noun,right now,3,0,1
+river,pk-hfad-1_river.mp4,river,river,دریا,,word,noun,river,4,0,1
+road,pk-hfad-1_road.mp4,road,road,سڑک,,word,noun,road,3,0,1
+roti,pk-hfad-1_roti.mp4,roti,roti | chapati | flatbread(roti),روٹی,,word,noun,roti,21,1,1
+rrey,pk-hfad-1_rrey.mp4,rrey,ڑ,ڑ,,letter,other,rrey,3,0,1
+rumor,pk-hfad-1_rumor.mp4,rumor,rumor | rumour,افواہ,,word,noun,rumor,3,0,1
+s(double-handed-letter),pk-hfad-1_s(double-handed-letter).mp4,s,s(double-handed-letter) | september,ایس,,letter,other,s,4,0,2
+s(single-handed-letter),pk-hfad-1_s(single-handed-letter).mp4,s,s(single-handed-letter) | س,ایس,,letter,other,s,4,0,2
+safe,pk-hfad-1_safe.mp4,safe,safe | safety | protected | protection | secure | security,سلامت,,word,adjective,safe,4,0,1
+sahiwal,pk-hfad-1_sahiwal.mp4,sahiwal,sahiwal,ساہیوال,,word,noun,sahiwal,3,0,1
+salat,pk-hfad-1_salat.mp4,salat,salat | namaz | prayer(namaz),نماز,,word,noun,salat,3,0,1
+salt,pk-hfad-1_salt.mp4,salt,salt | salty | salted,نمک,,word,noun,salt,4,0,1
+samosa,pk-hfad-1_samosa.mp4,samosa,samosa,سموسہ,,word,noun,samosa,4,0,1
+sargodha,pk-hfad-1_sargodha.mp4,sargodha,sargodha,سرگودھا,,word,noun,sargodha,4,0,1
+satan,pk-hfad-1_satan.mp4,satan,satan | devil | iblis,شیطان,,word,noun,satan,3,0,1
+saturday,pk-hfad-1_saturday.mp4,saturday,saturday,ہفتہ,,word,noun,saturday,4,0,1
+saudi-arabia,pk-hfad-1_saudi-arabia.mp4,saudi arabia,saudi arabia | saudi arabian | saudi,سعودی عرب,,word,noun,saudi arabia,4,0,1
+scarf,pk-hfad-1_scarf.mp4,scarf,scarf | dupatta,دوپٹہ,,word,noun,scarf,3,0,1
+school,pk-hfad-1_school.mp4,school,school,اسکول,School,word,noun,school,4,0,1
+school-canteen,pk-hfad-1_school-canteen.mp4,school canteen,school canteen | school cafe | school cafeteria,اسکول کینٹین,,word,noun,school canteen,3,0,1
+science,pk-hfad-1_science.mp4,science,science | scientific,سائنس,Science,word,noun,science,4,0,1
+sea,pk-hfad-1_sea.mp4,sea,sea | ocean | marine,سمندر,,word,noun,sea,3,0,1
+search,pk-hfad-1_search.mp4,search,search | searched | searching | investigate | scout,تلاش,,word,verb,search,4,0,1
+second(unit-of-time),pk-hfad-1_second(unit-of-time).mp4,second,second(unit-of-time) | seconds(unit-of-time),سیکنڈ,,word,adjective,second,4,0,1
+security-guard,pk-hfad-1_security-guard.mp4,security guard,security guard | watchman,چوکیدار,,word,noun,security guard,3,0,1
+selfishness,pk-hfad-1_selfishness.mp4,selfishness,selfishness | selfish,خودغرض,,word,noun,selfishness,3,0,1
+servant,pk-hfad-1_servant.mp4,servant,servant | maid,نوکر,,word,noun,servant,4,0,1
+shadow,pk-hfad-1_shadow.mp4,shadow,shadow | shade(shadow),سایہ,,word,noun,shadow,4,0,1
+shame,pk-hfad-1_shame.mp4,shame,shame | shy | shyness,شرم,,word,noun,shame,3,0,1
+sharpener,pk-hfad-1_sharpener.mp4,sharpener,sharpener,شارپنر,Sharpener,word,noun,sharpener,4,0,1
+sheen,pk-hfad-1_sheen.mp4,sheen,ش,ش,,letter,other,sheen,4,0,1
+sheikhupura,pk-hfad-1_sheikhupura.mp4,sheikhupura,sheikhupura,شیخوپورہ,,word,noun,sheikhupura,4,0,1
+ship(boat),pk-hfad-1_ship(boat).mp4,ship,ship(boat),بحری جہاز,,word,noun,ship,4,0,1
+shirt,pk-hfad-1_shirt.mp4,shirt,shirt,شرٹ,,word,noun,shirt,4,0,1
+shop,pk-hfad-1_shop.mp4,shop,shop,دکان,,word,noun,shop,4,0,1
+shut,pk-hfad-1_shut.mp4,shut,close(shut) | closed | shut,بند,,word,noun,shut,3,0,1
+sialkot,pk-hfad-1_sialkot.mp4,sialkot,sialkot,سیالکوٹ,,word,noun,sialkot,4,0,1
+silver,pk-hfad-1_silver.mp4,silver,silver,چاندی,,word,noun,silver,4,0,1
+sin,pk-hfad-1_sin.mp4,sin,sin,گناہ,,word,noun,sin,4,0,1
+sindh,pk-hfad-1_sindh.mp4,sindh,sindh,سندھ,,word,noun,sindh,4,0,1
+singular,pk-hfad-1_singular.mp4,singular,singular,واحد,,word,noun,singular,4,0,1
+sister,pk-hfad-1_sister.mp4,sister,sister,بہن,Behan,word,noun,sister,13,1,1
+sisters-daughter,pk-hfad-1_sisters-daughter.mp4,sisters daughter,sister's daughter | niece(sister's-daughter),بھانجی,,word,noun,sisters daughter,3,0,1
+sisters-son,pk-hfad-1_sisters-son.mp4,sisters son,sister's son | nephew(sister's-son),بھانجا,,word,noun,sisters son,3,0,1
+sky,pk-hfad-1_sky.mp4,sky,sky,آسمان,,word,noun,sky,3,0,1
+slippers,pk-hfad-1_slippers.mp4,slippers,slippers | sandals | shoes | shoe | boots,جوتا,,word,noun,slippers,4,0,1
+snatch,pk-hfad-1_snatch.mp4,snatch,snatch | snatched,چھین,,word,noun,snatch,3,0,1
+society,pk-hfad-1_society.mp4,society,society | social,معاشرہ,,word,noun,society,4,0,1
+solider,pk-hfad-1_solider.mp4,solider,solider,فوجی,,word,noun,solider,3,0,1
+son,pk-hfad-1_son.mp4,son,son,بیٹا,Beta,word,noun,son,14,1,1
+soup,pk-hfad-1_soup.mp4,soup,soup,سوپ,,word,noun,soup,4,0,1
+sparrow,pk-hfad-1_sparrow.mp4,sparrow,sparrow,چڑیا,,word,noun,sparrow,4,0,1
+spectacle,pk-hfad-1_spectacle.mp4,spectacle,spectacle,تماشا,,word,noun,spectacle,3,0,1
+spinach,pk-hfad-1_spinach.mp4,spinach,spinach,پالک,,word,noun,spinach,4,0,1
+spoiled,pk-hfad-1_spoiled.mp4,spoiled,spoiled | ruined | defective | defect,خراب,,word,noun,spoiled,3,0,1
+sports,pk-hfad-1_sports.mp4,sports,sports,اسپورٹس,,word,noun,sports,4,0,1
+spring(season),pk-hfad-1_spring(season).mp4,spring,spring(season),بہار,,word,noun,spring,4,0,2
+spring(water-basin),pk-hfad-1_spring(water-basin).mp4,spring,spring(water-basin),چشمہ,,word,noun,spring,4,0,2
+spy,pk-hfad-1_spy.mp4,spy,spy | spying,جاسوس,,word,noun,spy,4,0,1
+stadium,pk-hfad-1_stadium.mp4,stadium,stadium,اسٹیڈیم,,word,noun,stadium,4,0,1
+staffroom,pk-hfad-1_staffroom.mp4,staffroom,staffroom | staff room,سٹاف روم,,word,noun,staffroom,3,0,1
+stapler,pk-hfad-1_stapler.mp4,stapler,stapler,اسٹیپلر,,word,noun,stapler,4,0,1
+stars,pk-hfad-1_stars.mp4,stars,stars,ستارے,,word,noun,stars,3,0,1
+start,pk-hfad-1_start.mp4,start,start | started | starting | beginning | begin | begins | begun | began | initiate,شروع,,word,verb,start,4,0,1
+storm,pk-hfad-1_storm.mp4,storm,storm | stormy | wind storm,آندھی,,word,noun,storm,4,0,1
+story,pk-hfad-1_story.mp4,story,story | tale,کہانی,,word,noun,story,3,0,1
+strawberry,pk-hfad-1_strawberry.mp4,strawberry,strawberry,اسٹرابیری,,word,noun,strawberry,4,0,1
+streets,pk-hfad-1_streets.mp4,streets,streets | street,گلیاں,,word,noun,streets,3,0,1
+stroll,pk-hfad-1_stroll.mp4,stroll,stroll | outing,سیر,,word,noun,stroll,3,0,1
+stubbornness,pk-hfad-1_stubbornness.mp4,stubbornness,stubbornness | stubborn | obstinacy,ضد,,word,noun,stubbornness,3,0,1
+student,pk-hfad-1_student.mp4,student,student | apprentice,طالب علم,Taalib-e-ilm,word,noun,student,4,0,1
+suaad,pk-hfad-1_suaad.mp4,suaad,ص,ص,,letter,other,suaad,3,0,1
+sudden,pk-hfad-1_sudden.mp4,sudden,sudden | suddenly,اچانک,,word,adjective,sudden,4,0,1
+sugar,pk-hfad-1_sugar.mp4,sugar,sugar,چینی,,word,noun,sugar,4,0,1
+sugarcane,pk-hfad-1_sugarcane.mp4,sugarcane,sugarcane | sugar cane,گنا,,word,noun,sugarcane,3,0,1
+suggestion,pk-hfad-1_suggestion.mp4,suggestion,suggestion | advice,مشورہ,,word,noun,suggestion,3,0,1
+sun,pk-hfad-1_sun.mp4,sun,sun | solar | sunny,سورج,,word,noun,sun,4,0,1
+sunday,pk-hfad-1_sunday.mp4,sunday,sunday,اتوار,,word,noun,sunday,4,0,1
+sweets,pk-hfad-1_sweets.mp4,sweets,sweets,مٹھائی,,word,noun,sweets,4,0,1
+system,pk-hfad-1_system.mp4,system,system,نظام,,word,noun,system,4,0,1
+t(double-handed-letter),pk-hfad-1_t(double-handed-letter).mp4,t,t(double-handed-letter) | tuesday,ٹی,,letter,other,t,4,0,2
+t(single-handed-letter),pk-hfad-1_t(single-handed-letter).mp4,t,t(single-handed-letter) | ٹ,ٹی,,letter,other,t,4,0,2
+tax,pk-hfad-1_tax.mp4,tax,tax | taxes | taxation,ٹیکس,,word,noun,tax,4,0,1
+tea,pk-hfad-1_tea.mp4,tea,tea,چائے,,word,noun,tea,4,0,1
+teacher,pk-hfad-1_teacher.mp4,teacher,teacher | instructor | professor | tutor,استاد,Ustaad,word,noun,teacher,4,0,1
+tey,pk-hfad-1_tey.mp4,tey,ت,ت,,letter,other,tey,3,0,1
+tha,pk-hfad-1_tha.mp4,tha,was(masculine-تھا),تھا,,word,verb,tha,3,0,1
+that,pk-hfad-1_that.mp4,that,that | he | she | they,وہ,,word,pronoun,that,3,0,1
+there,pk-hfad-1_there.mp4,there,there,وہاں,,word,adverb,there,4,0,1
+thi,pk-hfad-1_thi.mp4,thi,was(feminine-تھی),تھی,,word,verb,thi,3,0,1
+thief,pk-hfad-1_thief.mp4,thief,thief | theft,چور,,word,noun,thief,4,0,1
+thirst,pk-hfad-1_thirst.mp4,thirst,thirst | thirsty,پیاس,,word,noun,thirst,3,0,1
+thursday,pk-hfad-1_thursday.mp4,thursday,thursday,جمعرات,,word,noun,thursday,4,0,1
+thy,pk-hfad-1_thy.mp4,thy,were(تھے),تھے,,word,verb,thy,3,0,1
+time,pk-hfad-1_time.mp4,time,time,وقت,,word,noun,time,3,0,1
+timetable,pk-hfad-1_timetable.mp4,timetable,timetable | schedule,شیڈول,Auqaat nama,word,noun,timetable,4,0,1
+tm,pk-hfad-1_tm.mp4,you,you(تم),تم,Tum / Aap,word,pronoun,you,26,1,3
+tm-aao,pk-hfad-1_tm-aao.mp4,tm-aao,You come.,تم آؤ,,sentence,other,,,0,0
+tmhara,pk-hfad-1_tmhara.mp4,tmhara,your(تمہارا) | yours(تمہارا),تمہارا,,word,pronoun,tmhara,3,0,1
+tmhari,pk-hfad-1_tmhari.mp4,tmhari,your(تمہاری) | yours(تمہاری),تمہاری,,word,pronoun,tmhari,3,0,1
+tmhary,pk-hfad-1_tmhary.mp4,tmhary,your(تمہارے) | yours(تمہارے),تمہارے,,word,pronoun,tmhary,3,0,1
+tmhein,pk-hfad-1_tmhein.mp4,you,you(تمہیں),تمہیں,Tum / Aap,word,pronoun,you,26,1,3
+to,pk-hfad-1_to.mp4,to,to,کو,,word,preposition,to,3,0,1
+today,pk-hfad-1_today.mp4,today,today,آج,Aaj,word,adverb,today,4,0,1
+toey,pk-hfad-1_toey.mp4,toey,ط,ط,,letter,other,toey,3,0,1
+toffee,pk-hfad-1_toffee.mp4,toffee,toffee | candy | confectionery,ٹافی,,word,noun,toffee,3,0,1
+tomato,pk-hfad-1_tomato.mp4,tomato,tomato,ٹماٹر,,word,noun,tomato,4,0,1
+tomb,pk-hfad-1_tomb.mp4,tomb,tomb | shrine,مزار,,word,noun,tomb,3,0,1
+tomorrow,pk-hfad-1_tomorrow.mp4,tomorrow,tomorrow,کل,,word,adverb,tomorrow,9,0,1
+tools,pk-hfad-1_tools.mp4,tools,tools | instruments,آلات,,word,noun,tools,4,0,1
+tortoise,pk-hfad-1_tortoise.mp4,tortoise,tortoise | turtle,کچھوا,,word,noun,tortoise,3,0,1
+tractor,pk-hfad-1_tractor.mp4,tractor,tractor,ٹریکٹر,,word,noun,tractor,4,0,1
+train(vehicle),pk-hfad-1_train(vehicle).mp4,train,train(vehicle),ٹرین,,word,noun,train,4,0,1
+transform,pk-hfad-1_transform.mp4,transform,transform | transformed | transforming | change | convert | converting | converted | replace | replaceing | changing | changed | conversion | replacement,تبدیل,,word,verb,transform,3,0,1
+tree,pk-hfad-1_tree.mp4,tree,tree,درخت,,word,noun,tree,4,0,1
+trouble,pk-hfad-1_trouble.mp4,trouble,trouble | problem,مصیبت,,word,noun,trouble,3,0,1
+trousers,pk-hfad-1_trousers.mp4,trousers,pants(trousers) | pajamas,پتلون,,word,noun,trousers,3,0,1
+true,pk-hfad-1_true.mp4,true,true | truth | honest | honestly | honesty | truthful | truthfully,سچ,Sach,word,adjective,true,4,0,1
+try,pk-hfad-1_try.mp4,try,try | effort | endeavor | trying,کوشش,,word,verb,try,4,0,1
+turkey(country),pk-hfad-1_turkey(country).mp4,turkey [countries-continents],turkey(country),ترکی,,word,noun,turkey [countries-continents],4,0,1
+tv,pk-hfad-1_tv.mp4,tv,television | tv,ٹی وی,,word,noun,tv,4,0,1
+u(double-handed-letter),pk-hfad-1_u(double-handed-letter).mp4,u,u(double-handed-letter),یو,,letter,other,u,4,0,2
+u(single-handed-letter),pk-hfad-1_u(single-handed-letter).mp4,u,u(single-handed-letter),یو,,letter,other,u,4,0,2
+unhappy,pk-hfad-1_unhappy.mp4,unhappy,unhappy | sad | saddened | saddening | depression | depressed | depressing | sadness | sorrow | sorrowful,اداس,,word,adjective,unhappy,3,0,1
+uniform(costume),pk-hfad-1_uniform(costume).mp4,uniform,uniform(costume),یونیفارم,,word,noun,uniform,3,0,1
+university,pk-hfad-1_university.mp4,university,university,یونیورسٹی,University,word,noun,university,4,0,1
+unnecessary,pk-hfad-1_unnecessary.mp4,unnecessary,unnecessary | wasteful | futile | pointless | useless,فضول,,word,adjective,unnecessary,4,0,1
+unoccupied,pk-hfad-1_unoccupied.mp4,unoccupied,unoccupied | discharged | idle,فارغ,,word,noun,unoccupied,3,0,1
+until,pk-hfad-1_until.mp4,until,till(limit) | up to | until,تک,,word,preposition,until,4,0,1
+untruth,pk-hfad-1_untruth.mp4,untruth,lie(untruth) | lying(untruth) | liar | untruth | falsehood,جھوٹ,,word,noun,untruth,3,0,1
+unwell,pk-hfad-1_unwell.mp4,unwell,unwell,بے حال,,word,noun,unwell,3,0,1
+upset,pk-hfad-1_upset.mp4,upset,upset | confused,پریشان,,word,noun,upset,3,0,1
+urdu,pk-hfad-1_urdu.mp4,urdu,urdu,اردو,Urdu,word,noun,urdu,4,0,1
+us(we),pk-hfad-1_us(we).mp4,us,us(we),ہمیں,,word,pronoun,us,4,0,1
+use,pk-hfad-1_use.mp4,use,use | usage | utilize,استعمال,,word,verb,use,21,1,1
+v(double-handed-letter),pk-hfad-1_v(double-handed-letter).mp4,v,v(double-handed-letter),وی,,letter,other,v,4,0,2
+v(single-handed-letter),pk-hfad-1_v(single-handed-letter).mp4,v,v(single-handed-letter) | 2 | two,وی,,letter,other,v,4,0,2
+van,pk-hfad-1_van.mp4,van,van,وین,,word,noun,van,4,0,1
+various,pk-hfad-1_various.mp4,various,various,مختلف,,word,noun,various,3,0,1
+vegetables,pk-hfad-1_vegetables.mp4,vegetables,vegetables,سبزی,,word,noun,vegetables,4,0,1
+verse(quran),pk-hfad-1_verse(quran).mp4,verse,verse(quran),آیت,,word,noun,verse,3,0,1
+very,pk-hfad-1_very.mp4,very,very | many | a lot | lots,بہت,,word,noun,very,3,0,1
+village,pk-hfad-1_village.mp4,village,village | rural,گاؤں,,word,noun,village,3,0,1
+volcano,pk-hfad-1_volcano.mp4,volcano,volcano | volcanic,آتش فشاں,,word,noun,volcano,4,0,1
+w(double-handed-letter),pk-hfad-1_w(double-handed-letter).mp4,w,w(double-handed-letter) | wednesday,ڈبلیو,,letter,other,w,4,0,2
+w(single-handed-letter),pk-hfad-1_w(single-handed-letter).mp4,w,w(single-handed-letter) | 3 | three,ڈبلیو,,letter,other,w,4,0,2
+wait,pk-hfad-1_wait.mp4,wait,wait | waiting | anticipate | anticipation,انتظار,Intezaar kijiye,word,verb,wait,4,0,1
+wake,pk-hfad-1_wake.mp4,wake,wake | wake up | waking up | awake | awaken | awakened,جاگنا,,word,noun,wake,3,0,1
+walk,pk-hfad-1_walk.mp4,walk,walk | walking,چل,Chaliye,word,verb,walk,4,0,1
+washroom,pk-hfad-1_washroom.mp4,washroom,washroom | bathroom | toilet,واش روم,,word,noun,washroom,3,0,1
+watermelon,pk-hfad-1_watermelon.mp4,watermelon,watermelon,تربوز,,word,noun,watermelon,4,0,1
+we,pk-hfad-1_we.mp4,we,we,ہم,Hum,word,pronoun,we,21,1,1
+weak,pk-hfad-1_weak.mp4,weak,weak | weaker | weakness,کمزور,,word,adjective,weak,4,0,1
+wealth,pk-hfad-1_wealth.mp4,wealth,wealth | wealthy | rich,دولت,,word,noun,wealth,3,0,1
+weather,pk-hfad-1_weather.mp4,weather,weather | season(weather),موسم,,word,noun,weather,4,0,1
+wedding,pk-hfad-1_wedding.mp4,wedding,wedding | marriage,شادی,,word,noun,wedding,3,0,1
+week,pk-hfad-1_week.mp4,week,week,ہفتہ,,word,noun,week,4,0,1
+welcome(reception),pk-hfad-1_welcome(reception).mp4,welcome,welcome(reception),استقبال,Khush aamdeed,word,other,welcome,3,0,1
+what,pk-hfad-1_what.mp4,what,what,کیا,Kya?,word,question,what,3,0,1
+when,pk-hfad-1_when.mp4,when,when,کب,Kab?,word,question,when,3,0,1
+white,pk-hfad-1_white.mp4,white,white | pale,سفید,Safed,word,noun,white,17,1,1
+who,pk-hfad-1_who.mp4,who [sentences],who,کون,Kaun?,word,question,who [sentences],3,0,1
+whom,pk-hfad-1_whom.mp4,whom,whom | whose,کس,,word,question,whom,3,0,1
+wife,pk-hfad-1_wife.mp4,wife,wife,بیوی,Biwi,word,noun,wife,14,1,1
+wise,pk-hfad-1_wise.mp4,wise,wise | intelligent | knowledgeable,عقلمند,,word,adjective,wise,4,0,1
+with,pk-hfad-1_with.mp4,with,with | together | along,ساتھ,,word,preposition,with,3,0,1
+wo-aaei(came),pk-hfad-1_wo-aaei(came).mp4,wo-aaei(came),She came.,وہ آئی,,sentence,other,,,0,0
+wo-aaey,pk-hfad-1_wo-aaey.mp4,wo-aaey,They came.,وہ آئے,,sentence,other,,,0,0
+wo-aaia(came),pk-hfad-1_wo-aaia(came).mp4,wo-aaia(came),He came. | He arrived.,وہ آیا,,sentence,other,,,0,0
+wo-gia-tha,pk-hfad-1_wo-gia-tha.mp4,wo-gia-tha,He went.,وہ گیا تھا,,sentence,other,,,0,0
+woman,pk-hfad-1_woman.mp4,woman,woman | female | lady,عورت,,word,noun,woman,4,0,1
+word,pk-hfad-1_word.mp4,word,word | words,لفظ,,word,noun,word,4,0,1
+work,pk-hfad-1_work.mp4,work,work | task,کام,Kaam karna,word,verb,work,4,0,1
+workout,pk-hfad-1_workout.mp4,exercise,exercise | workout,ورزش,,word,noun,exercise,3,0,1
+workshy,pk-hfad-1_workshy.mp4,workshy,workshy | work-shy | work dodger,کام چور,,word,noun,workshy,3,0,1
+world,pk-hfad-1_world.mp4,world,world | earth,دنیا,,word,noun,world,4,0,1
+worry,pk-hfad-1_worry.mp4,worry,worry | worried,فکر,,word,verb,worry,4,0,1
+wrong,pk-hfad-1_wrong.mp4,wrong,wrong | incorrect | erroneous | false | error | mistake | mistaken | inaccurate,غلط,Ghalat,word,adjective,wrong,17,1,1
+x(double-handed-letter),pk-hfad-1_x(double-handed-letter).mp4,x,x(double-handed-letter),ایکس,,letter,other,x,4,0,2
+x(single-handed-letter),pk-hfad-1_x(single-handed-letter).mp4,x,x(single-handed-letter) | د,ایکس,,letter,other,x,4,0,2
+y(double-handed-letter),pk-hfad-1_y(double-handed-letter).mp4,y,y(double-handed-letter),وائی,,letter,other,y,4,0,2
+y(single-handed-letter),pk-hfad-1_y(single-handed-letter).mp4,y,y(single-handed-letter) | ے,وائی,,letter,other,y,4,0,2
+year,pk-hfad-1_year.mp4,year,year | yearly | annual | annually | annum,سال,Saal,word,noun,year,4,0,1
+yellow,pk-hfad-1_yellow.mp4,yellow,yellow | yellowish,پیلا,Peela,word,noun,yellow,15,1,1
+yogurt,pk-hfad-1_yogurt.mp4,yogurt,yogurt,دہی,,word,noun,yogurt,3,0,1
+z(double-handed-letter),pk-hfad-1_z(double-handed-letter).mp4,z,z(double-handed-letter),زیڈ,,letter,other,z,5,0,2
+z(single-handed-letter),pk-hfad-1_z(single-handed-letter).mp4,z,z(single-handed-letter) | ز,زیڈ,,letter,other,z,5,0,2
+zaal,pk-hfad-1_zaal.mp4,zaal,ذ,ذ,,letter,other,zaal,4,0,1
+zakat,pk-hfad-1_zakat.mp4,zakat,zakat,زکوۃ,,word,noun,zakat,4,0,1
+zoein,pk-hfad-1_zoein.mp4,zoein,ظ,ظ,,letter,other,zoein,3,0,1
+zoo,pk-hfad-1_zoo.mp4,zoo,zoo,چڑیا گھر,,word,noun,zoo,4,0,1
+zuaad,pk-hfad-1_zuaad.mp4,zuaad,ض,ض,,letter,other,zuaad,3,0,1
+zuhr,pk-hfad-1_zuhr.mp4,zuhr,zuhr | zohr(prayer),ظہر,,word,noun,zuhr,3,0,1
