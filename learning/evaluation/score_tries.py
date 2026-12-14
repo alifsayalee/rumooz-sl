@@ -1,0 +1,125 @@
+r"""Measure the scorer on labelled test tries: how often a real sign passes, how often a non-sign passes.
+
+    python -m evaluation.score_tries [--tries data/tries] [--out results/score_tries.md]
+
+Input: the tries saved by the app during TEST recording sessions (page opened with ?test=sign or
+?test=non_sign, see learning/README.md). Every such try has its points file and the label of what the person
+really did. Each try is scored again with the word model now installed (so a new model can be compared on the
+same tries), the framing and movement checks are run again, and the decision rule is applied at every
+"not sure" cut-off from 0 to 90 %.
+
+For each cut-off the table shows:
+    real signs:  passed (good) / not sure / try again / stopped by the checks
+    non-signs:   passed (bad: a false pass) / stopped by the checks or not sure or try again (good)
+The cut-off to use is the lowest one where false passes are rare enough; a cut-off is chosen on one group of
+people and reported on another, never on the same tries (headline numbers are signer-independent only).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from scorer import checks
+from scorer.config import load_settings
+from scorer.decide import PASS, decide, load_groups
+from scorer.points import load_npz
+from scorer.recogniser import Recogniser
+
+CUTS = list(range(0, 100, 10))
+
+
+@dataclass
+class Try:
+    session: str          # "sign" or "non_sign"
+    word: str
+    target_label: str
+    checks_ok: bool
+    top: list
+
+
+def outcome(t: Try, cut: float, groups: list[dict]) -> str:
+    """'stopped' (checks), or the decision's verdict at this cut-off."""
+    if not t.checks_ok:
+        return "stopped"
+    return decide(t.top, t.target_label, t.word, cut, groups).verdict
+
+
+def table(tries: list[Try], groups: list[dict]) -> list[dict]:
+    rows = []
+    signs = [t for t in tries if t.session == "sign"]
+    non = [t for t in tries if t.session == "non_sign"]
+    for cut in CUTS:
+        s = [outcome(t, cut, groups) for t in signs]
+        n = [outcome(t, cut, groups) for t in non]
+        rows.append({"cut": cut, "signs": len(s), "sign_pass": s.count(PASS), "sign_not_sure": s.count("not_sure"),
+                     "sign_try_again": s.count("try_again"), "sign_stopped": s.count("stopped"),
+                     "non_signs": len(n), "non_sign_false_pass": n.count(PASS)})
+    return rows
+
+
+def pct(a: int, b: int) -> str:
+    return f"{a} ({100 * a / b:.0f}%)" if b else "-"
+
+
+def markdown(rows: list[dict], per_word: dict[str, list[int]], cut: float) -> str:
+    out = ["| not-sure cut-off | real signs passed | not sure | try again | stopped by checks | non-signs that passed |",
+           "|---|---|---|---|---|---|"]
+    for r in rows:
+        out.append(f"| {r['cut']}% | {pct(r['sign_pass'], r['signs'])} | {pct(r['sign_not_sure'], r['signs'])} | "
+                   f"{pct(r['sign_try_again'], r['signs'])} | {pct(r['sign_stopped'], r['signs'])} | "
+                   f"{pct(r['non_sign_false_pass'], r['non_signs'])} |")
+    out += ["", f"Per word at the app's current cut-off ({cut:g}%): passed / tries", "",
+            "| word | passed | tries |", "|---|---|---|"]
+    out += [f"| {w} | {p} | {n} |" for w, (p, n) in sorted(per_word.items())]
+    return "\n".join(out) + "\n"
+
+
+def load_tries(tries_dir: Path, rec: Recogniser) -> list[Try]:
+    log = tries_dir / "tries.jsonl"
+    out = []
+    for line in log.read_text(encoding="utf-8").splitlines():
+        e = json.loads(line)
+        if e.get("session") not in ("sign", "non_sign") or not e.get("points_file"):
+            continue
+        npz = tries_dir / e["points_file"]
+        clip = load_npz(npz)
+        ok = checks.framing(clip).ok and checks.movement(clip).ok
+        answer = rec.score(npz) if ok else {"ok": True, "top": []}
+        if not answer.get("ok"):
+            raise RuntimeError(f"{npz.name}: {answer.get('error')}")
+        out.append(Try(e["session"], e["word"], e["target_label"], ok, answer["top"]))
+    return out
+
+
+def main() -> int:
+    s = load_settings()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tries", default=str(s.tries_dir))
+    ap.add_argument("--out", default="results/score_tries.md")
+    args = ap.parse_args()
+    rec = Recogniser.from_settings(s)
+    rec.start()
+    if not rec.ready:
+        raise SystemExit(f"the word model is not running ({rec.state} {rec.error})")
+    try:
+        tries = load_tries(Path(args.tries), rec)
+    finally:
+        rec.close()
+    groups = load_groups(s.same_sign)
+    per_word: dict[str, list[int]] = {}
+    for t in tries:
+        if t.session == "sign":
+            p = per_word.setdefault(t.word, [0, 0])
+            p[0] += outcome(t, s.not_sure_pct, groups) == PASS
+            p[1] += 1
+    text = markdown(table(tries, groups), per_word, s.not_sure_pct)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(text, encoding="utf-8")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
