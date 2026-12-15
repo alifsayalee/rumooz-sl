@@ -13,20 +13,9 @@ then says "recorded, not scored".
 
 ## How one try is scored
 
-```
-lesson word ──► reference video (HFAD, Lahore; the same videos the model learned from)
-                     │
-learner signs ──► camera clip (browser) ──► local server ──► body and hand points
-                                                             (Ali's MediaPipe settings, imported from sign-to-text)
-                                                                   │
-                                     1. framing check   ───────────┤  "step back", "we couldn't see your hands"
-                                     2. movement check  ───────────┤  "we didn't see a sign"
-                                     3. word model      ───────────┤  scores for all 6,420 signs it knows
-                                     4. decision        ───────────┘  pass / not sure / try again
-                                                                   │
-                         replay of the try with its points  ◄──────┤
-                         review queue (wrong signs come back sooner) ◄┘
-```
+![One try: video and camera in, checks, model, decision, feedback, review](readme/learn-to-sign-diagram.svg)
+
+The reference video (HFAD, Lahore) and the learner's camera clip both come in. The clip becomes body and hand points. Framing and movement checks run first. Only a clip that passes them is given to the word model, which scores all 6,420 signs. The decision is pass, not sure, or try again. Feedback shows that beside the teacher's video and the learner's own replay. A miss comes back sooner in review.
 
 Rules the code keeps:
 
@@ -67,8 +56,10 @@ learn-to-sign/
   evaluation/
     check_clips.py   run the checks over a folder of videos and count
     score_tries.py   score labelled test tries at every cut-off
-  results/           numbers made by the evaluation scripts
-  tests/             Python tests (pytest); web tests: cd web, npm test
+  results/
+    SUMMARY.md       every test id, pass or fail, and the three unseen-people numbers
+  tests/             Python tests (pytest, ids UT- IT- ST-); web tests: cd web, npm test
+  readme/            the diagram of one try
 ```
 
 ## Set up and run (Windows)
@@ -109,25 +100,18 @@ All on 13 Dec 2026, in a Linux container, with the files named here.
 | Word model slot | Ali's real `word_predictor.py`, started through `scorer/recogniser.py` with a model file of random weights and the real 6,420-sign list: starts in 1.1 s, answers one try in 70 ms. Random weights: the answers mean nothing; this checks the connection only. |
 | MediaPipe version | mediapipe 1.2.3 and 1.4.0 give exactly the same points on 8 HFAD videos (largest difference 0). |
 | Speed of reading the points | about 45 ms per frame on a CPU, so a 3-second try waits about 3 s for its answer. Turning off the face blendshapes and body mask gives the same points but is only about 5 % faster, so the training settings are kept. |
-| Tests | 31 Python tests pass (1 more runs only where torch is installed); 6 web tests pass. |
+| Tests | `results/SUMMARY.md` (run `run_tests.bat`). |
+| Scorer on 8 people the model never saw | `results/SUMMARY.md` and `content/tested.csv`. The demo lessons show only the words that passed. |
 
-## What is not measured yet, and how to measure it
+## What is still not measured
 
-These numbers decide whether a word counts as tested and what the "not sure" cut-off is.
+The three numbers in `results/SUMMARY.md` use the 853 signs of the 8 people Ali held out of training, scored by this
+module at the 40% cutoff. A wrong sign is one of those signs asked as a different word. A non-sign is that person's
+first frame held still. Scratching, waving, and recordings made in the app by the team are not in those numbers yet.
+Record them with `?test=sign` and `?test=non_sign`, then `.venv\Scripts\python -m evaluation.score_tries`.
 
-1. **Real signs by new people.** At least 3 people who are not in the training data (team, friends) copy
-   the lesson videos with the app, 2 tries per word. Open the page as http://127.0.0.1:8765/?test=sign so
-   every try is saved as "a real sign of the word shown".
-2. **Real non-signs.** The same people, page opened as http://127.0.0.1:8765/?test=non_sign, about 10 tries
-   each: hands resting, scratching the face, fixing hair or glasses, waving, talking, holding a phone, a
-   different sign than the one shown.
-3. **Score them.** With the model installed: `.venv\Scripts\python -m evaluation.score_tries`. It writes a
-   table of real signs passed and non-signs wrongly passed at every cut-off. Choose the cut-off on some of the
-   people and report the numbers on the others.
-4. **Mark words.** A word that passes for the new people goes into `content/tested.csv` with the date,
-   people and counts; the app then shows it as checked with our recordings.
-5. **Human agreement (later).** Two or three PSL users rate about 20 % of the test tries; first their
-   agreement with each other is reported, then the app's agreement with them.
+Also not tried yet: two or three PSL users rating the same tries; a left-handed signer; a real webcam (the browser
+test used a recorded video as the camera).
 
 Also not tried yet: a left-handed signer; a real webcam (the browser test used a recorded video as the camera).
 

@@ -33,23 +33,27 @@ def send(c, gloss="mother", session="learn"):
                   files={"video": ("try.webm", b"x", "video/webm")})
 
 
-def test_course_and_status(settings):
+def test_IT10_course_and_status(settings):
     with client(settings) as c:
         course = c.get("/api/course").json()
         words = {w["gloss"]: w for u in course["units"] for lesson in u["lessons"] for w in lesson["words"]}
-        assert words["mother"]["video_available"] and words["mother"]["urdu"] == "ماں"
-        assert not words["sister"]["video_available"]
+        assert words, "the demo course has no verified words"
+        assert all(w["tested"] == "yes" for w in words.values())
+        if "mother" in words:
+            assert words["mother"]["video_available"] and words["mother"]["urdu"] == "ماں"
+        if "sister" in words:
+            assert not words["sister"]["video_available"]
         assert c.get("/api/status").json()["recogniser"]["state"] == "missing_model"
 
 
-def test_reference_video_only_for_known_words(settings):
+def test_IT11_reference_video_only_for_known_words(settings):
     with client(settings) as c:
         assert c.get("/api/video/mother").status_code == 200
         assert c.get("/api/video/sister").status_code == 404           # in the course, not downloaded
         assert c.get("/api/video/..%2F..%2Fsecret").status_code == 404
 
 
-def test_try_without_model_still_runs_the_checks(settings):
+def test_IT12_try_without_model_still_runs_the_checks(settings):
     with client(settings) as c:
         r = send(c).json()
     assert r["verdict"] == "no_model" and r["checks"]["movement"]["ok"]
@@ -59,13 +63,13 @@ def test_try_without_model_still_runs_the_checks(settings):
     assert not list(Path(settings.tries_dir).glob("*.webm")), "the video must not be kept"
 
 
-def test_try_that_is_not_a_sign(settings):
+def test_IT13_try_that_is_not_a_sign(settings):
     with client(settings, made=clip(rise=None, hand_seen=(0, 50))) as c:
         r = send(c).json()
     assert r["verdict"] == "no_sign" and r["message"]
 
 
-def test_try_scored_by_the_model(settings, monkeypatch):
+def test_IT14_try_scored_by_the_model(settings, monkeypatch):
     import scorer.attempt as attempt
 
     real_save = attempt.save_npz
@@ -88,12 +92,12 @@ def test_try_scored_by_the_model(settings, monkeypatch):
     assert r["decision"]["target_rank"] == 1
 
 
-def test_unknown_word_is_refused(settings):
+def test_IT15_unknown_word_is_refused(settings):
     with client(settings) as c:
         assert send(c, gloss="not-a-word").status_code == 404
 
 
-def test_test_session_label_is_logged(settings):
+def test_IT16_test_session_label_is_logged(settings):
     with client(settings) as c:
         assert send(c, session="non_sign").status_code == 200
         assert send(c, session="nonsense").status_code == 422

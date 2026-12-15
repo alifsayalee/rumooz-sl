@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="420" viewBox="0 0 1180 420" role="img" aria-labelledby="title">
+  <title id="title">One try: video and camera in, checks, model, decision, feedback, review</title>
+  <rect width="1180" height="420" fill="#ffffff"/>
+  <style>
+    text { font-family: "Segoe UI", system-ui, sans-serif; }
+    .h { font-size: 15px; font-weight: 650; fill: #1a1a1a; }
+    .s { font-size: 12.5px; fill: #333; }
+    .lbl { font-size: 12px; fill: #444; }
+    .src { fill: #FFF4D6; stroke: #C9A227; stroke-width: 1.5; }
+    .step { fill: #E8F1FF; stroke: #3B6FD8; stroke-width: 1.5; }
+    .dec { fill: #F3E8FF; stroke: #8A4FD8; stroke-width: 1.5; }
+    .out { fill: #E9F7EF; stroke: #2E9D5B; stroke-width: 1.5; }
+    path, line { stroke: #444; stroke-width: 1.6; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#444" stroke="none"/>
+    </marker>
+  </defs>
+
+  <rect class="src" x="24" y="36" width="168" height="76" rx="38"/>
+  <text class="h" x="108" y="66" text-anchor="middle">Camera</text>
+  <text class="s" x="108" y="86" text-anchor="middle">learner's try</text>
+
+  <rect class="step" x="230" y="36" width="190" height="76" rx="8"/>
+  <text class="h" x="325" y="64" text-anchor="middle">Points</text>
+  <text class="s" x="325" y="84" text-anchor="middle">body and hands</text>
+
+  <rect class="dec" x="458" y="36" width="168" height="76" rx="8"/>
+  <text class="h" x="542" y="64" text-anchor="middle">Checks</text>
+  <text class="s" x="542" y="84" text-anchor="middle">framing, movement</text>
+
+  <rect class="step" x="664" y="36" width="190" height="76" rx="8"/>
+  <text class="h" x="759" y="64" text-anchor="middle">Word model</text>
+  <text class="s" x="759" y="84" text-anchor="middle">all 6,420 signs</text>
+
+  <rect class="dec" x="892" y="36" width="200" height="76" rx="8"/>
+  <text class="h" x="992" y="64" text-anchor="middle">Decision</text>
+  <text class="s" x="992" y="84" text-anchor="middle">first answer, and sure</text>
+
+  <line x1="192" y1="74" x2="226" y2="74" marker-end="url(#a)"/>
+  <line x1="420" y1="74" x2="454" y2="74" marker-end="url(#a)"/>
+  <line x1="626" y1="74" x2="660" y2="74" marker-end="url(#a)"/>
+  <line x1="854" y1="74" x2="888" y2="74" marker-end="url(#a)"/>
+  <text class="lbl" x="643" y="66" text-anchor="middle">a sign</text>
+
+  <rect class="src" x="24" y="250" width="168" height="76" rx="38"/>
+  <text class="h" x="108" y="280" text-anchor="middle">Reference video</text>
+  <text class="s" x="108" y="300" text-anchor="middle">HFAD, the teacher</text>
+
+  <rect class="step" x="250" y="236" width="500" height="104" rx="8"/>
+  <text class="h" x="500" y="274" text-anchor="middle">Feedback</text>
+  <text class="s" x="500" y="296" text-anchor="middle">pass, not sure, or try again</text>
+  <text class="s" x="500" y="316" text-anchor="middle">teacher beside your replay</text>
+
+  <rect class="out" x="820" y="250" width="272" height="76" rx="8"/>
+  <text class="h" x="956" y="280" text-anchor="middle">Review</text>
+  <text class="s" x="956" y="300" text-anchor="middle">a miss comes back sooner</text>
+
+  <line x1="192" y1="288" x2="246" y2="288" marker-end="url(#a)"/>
+  <line x1="750" y1="288" x2="816" y2="288" marker-end="url(#a)"/>
+  <path d="M992 112 V180 H700 V236" marker-end="url(#a)"/>
+  <path d="M542 112 V236" marker-end="url(#a)"/>
+  <text class="lbl" x="556" y="180">not a sign</text>
+</svg>

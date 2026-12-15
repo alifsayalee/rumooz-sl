@@ -29,7 +29,7 @@ def has_torch(python: Path) -> bool:
     return python.exists() and subprocess.run([str(python), "-c", "import torch"], capture_output=True).returncode == 0
 
 
-def test_real_word_predictor_answers_through_the_slot(tmp_path, monkeypatch):
+def test_IT20_real_word_predictor_answers_through_the_slot(tmp_path, monkeypatch):
     python = load_settings().train_python
     if not has_torch(python):
         pytest.skip(f"no Python with torch at {python}")

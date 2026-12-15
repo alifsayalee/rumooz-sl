@@ -50,10 +50,23 @@ class Course:
                 "people_in_training": int(r["people_in_training"] or 0),
                 "tested": t.get("result", ""), "video": f"/api/video/{gloss}"}
 
+    def verified(self) -> set[str]:
+        """Glosses that passed the unseen-people check (content/tested.csv, result yes)."""
+        return {g for g, r in self.tested.items() if (r.get("result") or "").strip().lower() == "yes"}
+
     def as_dict(self) -> dict:
-        return {"status": self.plan.get("status", ""),
-                "units": [{**{k: v for k, v in u.items() if k != "lessons"},
-                           "lessons": [{**lesson, "words": [self.word(g) for g in lesson["words"]],
-                                        "watch": [self.word(g) for g in lesson.get("watch", [])]}
-                                       for lesson in u["lessons"]]}
-                          for u in self.plan["units"]]}
+        """The course the demo shows: a lesson keeps only its verified words, and is hidden if it has none."""
+        ok = self.verified()
+        units = []
+        for u in self.plan["units"]:
+            lessons = []
+            for lesson in u["lessons"]:
+                words = [g for g in lesson["words"] if g in ok]
+                if not words:
+                    continue
+                lessons.append({**lesson, "words": [self.word(g) for g in words],
+                                "watch": [self.word(g) for g in lesson.get("watch", [])]})
+            if lessons:
+                units.append({**{k: v for k, v in u.items() if k != "lessons"}, "lessons": lessons})
+        return {"status": "Demo lessons show only words that passed on people the model never saw.",
+                "units": units}

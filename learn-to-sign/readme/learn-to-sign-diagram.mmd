@@ -1,0 +1,28 @@
+%% One try, from the lesson video and the camera to review.
+%% Re-render:
+%%   npx -p @mermaid-js/mermaid-cli mmdc -i readme/learn-to-sign-diagram.mmd -o readme/learn-to-sign-diagram.png -s 2 -b white
+flowchart TB
+    VID[("Reference video<br/>HFAD, the teacher")]
+    CAM[("Camera<br/>the learner's try")]
+    PTS["Body and hand points<br/>same MediaPipe settings as training"]
+    CHK{"Checks<br/>1. framing<br/>2. movement"}
+    MODEL["Word model<br/>a score for all 6,420 signs"]
+    DEC{"Decision<br/>first answer over every sign,<br/>and sure enough"}
+    FB["Feedback<br/>pass, not sure, or try again<br/>teacher beside the learner's replay"]
+    REV["Review<br/>a miss comes back sooner"]
+
+    VID --> FB
+    CAM --> PTS --> CHK
+    CHK -->|not a sign| FB
+    CHK -->|a sign| MODEL --> DEC --> FB
+    FB --> REV
+
+    classDef src fill:#FFF4D6,stroke:#C9A227,color:#3B2F00
+    classDef step fill:#E8F1FF,stroke:#3B6FD8,color:#0B2559
+    classDef decision fill:#F3E8FF,stroke:#8A4FD8,color:#2D0B59
+    classDef out fill:#E9F7EF,stroke:#2E9D5B,color:#0E3B22
+
+    class VID,CAM src
+    class PTS,MODEL,FB step
+    class CHK,DEC decision
+    class REV out

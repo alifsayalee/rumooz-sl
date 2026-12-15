@@ -11,7 +11,7 @@ build_words = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_words)
 
 
-def test_words_csv_is_up_to_date():
+def test_IT01_words_csv_is_up_to_date():
     """words.csv is generated: re-running the builder gives the same rows."""
     with (CONTENT / "words.csv").open(encoding="utf-8", newline="") as f:
         saved = list(csv.DictReader(f))
@@ -19,14 +19,14 @@ def test_words_csv_is_up_to_date():
     assert saved == fresh
 
 
-def test_every_lesson_word_has_a_video_and_a_model_label():
+def test_IT02_every_lesson_word_has_a_video_and_a_model_label():
     labels = set(json.loads((SIGN_TO_TEXT / "configs/psl_sent/d_vocab.json").read_text(encoding="utf-8"))["tokens"])
     course = Course()
     for g in course.glosses():
         assert course.words[g]["model_label"] in labels, g
 
 
-def test_lesson_words_have_several_signers_and_are_not_repeated():
+def test_IT03_lesson_words_have_several_signers_and_are_not_repeated():
     course = Course()
     glosses = course.glosses()
     assert len(glosses) == len(set(glosses))
@@ -36,12 +36,24 @@ def test_lesson_words_have_several_signers_and_are_not_repeated():
     assert len(labels) == len(set(labels)), "two lesson words teach the same sign"
 
 
-def test_watch_only_videos_exist():
+def test_IT04_watch_only_videos_exist():
     course = Course()
     assert course.glosses("watch") and all(g in course.words for g in course.glosses("watch"))
 
 
-def test_plain_word_drops_sign_list_marks():
+def test_IT06_demo_lessons_use_only_verified_words():
+    course = Course()
+    demo = course.as_dict()
+    glosses = [w["gloss"] for u in demo["units"] for lesson in u["lessons"] for w in lesson["words"]]
+    assert glosses, "the demo has no verified words"
+    assert set(glosses) <= set(course.glosses())
+    assert all(course.tested[g]["result"] == "yes" for g in glosses)
+    for u in demo["units"]:
+        for lesson in u["lessons"]:
+            assert lesson["words"], lesson["id"]
+
+
+def test_IT05_plain_word_drops_sign_list_marks():
     from server.course import plain
     assert plain("who [sentences]") == "who"
     assert plain("how [sentences] #4324") == "how"
