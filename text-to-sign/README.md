@@ -90,8 +90,9 @@ team permission to use them. Choose one:
 The repository does contain the **empty folder structure** of `data/` (each folder holds only a
 `.gitkeep` placeholder), so after cloning you just fill the folders in.
 
-**Option A — copy it from a teammate (fastest).** Ask for the shared zips (Google Drive / USB)
-and unzip each one into its matching empty folder:
+**Option A — download the shared zips (fastest).** Get them from the team Google Drive folder:
+**[Rumooz data on Google Drive](https://drive.google.com/drive/folders/1p_kJLz_YMN8ebPmQxWFqvTs3qpv54FUs?usp=drive_link)**
+(ask Ali for access if it doesn't open). Unzip each one into its matching empty folder:
 
 | Zip | Unzip into | Needed for |
 |---|---|---|
