@@ -2,7 +2,10 @@
 # (includes data/clips, data/clips_v3, data/clips_v4, data/clips_v4_miko, data/landmarks, data/landmarks_test)
 # avatars in frontend/public/avatar/ (jensen1.vrm, miko.vrm) stay tracked: the frontend needs them;
 # shared/rest_pose*.json stay tracked: the pipeline needs them
-data/
+# data/ contents stay out of git; only the empty folder structure (.gitkeep files) is tracked
+data/**
+!data/**/
+!data/**/.gitkeep
 backend/pipeline/models/
 backend/scraper/psl_data/
 *.tmp
