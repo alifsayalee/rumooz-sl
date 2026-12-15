@@ -87,9 +87,29 @@ The `data/` folder is **not** in the repository: the videos are large (the alpha
 ~400 MB, the full dictionary is tens of GB) and they belong to FESF (psl.org.pk), who gave our
 team permission to use them. Choose one:
 
-**Option A — copy it from a teammate (fastest).** Ask for the shared `data/` folder
-(Google Drive / USB) and put it in this folder, so you have `text-to-sign/data/raw/...` and
-`text-to-sign/data/clips/...`. With `data/clips` present you can skip straight to step 6.
+The repository does contain the **empty folder structure** of `data/` (each folder holds only a
+`.gitkeep` placeholder), so after cloning you just fill the folders in.
+
+**Option A — copy it from a teammate (fastest).** Ask for the shared zips (Google Drive / USB)
+and unzip each one into its matching empty folder:
+
+| Zip | Unzip into | Needed for |
+|---|---|---|
+| `clips.zip` | `data/clips/` | original clips (`/clips`) |
+| `clips_v3.zip` | `data/clips_v3/` | "Improved (v3)" option |
+| `clips_v4.zip` | `data/clips_v4/` | "Complete signs (v4)" option, HFAD trial |
+| `clips_v4_miko.zip` | `data/clips_v4_miko/` | the Miko avatar |
+| `hfad_clips.zip` | `data/hfad/clips/` | "Fill gaps with HFAD signs" |
+| `psl_videos.zip` *(optional, large)* | `data/raw/psl_dictionary/videos/` | avatar-vs-video comparison, rebuilding clips |
+
+After unzipping, the JSON files must sit directly in the folder (e.g.
+`data/clips_v4/clips_index.json`), not in an extra nested folder like `data/clips_v4/clips_v4/`.
+With the clips folders filled you can skip straight to step 6.
+
+Sharing the data: zip each folder above separately (thousands of small files upload to Drive
+slowly and often fail). Don't share `landmarks*`, `clips_backup`, `debug` or the other `hfad/`
+subfolders: they are caches the app never reads. Never share `frontend/.env.local` (it holds
+your Groq API key).
 
 **Option B — download and build it yourself.**
 
@@ -174,10 +194,12 @@ text-to-sign/
 │       ├── player/            ★ plain TypeScript + three.js, no React → reused in the mobile app
 │       ├── document/          text from PDF/DOCX/TXT, sentence splitting, word ↔ sign mapping
 │       └── pages/             LetterPlayer (sign player), DocumentReader, AvatarTest (rig check)
-└── data/                      NOT in git (see step 4)
+└── data/                      only the empty folders are in git (see step 4)
     ├── raw/psl_dictionary/    videos + manifest.csv from the scraper
-    ├── landmarks/             MediaPipe output (cache)
-    └── clips/                 final animation clips used by the frontend
+    ├── landmarks/             MediaPipe output (cache, not shared)
+    ├── clips/                 final animation clips used by the frontend
+    ├── clips_v3/, clips_v4/, clips_v4_miko/   newer pipeline versions
+    └── hfad/clips/            HFAD signs
 ```
 
 **Rule of thumb:** the backend makes clips, the frontend only plays them. If you change the clip
@@ -188,7 +210,7 @@ format, update `shared/clip_format.md`, `backend/pipeline/retarget.py` and
 
 * Pull before you start: `git pull`. Work on a branch for bigger changes:
   `git checkout -b feature/<name>`.
-* Never commit `data/`, `.venv/`, `node_modules/` or model files (`text-to-sign/.gitignore` already blocks them).
+* Never commit the contents of `data/`, `.venv/`, `node_modules/` or model files (`text-to-sign/.gitignore` already blocks them; only the `data/**/.gitkeep` placeholders are tracked).
 * Only change files inside `text-to-sign/`; `sign-to-text/` is Ali's part.
 * Agree who rebuilds the shared clips, so two people don't produce different versions.
 
