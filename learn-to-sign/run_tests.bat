@@ -10,9 +10,9 @@ if exist .venv\Scripts\python.exe (
 )
 if not exist results mkdir results
 echo === Python tests ===
-%PY% -m pytest tests -q --junitxml=results\pytest_junit.xml
+%PY% -m pytest backend\tests -q --junitxml=results\pytest_junit.xml
 echo === Web tests ===
-pushd web
+pushd frontend
 node --test --experimental-strip-types --test-reporter=junit --test-reporter-destination=../results/web_junit.xml src/lib/*.test.ts
 popd
-%PY% tests\make_report.py
+%PY% backend\tests\make_report.py

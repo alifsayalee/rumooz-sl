@@ -1,4 +1,4 @@
-# learning module, one environment (Python 3.12): reads the points and runs the local server.
+# learn-to-sign backend, one environment (Python 3.12 or 3.13): reads the points and runs the local server.
 # MediaPipe as in sign-to-text's .venv-tasks (docs/ml/HFAD_REP_PLAN.md), so the points match the training points.
 mediapipe==1.2.3
 opencv-contrib-python==4.11.0.86

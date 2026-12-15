@@ -3,10 +3,11 @@ import json
 
 from scorer.config import SIGN_TO_TEXT
 from server.course import CONTENT, Course
+from scorer.config import LEARNING
 
 import importlib.util
 
-spec = importlib.util.spec_from_file_location("build_words", CONTENT / "build_words.py")
+spec = importlib.util.spec_from_file_location("build_words", LEARNING / "backend" / "scripts" / "build_words.py")
 build_words = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_words)
 

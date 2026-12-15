@@ -7,10 +7,10 @@ if not exist models\model.pt (
   pause
   exit /b 1
 )
-if not exist .venv-model\Scripts\python.exe (py -3.12 -m venv .venv-model || goto :error)
+if not exist .venv-model\Scripts\python.exe (py -3.12 -m venv .venv-model 2>nul || py -3.13 -m venv .venv-model || goto :error)
 .venv-model\Scripts\python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu || goto :error
 .venv-model\Scripts\python -m pip install -q numpy || goto :error
-.venv\Scripts\python -m pytest tests\test_real_predictor.py -q || goto :error
+.venv\Scripts\python -m pytest backend\tests\test_real_predictor.py -q || goto :error
 echo Done. Restart run.bat: the status line should no longer say the word model is missing.
 pause
 exit /b 0

@@ -1,6 +1,6 @@
 """Collect test results and the three unseen-people numbers into results/SUMMARY.md.
 
-    python tests/make_report.py
+    python backend/tests/make_report.py   (run from learn-to-sign/; run_tests.bat does this)
 """
 import json
 import re
@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from collections import OrderedDict
 from pathlib import Path
 
-LEARNING = Path(__file__).resolve().parents[1]
+LEARNING = Path(__file__).resolve().parents[2]   # learn-to-sign/ (this file is backend/tests/make_report.py)
 RES = LEARNING / "results"
 ID = re.compile(r"(?:^|[^A-Za-z])(UT|IT|ST)[-_ ]?(\d+)")
 

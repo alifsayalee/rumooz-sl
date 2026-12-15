@@ -1,11 +1,11 @@
 @echo off
-rem One-time set-up of the learning module on Windows. Double-click, or run from any folder.
-rem Needs: Python 3.12 (the "py" launcher), Node.js, git checkout of rumooz-sl. Downloads about 350 MB.
+rem One-time set-up of the learn-to-sign module on Windows. Double-click, or run from any folder.
+rem Needs: Python 3.12 or 3.13 (the "py" launcher), Node.js, git checkout of rumooz-sl. Downloads about 350 MB.
 cd /d "%~dp0"
 
 echo [1/5] Python environment (.venv)
-if not exist .venv\Scripts\python.exe (py -3.12 -m venv .venv || goto :error)
-.venv\Scripts\python -m pip install -q -r requirements.txt || goto :error
+if not exist .venv\Scripts\python.exe (py -3.12 -m venv .venv 2>nul || py -3.13 -m venv .venv || goto :error)
+.venv\Scripts\python -m pip install -q -r backend\requirements.txt || goto :error
 
 echo [2/5] MediaPipe model (the file the training points were made with)
 set TASK=..\sign-to-text\models\mediapipe\holistic_landmarker.task
@@ -24,13 +24,13 @@ pushd ..\text-to-sign
 popd
 
 echo [4/5] Web page
-pushd web
+pushd frontend
 call npm install --no-audit --no-fund || (popd & goto :error)
 call npm run build || (popd & goto :error)
 popd
 
 echo [5/5] Tests
-.venv\Scripts\python -m pytest tests -q || goto :error
+.venv\Scripts\python -m pytest backend\tests -q || goto :error
 
 echo.
 echo Done. Start the app with run.bat.

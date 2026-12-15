@@ -8,7 +8,7 @@ Endpoints
     GET  /api/course          units -> lessons -> words (with Urdu, video link, tested or not)
     GET  /api/video/{gloss}   HFAD reference video of one word
     POST /api/try             form: gloss + video (one try, webm/mp4) [+ session] -> verdict and message
-Everything else is the built web page (learn-to-sign/web/dist), when it exists.
+Everything else is the built web page (learn-to-sign/frontend/dist), when it exists.
 """
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
             w = crs.words[gloss]
             return attempt.run(path, w["word"], w["model_label"], s, rec, points=points, session=session)
 
-    dist = LEARNING / "web" / "dist"
+    dist = LEARNING / "frontend" / "dist"
     if dist.is_dir():
         app.mount("/", StaticFiles(directory=dist, html=True), name="web")
     return app

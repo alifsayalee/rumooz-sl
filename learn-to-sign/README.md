@@ -1,4 +1,4 @@
-# Rumooz learning module
+# Rumooz learn-to-sign module
 
 Part of Rumooz (FYP, BSCS, NUST SEECS). Owner: Wania. The recogniser is in `../sign-to-text/` (Ali), the avatar
 in `../text-to-sign/` (Waleed).
@@ -6,10 +6,9 @@ in `../text-to-sign/` (Waleed).
 **What it does.** A hearing learner (a parent, a teacher) watches a real person sign a PSL word, signs it to
 the camera, and the app says whether the sign was right. Signs the learner got wrong come back sooner.
 
-**Status (13 Dec 2026).** Everything runs except the scoring of a sign. That needs the word model file
-(`model.pt`), which is not in git (see "When the word model arrives"). Without it the app still shows the
-lessons and reference videos, records the try, finds the body points and runs the "did they sign" checks; it
-then says "recorded, not scored".
+**Status (15 Dec 2026).** Everything runs. Scoring a sign needs the word model file (`model.pt`), which is not
+in git (see "The word model"). Without it the app still shows the lessons and reference videos, records the try,
+finds the body points and runs the "did they sign" checks; it then says "recorded, not scored".
 
 ## How one try is scored
 
@@ -21,11 +20,11 @@ Rules the code keeps:
 
 1. **All signs, never only the lesson's.** The try passes only if the model's first answer over all 6,420
    signs is the target. Comparing only the lesson's words would let a wrong sign pass (example in
-   `scorer/decide.py`).
+   `backend/scorer/decide.py`).
 2. **No sign, no score.** The framing and movement checks run first. The model always names some word, even
    for someone scratching their nose.
 3. **"Not sure" is an answer.** Below the cut-off (40 %, Ali's laptop-test value) the learner hears "not sure,
-   try again", never right or wrong. The cut-off is to be set by measurement (`evaluation/score_tries.py`).
+   try again", never right or wrong. The cut-off is to be set by measurement (`backend/evaluation/score_tries.py`).
 4. **No percentages for learners.** Pass / try again / not sure only. "Details (for testing)" shows the
    numbers to the team.
 5. **The video never leaves this computer.** The browser sends the try to the local server, which takes the
@@ -37,50 +36,55 @@ Rules the code keeps:
 ```
 learn-to-sign/
   README.md
-  setup.bat, setup_model.bat, run.bat     Windows: set up once, then start the app
-  requirements.txt                        Python packages (one environment, Python 3.12)
+  setup.bat, setup_model.bat, run.bat   Windows: set up once, then start the app
+  run_tests.bat                         run every test and write results/SUMMARY.md
+  backend/                              Python (FastAPI), one environment: .venv
+    requirements.txt
+    server/        app.py: course, reference videos, POST /api/try (127.0.0.1 only); course.py
+    scorer/
+      config.py      where every file is; each path can be moved with an environment variable
+      points.py      video -> points, with sign-to-text's extractor settings (imported, not copied)
+      checks.py      framing and movement checks (Ali's cut rule, imported)
+      recogniser.py  the one slot for the word model: points in, word scores out
+      decide.py      scores -> pass / not sure / try again
+      attempt.py     one try from start to end, and its log line
+    evaluation/
+      check_clips.py run the checks over a folder of videos and count
+      score_tries.py score labelled test tries at every cut-off
+    scripts/
+      build_words.py makes content/words.csv from files in sign-to-text (run again if the word table changes)
+    tests/         Python tests (pytest, ids UT- IT- ST-) and make_report.py
+  frontend/                             React + TypeScript page (Vite); tests: cd frontend, npm test
   content/
-    build_words.py   makes words.csv from files in sign-to-text (run again if the word table changes)
-    words.csv        all 788 HFAD videos, each linked to the model label it teaches (generated, do not edit)
-    lessons.json     units -> lessons -> words, in teaching order (edit this to change the course)
-    tested.csv       words checked with our own recordings (filled from evaluation results)
-  scorer/
-    config.py        where every file is; each path can be moved with an environment variable
-    points.py        video -> points, with sign-to-text's extractor settings (imported, not copied)
-    checks.py        framing and movement checks (Ali's cut rule, imported)
-    recogniser.py    the one slot for the word model: points in, word scores out
-    decide.py        scores -> pass / not sure / try again
-    attempt.py       one try from start to end, and its log line
-  server/            FastAPI: course, reference videos, POST /api/try (127.0.0.1 only)
-  web/               React + TypeScript page (Vite)
-  evaluation/
-    check_clips.py   run the checks over a folder of videos and count
-    score_tries.py   score labelled test tries at every cut-off
+    lessons.json   units -> lessons -> words, in teaching order (edit this to change the course)
+    words.csv      all 788 HFAD videos, each linked to the model label it teaches (generated, do not edit)
+    tested.csv     words checked with our own recordings (filled from evaluation results)
   results/
-    SUMMARY.md       every test id, pass or fail, and the three unseen-people numbers
-  tests/             Python tests (pytest, ids UT- IT- ST-); web tests: cd web, npm test
-  readme/            the diagram of one try
+    SUMMARY.md     every test id, pass or fail, and the three unseen-people numbers
+  readme/          the diagram of one try
+
+Only on the laptop (git-ignored): .venv, .venv-model, models/model.pt, data/, research/
 ```
 
 ## Set up and run (Windows)
 
-Needs Python 3.12 (`py` launcher), Node.js, and this repository checked out (the code imports files from
-`../sign-to-text/`).
+Needs Python 3.12 or 3.13 (`py` launcher), Node.js, and this repository checked out (the code imports files
+from `../sign-to-text/`).
 
-1. Double-click `setup.bat`. It makes `.venv`, installs `requirements.txt`, downloads the MediaPipe model
+1. Double-click `setup.bat`. It makes `.venv`, installs `backend/requirements.txt`, downloads the MediaPipe model
    (and checks it is the exact file the training used), downloads the 788 HFAD videos (330 MB) with Waleed's
    `prepare_hfad.py`, builds the page and runs the tests.
 2. Double-click `run.bat`. The browser opens at http://127.0.0.1:8765.
 
-Developing the page: keep `run.bat` running, then in `web/` run `npm run dev` and open
+Developing the page: keep `run.bat` running, then in `frontend/` run `npm run dev` and open
 http://localhost:5174 (changes show at once; `/api` goes to the Python server).
 
-## When the word model arrives
+## The word model
 
 1. Put Ali's file at `learn-to-sign/models/model.pt` (the folder is git-ignored). It must be
    `H5_MIX_front_ALL_27658/model.pt` (`../sign-to-text/docs/ml/PSL_SENTENCE_PLAN.md`, Addendum 78).
 2. Double-click `setup_model.bat`. It makes a second small environment with CPU torch (the model's side) and
-   runs `tests/test_real_predictor.py`.
+   runs `backend/tests/test_real_predictor.py`.
 3. Restart `run.bat`. The status line no longer says the model is missing.
 
 Nothing in the model or in Ali's `scripts/demo/word_predictor.py` is changed: the server starts that script
@@ -97,7 +101,7 @@ All on 13 Dec 2026, in a Linux container, with the files named here.
 | Checks on made-up non-signs | 60 of 60 stopped (30 clips of a person standing still, 30 with the hands held up and frozen). These are easy cases; real non-signs are not measured yet. |
 | Browser video format | 20 HFAD videos re-encoded as webm (what the browser records): 20 of 20 pass. |
 | Full chain in a real browser | Chromium with a camera playing an HFAD video: record, upload, points, checks, verdict, replay with points. No page errors. |
-| Word model slot | Ali's real `word_predictor.py`, started through `scorer/recogniser.py` with a model file of random weights and the real 6,420-sign list: starts in 1.1 s, answers one try in 70 ms. Random weights: the answers mean nothing; this checks the connection only. |
+| Word model slot | Ali's real `word_predictor.py`, started through `backend/scorer/recogniser.py` with a model file of random weights and the real 6,420-sign list: starts in 1.1 s, answers one try in 70 ms. Random weights: the answers mean nothing; this checks the connection only. |
 | MediaPipe version | mediapipe 1.2.3 and 1.4.0 give exactly the same points on 8 HFAD videos (largest difference 0). |
 | Speed of reading the points | about 45 ms per frame on a CPU, so a 3-second try waits about 3 s for its answer. Turning off the face blendshapes and body mask gives the same points but is only about 5 % faster, so the training settings are kept. |
 | Tests | `results/SUMMARY.md` (run `run_tests.bat`). |

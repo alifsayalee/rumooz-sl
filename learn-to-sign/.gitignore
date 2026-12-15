@@ -1,11 +1,14 @@
-# points of learner tries (data/tries) and research notes stay on the laptop
+# on this laptop only: learner tries (points), the word model file, research notes
 data/
+models/
 research/
-# web build output and packages
-web/node_modules/
-web/dist/
+# Python environments and caches
+.venv*/
 __pycache__/
 .pytest_cache/
-.venv*/
-models/
-web/*.tsbuildinfo
+# web page packages and build output
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+# test runner output (results/SUMMARY.md is made from these)
+results/*_junit.xml

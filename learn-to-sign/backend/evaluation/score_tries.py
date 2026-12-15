@@ -1,6 +1,6 @@
 r"""Measure the scorer on labelled test tries: how often a real sign passes, how often a non-sign passes.
 
-    python -m evaluation.score_tries [--tries data/tries] [--out results/score_tries.md]
+    python -m evaluation.score_tries [--tries data/tries] [--out ../results/score_tries.md]
 
 Input: the tries saved by the app during TEST recording sessions (page opened with ?test=sign or
 ?test=non_sign, see learn-to-sign/README.md). Every such try has its points file and the label of what the person
@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from scorer import checks
-from scorer.config import load_settings
+from scorer.config import LEARNING, load_settings
 from scorer.decide import PASS, decide, load_groups
 from scorer.points import load_npz
 from scorer.recogniser import Recogniser
@@ -97,7 +97,7 @@ def main() -> int:
     s = load_settings()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tries", default=str(s.tries_dir))
-    ap.add_argument("--out", default="results/score_tries.md")
+    ap.add_argument("--out", default=str(LEARNING / "results" / "score_tries.md"))
     args = ap.parse_args()
     rec = Recogniser.from_settings(s)
     rec.start()

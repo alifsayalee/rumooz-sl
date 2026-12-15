@@ -1,5 +1,5 @@
 /** One step of a lesson: a miss is due for review, a pass is remembered. */
-import { due, record } from '../../web/src/lib/review.ts'
+import { due, record } from '../../../frontend/src/lib/review.ts'
 
 const gloss = process.argv[2]
 if (!gloss) {

@@ -10,7 +10,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-LEARNING = Path(__file__).resolve().parents[1]
+LEARNING = Path(__file__).resolve().parents[2]       # learn-to-sign/ (this file is backend/scorer/config.py)
 REPO = LEARNING.parent
 SIGN_TO_TEXT = REPO / "sign-to-text"
 TEXT_TO_SIGN = REPO / "text-to-sign"

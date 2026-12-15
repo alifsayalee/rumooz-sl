@@ -1,9 +1,9 @@
 r"""Run the scorer's first steps (points, framing check, movement check) over a set of videos and count.
 
-    python -m evaluation.check_clips --list clips.csv --out results/<name>
-    python -m evaluation.check_clips --folder <videos> --kind sign --out results/<name>
+    python -m evaluation.check_clips --list clips.csv --out ../results/<name>
+    python -m evaluation.check_clips --folder <videos> --kind sign --out ../results/<name>
 
-clips.csv columns: path, kind (sign / non_sign), and optionally gloss. Run from learn-to-sign/, in the extraction
+clips.csv columns: path, kind (sign / non_sign), and optionally gloss. Run from learn-to-sign/backend/, in the extraction
 environment (mediapipe + opencv).
 
 What it answers: of real signs, how many does the "did they sign" check let through (it should be nearly

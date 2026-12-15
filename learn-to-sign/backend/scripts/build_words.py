@@ -1,6 +1,6 @@
 r"""Build learn-to-sign/content/words.csv: every HFAD reference video, linked to the recogniser label it teaches.
 
-    python learn-to-sign/content/build_words.py
+    python learn-to-sign/backend/scripts/build_words.py
 
 Reads only files that are in git (sign-to-text):
     data/manifests/psl_word_table.csv        one row per sign video source (HFAD rows: source == "hfad")
@@ -26,12 +26,12 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-S2T = HERE.parents[1] / "sign-to-text"
+S2T = HERE.parents[2] / "sign-to-text"
 WORD_TABLE = S2T / "data" / "manifests" / "psl_word_table.csv"
 VOCAB = S2T / "configs" / "psl_sent" / "d_vocab.json"
 PEOPLE = S2T / "results" / "psl_sent" / "word_signer_counts.csv"
 UNSEEN_TEST = S2T / "configs" / "demo" / "words81.json"
-OUT = HERE / "words.csv"
+OUT = HERE.parents[1] / "content" / "words.csv"
 
 COLUMNS = ["gloss", "video", "word", "meanings", "urdu", "roman_urdu", "kind", "pos", "model_label",
            "people_in_training", "in_unseen_people_test", "videos_for_label"]

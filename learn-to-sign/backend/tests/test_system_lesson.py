@@ -18,7 +18,7 @@ from scorer.recogniser import Recogniser
 from server.app import create_app
 
 FAKE = Path(__file__).with_name("fake_predictor.py")
-WEB = LEARNING / "web"
+WEB = LEARNING / "frontend"
 
 
 def _settings(tmp_path, monkeypatch):
