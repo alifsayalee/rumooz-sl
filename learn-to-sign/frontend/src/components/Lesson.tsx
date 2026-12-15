@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import type { Lesson as LessonT, Word } from '../types'
+import { Close } from './icons'
 import { LearnCard } from './LearnCard'
 import { Quiz } from './Quiz'
-import { SignPractice } from './SignPractice'
+import { SignPractice, type Practice } from './SignPractice'
+import { StepDots } from './StepDots'
 import { WatchSentence } from './WatchSentence'
 
 type Step =
@@ -14,11 +16,11 @@ type Step =
 
 /**
  * One lesson: for each new sign, watch it then sign it; then a short understanding quiz on all of them;
- * then any watch-only sentence; then done. Learners may skip a sign: the recogniser can be wrong, and a
- * lesson should never get stuck on it.
+ * then any watch-only sentence; then done. One task per screen. Learners may skip a sign: the recogniser
+ * can be wrong, and a lesson should never get stuck on it.
  */
-export function Lesson({ lesson, pool, mirrored, onResult, onFinish, onExit }: {
-  lesson: LessonT; pool: Word[]; mirrored: boolean
+export function Lesson({ lesson, pool, practice, onResult, onFinish, onExit }: {
+  lesson: LessonT; pool: Word[]; practice: Practice
   onResult: (gloss: string, verdict: string) => void; onFinish: () => void; onExit: () => void
 }) {
   const steps = useMemo<Step[]>(() => [
@@ -31,17 +33,18 @@ export function Lesson({ lesson, pool, mirrored, onResult, onFinish, onExit }: {
   const [quizRight, setQuizRight] = useState<number | null>(null)
   const step = steps[i]
   const next = () => setI(Math.min(i + 1, steps.length - 1))
+  const mirrored = practice.mirrored
 
   return (
     <section className="lesson">
       <header className="lesson-head">
-        <button className="link" onClick={onExit}>← All lessons</button>
+        <button className="close" onClick={onExit} aria-label="Back to all lessons"><Close /></button>
         <h1>{lesson.title}</h1>
-        <progress value={i} max={steps.length - 1} />
+        <StepDots at={i} total={steps.length} />
       </header>
       {step.kind === 'learn' && <LearnCard key={`l${i}`} word={step.word} mirrored={mirrored} onNext={next} />}
       {step.kind === 'sign' && (
-        <SignPractice key={`s${i}`} word={step.word} mirrored={mirrored}
+        <SignPractice key={`s${i}`} word={step.word} practice={practice}
           onResult={v => onResult(step.word.gloss, v)} onNext={next} />
       )}
       {step.kind === 'quiz' && (
@@ -49,11 +52,12 @@ export function Lesson({ lesson, pool, mirrored, onResult, onFinish, onExit }: {
       )}
       {step.kind === 'watch' && <WatchSentence key={`w${i}`} sentence={step.word} mirrored={mirrored} onNext={next} />}
       {step.kind === 'done' && (
-        <div className="done">
-          <h2>Lesson done</h2>
-          {quizRight !== null && <p>You understood {quizRight} of {lesson.words.length} signs in the quiz.</p>}
-          <p>The signs you practised will come back in <b>Review</b>, sooner if they were hard.</p>
-          <button className="primary big" onClick={onFinish}>Back to lessons</button>
+        <div className="panel">
+          <p className="kicker">Lesson done</p>
+          <h2>{lesson.title}</h2>
+          {quizRight !== null && <p className="hint">You understood {quizRight} of {lesson.words.length} signs in the quiz.</p>}
+          <p className="hint">The signs you practised will come back in Review, sooner if they were hard.</p>
+          <button className="btn primary big" onClick={onFinish}>Back to lessons</button>
         </div>
       )}
     </section>
