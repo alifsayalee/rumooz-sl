@@ -1,6 +1,6 @@
-r"""Build learning/content/words.csv: every HFAD reference video, linked to the recogniser label it teaches.
+r"""Build learn-to-sign/content/words.csv: every HFAD reference video, linked to the recogniser label it teaches.
 
-    python learning/content/build_words.py
+    python learn-to-sign/content/build_words.py
 
 Reads only files that are in git (sign-to-text):
     data/manifests/psl_word_table.csv        one row per sign video source (HFAD rows: source == "hfad")

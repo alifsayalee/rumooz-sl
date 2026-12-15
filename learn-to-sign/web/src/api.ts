@@ -8,7 +8,7 @@ async function json<T>(r: Response): Promise<T> {
 export const getCourse = () => fetch('/api/course').then(json<Course>)
 export const getStatus = () => fetch('/api/status').then(json<Status>)
 
-/** In a test recording session the page is opened with ?test=sign or ?test=non_sign (learning/README.md). */
+/** In a test recording session the page is opened with ?test=sign or ?test=non_sign (learn-to-sign/README.md). */
 export function testSession(): string | null {
   const t = new URLSearchParams(window.location.search).get('test')
   return t === 'sign' || t === 'non_sign' ? t : null

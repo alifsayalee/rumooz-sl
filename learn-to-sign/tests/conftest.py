@@ -1,4 +1,4 @@
-"""Tests run from any folder: put learning/ on the import path."""
+"""Tests run from any folder: put learn-to-sign/ on the import path."""
 import sys
 from pathlib import Path
 

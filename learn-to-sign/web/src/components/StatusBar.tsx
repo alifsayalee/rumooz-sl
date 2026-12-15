@@ -2,7 +2,7 @@ import type { Status } from '../types'
 
 /** Says plainly what this computer can and cannot do right now. */
 export function StatusBar({ status }: { status: Status | null }) {
-  if (!status) return <div className="status warn">Cannot reach the local server. Start it (learning/README.md, "Run").</div>
+  if (!status) return <div className="status warn">Cannot reach the local server. Start it (learn-to-sign/README.md, "Run").</div>
   const notes: string[] = []
   if (!status.landmark_model) notes.push('The MediaPipe model file is missing, so tries cannot be read.')
   if (!status.reference_videos) notes.push('The HFAD reference videos are not downloaded.')

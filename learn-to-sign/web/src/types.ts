@@ -1,4 +1,4 @@
-/** Shapes of what learning/server/app.py sends. */
+/** Shapes of what learn-to-sign/server/app.py sends. */
 
 export interface Word {
   gloss: string            // HFAD video name, e.g. "mother", "aao"

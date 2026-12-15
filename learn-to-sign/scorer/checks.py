@@ -10,7 +10,7 @@ only scored when it passes two checks; otherwise the learner is told what to fix
 
 The limits are the team's existing ones (Ali's laptop test and cut rule, measured on dictionary and HFAD
 clips). How well they separate signing from not-signing on LEARNER recordings is still to be measured
-(learning/README.md, "What is measured, what is not").
+(learn-to-sign/README.md, "What is measured, what is not").
 """
 from __future__ import annotations
 

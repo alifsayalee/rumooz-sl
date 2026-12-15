@@ -13,7 +13,7 @@ Made with `python -m evaluation.check_clips` (points with the training MediaPipe
 What this shows: the checks do not block real signing in clean recordings, accept the browser's format, and
 stop clips where nothing moves. What it does not show: how they do on learners at home (other cameras, light,
 framing) and on real non-signs such as scratching or waving. The HFAD clips also start and end at rest, and the
-cut rule was made on clips like them. Those are measured with test recording sessions (learning/README.md).
+cut rule was made on clips like them. Those are measured with test recording sessions (learn-to-sign/README.md).
 
 Made-up clips: `ffmpeg -i <hfad video> -vf "select=eq(n\,K),loop=50:1:0,setpts=N/25/TB" -frames:v 50 -r 25`
 with K = 0 (standing still) or the middle frame (hands up); webm: `ffmpeg -i <hfad video> -c:v libvpx -b:v 1M -an`.

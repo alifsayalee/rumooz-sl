@@ -8,7 +8,7 @@ Endpoints
     GET  /api/course          units -> lessons -> words (with Urdu, video link, tested or not)
     GET  /api/video/{gloss}   HFAD reference video of one word
     POST /api/try             form: gloss + video (one try, webm/mp4) [+ session] -> verdict and message
-Everything else is the built web page (learning/web/dist), when it exists.
+Everything else is the built web page (learn-to-sign/web/dist), when it exists.
 """
 from __future__ import annotations
 

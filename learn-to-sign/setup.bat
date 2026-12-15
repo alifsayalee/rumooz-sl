@@ -20,7 +20,7 @@ certutil -hashfile "%TASK%" SHA256 | findstr /i "e2dab61191e2dcd0a15f943d8e3ed1d
 
 echo [3/5] HFAD reference videos (330 MB, CC BY 4.0)
 pushd ..\text-to-sign
-..\learning\.venv\Scripts\python backend\hfad\prepare_hfad.py || (popd & goto :error)
+..\learn-to-sign\.venv\Scripts\python backend\hfad\prepare_hfad.py || (popd & goto :error)
 popd
 
 echo [4/5] Web page

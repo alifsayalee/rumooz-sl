@@ -46,7 +46,7 @@ Rules the code keeps:
 ## Folder layout
 
 ```
-learning/
+learn-to-sign/
   README.md
   setup.bat, setup_model.bat, run.bat     Windows: set up once, then start the app
   requirements.txt                        Python packages (one environment, Python 3.12)
@@ -86,7 +86,7 @@ http://localhost:5174 (changes show at once; `/api` goes to the Python server).
 
 ## When the word model arrives
 
-1. Put Ali's file at `learning/models/model.pt` (the folder is git-ignored). It must be
+1. Put Ali's file at `learn-to-sign/models/model.pt` (the folder is git-ignored). It must be
    `H5_MIX_front_ALL_27658/model.pt` (`../sign-to-text/docs/ml/PSL_SENTENCE_PLAN.md`, Addendum 78).
 2. Double-click `setup_model.bat`. It makes a second small environment with CPU torch (the model's side) and
    runs `tests/test_real_predictor.py`.

@@ -43,7 +43,7 @@ class Settings:
     # (sign-to-text/docs/ml/HFAD_REP_PLAN.md: 13,683,609 bytes, SHA-256 e2dab611...50c3f8).
     task_model: Path
     # Ali's demo word model H5_MIX_front_ALL_27658 (Addendum 78). Not in git: shared outside the repo,
-    # copied to learning/models/model.pt.
+    # copied to learn-to-sign/models/model.pt.
     word_model: Path
     # A Python with torch; runs sign-to-text/scripts/demo/word_predictor.py.
     train_python: Path

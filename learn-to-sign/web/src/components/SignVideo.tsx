@@ -10,7 +10,7 @@ export function SignVideo({ src, mirrored, available = true }: { src: string; mi
   }, [slow, src])
 
   if (!available) {
-    return <div className="video missing">Reference video not downloaded yet (see learning/README.md, "Set up").</div>
+    return <div className="video missing">Reference video not downloaded yet (see learn-to-sign/README.md, "Set up").</div>
   }
   return (
     <div className="sign-video">

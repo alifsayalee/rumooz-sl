@@ -1,9 +1,9 @@
 @echo off
-rem Only needed once Ali's model file is here: learning\models\model.pt.
+rem Only needed once Ali's model file is here: learn-to-sign\models\model.pt.
 rem Makes a second small environment with CPU torch (about 200 MB), which runs the word model.
 cd /d "%~dp0"
 if not exist models\model.pt (
-  echo Put the model file at learning\models\model.pt first.
+  echo Put the model file at learn-to-sign\models\model.pt first.
   pause
   exit /b 1
 )

@@ -3,7 +3,7 @@ r"""Measure the scorer on labelled test tries: how often a real sign passes, how
     python -m evaluation.score_tries [--tries data/tries] [--out results/score_tries.md]
 
 Input: the tries saved by the app during TEST recording sessions (page opened with ?test=sign or
-?test=non_sign, see learning/README.md). Every such try has its points file and the label of what the person
+?test=non_sign, see learn-to-sign/README.md). Every such try has its points file and the label of what the person
 really did. Each try is scored again with the word model now installed (so a new model can be compared on the
 same tries), the framing and movement checks are run again, and the decision rule is applied at every
 "not sure" cut-off from 0 to 90 %.
