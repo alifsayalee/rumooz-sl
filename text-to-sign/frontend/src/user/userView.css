@@ -40,7 +40,8 @@
 
 /* stage */
 .uv-main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px 28px 28px; }
-.uv-stage { flex: 1; min-height: 0; width: 100%; max-width: 1100px; border-radius: 24px; position: relative; overflow: hidden; background: #e9eef0; }
+.uv-body { flex: 1; min-height: 0; width: 100%; max-width: 1100px; display: flex; gap: 20px; }
+.uv-stage { flex: 1; min-width: 0; min-height: 0; border-radius: 24px; position: relative; overflow: hidden; background: #e9eef0; }
 .uv-canvas { position: absolute; inset: 0; }
 .uv-canvas > canvas { display: block; }
 .uv-progress { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: rgba(20,32,28,.08); pointer-events: none; }
@@ -70,10 +71,18 @@
 .uv-chip.spell.done { color: var(--accent); border-color: var(--accent); }
 .uv-chip.now { background: var(--accent); color: #fff; border-color: var(--accent); border-style: solid; }
 .uv-controls { display: flex; gap: 8px; flex-shrink: 0; }
-.uv-dock-caption { display: none; }
+.uv-dock-caption { display: none; flex-basis: 100%; align-items: baseline; gap: 10px; min-width: 0; }
+.uv-dock-caption b { font-size: 22px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.uv-dock-caption span { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-size: 16px; color: #3d4850; white-space: nowrap; overflow: hidden; }
+/* reading view: the stage is narrower, so the caption sits in the dock (never over the face) and chips go above the buttons */
+.uv-main.doc .uv-caption { display: none; }
+.uv-main.doc .uv-dock-caption { display: flex; }
+.uv-dock.reading { flex-direction: column; align-items: stretch; gap: 8px; left: 14px; right: 14px; bottom: 14px; }
+.uv-dock.reading .uv-chips { flex-wrap: nowrap; overflow-x: auto; max-height: none; scrollbar-width: none; }
+.uv-dock.reading .uv-controls { justify-content: center; }
 
 /* composer */
-.uv-composer-wrap { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 10px; }
+.uv-composer-wrap { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 10px; position: relative; }
 .uv-composer { display: flex; align-items: center; gap: 8px; padding: 8px; min-height: 64px; box-sizing: border-box; background: #fff;
   border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 6px 20px rgba(20,32,28,.06); }
 .uv-composer:focus-within { border-color: #b9c9c2; }
@@ -125,6 +134,73 @@
 .uv-toggle small { color: var(--muted); font-size: 12px; }
 .uv-toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
 
+/* ---- attach menu + drop */
+.uv-attach { position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 10; width: 340px; box-sizing: border-box; background: #fff;
+  border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 48px rgba(20,32,28,.16); padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.uv .uv-attach-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 56px; border: 0; border-radius: 12px; background: transparent; text-align: left; cursor: pointer; }
+.uv .uv-attach-item:hover { background: var(--ground); }
+.uv-attach-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.uv-attach-text { display: flex; flex-direction: column; gap: 2px; }
+.uv-attach-text b { font-size: 15px; font-weight: 600; }
+.uv-attach-text small { font-size: 13px; color: var(--muted); }
+.uv-drop { position: fixed; inset: 0; z-index: 40; background: rgba(245,246,244,.86); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.uv-drop-box { width: min(760px, 100%); height: min(420px, 70vh); border: 2px dashed var(--accent); border-radius: 24px; background: rgba(227,239,234,.75);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--accent); pointer-events: none; text-align: center; padding: 16px; }
+.uv-drop-box b { font-size: 18px; }
+.uv-drop-box span { font-size: 14px; color: #3d4850; }
+
+/* ---- documents and photos: bar above, document left, avatar right */
+.uv-main.doc { padding-top: 20px; gap: 16px; }
+.uv-main.doc .uv-body { max-width: 1384px; }
+.uv-main.doc .uv-stage { flex: 0 0 min(520px, 40%); }
+.uv-docbar { width: 100%; max-width: 1384px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 40px; }
+.uv-filechip { height: 40px; padding: 0 6px 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center;
+  gap: 8px; font-size: 14px; font-weight: 500; min-width: 0; color: var(--accent); }
+.uv-filename { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40ch; }
+.uv .uv-chipx { width: 30px; height: 30px; flex-shrink: 0; padding: 0; border-radius: 50%; border: 0; background: #f0f2f1; color: #3d4850; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.uv .uv-chipx:hover { background: #e2e6e4; }
+.uv .uv-link { height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--accent); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.uv .uv-link:hover { background: var(--accent-soft); }
+.uv-docprogress { width: 160px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.uv-docprogress > div { height: 6px; background: var(--accent); transition: width .3s; }
+.uv-doc { flex: 1; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
+.uv-doc-error { margin: 0; width: 100%; max-width: 1384px; font-size: 13px; }
+.uv .uv-secondary { height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: #fff; font-size: 15px; font-weight: 500;
+  display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.uv .uv-secondary:hover { background: #f0f3f2; }
+
+.uv-loading { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-size: 15px; color: #3d4850; }
+.uv-spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: uv-spin .8s linear infinite; }
+@keyframes uv-spin { to { transform: rotate(360deg); } }
+
+.uv-check { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.uv-check-head { display: flex; gap: 16px; align-items: flex-start; }
+.uv-thumb { width: 96px; height: 120px; flex-shrink: 0; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: #f0f2f1; }
+.uv-thumb.doc { display: flex; align-items: center; justify-content: center; color: var(--accent); box-sizing: border-box; }
+.uv-check-intro { min-width: 0; }
+.uv-check-intro h2 { margin: 2px 0 6px; font-size: 20px; }
+.uv-check-intro p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.uv-lang { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: #3d4850; }
+.uv-seg.small { display: inline-grid; padding: 3px; gap: 3px; border-radius: 10px; }
+.uv .uv-seg.small button { height: 32px; padding: 0 12px; font-size: 13px; }
+.uv .uv-textarea { flex: 1; min-height: 160px; resize: none; font: inherit; font-size: 16px; line-height: 1.7; padding: 16px 18px; color: var(--ink);
+  border: 1px solid #b9c9c2; border-radius: 14px; outline: none; }
+.uv .uv-textarea:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
+.uv-check-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.uv-doctext { flex: 1; overflow: auto; padding: 28px 32px; font-size: 18px; line-height: 1.75; }
+.uv-doctext p { margin: 0 0 14px; }
+.uv-sent { cursor: pointer; border-radius: 6px; transition: background-color .15s, color .15s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.uv-sent:hover { background: #f0f5f3; box-shadow: 0 0 0 2px #f0f5f3; }
+.uv-sent.done { color: var(--muted); }
+.uv-sent.cur, .uv-sent.cur:hover { background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); color: var(--ink); }
+.uv-tok { border-radius: 4px; transition: background-color .1s, color .1s; }
+.uv-tok:hover { background: #cfe3da; box-shadow: 0 0 0 2px #cfe3da; }
+.uv-tok.now, .uv-tok.now:hover { background: var(--accent); color: #fff; box-shadow: 0 0 0 3px var(--accent); }
+.uv-doctext .uv-doc-hint { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.uv .uv-icon.round { width: 52px; height: 52px; border-radius: 50%; }
+@media (max-width: 1100px) { .uv-main.doc .uv-stage { flex-basis: 42%; } }
+
 /* phone */
 @media (max-width: 700px) {
   .uv .uv-header { height: 60px; padding: 0 12px 0 16px; gap: 8px; }
@@ -139,9 +215,8 @@
   /* the caption moves into the dock so it never covers the face */
   .uv-caption { display: none; }
   .uv-dock { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
-  .uv-dock-caption { display: flex; flex-basis: 100%; align-items: baseline; gap: 10px; min-width: 0; }
-  .uv-dock-caption b { font-size: 20px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .uv-dock-caption span { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-size: 15px; color: #3d4850; white-space: nowrap; overflow: hidden; }
+  .uv-dock-caption { display: flex; }
+  .uv-dock-caption b { font-size: 20px; }
   .uv-chips { flex-wrap: nowrap; overflow-x: auto; max-height: none; scrollbar-width: none; }
   .uv-controls { gap: 6px; }
   .uv-controls .uv-icon { width: 40px; height: 40px; }
@@ -151,4 +226,25 @@
   .uv-wave > span:nth-child(odd) { display: none; }
   .uv-listening { font-size: 13px; }
   .uv-settings { left: 12px; right: 12px; width: auto; top: 68px; }
+  /* documents on a phone: avatar on top, text below */
+  .uv-main.doc { padding: 10px 12px 14px; gap: 10px; }
+  .uv-main.doc .uv-body { flex-direction: column; gap: 10px; }
+  .uv-main.doc .uv-stage { order: -1; flex: 0 0 auto; height: 48vh; min-height: 300px; max-height: 440px; }
+  .uv-docbar { gap: 8px; min-height: 36px; }
+  .uv-filename { max-width: 16ch; }
+  .uv-docprogress { display: none; }
+  .uv-doc { border-radius: 18px; }
+  .uv-doctext { padding: 14px 16px; font-size: 16px; line-height: 1.65; }
+  .uv-check { padding: 14px; gap: 12px; }
+  .uv-thumb { width: 64px; height: 80px; }
+  .uv-check-intro h2 { font-size: 17px; }
+  .uv-check-actions .uv-primary { width: auto; padding: 0 16px; }
+  .uv .uv-secondary { height: 44px; padding: 0 14px; font-size: 14px; }
+  .uv-dock.reading .uv-chips { display: none; }
+  .uv-dock.reading .uv-controls { flex: 1; justify-content: center; }
+  .uv .uv-icon.round { width: 46px; height: 46px; }
+  .uv-attach { width: auto; right: 0; }
 }
+.uv .uv-reread { height: 32px; padding: 0 10px 0 6px; margin: 6px 0 0 -6px; font-size: 13px; }
+.uv-toggle + .uv-toggle { border-top: 0; padding-top: 0; }
+.uv-settings { gap: 16px; }

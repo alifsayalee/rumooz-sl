@@ -1,4 +1,5 @@
 // SPEECH: POST /api/speech      (audio in -> English text out)
+// PHOTO TEXT: POST /api/ocr     (photo in -> its text, in English, out) - a Groq vision model reads the photo
 //         GET  /api/speech/key  -> { hasKey, fromEnv }   (never returns the key itself)
 //         POST /api/speech/key  { key }  -> checks the key with Groq, then saves it to frontend/.env.local
 // Sends the audio to Groq's Whisper large-v3 *translation* endpoint, which turns Urdu, English
@@ -70,6 +71,74 @@ async function translateText(key: string, text: string): Promise<string> {
   if (!r.ok) throw new Error(data.error?.message ?? `Groq returned ${r.status}`)
   return (data.choices?.[0]?.message?.content ?? '').trim().replace(/^["']|["']$/g, '')
 }
+// ---- photo text (POST /api/ocr): a Groq vision model reads the text in a photo (much better than in-browser
+// Tesseract on phone photos, Urdu included). Tried in order; the next one is used when Groq no longer has a model.
+const VISION_MODELS = ['qwen/qwen3.8-27b', 'qwen/qwen3.6-27b']
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024   // the browser shrinks photos first (src/user/photoText.ts), so this is plenty
+// Free-tier keys get about 1,000 output tokens per minute on these models, and Groq refuses a request whose
+// max_completion_tokens is above that, so the reply is kept to the English text only (about 650 words at most).
+const OCR_MAX_TOKENS = 700
+const OCR_MAX_WAIT_S = 25   // free-tier "try again in N s": wait this long at most, then give up (the browser reads it instead)
+const OCR_PROMPT = 'Read all the text in this photo (a notice, page, letter, sign board, screenshot or similar). ' +
+  'Reply with JSON only: {"language": "<language of the text: en, ur, mixed or other>", "english": "<the text in reading order, ' +
+  'with a blank line between paragraphs and lines that belong to one sentence joined. If it is already English, copy it exactly; ' +
+  'otherwise translate it into simple, natural English>"}. Leave out page numbers, logos and decoration. ' +
+  'If there is no readable text, reply {"language": "", "english": ""}.'
+
+type OcrResult = { english: string; language: string; model: string }
+
+/** photo -> its text (and English), with a Groq vision model; throws with Groq's message on failure */
+async function readPhoto(key: string, image: Buffer, type: string): Promise<OcrResult> {
+  const dataUrl = `data:${type || 'image/jpeg'};base64,${image.toString('base64')}`
+  let firstError: (Error & { status?: number }) | null = null
+  for (const model of VISION_MODELS) {
+    const body: Record<string, unknown> = {
+      model,
+      temperature: 0,
+      max_completion_tokens: OCR_MAX_TOKENS,
+      reasoning_effort: 'none',   // instruct mode: reading text needs no thinking, and it is faster
+      response_format: { type: 'json_object' },
+      messages: [{ role: 'user', content: [{ type: 'text', text: OCR_PROMPT }, { type: 'image_url', image_url: { url: dataUrl } }] }],
+    }
+    type Reply = { choices?: { message?: { content?: string } }[]; error?: { message?: string; code?: string } }
+    const call = async () => {
+      const r = await fetch(CHAT_URL, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      return { r, data: (await r.json().catch(() => ({}))) as Reply }
+    }
+    let { r, data } = await call()
+    if (r.status === 400 && /reasoning|response_format|json/i.test(data.error?.message ?? '')) {
+      // this model does not take one of the options: try once without them
+      delete body.reasoning_effort
+      delete body.response_format;
+      ({ r, data } = await call())
+    }
+    if (r.status === 429) {
+      // rate limit: wait as long as Groq asks (when short), then try once more
+      const wait = Number(r.headers.get('retry-after')) || Number((data.error?.message ?? '').match(/try again in ([\d.]+)s/i)?.[1])
+      if (wait > 0 && wait <= OCR_MAX_WAIT_S) {
+        await new Promise((ok) => setTimeout(ok, Math.ceil(wait * 1000) + 250));
+        ({ r, data } = await call())
+      }
+    }
+    if (r.ok) {
+      const raw = (data.choices?.[0]?.message?.content ?? '').trim()
+      try {
+        const j = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/g, '')) as Partial<OcrResult>
+        return { english: String(j.english ?? '').trim(), language: String(j.language ?? ''), model }
+      } catch {
+        return { english: raw, language: '', model }   // not JSON: use the reply as the text
+      }
+    }
+    const msg = data.error?.message ?? `Groq returned ${r.status}`
+    const err = Object.assign(new Error(r.status === 429 ? 'the online reader is busy (Groq free-tier limit); try again in a minute' : msg), { status: r.status })
+    firstError ??= err
+    // try the next model only when Groq does not have this one for this key; otherwise report this error
+    const gone = r.status === 404 || /model.*(not found|does not exist|decommission|deprecat)|model_not_found/i.test(`${msg} ${data.error?.code ?? ''}`)
+    if (!gone) throw err
+  }
+  throw firstError ?? new Error('no vision model available')
+}
+
 const EXT: Record<string, string> = {
   'audio/webm': 'webm', 'video/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'mp4', 'video/mp4': 'mp4',
   'audio/x-m4a': 'm4a', 'audio/m4a': 'm4a', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav',
@@ -113,6 +182,26 @@ export function speechApi(): Plugin {
         res.setHeader('Content-Type', 'application/json; charset=utf-8')
         res.end(JSON.stringify(body))
       }
+
+      // photo -> text (src/user/UserView.tsx). Body: the image bytes (JPEG/PNG/WebP), Content-Type set.
+      server.middlewares.use('/api/ocr', async (req, res) => {
+        if (req.method !== 'POST') return json(res, 405, { error: 'POST the image to this URL' })
+        const key = currentKey()
+        if (!key) return json(res, 401, { error: 'No Groq API key yet', needKey: true })
+        let image: Buffer | null
+        try { image = await readBody(req, MAX_IMAGE_BYTES) } catch { return json(res, 400, { error: 'Could not read the image upload' }) }
+        if (image === null) return json(res, 413, { error: 'Image is over 8 MB' })
+        if (!image.length) return json(res, 400, { error: 'No image received' })
+        const type = (req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase()
+        if (!/^image\/(jpeg|png|webp)$/.test(type)) return json(res, 415, { error: 'Send a JPEG, PNG or WebP image' })
+        try {
+          json(res, 200, await readPhoto(key, image, type))
+        } catch (e) {
+          const status = (e as { status?: number }).status
+          if (status === 401) return json(res, 401, { error: 'Groq rejected the saved API key', needKey: true })
+          json(res, status && status >= 400 && status < 600 ? status : 502, { error: (e as Error).message })
+        }
+      })
 
       // must be registered before '/api/speech', which would also match '/api/speech/key'
       server.middlewares.use('/api/speech/key', async (req, res) => {

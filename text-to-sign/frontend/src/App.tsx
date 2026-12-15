@@ -31,7 +31,6 @@ export default function App() {
   const [page, setPage] = useState<PageKey>(initial in PAGES ? initial : 'letters')
   const [avatar, setAvatar] = useState<AvatarKey>(initialAvatar)
   const [settingsOpen, setSettingsOpen] = useState(false)   // kept here so it stays open when the avatar (and page) re-mounts
-  const [docFile, setDocFile] = useState<File | null>(null)  // a document attached in the user view
   const pickAvatar = (k: AvatarKey) => { saveAvatar(k); setAvatar(k) }
   const goPage = (k: PageKey) => { setPage(k); setUrl('testing', k) }
   const goView = (v: View) => { setView(v); setUrl(v, page) }
@@ -40,8 +39,7 @@ export default function App() {
     return (
       <AvatarContext.Provider value={avatar}>
         <UserView key={avatar} onAvatar={pickAvatar} onTesting={() => goView('testing')}
-                  settingsOpen={settingsOpen} setSettingsOpen={setSettingsOpen}
-                  onDocument={(f) => { setDocFile(f); setView('testing'); setPage('doc'); setUrl('testing', 'doc') }} />
+                  settingsOpen={settingsOpen} setSettingsOpen={setSettingsOpen} />
       </AvatarContext.Provider>
     )
   }
@@ -69,9 +67,7 @@ export default function App() {
         </label>
       </header>
       {/* key: switching avatar re-mounts the page, which loads the new avatar and its clips */}
-      {page === 'doc'
-        ? <DocumentReader key={avatar} initialFile={docFile} onInitialFileUsed={() => setDocFile(null)} />
-        : <Page key={avatar} />}
+      <Page key={avatar} />
     </div>
     </AvatarContext.Provider>
   )
