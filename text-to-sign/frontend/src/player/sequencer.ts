@@ -37,6 +37,7 @@ export class Sequencer {
   private items: Item[] = []
   private t = 0
   private playing = false
+  private paused = false
   private from: Pose = idlePose()       // pose shown when playback started (for the first cross-fade)
   private current: Pose = idlePose()
   private driven = new Set<string>(Object.keys(idlePose().bones))
@@ -100,15 +101,28 @@ export class Sequencer {
     this.from = this.current
     this.t = 0
     this.lastIndex = -1
+    this.paused = false
     this.playing = this.items.length > 0
   }
 
-  stop() { this.playing = false }
+  stop() { this.playing = false; this.paused = false }
   get isPlaying() { return this.playing }
+
+  /** hold the avatar where it is; resume() carries on from the same spot */
+  pause() { if (this.playing) this.paused = true }
+  resume() { this.paused = false }
+  get isPaused() { return this.paused }
+
+  /** 0..1 through the current play() list (1 when nothing is playing) */
+  get progress() {
+    if (!this.playing || !this.items.length) return this.items.length ? 1 : 0
+    const last = this.items[this.items.length - 1]
+    return Math.min(this.t / (last.start + last.wall), 1)
+  }
 
   /** advance time and pose the avatar; call once per rendered frame */
   update(dt: number) {
-    if (!this.playing) return
+    if (!this.playing || this.paused) return
     this.t += dt   // real seconds; each item converts with its own rate
 
     const at = (it: Item) => sampleClip(it.clip, it.inF + Math.min((this.t - it.start) * it.rate, it.dur) * it.clip.fps)

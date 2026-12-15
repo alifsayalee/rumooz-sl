@@ -1,0 +1,154 @@
+/* User view (src/user/UserView.tsx). Selectors start with .uv so they win over the testing-area rules in style.css. */
+.uv { --accent: #1f6f5c; --accent-soft: #e3efea; --ink: #14201c; --muted: #5b6670; --line: #dfe3e6; --ground: #f5f6f4; --red: #c2361f;
+  height: 100vh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; position: relative; }
+.uv button { font: inherit; color: inherit; }
+.uv button:disabled { opacity: .45; cursor: default; }
+.uv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* header */
+.uv .uv-header { height: 68px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 28px; background: #fff; border-bottom: 1px solid #e2e6e4; }
+.uv-brand { display: flex; align-items: center; gap: 10px; }
+.uv-logo { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.uv-name { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.uv-sub { font-size: 14px; color: var(--muted); padding-left: 10px; border-left: 1px solid var(--line); }
+.uv-spacer, .uv-grow { flex: 1; }
+
+/* buttons */
+.uv .uv-icon { width: 44px; height: 44px; flex-shrink: 0; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: #fff;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.uv .uv-icon:hover:not(:disabled) { background: #f0f3f2; }
+.uv .uv-icon.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.uv .uv-icon.ghost { border-color: transparent; background: transparent; }
+.uv .uv-icon.ghost:hover:not(:disabled) { background: #f0f3f2; }
+.uv .uv-icon.dark { background: var(--ink); border-color: var(--ink); }
+.uv .uv-icon.dark:hover:not(:disabled) { background: #2a3a35; }
+.uv .uv-icon.small { width: 36px; height: 36px; border-radius: 10px; }
+.uv .uv-speed { width: auto; min-width: 56px; padding: 0 12px; font-size: 14px; font-weight: 600; }
+.uv .uv-testing { height: 44px; padding: 0 16px; border-radius: 12px; border: 1px dashed #b9c2c7; background: #fff; color: #3d4850;
+  display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.uv .uv-testing:hover { background: #f0f3f2; border-style: solid; }
+.uv .uv-primary { height: 48px; padding: 0 20px; flex-shrink: 0; border-radius: 14px; border: 0; background: var(--accent); color: #fff;
+  font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.uv .uv-primary:hover:not(:disabled) { background: #185a4a; }
+.uv .uv-primary.red { background: var(--red); }
+.uv .uv-primary.red:hover { background: #a32c18; }
+.uv .uv-mic { width: 48px; height: 48px; flex-shrink: 0; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--ground);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.uv .uv-mic:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.uv button:focus-visible, .uv input:focus-visible, .uv label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* stage */
+.uv-main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px 28px 28px; }
+.uv-stage { flex: 1; min-height: 0; width: 100%; max-width: 1100px; border-radius: 24px; position: relative; overflow: hidden; background: #e9eef0; }
+.uv-canvas { position: absolute; inset: 0; }
+.uv-canvas > canvas { display: block; }
+.uv-progress { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: rgba(20,32,28,.08); pointer-events: none; }
+.uv-progress > div { width: 0; height: 4px; background: var(--accent); }
+.uv-caption { position: absolute; left: 28px; top: 24px; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
+.uv-caption-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+.uv-caption-word { font-size: 44px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.uv-caption-urdu { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-size: 22px; color: #3d4850; line-height: 1.9; align-self: flex-start; }
+.uv-caption.dark .uv-caption-word { color: #fff; }
+.uv-caption.dark .uv-caption-label, .uv-caption.dark .uv-caption-urdu { color: #c9d1d5; }
+.uv-pill { position: absolute; left: 20px; top: 18px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.uv-pill.dark { color: #c9d1d5; }
+.uv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.uv-dot.busy { background: #c88a1a; }
+.uv-listening { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px;
+  border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(20,32,28,.08); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.uv-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: uv-blink 1s infinite; }
+@keyframes uv-blink { 50% { opacity: .3; } }
+
+.uv-dock { position: absolute; left: 24px; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: rgba(255,255,255,.92); border-radius: 16px; box-shadow: 0 4px 16px rgba(20,32,28,.08); }
+.uv-chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; max-height: 76px; overflow-y: auto; }
+.uv-chip { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  border: 1px solid transparent; color: #3d4850; background: #f0f2f1; transition: background .15s, color .15s; }
+.uv-chip.word.done { background: var(--accent-soft); color: var(--accent); }
+.uv-chip.spell { background: transparent; border: 1px dashed #8d989f; }
+.uv-chip.spell.done { color: var(--accent); border-color: var(--accent); }
+.uv-chip.now { background: var(--accent); color: #fff; border-color: var(--accent); border-style: solid; }
+.uv-controls { display: flex; gap: 8px; flex-shrink: 0; }
+.uv-dock-caption { display: none; }
+
+/* composer */
+.uv-composer-wrap { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 10px; }
+.uv-composer { display: flex; align-items: center; gap: 8px; padding: 8px; min-height: 64px; box-sizing: border-box; background: #fff;
+  border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 6px 20px rgba(20,32,28,.06); }
+.uv-composer:focus-within { border-color: #b9c9c2; }
+.uv-composer.rec { border: 2px solid var(--red); padding-left: 20px; gap: 14px; box-shadow: 0 6px 20px rgba(194,54,31,.1); }
+.uv .uv-input { flex: 1; min-width: 0; height: 44px; padding: 0 4px; border: 0; outline: none; font-size: 16px; color: var(--ink); background: transparent; border-radius: 0; }
+.uv .uv-input:focus-visible { outline: none; }
+.uv-timer { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--red); width: 40px; }
+.uv-wave { flex: 1; height: 36px; display: flex; align-items: center; gap: 4px; overflow: hidden; }
+.uv-wave > span { width: 4px; flex-shrink: 0; border-radius: 2px; background: var(--red); transition: height .1s; }
+.uv-hint { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 6px; font-size: 13px; color: var(--muted); min-height: 32px; }
+.uv-warn { color: #9a5b00; }
+.uv .uv-example { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; cursor: pointer; }
+.uv .uv-example:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.uv-key { display: flex; align-items: center; gap: 6px; margin-right: 8px; }
+.uv-swatch { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
+.uv-swatch.word { background: var(--accent); }
+.uv-swatch.spell { border: 1px dashed var(--muted); }
+
+/* settings */
+.uv-scrim { position: fixed; inset: 0; z-index: 9; }
+.uv-settings { position: absolute; top: 76px; right: 28px; z-index: 10; width: 360px; max-height: calc(100vh - 96px); overflow-y: auto; box-sizing: border-box;
+  background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 48px rgba(20,32,28,.16); padding: 20px;
+  display: flex; flex-direction: column; gap: 20px; }
+.uv-settings-head { display: flex; align-items: center; justify-content: space-between; }
+.uv-settings h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.uv-field { display: flex; flex-direction: column; gap: 8px; }
+.uv-field-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #3d4850; }
+.uv-muted { color: var(--muted); font-weight: 400; }
+.uv-field input[type=range] { width: 100%; accent-color: var(--accent); }
+.uv-range-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.uv-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.uv .uv-avatar { height: 64px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; align-items: center; gap: 10px;
+  padding: 0 12px; cursor: pointer; font-size: 14px; font-weight: 500; }
+.uv .uv-avatar:hover { background: #f5f6f4; }
+.uv .uv-avatar.on { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.uv-face { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; background: #2b3237; color: #fff; }
+.uv-face.miko { background: #e7b996; color: var(--ink); }
+.uv-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #f0f2f1; border-radius: 12px; gap: 4px; }
+.uv .uv-seg button { height: 40px; border-radius: 9px; border: 0; background: transparent; font-size: 14px; color: #3d4850; cursor: pointer; }
+.uv .uv-seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(20,32,28,.12); font-weight: 600; color: var(--ink); }
+.uv-swatches { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.uv .uv-bg { width: 36px; height: 36px; border-radius: 50%; padding: 0; border: 1px solid rgba(20,32,28,.14); cursor: pointer; position: relative;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.uv .uv-bg.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
+.uv .uv-bg.custom { border: 1px dashed #8d989f; color: #3d4850; }
+.uv .uv-bg.custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; padding: 0; border: 0; }
+.uv-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-top: 1px solid #eceeed; padding-top: 12px; cursor: pointer; }
+.uv-toggle > span { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #3d4850; }
+.uv-toggle small { color: var(--muted); font-size: 12px; }
+.uv-toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+/* phone */
+@media (max-width: 700px) {
+  .uv .uv-header { height: 60px; padding: 0 12px 0 16px; gap: 8px; }
+  .uv-sub, .uv-testing span, .uv-primary span:not(.uv-keep), .uv-hide-sm { display: none; }
+  .uv .uv-testing { width: 44px; padding: 0; justify-content: center; }
+  .uv .uv-primary { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 12px; }
+  .uv .uv-primary.red { width: auto; padding: 0 14px; }
+  .uv .uv-primary.red span { display: inline; }
+  .uv .uv-mic { width: 44px; height: 44px; }
+  .uv-main { padding: 12px 12px 16px; gap: 12px; }
+  .uv-stage { border-radius: 22px; }
+  /* the caption moves into the dock so it never covers the face */
+  .uv-caption { display: none; }
+  .uv-dock { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  .uv-dock-caption { display: flex; flex-basis: 100%; align-items: baseline; gap: 10px; min-width: 0; }
+  .uv-dock-caption b { font-size: 20px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .uv-dock-caption span { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-size: 15px; color: #3d4850; white-space: nowrap; overflow: hidden; }
+  .uv-chips { flex-wrap: nowrap; overflow-x: auto; max-height: none; scrollbar-width: none; }
+  .uv-controls { gap: 6px; }
+  .uv-controls .uv-icon { width: 40px; height: 40px; }
+  .uv .uv-controls .uv-speed { min-width: 46px; padding: 0 8px; }
+  .uv-composer { gap: 4px; padding: 6px; min-height: 58px; }
+  .uv-composer.rec { padding-left: 14px; gap: 8px; }
+  .uv-wave > span:nth-child(odd) { display: none; }
+  .uv-listening { font-size: 13px; }
+  .uv-settings { left: 12px; right: 12px; width: auto; top: 68px; }
+}

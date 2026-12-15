@@ -91,3 +91,26 @@ test('UT-55 playing an empty list does nothing (no crash)', () => {
   assert.equal(seq.isPlaying, false)
   seq.update(0.1)
 })
+
+test('UT-81 pause holds the avatar where it is; resume carries on; progress goes 0 -> 1 (user view controls)', () => {
+  const { vrm, nodes } = fakeVrm()
+  const seq = new Sequencer(vrm)
+  const angle = () => { const q = nodes.rightHand.quaternion; return angleZ([q.x, q.y, q.z, q.w]) }
+  seq.play([clip(60, 0, 30), clip(60, 30, 60)])
+  assert.equal(seq.progress, 0)
+  for (let i = 0; i < 60; i++) seq.update(1 / 60)   // 1 s in
+  const p = seq.progress
+  assert.ok(p > 0.2 && p < 0.4, `progress ${p.toFixed(3)} after 1 s of 3.45 s`)
+  seq.pause()
+  assert.ok(seq.isPaused && seq.isPlaying)
+  const held = angle()
+  for (let i = 0; i < 120; i++) seq.update(1 / 60)  // 2 s paused: nothing moves
+  assert.equal(seq.progress, p)
+  assert.ok(Math.abs(angle() - held) < 1e-9)
+  seq.resume()
+  const t = runToEnd(seq)
+  assert.ok(Math.abs(t + 1 - 3.45) < 0.03, `played ${(t + 1).toFixed(3)} s in total`)
+  assert.equal(seq.progress, 1)
+  seq.play([clip(60, 0, 30)]); seq.pause(); seq.play([clip(60, 0, 30)])
+  assert.equal(seq.isPaused, false, 'a new play() is never paused')
+})

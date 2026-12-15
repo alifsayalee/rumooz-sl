@@ -43,3 +43,6 @@ button.rec { background: #b42318; border-color: #b42318; color: #fff; }
 .chip.word.syn { border-style: dashed; }
 /* HFAD signs filling psl.org.pk gaps (src/signSources.ts) */
 .chip.word.hfad { background: #e8f0fe; border-color: #3b6fd8; color: #2450a8; }
+
+/* testing area: back to the user view (App.tsx) */
+button.back-user { font-size: 13px; padding: 4px 10px; color: #1f6f5c; border-color: #b9d3ca; }

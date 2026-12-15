@@ -42,7 +42,8 @@ Thank you.`
 /** pause between two sentences (seconds) */
 const SENTENCE_GAP = 0.35
 
-export default function DocumentReader() {
+/** initialFile: a document attached in the user view (src/user/UserView.tsx) is opened straight away */
+export default function DocumentReader({ initialFile, onInitialFileUsed }: { initialFile?: File | null; onInitialFileUsed?: () => void } = {}) {
   const { ref, seq, status, setStatus, avatar } = useAvatarStage()
   const [index, setIndex] = useState<ClipIndex | null>(null)
   const [pipeline, setPipeline] = useState<PipelineKey>(initialPipeline)
@@ -196,6 +197,13 @@ export default function DocumentReader() {
   }
 
   // ---- loading a document
+  const openedInitial = useRef(false)
+  useEffect(() => {
+    if (!initialFile || openedInitial.current) return
+    openedInitial.current = true
+    open(initialFile)
+    onInitialFileUsed?.()
+  }, [])   // once, on mount
   async function open(file: File) {
     stop()
     setError('')
