@@ -38,18 +38,19 @@ export function Quiz({ words, pool, mirrored, onDone }: {
   }
 
   return (
-    <div className="quiz">
-      <h2>What does this sign mean? <span className="count">{i + 1} of {order.length}</span></h2>
+    <div className="panel">
+      <p className="kicker">Quiz <span className="count">{i + 1} of {order.length}</span></p>
+      <h2>What does this sign mean?</h2>
       <SignVideo src={w.video} mirrored={mirrored} available={w.video_available} />
       <div className="options">
         {options.map(x => (
           <button key={x.gloss} onClick={() => pick(x)}
             className={picked ? (x.word === w.word ? 'right' : x.word === picked ? 'wrong' : '') : ''}>
-            {x.word} <span className="urdu" lang="ur" dir="rtl">{x.urdu}</span>
+            <span>{x.word}</span> <span className="urdu" lang="ur" dir="rtl">{x.urdu}</span>
           </button>
         ))}
       </div>
-      {picked && <button className="primary" onClick={next}>{i + 1 < order.length ? 'Next' : 'Finish'}</button>}
+      {picked && <button className="btn primary big" onClick={next}>{i + 1 < order.length ? 'Next' : 'Finish'}</button>}
     </div>
   )
 }
