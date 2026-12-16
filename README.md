@@ -26,6 +26,11 @@ Each part keeps its own code, environments and notes inside its own folder.
 | Text to sign | http://localhost:5173: type or say a sentence, the avatar signs it | text-to-sign |
 | Learn to sign | http://127.0.0.1:8765/learn: levels, teacher, your own try checked | learn-to-sign |
 
+To show it to someone on another computer, keep `start_rumooz.bat` running and double-click
+**`share_rumooz.bat`**. It makes a public `https://….trycloudflare.com` link (Cloudflare Quick Tunnel: free,
+no account) and copies it. Anyone with the link can use the app while that window stays open and the
+laptop is awake; close the window to stop sharing. Each run makes a new link.
+
 The sign-to-text page uses the same model file (`learn-to-sign/models/model.pt`, Ali's
 `H5_MIX_front_ALL_27658`) and the same MediaPipe points as `sign-to-text/scripts/demo/webcam_word_test.py`,
 served by the learn-to-sign server (`POST /api/recognise`). Nothing inside `sign-to-text/` or

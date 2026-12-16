@@ -1,6 +1,6 @@
-# Learn-to-sign test results (2026-12-16 18:36)
+# Learn-to-sign test results (2026-12-16 18:46)
 
-* Unit + integration + system (Python): 47 pass, 0 fail, 0 skipped
+* Unit + integration + system (Python): 48 pass, 0 fail, 0 skipped
 * Unit (web): 8 pass, 0 fail, 0 skipped
 * Unseen-people scorer: 3 pass, 0 fail
 
@@ -56,6 +56,7 @@
 | IT-20 | PASS | real word predictor answers through the slot |
 | IT-21 | PASS | sign to text names the sign without a target |
 | IT-22 | PASS | sign to text words to try |
+| IT-23 | PASS | links for a shared dashboard |
 | ST-01 | PASS | the course opens with every lesson word |
 | ST-02 | PASS | one lesson has a reference video for every word |
 | ST-03 | PASS | signing every word of the lesson returns feedback |

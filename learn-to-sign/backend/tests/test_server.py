@@ -136,3 +136,9 @@ def test_IT22_sign_to_text_words_to_try(settings):
     with client(settings) as c:
         words = c.get("/api/recognise/words").json()
         assert isinstance(words, list) and all(isinstance(w, str) for w in words)
+
+
+def test_IT23_links_for_a_shared_dashboard(settings):
+    """GET /api/links: a dict (empty unless share_rumooz.bat has written the text-to-sign link)."""
+    with client(settings) as c:
+        assert isinstance(c.get("/api/links").json(), dict)

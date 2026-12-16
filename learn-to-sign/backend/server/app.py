@@ -121,6 +121,15 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
 
     urdu = {w["model_label"]: w["urdu"] for w in crs.words.values() if w["model_label"] and w["urdu"]}
 
+    @app.get("/api/links")
+    def links() -> dict:
+        """Public links made by share_rumooz.bat (Cloudflare Quick Tunnel): the text-to-sign page's link, so the
+        dashboard opened through the shared link can open the avatar too. Empty when nothing is shared."""
+        try:
+            return json.loads((LEARNING / "data" / "share_links.json").read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            return {}
+
     @app.get("/api/recognise/words")
     def recognise_words() -> list[str]:
         """Words to try on the sign-to-text page: Ali's demo list (sign-to-text/configs/demo/recommended.json)."""

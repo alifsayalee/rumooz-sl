@@ -7,3 +7,5 @@ __pycache__/
 # too big for git - shared outside the repo (see the "Team data v1" release / team drive)
 /pslv4_landmarks/
 /pslv4_landmarks*.zip
+# cloudflared.exe, downloaded by share_rumooz.bat
+/tools/
