@@ -51,6 +51,8 @@ learn-to-sign/
     evaluation/
       check_clips.py run the checks over a folder of videos and count
       score_tries.py score labelled test tries at every cut-off
+      avatar_record.mjs  record Waleed's avatar signing each word (frames at 25 fps)
+      avatar_scores.py   show those recordings to the checks and the word model
     scripts/
       build_words.py makes content/words.csv from files in sign-to-text (run again if the word table changes)
     tests/         Python tests (pytest, ids UT- IT- ST-) and make_report.py
@@ -113,6 +115,14 @@ The three numbers in `results/SUMMARY.md` use the 853 signs of the 8 people Ali 
 module at the 40% cutoff. A wrong sign is one of those signs asked as a different word. A non-sign is that person's
 first frame held still. Scratching, waving, and recordings made in the app by the team are not in those numbers yet.
 Record them with `?test=sign` and `?test=non_sign`, then `.venv\Scripts\python -m evaluation.score_tries`.
+
+Avatar signs shown to the word model: get Waleed's clips (`clips_v4.zip` from the team drive, unzipped to
+`text-to-sign/data/clips_v4`), run `npm install` in `text-to-sign/frontend` and in `text-to-sign/tests/system`, then
+`npx playwright install chromium` and, from `text-to-sign/tests/system`,
+`node ..\..\..\learn-to-sign\backend\evaluation\avatar_record.mjs`. Then, from `learn-to-sign/backend`,
+`..\.venv\Scripts\python -m evaluation.avatar_scores` writes `results/avatar_recogniser.md` and `.csv` (verdicts at
+the app's cut-off and at 60%). The recording page gets a light plain background; MediaPipe finds no body on Jensen's
+black one.
 
 Also not tried yet: two or three PSL users rating the same tries; a left-handed signer; a real webcam (the browser
 test used a recorded video as the camera).
