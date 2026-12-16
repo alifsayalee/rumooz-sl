@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "kaggle_upload/psl_sent_h/dataset/psl_sent_h_code.bin"
 OTHER = ["rumooz_ml/__init__.py", "scripts/psl_sent/h_fetch_pack.py", "scripts/psl_sent/h_train_run.py",
          "scripts/psl_sent/h3_train_run.py", "scripts/psl_sent/h4_train_run.py",
-         "scripts/psl_sent/h5_train_run.py", "scripts/psl_sent/psl_data_common.py", "scripts/rep12_fix_glitches.py", "scripts/rep12_common.py"]
+         "scripts/psl_sent/h5_train_run.py", "scripts/psl_sent/h6_train_run.py", "scripts/psl_sent/psl_data_common.py", "scripts/rep12_fix_glitches.py", "scripts/rep12_common.py"]
 MANIFEST = "h_manifest.json"
 
 
