@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Course } from '../types'
+import { testSession } from '../api'
 import { current, isOpen, levels } from '../lib/levels'
 import { Arrow, Check, Lock } from './icons'
 import { BAND, Peep } from './Peep'
@@ -15,6 +16,7 @@ export function Levels({ course, done, onLevel }: { course: Course; done: string
   const unit = course.units[chapter]
   const mine = all.filter(l => l.chapter === chapter)
   const chapters = course.units.length
+  const testing = testSession() !== null
   return (
     <section className="levels">
       <header className="chapter-head">
@@ -31,7 +33,7 @@ export function Levels({ course, done, onLevel }: { course: Course; done: string
         {mine.map(l => {
           const i = l.n - 1
           const isDone = done.includes(l.lesson.id)
-          const open = isOpen(all, i, done)
+          const open = testing || isOpen(all, i, done)        // a test recording session needs every level
           const isNow = l.lesson.id === now?.lesson.id && !isDone
           const state = isDone ? 'done' : isNow ? 'now' : open ? 'open' : 'locked'
           return (
