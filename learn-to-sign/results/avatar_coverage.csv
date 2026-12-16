@@ -1,0 +1,868 @@
+set,gloss,word,model_label,avatar_clip,source,match
+unseen_79,,apple,apple,yes,psl.org.pk,same_sign
+unseen_79,,banana,banana,yes,psl.org.pk,same_sign
+unseen_79,,big,big,yes,psl.org.pk,same_sign
+unseen_79,,black,black,yes,psl.org.pk,same_sign
+unseen_79,,blue,blue,yes,psl.org.pk,same_sign
+unseen_79,,boy,boy,yes,psl.org.pk,same_sign
+unseen_79,,bread,bread,yes,psl.org.pk,same_sign
+unseen_79,,brother,brother,yes,psl.org.pk,same_sign
+unseen_79,,cheap,cheap,yes,psl.org.pk,same_sign
+unseen_79,,cold,cold,yes,HFAD,same_sign
+unseen_79,,color,color,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,come,come,yes,psl.org.pk,same_sign
+unseen_79,,cslr:food,cslr:food,no,,name_only
+unseen_79,,daughter,daughter,yes,psl.org.pk,same_sign
+unseen_79,,difficult,difficult,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,easy,easy,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,eggs,eggs,yes,psl.org.pk,same_sign
+unseen_79,,expensive,expensive,yes,psl.org.pk,same_sign
+unseen_79,,family,family,yes,HFAD,same_sign
+unseen_79,,father,father,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,find,find,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,free (at liberty),free (at liberty),yes,psl.org.pk and HFAD,same_sign
+unseen_79,,girl,girl,yes,psl.org.pk,same_sign
+unseen_79,,go,go,yes,psl.org.pk,same_sign
+unseen_79,,good,good,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,grape,grape,yes,psl.org.pk,same_sign
+unseen_79,,green,green,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,grey,grey,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,happy,happy,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,hard of hearing,hard of hearing,yes,psl.org.pk,same_sign
+unseen_79,,help,help,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,hot,hot,yes,HFAD,same_sign
+unseen_79,,hungry,hungry,yes,psl.org.pk,same_sign
+unseen_79,,husband,husband,yes,psl.org.pk,same_sign
+unseen_79,,know,know,yes,psl.org.pk,same_sign
+unseen_79,,late,late,yes,psl.org.pk,same_sign
+unseen_79,,lentils,lentils,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,make,make,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,mango,mango,yes,psl.org.pk,same_sign
+unseen_79,,melon,melon,yes,psl.org.pk,same_sign
+unseen_79,,milk,milk,yes,psl.org.pk,same_sign
+unseen_79,,mother,mother,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,need,need,yes,psl.org.pk,same_sign
+unseen_79,,new,new,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,pink,pink,yes,psl.org.pk,same_sign
+unseen_79,,purple,purple,yes,psl.org.pk,same_sign
+unseen_79,,red,red,yes,psl.org.pk,same_sign
+unseen_79,,rice,rice,yes,psl.org.pk,same_sign
+unseen_79,,roti,roti,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,sad,sad,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,see,see,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,sick,sick,yes,psl.org.pk,same_sign
+unseen_79,,sister,sister,yes,psl.org.pk,same_sign
+unseen_79,,son,son,yes,psl.org.pk,same_sign
+unseen_79,,sorry,sorry,yes,psl.org.pk,same_sign
+unseen_79,,take,take,yes,psl.org.pk,same_sign
+unseen_79,,think,think,yes,psl.org.pk,same_sign
+unseen_79,,use,use,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,w34:bad,w34:bad,no,,name_only
+unseen_79,,w34:believe,w34:believe,no,,name_only
+unseen_79,,w34:closed,w34:closed,yes,HFAD,name_only
+unseen_79,,w34:grandfather,w34:grandfather,yes,psl.org.pk and HFAD,name_only
+unseen_79,,w34:grandmother,w34:grandmother,yes,psl.org.pk and HFAD,name_only
+unseen_79,,w34:he,w34:he,yes,HFAD,name_only
+unseen_79,,w34:i,w34:i,yes,psl.org.pk and HFAD,name_only
+unseen_79,,w34:old,w34:old,yes,psl.org.pk,name_only
+unseen_79,,w34:open,w34:open,no,,name_only
+unseen_79,,w34:orange,w34:orange,yes,psl.org.pk,name_only
+unseen_79,,w34:right,w34:right,yes,psl.org.pk,name_only
+unseen_79,,w34:say,w34:say,yes,psl.org.pk,name_only
+unseen_79,,w34:she,w34:she,yes,HFAD,name_only
+unseen_79,,w34:small,w34:small,yes,psl.org.pk,name_only
+unseen_79,,water,water,yes,psl.org.pk,same_sign
+unseen_79,,we,we,yes,psl.org.pk,same_sign
+unseen_79,,white,white,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,wife,wife,yes,psl.org.pk,same_sign
+unseen_79,,wrong,wrong,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,yellow,yellow,yes,psl.org.pk and HFAD,same_sign
+unseen_79,,you,you,yes,psl.org.pk,same_sign
+words.csv,1,one,one,yes,psl.org.pk and HFAD,same_sign
+words.csv,10,10,10,yes,psl.org.pk and HFAD,same_sign
+words.csv,100,100,100,yes,psl.org.pk and HFAD,same_sign
+words.csv,1000,one thousand,one thousand,yes,psl.org.pk and HFAD,same_sign
+words.csv,10000,ten thousand,ten thousand,yes,psl.org.pk and HFAD,same_sign
+words.csv,100000,100000,100000,yes,HFAD,same_sign
+words.csv,10000000,10000000,10000000,yes,HFAD,same_sign
+words.csv,4,four [numbers],four [numbers],yes,psl.org.pk and HFAD,same_sign
+words.csv,5,five,five,yes,psl.org.pk and HFAD,same_sign
+words.csv,500,500,500,yes,psl.org.pk and HFAD,same_sign
+words.csv,6,six [numbers],six [numbers],yes,psl.org.pk and HFAD,same_sign
+words.csv,7,seven,seven,yes,psl.org.pk and HFAD,same_sign
+words.csv,8,eight,eight,yes,psl.org.pk and HFAD,same_sign
+words.csv,9,nine,nine,yes,psl.org.pk and HFAD,same_sign
+words.csv,a(double-handed-letter),a,a,yes,psl.org.pk,same_sign
+words.csv,a(single-handed-letter),a,a,yes,psl.org.pk,same_sign
+words.csv,aaei(came),aaei,aaei,yes,psl.org.pk and HFAD,same_sign
+words.csv,aaein,come,come,yes,psl.org.pk,same_sign
+words.csv,aaey,aaey,aaey,yes,HFAD,same_sign
+words.csv,aaia(came),aaia,aaia,yes,HFAD,same_sign
+words.csv,aao,come,come,yes,psl.org.pk,same_sign
+words.csv,aap,you,you,yes,psl.org.pk,same_sign
+words.csv,aap-ka-nam-kya(what)-hy,aap-ka-nam-kya(what)-hy,,yes,psl.org.pk,same_sign
+words.csv,aaun,come,come,yes,psl.org.pk,same_sign
+words.csv,ab,now,now,yes,psl.org.pk,same_sign
+words.csv,accounting,accounting,accounting,yes,psl.org.pk and HFAD,same_sign
+words.csv,ache,ache,ache,yes,psl.org.pk and HFAD,same_sign
+words.csv,achievement,achievement,achievement,yes,psl.org.pk and HFAD,same_sign
+words.csv,act-upon,act upon,act upon,yes,psl.org.pk and HFAD,same_sign
+words.csv,address(noun),address,address,yes,psl.org.pk,same_sign
+words.csv,admire,admire,admire,yes,psl.org.pk and HFAD,same_sign
+words.csv,advertisement,advertisement,advertisement,yes,HFAD,same_sign
+words.csv,aein,aein,aein,yes,psl.org.pk,same_sign
+words.csv,afghanistan,afghanistan,afghanistan,yes,psl.org.pk,same_sign
+words.csv,again,again,again,yes,psl.org.pk,same_sign
+words.csv,age,age,age,yes,psl.org.pk,same_sign
+words.csv,air,air,air,yes,psl.org.pk and HFAD,same_sign
+words.csv,airplane,airplane,airplane,yes,psl.org.pk and HFAD,same_sign
+words.csv,airport,airport,airport,yes,HFAD,same_sign
+words.csv,alarm(clock),alarm,alarm,yes,psl.org.pk,same_sign
+words.csv,alayhe-assallam,alayhe assallam,alayhe assallam,yes,HFAD,same_sign
+words.csv,alhamra,alhamra,alhamra,yes,HFAD,same_sign
+words.csv,alif-mad,alif mad,alif mad,yes,psl.org.pk,same_sign
+words.csv,all,all,all,yes,psl.org.pk,same_sign
+words.csv,allah,allah,allah,yes,HFAD,same_sign
+words.csv,allah-hm(us)-pr-rehm-amen,allah-hm(us)-pr-rehm-amen,,no,,same_sign
+words.csv,allama-iqbal,allama iqbal,,yes,psl.org.pk and HFAD,same_sign
+words.csv,always,always,always,yes,psl.org.pk,same_sign
+words.csv,am,am,am,yes,HFAD,same_sign
+words.csv,ambulance,ambulance,ambulance,yes,psl.org.pk,same_sign
+words.csv,america(country),america,america,yes,psl.org.pk and HFAD,same_sign
+words.csv,anarkali,anarkali,anarkali,yes,HFAD,same_sign
+words.csv,and,and,and,yes,psl.org.pk and HFAD,same_sign
+words.csv,angel,angel,angel,yes,psl.org.pk,same_sign
+words.csv,anger,anger,anger,yes,psl.org.pk and HFAD,same_sign
+words.csv,angry(displeased),angry,angry,yes,HFAD,same_sign
+words.csv,antonym,antonym,antonym,yes,psl.org.pk and HFAD,same_sign
+words.csv,anxious,anxious,anxious,yes,psl.org.pk and HFAD,same_sign
+words.csv,apna(zati),apna,apna,yes,HFAD,same_sign
+words.csv,apna(zati)-kam-kro,apna(zati)-kam-kro,,no,,same_sign
+words.csv,apni,apni,apni,yes,HFAD,same_sign
+words.csv,apny,apny,apny,yes,HFAD,same_sign
+words.csv,apostle,apostle,apostle,yes,HFAD,same_sign
+words.csv,apple,apple,apple,yes,psl.org.pk,same_sign
+words.csv,application(request),application,application,yes,HFAD,same_sign
+words.csv,approval,approval,approval,yes,psl.org.pk and HFAD,same_sign
+words.csv,apricot,apricot,apricot,yes,psl.org.pk,same_sign
+words.csv,april(month),april,april,yes,psl.org.pk,same_sign
+words.csv,are,are,are,yes,HFAD,same_sign
+words.csv,arrogance,arrogance,arrogance,yes,psl.org.pk,same_sign
+words.csv,art,art,art,yes,HFAD,same_sign
+words.csv,asr,asr,asr,yes,psl.org.pk and HFAD,same_sign
+words.csv,assembly(congregation),assembly,assembly,yes,HFAD,same_sign
+words.csv,at,at,at,yes,psl.org.pk and HFAD,same_sign
+words.csv,august(month),august,august,yes,psl.org.pk,same_sign
+words.csv,australia,australia,australia,yes,psl.org.pk and HFAD,same_sign
+words.csv,autumn,autumn,autumn,yes,psl.org.pk,same_sign
+words.csv,b(double-handed-letter),b,b,yes,psl.org.pk,same_sign
+words.csv,b(single-handed-letter),b,b,yes,psl.org.pk,same_sign
+words.csv,backbiting,backbiting,backbiting,yes,HFAD,same_sign
+words.csv,badshahi-mosque,badshahi mosque,badshahi mosque,yes,psl.org.pk and HFAD,same_sign
+words.csv,bag(noun),bag,bag,yes,HFAD,same_sign
+words.csv,ballpoint,ballpoint,ballpoint,yes,psl.org.pk and HFAD,same_sign
+words.csv,balochistan,balochistan,balochistan,yes,psl.org.pk,same_sign
+words.csv,banana,banana,banana,yes,psl.org.pk,same_sign
+words.csv,bangladesh,bangladesh,bangladesh,yes,psl.org.pk,same_sign
+words.csv,bank(institution),bank,bank,yes,psl.org.pk,same_sign
+words.csv,beautiful,beautiful,beautiful,yes,psl.org.pk and HFAD,same_sign
+words.csv,before,before,before,yes,psl.org.pk and HFAD,same_sign
+words.csv,beg,beg,beg,yes,psl.org.pk,same_sign
+words.csv,beggar,beggar,beggar,yes,psl.org.pk and HFAD,same_sign
+words.csv,bell,bell,bell,yes,HFAD,same_sign
+words.csv,benefit,benefit,benefit,yes,psl.org.pk and HFAD,same_sign
+words.csv,beverage,beverage,beverage,yes,HFAD,same_sign
+words.csv,birthday,birthday,birthday,yes,psl.org.pk,same_sign
+words.csv,biscuit,biscuit,biscuit,yes,psl.org.pk and HFAD,same_sign
+words.csv,black,black,black,yes,psl.org.pk,same_sign
+words.csv,blessing,blessing,blessing,yes,HFAD,same_sign
+words.csv,blue,blue,blue,yes,psl.org.pk,same_sign
+words.csv,book,book,book,yes,psl.org.pk,same_sign
+words.csv,bookshop,bookstore,bookstore,yes,psl.org.pk and HFAD,same_sign
+words.csv,bottle(noun),bottle,bottle,yes,HFAD,same_sign
+words.csv,boy,boy,boy,yes,psl.org.pk,same_sign
+words.csv,bread,bread,bread,yes,psl.org.pk,same_sign
+words.csv,break(pause),break,break,yes,psl.org.pk,same_sign
+words.csv,bribery,bribery,bribery,yes,psl.org.pk and HFAD,same_sign
+words.csv,brother,brother,brother,yes,psl.org.pk,same_sign
+words.csv,brothers-daughter,brothers daughter,brothers daughter,yes,HFAD,same_sign
+words.csv,brothers-son,brothers son,brothers son,yes,HFAD,same_sign
+words.csv,brothers-wife,brothers wife,brothers wife,yes,psl.org.pk and HFAD,same_sign
+words.csv,brown,brown,brown,yes,psl.org.pk,same_sign
+words.csv,bunny,bunny,bunny,yes,psl.org.pk and HFAD,same_sign
+words.csv,burger,burger,burger,yes,psl.org.pk,same_sign
+words.csv,bus,bus,bus,yes,psl.org.pk,same_sign
+words.csv,bus-stop,bus stop,bus stop,yes,psl.org.pk and HFAD,same_sign
+words.csv,busy,busy,busy,yes,psl.org.pk and HFAD,same_sign
+words.csv,butter,butter,butter,yes,psl.org.pk,same_sign
+words.csv,c(double-handed-letter),c,c,yes,psl.org.pk,same_sign
+words.csv,c(single-handed-letter),c,c,yes,psl.org.pk,same_sign
+words.csv,cake,cake,cake,yes,psl.org.pk,same_sign
+words.csv,calculator,calculator,calculator,yes,psl.org.pk,same_sign
+words.csv,calendar,calendar,calendar,yes,psl.org.pk,same_sign
+words.csv,calm,calm,calm,yes,psl.org.pk and HFAD,same_sign
+words.csv,came-and-went,came and went,came and went,yes,HFAD,same_sign
+words.csv,camel,camel,camel,yes,psl.org.pk,same_sign
+words.csv,camera,camera,camera,yes,psl.org.pk,same_sign
+words.csv,canal,canal,canal,yes,psl.org.pk,same_sign
+words.csv,car,car,car,yes,psl.org.pk,same_sign
+words.csv,carrot,carrot,carrot,yes,psl.org.pk,same_sign
+words.csv,cartoon,cartoon,cartoon,yes,psl.org.pk and HFAD,same_sign
+words.csv,castle,castle,castle,yes,psl.org.pk and HFAD,same_sign
+words.csv,cat,cat,cat,yes,psl.org.pk,same_sign
+words.csv,cauliflower,cauliflower,cauliflower,yes,psl.org.pk,same_sign
+words.csv,celebration,celebration,celebration,yes,psl.org.pk,same_sign
+words.csv,cey,cey,cey,yes,psl.org.pk,same_sign
+words.csv,chair,chair,chair,yes,HFAD,same_sign
+words.csv,chairman,chairman,chairman,yes,HFAD,same_sign
+words.csv,chakwal,chakwal,chakwal,yes,HFAD,same_sign
+words.csv,chana-chaat,chana chaat,chana chaat,yes,psl.org.pk,same_sign
+words.csv,chauburji,chauburji,chauburji,yes,HFAD,same_sign
+words.csv,chaudhary,chaudhary,chaudhary,yes,HFAD,same_sign
+words.csv,chcha,uncle (chacha),uncle (chacha),yes,psl.org.pk and HFAD,same_sign
+words.csv,chchi,chchi,chchi,yes,psl.org.pk and HFAD,same_sign
+words.csv,cheif,cheif,cheif,yes,HFAD,same_sign
+words.csv,chey,chey,chey,yes,psl.org.pk,same_sign
+words.csv,chicken,chicken,chicken,yes,psl.org.pk and HFAD,same_sign
+words.csv,chicken-meat,chicken meat,chicken meat,yes,psl.org.pk and HFAD,same_sign
+words.csv,china,china,china,yes,psl.org.pk,same_sign
+words.csv,china-clay,china clay,china clay,yes,HFAD,same_sign
+words.csv,chips(fries),chips,chips,yes,psl.org.pk and HFAD,same_sign
+words.csv,christian,christian,christian,yes,HFAD,same_sign
+words.csv,chuky(have),chuky,chuky,yes,HFAD,same_sign
+words.csv,city,city,city,yes,psl.org.pk,same_sign
+words.csv,classroom,classroom,classroom,yes,psl.org.pk,same_sign
+words.csv,clay,clay,clay,yes,psl.org.pk,same_sign
+words.csv,closet,closet,closet,yes,psl.org.pk,same_sign
+words.csv,coal,coal,coal,yes,HFAD,same_sign
+words.csv,coconut,coconut,coconut,yes,HFAD,same_sign
+words.csv,coffee,coffee,coffee,yes,HFAD,same_sign
+words.csv,cold,cold,cold,yes,HFAD,same_sign
+words.csv,collection,collection,collection,yes,HFAD,same_sign
+words.csv,college,college,college,yes,psl.org.pk,same_sign
+words.csv,color,color,color,yes,psl.org.pk and HFAD,same_sign
+words.csv,company(corporation),company,company,yes,psl.org.pk and HFAD,same_sign
+words.csv,competition,competition,competition,yes,psl.org.pk and HFAD,same_sign
+words.csv,complaint,complaint,complaint,yes,psl.org.pk and HFAD,same_sign
+words.csv,complete,complete,complete,yes,psl.org.pk and HFAD,same_sign
+words.csv,continent,continent,continent,yes,psl.org.pk and HFAD,same_sign
+words.csv,conversation,conversation,conversation,yes,psl.org.pk and HFAD,same_sign
+words.csv,coriander,coriander,coriander,yes,psl.org.pk,same_sign
+words.csv,country(homeland),country,country,yes,psl.org.pk,same_sign
+words.csv,cow,cow,cow,yes,psl.org.pk,same_sign
+words.csv,cow-meat,cow meat,cow meat,yes,psl.org.pk and HFAD,same_sign
+words.csv,crocodile,crocodile,crocodile,yes,psl.org.pk,same_sign
+words.csv,crow,crow,crow,yes,psl.org.pk and HFAD,same_sign
+words.csv,crowd,crowd,crowd,yes,HFAD,same_sign
+words.csv,cruelty,cruelty,cruelty,yes,psl.org.pk and HFAD,same_sign
+words.csv,cucumber,cucumber,cucumber,yes,psl.org.pk,same_sign
+words.csv,cunning,cunning,cunning,yes,HFAD,same_sign
+words.csv,d(double-handed-letter),d,d,yes,psl.org.pk,same_sign
+words.csv,d(single-handed-letter),d,d,yes,psl.org.pk,same_sign
+words.csv,dacoit,dacoit,dacoit,yes,psl.org.pk and HFAD,same_sign
+words.csv,dahi-bhally,dahi bhally,dahi bhally,yes,HFAD,same_sign
+words.csv,damage,damage,damage,yes,psl.org.pk and HFAD,same_sign
+words.csv,date(calendar),date,date,yes,psl.org.pk and HFAD,same_sign
+words.csv,daughter,daughter,daughter,yes,psl.org.pk,same_sign
+words.csv,day,day,day,yes,psl.org.pk,same_sign
+words.csv,day-after-tomorrow,day after tomorrow,day after tomorrow,yes,HFAD,same_sign
+words.csv,december,december,december,yes,psl.org.pk,same_sign
+words.csv,decent,decent,decent,yes,psl.org.pk and HFAD,same_sign
+words.csv,decorated,decorated,decorated,yes,psl.org.pk,same_sign
+words.csv,defamation,defamation,defamation,yes,psl.org.pk and HFAD,same_sign
+words.csv,dekhein,see,see,yes,psl.org.pk and HFAD,same_sign
+words.csv,dekhi,dekhi,dekhi,yes,psl.org.pk and HFAD,same_sign
+words.csv,dekho,see,see,yes,psl.org.pk and HFAD,same_sign
+words.csv,dekhun,see,see,yes,psl.org.pk and HFAD,same_sign
+words.csv,dekhy,see,see,yes,psl.org.pk and HFAD,same_sign
+words.csv,deserted,deserted,deserted,yes,HFAD,same_sign
+words.csv,desire,desire,desire,yes,HFAD,same_sign
+words.csv,desk,desk,desk,yes,psl.org.pk and HFAD,same_sign
+words.csv,diary,diary,diary,yes,psl.org.pk,same_sign
+words.csv,difficult,difficult,difficult,yes,psl.org.pk and HFAD,same_sign
+words.csv,dikha,dikha,dikha,yes,psl.org.pk and HFAD,same_sign
+words.csv,discipline,discipline,discipline,yes,psl.org.pk,same_sign
+words.csv,do-chashmi-heh,do chashmi heh,do chashmi heh,yes,psl.org.pk,same_sign
+words.csv,doctor(physician),doctor,doctor,yes,psl.org.pk and HFAD,same_sign
+words.csv,does(krta),does (krta),does (krta),yes,psl.org.pk,same_sign
+words.csv,does(krti),does (krti),does (krti),yes,psl.org.pk,same_sign
+words.csv,dog,dog,dog,yes,psl.org.pk and HFAD,same_sign
+words.csv,donkey,donkey,donkey,yes,psl.org.pk,same_sign
+words.csv,donkey-cart,donkey cart,donkey cart,yes,psl.org.pk and HFAD,same_sign
+words.csv,drama,drama,drama,yes,psl.org.pk and HFAD,same_sign
+words.csv,dream,dream,dream,yes,psl.org.pk,same_sign
+words.csv,dubai,dubai,dubai,yes,psl.org.pk,same_sign
+words.csv,duck,duck,duck,yes,psl.org.pk,same_sign
+words.csv,duplicate,duplicate,duplicate,yes,psl.org.pk and HFAD,same_sign
+words.csv,duty,duty,duty,yes,psl.org.pk,same_sign
+words.csv,e(double-handed-letter),e,e,yes,psl.org.pk,same_sign
+words.csv,e(single-handed-letter),e,e,yes,psl.org.pk,same_sign
+words.csv,easy,easy,easy,yes,psl.org.pk and HFAD,same_sign
+words.csv,egg,egg,egg,yes,psl.org.pk,same_sign
+words.csv,eggplant,eggplant,eggplant,yes,psl.org.pk and HFAD,same_sign
+words.csv,election,election,election,yes,psl.org.pk,same_sign
+words.csv,elephant,elephant,elephant,yes,psl.org.pk,same_sign
+words.csv,embarrassed,embarrassed,embarrassed,yes,psl.org.pk and HFAD,same_sign
+words.csv,emergency,emergency,emergency,yes,psl.org.pk,same_sign
+words.csv,enemy,enemy,enemy,yes,psl.org.pk and HFAD,same_sign
+words.csv,england,england,england,yes,HFAD,same_sign
+words.csv,english(language),english,english,yes,psl.org.pk,same_sign
+words.csv,eraser,eraser,eraser,yes,HFAD,same_sign
+words.csv,ethnicity,ethnicity,ethnicity,yes,psl.org.pk and HFAD,same_sign
+words.csv,eve(first-woman),eve,eve,yes,HFAD,same_sign
+words.csv,evening,evening,evening,yes,psl.org.pk,same_sign
+words.csv,examination,examination [classroom],examination [classroom],yes,psl.org.pk and HFAD,same_sign
+words.csv,excuse(justification),excuse,excuse,yes,psl.org.pk,same_sign
+words.csv,exhibition,exhibition,exhibition,yes,HFAD,same_sign
+words.csv,extravagant,extravagant,extravagant,yes,HFAD,same_sign
+words.csv,f(double-handed-letter),f,f,yes,psl.org.pk,same_sign
+words.csv,f(single-handed-letter),f,f,yes,psl.org.pk,same_sign
+words.csv,factory,factory,factory,yes,psl.org.pk,same_sign
+words.csv,fail,fail,fail,yes,psl.org.pk,same_sign
+words.csv,faisal-mosque,faisal mosque,faisal mosque,yes,HFAD,same_sign
+words.csv,faisalabad,faisalabad,faisalabad,yes,psl.org.pk,same_sign
+words.csv,faith,faith,faith,yes,HFAD,same_sign
+words.csv,fajr,fajr,fajr,yes,psl.org.pk and HFAD,same_sign
+words.csv,family,family,family,yes,HFAD,same_sign
+words.csv,famous,famous,famous,yes,HFAD,same_sign
+words.csv,far,far,far,yes,psl.org.pk and HFAD,same_sign
+words.csv,farmer,farmer,farmer,yes,psl.org.pk,same_sign
+words.csv,fashion,fashion,fashion,yes,psl.org.pk,same_sign
+words.csv,fashionable,fashionable,fashionable,yes,psl.org.pk,same_sign
+words.csv,fasting,fasting,fasting,yes,psl.org.pk,same_sign
+words.csv,fate,fate,fate,yes,psl.org.pk and HFAD,same_sign
+words.csv,fearsome,fearsome,fearsome,yes,HFAD,same_sign
+words.csv,feast,feast,feast,yes,HFAD,same_sign
+words.csv,february,february,february,yes,psl.org.pk,same_sign
+words.csv,feminine,feminine,feminine,yes,HFAD,same_sign
+words.csv,few,few,few,yes,psl.org.pk,same_sign
+words.csv,fighter-jet,fighter jet,fighter jet,yes,HFAD,same_sign
+words.csv,final,final,final,yes,psl.org.pk,same_sign
+words.csv,find,find,find,yes,psl.org.pk and HFAD,same_sign
+words.csv,first,first,first,yes,psl.org.pk,same_sign
+words.csv,fish,fish,fish,yes,psl.org.pk,same_sign
+words.csv,fit,fit,fit,yes,psl.org.pk and HFAD,same_sign
+words.csv,flour,flour,flour,yes,HFAD,same_sign
+words.csv,flower,flower,flower,yes,psl.org.pk,same_sign
+words.csv,focus,focus,focus,yes,psl.org.pk and HFAD,same_sign
+words.csv,fool,fool,fool,yes,psl.org.pk and HFAD,same_sign
+words.csv,forgive,forgive,forgive,yes,psl.org.pk and HFAD,same_sign
+words.csv,foundation,foundation [hfad],foundation [hfad],yes,psl.org.pk and HFAD,same_sign
+words.csv,founder,founder,founder,yes,HFAD,same_sign
+words.csv,fraud,fraud,fraud,yes,HFAD,same_sign
+words.csv,free(at-liberty),free (at liberty),free (at liberty),yes,psl.org.pk and HFAD,same_sign
+words.csv,freedom,freedom,freedom,yes,psl.org.pk and HFAD,same_sign
+words.csv,friday,friday,friday,yes,psl.org.pk,same_sign
+words.csv,friend,friend,friend,yes,psl.org.pk and HFAD,same_sign
+words.csv,frock,frock,frock,yes,psl.org.pk,same_sign
+words.csv,frog,frog,frog,yes,psl.org.pk,same_sign
+words.csv,from,from,from,yes,psl.org.pk,same_sign
+words.csv,fruit,fruit,fruit,yes,psl.org.pk,same_sign
+words.csv,fun,fun,fun,yes,psl.org.pk and HFAD,same_sign
+words.csv,g(double-handed-letter),g,g,yes,psl.org.pk,same_sign
+words.csv,g(single-handed-letter),g,g,yes,psl.org.pk,same_sign
+words.csv,ga(will),ga,ga,yes,HFAD,same_sign
+words.csv,gaein,gaein,gaein,yes,psl.org.pk,same_sign
+words.csv,gangster,gangster,gangster,yes,psl.org.pk and HFAD,same_sign
+words.csv,garden,garden,garden,yes,psl.org.pk,same_sign
+words.csv,garlic,garlic,garlic,yes,psl.org.pk,same_sign
+words.csv,gate(noun),gate,gate,yes,psl.org.pk,same_sign
+words.csv,gei,gei,gei,yes,HFAD,same_sign
+words.csv,gey,gey,gey,yes,HFAD,same_sign
+words.csv,gi,gi,gi,yes,HFAD,same_sign
+words.csv,gia,gia,gia,yes,HFAD,same_sign
+words.csv,ginger,ginger,ginger,yes,psl.org.pk,same_sign
+words.csv,giraffe,giraffe,giraffe,yes,psl.org.pk,same_sign
+words.csv,girl,girl,girl,yes,psl.org.pk,same_sign
+words.csv,give,give,give,yes,psl.org.pk and HFAD,same_sign
+words.csv,goat,goat,goat,yes,psl.org.pk,same_sign
+words.csv,goat-meat,goat meat,goat meat,yes,psl.org.pk and HFAD,same_sign
+words.csv,gol-heh,gol heh,gol heh,yes,psl.org.pk,same_sign
+words.csv,gold,gold,gold,yes,psl.org.pk and HFAD,same_sign
+words.csv,good,good,good,yes,psl.org.pk and HFAD,same_sign
+words.csv,government,government,government,yes,HFAD,same_sign
+words.csv,grape,grape,grape,yes,psl.org.pk,same_sign
+words.csv,grave(burial),grave,grave,yes,psl.org.pk,same_sign
+words.csv,graveyard,graveyard,graveyard,yes,psl.org.pk and HFAD,same_sign
+words.csv,greed,greed,greed,yes,psl.org.pk and HFAD,same_sign
+words.csv,green-chilli,green chilli,green chilli,yes,psl.org.pk and HFAD,same_sign
+words.csv,grey,grey,grey,yes,psl.org.pk and HFAD,same_sign
+words.csv,ground(land),ground,ground,yes,HFAD,same_sign
+words.csv,guardianship,guardianship,guardianship,yes,HFAD,same_sign
+words.csv,guava,guava,guava,yes,psl.org.pk,same_sign
+words.csv,gujarat,gujarat,gujarat,yes,HFAD,same_sign
+words.csv,gujranwala,gujranwala,gujranwala,yes,psl.org.pk,same_sign
+words.csv,gy,gy,gy,yes,HFAD,same_sign
+words.csv,h(double-handed-letter),h,h,yes,psl.org.pk,same_sign
+words.csv,h(single-handed-letter),h,h,yes,psl.org.pk,same_sign
+words.csv,habit,habit,habit,yes,HFAD,same_sign
+words.csv,hadith,hadith,hadith,yes,psl.org.pk,same_sign
+words.csv,hailstorm,hailstorm,hailstorm,yes,HFAD,same_sign
+words.csv,hajj,hajj,hajj,yes,psl.org.pk and HFAD,same_sign
+words.csv,half-an-hour,half an hour,half an hour,yes,HFAD,same_sign
+words.csv,happiness,happiness,happiness,yes,psl.org.pk and HFAD,same_sign
+words.csv,happy-talk,happy talk,happy talk,yes,HFAD,same_sign
+words.csv,hard-work,hard work,hard work,yes,HFAD,same_sign
+words.csv,has(chuka),has (chuka),has (chuka),yes,HFAD,same_sign
+words.csv,has(chuki),has (chuki),has (chuki),yes,psl.org.pk and HFAD,same_sign
+words.csv,hate,hate,hate,yes,psl.org.pk and HFAD,same_sign
+words.csv,hazrat-abu-bakr,hazrat abu bakr,,yes,HFAD,same_sign
+words.csv,hazrat-adam,hazrat adam,,yes,HFAD,same_sign
+words.csv,hazrat-ali,hazrat ali,,yes,psl.org.pk and HFAD,same_sign
+words.csv,hazrat-muhammad,hazrat muhammad,,yes,HFAD,same_sign
+words.csv,hazrat-omar,hazrat omar,,yes,HFAD,same_sign
+words.csv,hazrat-osman,hazrat osman,,yes,psl.org.pk and HFAD,same_sign
+words.csv,heart-broken,heart broken,heart broken,yes,psl.org.pk and HFAD,same_sign
+words.csv,heat(noun),heat,heat,yes,HFAD,same_sign
+words.csv,heaven,heaven,heaven,yes,psl.org.pk and HFAD,same_sign
+words.csv,hell,hell,hell,yes,psl.org.pk,same_sign
+words.csv,help,help,help,yes,psl.org.pk and HFAD,same_sign
+words.csv,here,here,here,yes,psl.org.pk,same_sign
+words.csv,hindu,hindu,hindu,yes,psl.org.pk,same_sign
+words.csv,hm(we)-aaein,hm(we)-aaein,,no,,same_sign
+words.csv,hm(we)-jaein-gy,hm(we)-jaein-gy,,no,,same_sign
+words.csv,hmara,our,our,yes,psl.org.pk,same_sign
+words.csv,hmari,our,our,yes,psl.org.pk,same_sign
+words.csv,hmari-zban-ki-grh-khol,hmari-zban-ki-grh-khol,,no,,same_sign
+words.csv,hmary,our,our,yes,psl.org.pk,same_sign
+words.csv,hmary-ilm-mein(in)-azafh-amen,hmary-ilm-mein(in)-azafh-amen,,no,,same_sign
+words.csv,holiday,holiday,holiday,yes,HFAD,same_sign
+words.csv,horse,horse,horse,yes,psl.org.pk,same_sign
+words.csv,hospital,hospital,hospital,yes,psl.org.pk,same_sign
+words.csv,hostel,hostel,hostel,yes,psl.org.pk,same_sign
+words.csv,hot,hot,hot,yes,HFAD,same_sign
+words.csv,hotel,hotel,hotel,yes,psl.org.pk,same_sign
+words.csv,house,house,house,yes,psl.org.pk and HFAD,same_sign
+words.csv,hurry,hurry,hurry,yes,psl.org.pk and HFAD,same_sign
+words.csv,husband,husband,husband,yes,psl.org.pk,same_sign
+words.csv,i(double-handed-letter),i,i,yes,psl.org.pk and HFAD,same_sign
+words.csv,i(me),i (me),i (me),yes,psl.org.pk and HFAD,same_sign
+words.csv,i(single-handed-letter),i,i,yes,psl.org.pk and HFAD,same_sign
+words.csv,icecream,icecream,icecream,yes,psl.org.pk and HFAD,same_sign
+words.csv,identity-card,identity card,identity card,yes,psl.org.pk and HFAD,same_sign
+words.csv,ignore,ignore,ignore,yes,HFAD,same_sign
+words.csv,ill,ill,ill,yes,psl.org.pk,same_sign
+words.csv,illiterate,illiterate,illiterate,yes,HFAD,same_sign
+words.csv,imam,imam,imam,yes,HFAD,same_sign
+words.csv,in,in,in,yes,psl.org.pk and HFAD,same_sign
+words.csv,include,include,include,yes,psl.org.pk and HFAD,same_sign
+words.csv,indeed,indeed,indeed,yes,HFAD,same_sign
+words.csv,india,india,india,yes,psl.org.pk and HFAD,same_sign
+words.csv,infidel,infidel,infidel,yes,psl.org.pk,same_sign
+words.csv,inflation(economic),inflation,inflation,yes,HFAD,same_sign
+words.csv,information,information,information,yes,psl.org.pk and HFAD,same_sign
+words.csv,ink,ink,ink,yes,psl.org.pk,same_sign
+words.csv,interesting,interesting,interesting,yes,psl.org.pk and HFAD,same_sign
+words.csv,iran,iran,iran,yes,psl.org.pk and HFAD,same_sign
+words.csv,iraq,iraq,iraq,yes,psl.org.pk and HFAD,same_sign
+words.csv,iron(metal),iron,iron,yes,psl.org.pk and HFAD,same_sign
+words.csv,irrigation,irrigation,irrigation,yes,psl.org.pk and HFAD,same_sign
+words.csv,is,is,is,yes,HFAD,same_sign
+words.csv,isha,isha,isha,yes,HFAD,same_sign
+words.csv,islamabad,islamabad,islamabad,yes,psl.org.pk,same_sign
+words.csv,islamiat,islamiat,islamiat,yes,psl.org.pk and HFAD,same_sign
+words.csv,it,it,it,yes,psl.org.pk and HFAD,same_sign
+words.csv,j(double-handed-letter),j,j,yes,psl.org.pk,same_sign
+words.csv,j(single-handed-letter),j,j,yes,psl.org.pk,same_sign
+words.csv,jaein,go,go,yes,psl.org.pk,same_sign
+words.csv,jaey,go,go,yes,psl.org.pk,same_sign
+words.csv,jamun,jamun,jamun,yes,HFAD,same_sign
+words.csv,january,january,january,yes,psl.org.pk,same_sign
+words.csv,jao,go,go,yes,psl.org.pk,same_sign
+words.csv,japan,japan,japan,yes,psl.org.pk and HFAD,same_sign
+words.csv,jaun,go,go,yes,psl.org.pk,same_sign
+words.csv,jeans-pants,jeans pants,jeans pants,yes,psl.org.pk and HFAD,same_sign
+words.csv,jeem,jeem,jeem,yes,psl.org.pk,same_sign
+words.csv,jhelum,jhelum,jhelum,yes,HFAD,same_sign
+words.csv,jihad,jihad,jihad,yes,HFAD,same_sign
+words.csv,joke,joke,joke,yes,HFAD,same_sign
+words.csv,judge(noun),judge,judge,yes,psl.org.pk,same_sign
+words.csv,juice,juice,juice,yes,psl.org.pk,same_sign
+words.csv,july,july,july,yes,psl.org.pk,same_sign
+words.csv,june,june,june,yes,psl.org.pk,same_sign
+words.csv,jungle,jungle,jungle,yes,HFAD,same_sign
+words.csv,k(double-handed-letter),k,k,yes,psl.org.pk and HFAD,same_sign
+words.csv,k(single-handed-letter),k,k,yes,psl.org.pk and HFAD,same_sign
+words.csv,ka,ka,ka,yes,HFAD,same_sign
+words.csv,kalma-chowk,kalma chowk,kalma chowk,yes,HFAD,same_sign
+words.csv,kalmah,kalmah,kalmah,yes,HFAD,same_sign
+words.csv,kameez,kameez,kameez,yes,psl.org.pk,same_sign
+words.csv,kebab,kebab,kebab,yes,psl.org.pk and HFAD,same_sign
+words.csv,kesa,how [sentences] #4324,how [sentences] #4324,yes,psl.org.pk,same_sign
+words.csv,kesi,how [sentences] #4324,how [sentences] #4324,yes,psl.org.pk,same_sign
+words.csv,kesy,how [sentences] #4324,how [sentences] #4324,yes,psl.org.pk,same_sign
+words.csv,khalh,aunt (khala),aunt (khala),yes,psl.org.pk and HFAD,same_sign
+words.csv,khalu,khalu,khalu,yes,psl.org.pk and HFAD,same_sign
+words.csv,khhey,khhey,khhey,yes,psl.org.pk,same_sign
+words.csv,khyber-pakhtunkhwa,khyber pakhtunkhwa,khyber pakhtunkhwa,yes,psl.org.pk,same_sign
+words.csv,krein,do,do,yes,psl.org.pk,same_sign
+words.csv,kro,do,do,yes,psl.org.pk,same_sign
+words.csv,krty(do),do,do,yes,psl.org.pk,same_sign
+words.csv,krun,do,do,yes,psl.org.pk,same_sign
+words.csv,kry,do,do,yes,psl.org.pk,same_sign
+words.csv,kuwait,kuwait,kuwait,yes,HFAD,same_sign
+words.csv,l(single-handed-letter),l,l,yes,psl.org.pk,same_sign
+words.csv,laborer,laborer,laborer,yes,psl.org.pk and HFAD,same_sign
+words.csv,lahore,lahore,lahore,yes,psl.org.pk,same_sign
+words.csv,law,law,law,yes,psl.org.pk and HFAD,same_sign
+words.csv,lawyer,lawyer,lawyer,yes,psl.org.pk and HFAD,same_sign
+words.csv,lazy,lazy,lazy,yes,psl.org.pk and HFAD,same_sign
+words.csv,lemon,lemon,lemon,yes,psl.org.pk,same_sign
+words.csv,lentil,lentil,lentil,yes,psl.org.pk and HFAD,same_sign
+words.csv,liberty(place),liberty,liberty,yes,psl.org.pk and HFAD,same_sign
+words.csv,library,library,library,yes,psl.org.pk,same_sign
+words.csv,limestone,limestone,limestone,yes,HFAD,same_sign
+words.csv,lion,lion,lion,yes,psl.org.pk and HFAD,same_sign
+words.csv,liy(for),for,for,yes,psl.org.pk,same_sign
+words.csv,loan,loan,loan,yes,psl.org.pk and HFAD,same_sign
+words.csv,m(double-handed-letter),m,m,yes,psl.org.pk,same_sign
+words.csv,m(single-handed-letter),m,m,yes,psl.org.pk,same_sign
+words.csv,maghrib,maghrib,maghrib,yes,HFAD,same_sign
+words.csv,main(i)-aaun,main(i)-aaun,,no,,same_sign
+words.csv,make,make,make,yes,psl.org.pk and HFAD,same_sign
+words.csv,male,male,male,yes,psl.org.pk and HFAD,same_sign
+words.csv,mamon,uncle (maamoo),uncle (maamoo),yes,psl.org.pk and HFAD,same_sign
+words.csv,mango,mango,mango,yes,psl.org.pk,same_sign
+words.csv,march(month),march [calendar-time],march [calendar-time],yes,psl.org.pk,same_sign
+words.csv,market,market,market,yes,psl.org.pk,same_sign
+words.csv,masculine,masculine,masculine,yes,HFAD,same_sign
+words.csv,maternal-grandfather,maternal grandfather,maternal grandfather,yes,psl.org.pk and HFAD,same_sign
+words.csv,maternal-grandmother,maternal grandmother,maternal grandmother,yes,psl.org.pk and HFAD,same_sign
+words.csv,may(month),may,may,yes,psl.org.pk,same_sign
+words.csv,me,me,,yes,HFAD,same_sign
+words.csv,medication,medicine,medicine,yes,psl.org.pk and HFAD,same_sign
+words.csv,meeting(noun),meeting,meeting,no,,same_sign
+words.csv,melon,melon,melon,yes,psl.org.pk,same_sign
+words.csv,mera,mine [pronouns],mine [pronouns],yes,psl.org.pk and HFAD,same_sign
+words.csv,mercy,mercy,mercy,yes,psl.org.pk,same_sign
+words.csv,meri,mine [pronouns],mine [pronouns],yes,psl.org.pk and HFAD,same_sign
+words.csv,mery,mine [pronouns],mine [pronouns],yes,psl.org.pk and HFAD,same_sign
+words.csv,meter-rod,meter rod,meter rod,yes,psl.org.pk and HFAD,same_sign
+words.csv,middle,middle,middle,yes,psl.org.pk and HFAD,same_sign
+words.csv,milk,milk,milk,yes,psl.org.pk,same_sign
+words.csv,minar-e-pakistan,minar e pakistan,minar e pakistan,yes,psl.org.pk,same_sign
+words.csv,minute(unit-of-time),minute,minute,yes,psl.org.pk,same_sign
+words.csv,miser,miser,miser,yes,HFAD,same_sign
+words.csv,mmani,mmani,mmani,yes,psl.org.pk and HFAD,same_sign
+words.csv,monitor(prefect),monitor,monitor,yes,psl.org.pk,same_sign
+words.csv,monkey,monkey,monkey,yes,psl.org.pk,same_sign
+words.csv,monotheism,monotheism,monotheism,yes,psl.org.pk and HFAD,same_sign
+words.csv,month,month,month,yes,psl.org.pk,same_sign
+words.csv,moon,moon,moon,yes,psl.org.pk and HFAD,same_sign
+words.csv,morning,morning,morning,yes,psl.org.pk,same_sign
+words.csv,mosque,mosque,mosque,yes,psl.org.pk and HFAD,same_sign
+words.csv,mother,mother,mother,yes,psl.org.pk and HFAD,same_sign
+words.csv,motorcycle,motorcycle,motorcycle,yes,psl.org.pk and HFAD,same_sign
+words.csv,mountain,mountain,mountain,yes,psl.org.pk and HFAD,same_sign
+words.csv,movie,movie,movie,yes,psl.org.pk,same_sign
+words.csv,multan,multan,multan,yes,psl.org.pk,same_sign
+words.csv,murree,murree,murree,yes,HFAD,same_sign
+words.csv,museum,museum,museum,yes,psl.org.pk and HFAD,same_sign
+words.csv,muslim,muslim,muslim,yes,psl.org.pk,same_sign
+words.csv,n(double-handed-letter),n,n,yes,psl.org.pk,same_sign
+words.csv,n(single-handed-letter),n,n,yes,psl.org.pk,same_sign
+words.csv,naan,naan,naan,yes,psl.org.pk and HFAD,same_sign
+words.csv,name,name,name,yes,psl.org.pk,same_sign
+words.csv,nawab,nawab,nawab,yes,HFAD,same_sign
+words.csv,near,near,near,yes,psl.org.pk and HFAD,same_sign
+words.csv,necessary,necessary,necessary,yes,psl.org.pk and HFAD,same_sign
+words.csv,neighbors,neighbors,neighbors,yes,psl.org.pk and HFAD,same_sign
+words.csv,new,new,new,yes,psl.org.pk and HFAD,same_sign
+words.csv,newspaper,newspaper,newspaper,yes,psl.org.pk,same_sign
+words.csv,next,next,next,yes,psl.org.pk and HFAD,same_sign
+words.csv,night,night,night,yes,psl.org.pk,same_sign
+words.csv,noise,noise,noise,yes,psl.org.pk and HFAD,same_sign
+words.csv,nonsense,nonsense,nonsense,yes,psl.org.pk and HFAD,same_sign
+words.csv,noodles,noodles,noodles,no,,same_sign
+words.csv,noon,noon [calendar-time],noon [calendar-time],yes,psl.org.pk,same_sign
+words.csv,noon-guna,noon guna,noon guna,yes,psl.org.pk,same_sign
+words.csv,not,no,no,yes,psl.org.pk and HFAD,same_sign
+words.csv,notebook,notebook,notebook,yes,psl.org.pk,same_sign
+words.csv,ny,ny,ny,yes,HFAD,same_sign
+words.csv,o(single-handed-letter),o,o,yes,psl.org.pk,same_sign
+words.csv,obedience,obedience,obedience,yes,psl.org.pk and HFAD,same_sign
+words.csv,of(ki),of (ki),of (ki),yes,HFAD,same_sign
+words.csv,of(ky),of (ky),of (ky),yes,psl.org.pk and HFAD,same_sign
+words.csv,office,office,office,yes,psl.org.pk and HFAD,same_sign
+words.csv,okra,okra,okra,yes,psl.org.pk and HFAD,same_sign
+words.csv,old-man,old man,old man,yes,psl.org.pk and HFAD,same_sign
+words.csv,old-woman,old woman,old woman,yes,HFAD,same_sign
+words.csv,onion,onion,onion,yes,psl.org.pk,same_sign
+words.csv,orange(color),orange [colors],orange [colors],yes,psl.org.pk,same_sign
+words.csv,orange(fruit),orange [fruits],orange [fruits],yes,psl.org.pk,same_sign
+words.csv,owl,owl,owl,yes,psl.org.pk,same_sign
+words.csv,owner,owner,owner,yes,psl.org.pk and HFAD,same_sign
+words.csv,p(double-handed-letter),p,p,yes,psl.org.pk,same_sign
+words.csv,p(single-handed-letter),p,p,yes,psl.org.pk,same_sign
+words.csv,pakistan-studies,pakistan studies,pakistan studies,yes,HFAD,same_sign
+words.csv,papa,papa,papa,yes,psl.org.pk and HFAD,same_sign
+words.csv,parrot,parrot,parrot,yes,psl.org.pk,same_sign
+words.csv,pass(succeed),pass,pass,yes,psl.org.pk,same_sign
+words.csv,paternal-grandfather,grandfather (paternal),grandfather (paternal),yes,psl.org.pk and HFAD,same_sign
+words.csv,paternal-grandmother,grandmother (paternal),grandmother (paternal),yes,psl.org.pk and HFAD,same_sign
+words.csv,patient(sick),patient (hospital),patient (hospital),yes,psl.org.pk,same_sign
+words.csv,peacock,peacock,peacock,yes,psl.org.pk,same_sign
+words.csv,pen,pen,pen,yes,psl.org.pk,same_sign
+words.csv,penalty,penalty,penalty,yes,psl.org.pk and HFAD,same_sign
+words.csv,pencil,pencil,pencil,yes,psl.org.pk,same_sign
+words.csv,people,people,people,yes,psl.org.pk,same_sign
+words.csv,perhaps,perhaps,perhaps,yes,psl.org.pk and HFAD,same_sign
+words.csv,peshawar,peshawar,peshawar,yes,psl.org.pk,same_sign
+words.csv,photo,photo,photo,yes,HFAD,same_sign
+words.csv,phupha,phupha,phupha,yes,psl.org.pk and HFAD,same_sign
+words.csv,phuphi,aunt (phuppi),aunt (phuppi),yes,psl.org.pk and HFAD,same_sign
+words.csv,pigeon,pigeon,pigeon,yes,psl.org.pk,same_sign
+words.csv,pineapple,pineapple,pineapple,yes,psl.org.pk,same_sign
+words.csv,pink,pink,pink,yes,psl.org.pk,same_sign
+words.csv,place,place,place,yes,psl.org.pk and HFAD,same_sign
+words.csv,plants,plants,plants,yes,HFAD,same_sign
+words.csv,play(sports),play,play,yes,psl.org.pk and HFAD,same_sign
+words.csv,pleasant,pleasant,pleasant,yes,psl.org.pk,same_sign
+words.csv,plural,plural,plural,yes,psl.org.pk,same_sign
+words.csv,poet,poet,poet,yes,psl.org.pk and HFAD,same_sign
+words.csv,police-officer,police officer,police officer,yes,psl.org.pk and HFAD,same_sign
+words.csv,pomegranate,pomegranate,pomegranate,yes,psl.org.pk,same_sign
+words.csv,population,population,population,yes,HFAD,same_sign
+words.csv,post-office,post office,post office,yes,psl.org.pk,same_sign
+words.csv,potato,potato,potato,yes,psl.org.pk,same_sign
+words.csv,poverty,poverty,poverty,yes,psl.org.pk and HFAD,same_sign
+words.csv,preach,preach,preach,yes,HFAD,same_sign
+words.csv,prime-minister,prime minister,prime minister,yes,psl.org.pk,same_sign
+words.csv,principal,principal,principal,yes,psl.org.pk,same_sign
+words.csv,principle,principle,principle,yes,psl.org.pk and HFAD,same_sign
+words.csv,procession,procession,procession,yes,psl.org.pk and HFAD,same_sign
+words.csv,program,program,program,yes,HFAD,same_sign
+words.csv,promise,promise,promise,yes,HFAD,same_sign
+words.csv,prophet,prophet,prophet,yes,HFAD,same_sign
+words.csv,proud,proud,proud,yes,psl.org.pk,same_sign
+words.csv,province,province,province,yes,psl.org.pk and HFAD,same_sign
+words.csv,punctuality,punctuality,punctuality,yes,psl.org.pk and HFAD,same_sign
+words.csv,punish,punish,punish,yes,psl.org.pk and HFAD,same_sign
+words.csv,punjab,punjab,punjab,yes,psl.org.pk,same_sign
+words.csv,purple,purple,purple,yes,psl.org.pk,same_sign
+words.csv,purpose,purpose,purpose,yes,HFAD,same_sign
+words.csv,q(double-handed-letter),q,q,yes,psl.org.pk,same_sign
+words.csv,q(single-handed-letter),q,q,yes,psl.org.pk,same_sign
+words.csv,quaid-e-azam,quaid e azam,,yes,psl.org.pk and HFAD,same_sign
+words.csv,quick,quick,quick,yes,psl.org.pk and HFAD,same_sign
+words.csv,quran,quran,quran,yes,psl.org.pk and HFAD,same_sign
+words.csv,r(double-handed-letter),r,r,yes,psl.org.pk,same_sign
+words.csv,r(single-handed-letter),r,r,yes,psl.org.pk,same_sign
+words.csv,radish,radish,radish,yes,psl.org.pk,same_sign
+words.csv,railway-station,railway station,railway station,yes,psl.org.pk and HFAD,same_sign
+words.csv,rain,rain,rain,yes,psl.org.pk and HFAD,same_sign
+words.csv,rainbow,rainbow,rainbow,yes,HFAD,same_sign
+words.csv,rat,rat,rat,yes,psl.org.pk and HFAD,same_sign
+words.csv,rawalpindi,rawalpindi,rawalpindi,yes,psl.org.pk,same_sign
+words.csv,rebellion,rebellion,rebellion,yes,psl.org.pk and HFAD,same_sign
+words.csv,reconcile,reconcile,reconcile,yes,HFAD,same_sign
+words.csv,red,red,red,yes,psl.org.pk,same_sign
+words.csv,red-chilli,red chilli,red chilli,yes,HFAD,same_sign
+words.csv,relative(family),relative,relative,yes,psl.org.pk,same_sign
+words.csv,relax,relax,relax,yes,psl.org.pk and HFAD,same_sign
+words.csv,respect,respect,respect,yes,psl.org.pk and HFAD,same_sign
+words.csv,responsible,responsible,responsible,yes,psl.org.pk and HFAD,same_sign
+words.csv,restaurant,restaurant,restaurant,yes,psl.org.pk,same_sign
+words.csv,result,result,result,yes,HFAD,same_sign
+words.csv,reward(spiritual),reward,reward,yes,psl.org.pk and HFAD,same_sign
+words.csv,rha(-ing-auxiliary-verb),rha,rha,yes,HFAD,same_sign
+words.csv,rhi(-ing-auxiliary-verb),rhi,rhi,yes,HFAD,same_sign
+words.csv,rhin(-ing-auxiliary-verb),rhin,rhin,yes,HFAD,same_sign
+words.csv,rho(-ing-auxiliary-verb),rho,rho,yes,HFAD,same_sign
+words.csv,rhy(-ing-auxiliary-verb),rhy,rhy,yes,HFAD,same_sign
+words.csv,rice,rice,rice,yes,psl.org.pk,same_sign
+words.csv,rickshaw,rickshaw,rickshaw,yes,psl.org.pk and HFAD,same_sign
+words.csv,right(entitlement),right (entitlement),right (entitlement),yes,psl.org.pk,same_sign
+words.csv,right-now,right now,right now,yes,psl.org.pk and HFAD,same_sign
+words.csv,river,river,river,yes,psl.org.pk,same_sign
+words.csv,road,road,road,yes,psl.org.pk and HFAD,same_sign
+words.csv,roti,roti,roti,yes,psl.org.pk and HFAD,same_sign
+words.csv,rrey,rrey,rrey,yes,psl.org.pk,same_sign
+words.csv,rumor,rumor,rumor,yes,psl.org.pk and HFAD,same_sign
+words.csv,s(double-handed-letter),s,s,yes,psl.org.pk,same_sign
+words.csv,s(single-handed-letter),s,s,yes,psl.org.pk,same_sign
+words.csv,safe,safe,safe,yes,psl.org.pk and HFAD,same_sign
+words.csv,sahiwal,sahiwal,sahiwal,yes,HFAD,same_sign
+words.csv,salat,salat,salat,yes,HFAD,same_sign
+words.csv,salt,salt,salt,yes,psl.org.pk and HFAD,same_sign
+words.csv,samosa,samosa,samosa,yes,psl.org.pk,same_sign
+words.csv,sargodha,sargodha,sargodha,yes,psl.org.pk,same_sign
+words.csv,satan,satan,satan,yes,HFAD,same_sign
+words.csv,saturday,saturday,saturday,yes,psl.org.pk,same_sign
+words.csv,saudi-arabia,saudi arabia,saudi arabia,yes,psl.org.pk and HFAD,same_sign
+words.csv,scarf,scarf,scarf,yes,psl.org.pk and HFAD,same_sign
+words.csv,school,school,school,yes,psl.org.pk,same_sign
+words.csv,school-canteen,school canteen,school canteen,yes,HFAD,same_sign
+words.csv,science,science,science,yes,psl.org.pk and HFAD,same_sign
+words.csv,sea,sea,sea,yes,HFAD,same_sign
+words.csv,search,search,search,yes,psl.org.pk,same_sign
+words.csv,second(unit-of-time),second,second,yes,psl.org.pk and HFAD,same_sign
+words.csv,security-guard,security guard,security guard,yes,HFAD,same_sign
+words.csv,selfishness,selfishness,selfishness,yes,psl.org.pk and HFAD,same_sign
+words.csv,servant,servant,servant,yes,psl.org.pk,same_sign
+words.csv,shadow,shadow,shadow,yes,psl.org.pk,same_sign
+words.csv,shame,shame,shame,yes,psl.org.pk and HFAD,same_sign
+words.csv,sharpener,sharpener,sharpener,yes,psl.org.pk,same_sign
+words.csv,sheen,sheen,sheen,yes,psl.org.pk,same_sign
+words.csv,sheikhupura,sheikhupura,sheikhupura,yes,psl.org.pk,same_sign
+words.csv,ship(boat),ship,ship,yes,psl.org.pk,same_sign
+words.csv,shirt,shirt,shirt,yes,psl.org.pk,same_sign
+words.csv,shop,shop,shop,yes,psl.org.pk,same_sign
+words.csv,shut,shut,shut,yes,HFAD,same_sign
+words.csv,sialkot,sialkot,sialkot,yes,psl.org.pk,same_sign
+words.csv,silver,silver,silver,yes,psl.org.pk,same_sign
+words.csv,sin,sin,sin,yes,psl.org.pk,same_sign
+words.csv,sindh,sindh,sindh,yes,psl.org.pk,same_sign
+words.csv,singular,singular,singular,yes,psl.org.pk,same_sign
+words.csv,sister,sister,sister,yes,psl.org.pk,same_sign
+words.csv,sisters-daughter,sisters daughter,sisters daughter,yes,HFAD,same_sign
+words.csv,sisters-son,sisters son,sisters son,yes,HFAD,same_sign
+words.csv,sky,sky,sky,yes,HFAD,same_sign
+words.csv,slippers,slippers,slippers,yes,psl.org.pk,same_sign
+words.csv,snatch,snatch,snatch,yes,HFAD,same_sign
+words.csv,society,society,society,yes,psl.org.pk,same_sign
+words.csv,solider,solider,solider,yes,psl.org.pk and HFAD,same_sign
+words.csv,son,son,son,yes,psl.org.pk,same_sign
+words.csv,soup,soup,soup,yes,psl.org.pk,same_sign
+words.csv,sparrow,sparrow,sparrow,yes,psl.org.pk,same_sign
+words.csv,spectacle,spectacle,spectacle,yes,HFAD,same_sign
+words.csv,spinach,spinach,spinach,yes,psl.org.pk,same_sign
+words.csv,spoiled,spoiled,spoiled,yes,psl.org.pk and HFAD,same_sign
+words.csv,sports,sports,sports,yes,psl.org.pk,same_sign
+words.csv,spring(season),spring,spring,yes,psl.org.pk,same_sign
+words.csv,spring(water-basin),spring,spring,yes,psl.org.pk,same_sign
+words.csv,spy,spy,spy,yes,psl.org.pk,same_sign
+words.csv,stadium,stadium,stadium,yes,psl.org.pk,same_sign
+words.csv,staffroom,staffroom,staffroom,yes,HFAD,same_sign
+words.csv,stapler,stapler,stapler,yes,psl.org.pk,same_sign
+words.csv,stars,stars,stars,no,,same_sign
+words.csv,start,start,start,yes,psl.org.pk and HFAD,same_sign
+words.csv,storm,storm,storm,yes,psl.org.pk and HFAD,same_sign
+words.csv,story,story,story,yes,HFAD,same_sign
+words.csv,strawberry,strawberry,strawberry,yes,psl.org.pk,same_sign
+words.csv,streets,streets,streets,yes,psl.org.pk,same_sign
+words.csv,stroll,stroll,stroll,yes,HFAD,same_sign
+words.csv,stubbornness,stubbornness,stubbornness,yes,psl.org.pk and HFAD,same_sign
+words.csv,student,student,student,yes,psl.org.pk,same_sign
+words.csv,suaad,suaad,suaad,yes,psl.org.pk,same_sign
+words.csv,sudden,sudden,sudden,yes,psl.org.pk and HFAD,same_sign
+words.csv,sugar,sugar,sugar,yes,psl.org.pk,same_sign
+words.csv,sugarcane,sugarcane,sugarcane,yes,psl.org.pk and HFAD,same_sign
+words.csv,suggestion,suggestion,suggestion,yes,HFAD,same_sign
+words.csv,sun,sun,sun,yes,psl.org.pk and HFAD,same_sign
+words.csv,sunday,sunday,sunday,yes,psl.org.pk,same_sign
+words.csv,sweets,sweets,sweets,yes,psl.org.pk,same_sign
+words.csv,system,system,system,yes,psl.org.pk,same_sign
+words.csv,t(double-handed-letter),t,t,yes,psl.org.pk,same_sign
+words.csv,t(single-handed-letter),t,t,yes,psl.org.pk,same_sign
+words.csv,tax,tax,tax,yes,psl.org.pk and HFAD,same_sign
+words.csv,tea,tea,tea,yes,psl.org.pk,same_sign
+words.csv,teacher,teacher,teacher,yes,psl.org.pk,same_sign
+words.csv,tey,tey,tey,yes,psl.org.pk,same_sign
+words.csv,tha,tha,tha,yes,HFAD,same_sign
+words.csv,that,that,that,yes,HFAD,same_sign
+words.csv,there,there,there,yes,psl.org.pk,same_sign
+words.csv,thi,thi,thi,yes,HFAD,same_sign
+words.csv,thief,thief,thief,yes,psl.org.pk and HFAD,same_sign
+words.csv,thirst,thirst,thirst,yes,HFAD,same_sign
+words.csv,thursday,thursday,thursday,yes,psl.org.pk,same_sign
+words.csv,thy,thy,thy,yes,HFAD,same_sign
+words.csv,time,time,time,yes,HFAD,same_sign
+words.csv,timetable,timetable,timetable,yes,psl.org.pk,same_sign
+words.csv,tm,you,you,yes,psl.org.pk,same_sign
+words.csv,tm-aao,tm-aao,,no,,same_sign
+words.csv,tmhara,tmhara,tmhara,yes,psl.org.pk and HFAD,same_sign
+words.csv,tmhari,tmhari,tmhari,yes,psl.org.pk and HFAD,same_sign
+words.csv,tmhary,tmhary,tmhary,yes,psl.org.pk and HFAD,same_sign
+words.csv,tmhein,you,you,yes,psl.org.pk,same_sign
+words.csv,to,to,to,yes,HFAD,same_sign
+words.csv,today,today,today,yes,psl.org.pk,same_sign
+words.csv,toey,toey,toey,yes,psl.org.pk,same_sign
+words.csv,toffee,toffee,toffee,yes,psl.org.pk and HFAD,same_sign
+words.csv,tomato,tomato,tomato,yes,psl.org.pk,same_sign
+words.csv,tomb,tomb,tomb,yes,psl.org.pk and HFAD,same_sign
+words.csv,tomorrow,tomorrow,tomorrow,yes,psl.org.pk,same_sign
+words.csv,tools,tools,tools,yes,psl.org.pk and HFAD,same_sign
+words.csv,tortoise,tortoise,tortoise,yes,psl.org.pk and HFAD,same_sign
+words.csv,tractor,tractor,tractor,yes,psl.org.pk,same_sign
+words.csv,train(vehicle),train,train,yes,psl.org.pk,same_sign
+words.csv,transform,transform,transform,yes,psl.org.pk and HFAD,same_sign
+words.csv,tree,tree,tree,yes,psl.org.pk,same_sign
+words.csv,trouble,trouble,trouble,yes,HFAD,same_sign
+words.csv,trousers,trousers,trousers,yes,psl.org.pk and HFAD,same_sign
+words.csv,true,true,true,yes,psl.org.pk and HFAD,same_sign
+words.csv,try,try,try,yes,psl.org.pk and HFAD,same_sign
+words.csv,turkey(country),turkey [countries-continents],turkey [countries-continents],yes,psl.org.pk,same_sign
+words.csv,tv,tv,tv,yes,psl.org.pk and HFAD,same_sign
+words.csv,u(double-handed-letter),u,u,yes,psl.org.pk,same_sign
+words.csv,u(single-handed-letter),u,u,yes,psl.org.pk,same_sign
+words.csv,unhappy,unhappy,unhappy,yes,psl.org.pk and HFAD,same_sign
+words.csv,uniform(costume),uniform,uniform,yes,HFAD,same_sign
+words.csv,university,university,university,yes,psl.org.pk,same_sign
+words.csv,unnecessary,unnecessary,unnecessary,yes,psl.org.pk and HFAD,same_sign
+words.csv,unoccupied,unoccupied,unoccupied,yes,psl.org.pk and HFAD,same_sign
+words.csv,until,until,until,yes,psl.org.pk and HFAD,same_sign
+words.csv,untruth,untruth,untruth,yes,HFAD,same_sign
+words.csv,unwell,unwell,unwell,yes,HFAD,same_sign
+words.csv,upset,upset,upset,yes,HFAD,same_sign
+words.csv,urdu,urdu,urdu,yes,psl.org.pk,same_sign
+words.csv,us(we),us,us,yes,psl.org.pk and HFAD,same_sign
+words.csv,use,use,use,yes,psl.org.pk and HFAD,same_sign
+words.csv,v(double-handed-letter),v,v,yes,psl.org.pk,same_sign
+words.csv,v(single-handed-letter),v,v,yes,psl.org.pk,same_sign
+words.csv,van,van,van,yes,psl.org.pk,same_sign
+words.csv,various,various,various,yes,psl.org.pk and HFAD,same_sign
+words.csv,vegetables,vegetables,vegetables,yes,psl.org.pk,same_sign
+words.csv,verse(quran),verse,verse,yes,psl.org.pk and HFAD,same_sign
+words.csv,very,very,very,yes,HFAD,same_sign
+words.csv,village,village,village,yes,psl.org.pk and HFAD,same_sign
+words.csv,volcano,volcano,volcano,yes,psl.org.pk and HFAD,same_sign
+words.csv,w(double-handed-letter),w,w,yes,psl.org.pk,same_sign
+words.csv,w(single-handed-letter),w,w,yes,psl.org.pk,same_sign
+words.csv,wait,wait,wait,yes,psl.org.pk and HFAD,same_sign
+words.csv,wake,wake,wake,yes,psl.org.pk and HFAD,same_sign
+words.csv,walk,walk,walk,yes,psl.org.pk,same_sign
+words.csv,washroom,washroom,washroom,yes,psl.org.pk and HFAD,same_sign
+words.csv,watermelon,watermelon,watermelon,yes,psl.org.pk,same_sign
+words.csv,we,we,we,yes,psl.org.pk,same_sign
+words.csv,weak,weak,weak,yes,psl.org.pk and HFAD,same_sign
+words.csv,wealth,wealth,wealth,yes,HFAD,same_sign
+words.csv,weather,weather,weather,yes,psl.org.pk,same_sign
+words.csv,wedding,wedding,wedding,yes,HFAD,same_sign
+words.csv,week,week,week,yes,psl.org.pk,same_sign
+words.csv,welcome(reception),welcome,welcome,yes,psl.org.pk,same_sign
+words.csv,what,what,what,yes,psl.org.pk,same_sign
+words.csv,when,when,when,yes,psl.org.pk,same_sign
+words.csv,white,white,white,yes,psl.org.pk and HFAD,same_sign
+words.csv,who,who [sentences],who [sentences],yes,psl.org.pk,same_sign
+words.csv,whom,whom,whom,yes,psl.org.pk and HFAD,same_sign
+words.csv,wife,wife,wife,yes,psl.org.pk,same_sign
+words.csv,wise,wise,wise,yes,psl.org.pk,same_sign
+words.csv,with,with,with,yes,psl.org.pk and HFAD,same_sign
+words.csv,wo-aaei(came),wo-aaei(came),,no,,same_sign
+words.csv,wo-aaey,wo-aaey,,no,,same_sign
+words.csv,wo-aaia(came),wo-aaia(came),,no,,same_sign
+words.csv,wo-gia-tha,wo-gia-tha,,no,,same_sign
+words.csv,woman,woman,woman,yes,psl.org.pk and HFAD,same_sign
+words.csv,word,word,word,yes,psl.org.pk,same_sign
+words.csv,work,work,work,yes,psl.org.pk and HFAD,same_sign
+words.csv,workout,exercise,exercise,yes,HFAD,same_sign
+words.csv,workshy,workshy,workshy,yes,HFAD,same_sign
+words.csv,world,world,world,yes,psl.org.pk and HFAD,same_sign
+words.csv,worry,worry,worry,yes,psl.org.pk,same_sign
+words.csv,wrong,wrong,wrong,yes,psl.org.pk and HFAD,same_sign
+words.csv,x(double-handed-letter),x,x,yes,psl.org.pk,same_sign
+words.csv,x(single-handed-letter),x,x,yes,psl.org.pk,same_sign
+words.csv,y(double-handed-letter),y,y,yes,psl.org.pk,same_sign
+words.csv,y(single-handed-letter),y,y,yes,psl.org.pk,same_sign
+words.csv,year,year,year,yes,psl.org.pk and HFAD,same_sign
+words.csv,yellow,yellow,yellow,yes,psl.org.pk and HFAD,same_sign
+words.csv,yogurt,yogurt,yogurt,yes,psl.org.pk and HFAD,same_sign
+words.csv,z(double-handed-letter),z,z,yes,psl.org.pk,same_sign
+words.csv,z(single-handed-letter),z,z,yes,psl.org.pk,same_sign
+words.csv,zaal,zaal,zaal,yes,psl.org.pk,same_sign
+words.csv,zakat,zakat,zakat,yes,psl.org.pk,same_sign
+words.csv,zoein,zoein,zoein,yes,psl.org.pk,same_sign
+words.csv,zoo,zoo,zoo,yes,psl.org.pk,same_sign
+words.csv,zuaad,zuaad,zuaad,yes,psl.org.pk,same_sign
+words.csv,zuhr,zuhr,zuhr,yes,psl.org.pk and HFAD,same_sign
