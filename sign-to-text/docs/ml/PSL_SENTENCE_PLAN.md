@@ -4814,3 +4814,50 @@ place where `x_train_run.py` saves), with the same keys (`state_dict`, `tokens`,
 flag `model_saved` stays false. `h6_run.json` records `model_saved` and the model's SHA-256. Training, data, seed and
 tests are untouched. One more check is added to check 1: the saved file loads and gives the run's own first answer
 on sample held-out clips.
+
+---
+
+## Addendum 80: stage H, part 6 result: the held-out MIX model is saved; it answers like the part 4 run (16 Dec 2026, 11:01 PKT)
+
+**Run.** Kernel `alifsayali/rumooz-psl-sent-h6` (private, GPU), 10:06 to 10:49 PKT, after the second rehearsal
+passed (Addendum 79.1). `H6_MIX_front_HFAD3_27658`: exit 0 at step 27,658 of 27,658 in 41.5 minutes (0.70 h of GPU).
+Output under `data/raw/hfad_rep7/runs_h6/` (not in git) and on the private Kaggle output.
+
+**Check 1 (run record): PASS.** Seed 0, clip share 0.5, held `HFAD3` (hfad_m1, person205, person255), 18,706
+training clips of 6,415 words (dictionary 12,042, 34-signer 3,234, new HFAD pack 3,430: the numbers of the part 4
+run), same start model, 27,658 steps, batch 32. The code hashes equal part 4's for the shared files; the hash of
+`h6_train_run.py` equals the committed file and the archive (the working copy on the laptop got Windows line ends
+from git after the run; with them removed the hash is the same). Score lists agree with the decoded rows (3,454 clips).
+
+**The model file.** `model.pt`, 27,074,887 bytes, SHA-256
+`58a8e0b12ad87f349ee39da6cac9fac75cb7af7083312fb7780fbded9174cb2e` (equal in `h6_run.json`). Keys `state_dict`,
+`tokens` (6,420), `settings`, `model_kwargs`. Loaded on the laptop CPU the way `scripts/demo/word_predictor.py` loads
+a model, it gives the run's own first answer on 60 of 60 sample held-out clips (20 per person; largest score
+difference 0.0016).
+
+**Check 2 (beside part 4's `H4_MIX_front_HFAD3_27658`), described:**
+
+| Test | Part 6 (saved model) | Part 4 | Clips with a different first answer |
+|---|---|---|---|
+| Held-out HFAD people, 2,301 clips (721 words, 3 people never trained) | 1,958 = 85.09 % | 1,967 = 85.48 % | 140 (43 now right, 52 now wrong) |
+| 34-signer test, 853 clips (79 everyday words, 8 people never trained) | 802 = 94.02 % | 802 = 94.02 % | 25 (8 and 8) |
+| Test 5, 300 clips (seen signer) | 292 | 292 | 4 (1 and 1) |
+| WLPSL 208, PakSign 1,081 (decoded only) | 47, 99 | 49, 87 | not read |
+
+Held-out by person: hfad_m1 677 of 767, person205 617, person255 664. No difference of 3 points or more. Two GPU
+runs of one recipe and seed are not the same model clip by clip (6 % of the held-out clips change their first
+answer), as expected from Addendum 77.
+
+**What it means.** The saved file is a faithful second copy of the recipe, not the very model of Addendum 75. Numbers
+quoted for "the held-out model" with this file must come from this run (1,958 of 2,301), not from part 4's files.
+Nothing changes for the demo: `H5_MIX_front_ALL_27658` stays the demo word model (Addendum 78).
+
+**Shared with the team (Ali's instruction, 16 Dec), on Ali's NUST Drive:**
+- folder `rumooz_wordmodel_h4mix_heldout` (anyone with the link, viewer): part 4's answers on the 2,301 held-out
+  clips only (top-5 table, decoded rows, score lists in 6 parts). No 34-signer or PakSign rows, no model.
+- folder `rumooz_wordmodel_h6mix_heldout_model` (SEECS accounts with the link, viewer): this run's `model.pt` in
+  3 parts with a join script that checks the SHA-256, and this run's answers on the 2,301 held-out clips.
+The browser upload takes at most 10 MB per file, hence the parts; each set joins back exactly (checked).
+
+**Limits.** One run. The held-out people are HFAD people only; the 5,660 dictionary-only words are not tested with a
+new person here either.
