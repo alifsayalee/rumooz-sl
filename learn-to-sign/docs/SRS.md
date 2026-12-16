@@ -86,7 +86,7 @@ not appear.
 
 | Id | Requirement |
 |---|---|
-| FR-01 | The module shows Level 1 as 28 numbered levels in 11 chapters; level 1 is open, and each next level opens when the one before it is done. |
+| FR-01 | The module shows Level 1 as 28 numbered levels in 11 chapters. Every level can be played; the next level to play is marked and done levels are ticked; "Continue" opens the next level. |
 | FR-02 | For each word the module shows the English word, its Urdu, and a teacher: the HFAD video (with slow and replay) or, where the avatar is set up, Waleed's avatar. |
 | FR-03 | The learner can show the teacher and the camera as a mirror or not; the choice is remembered. |
 | FR-04 | Before a try, a live coach on the camera tells the learner how to sit (in the picture, shoulders and elbows in, centred, hands down) until they are placed like the training videos. |

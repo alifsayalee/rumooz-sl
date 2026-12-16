@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import type { Course } from '../types'
-import { testSession } from '../api'
-import { current, isOpen, levels } from '../lib/levels'
+import { current, levels } from '../lib/levels'
 import { Arrow, Check, Lock } from './icons'
 import { BAND, Peep } from './Peep'
 
 /**
  * All levels, one chapter at a time (game level select: a few levels per page, the current one marked, locked ones
- * greyed with what opens them). A level opens when the one before it is done.
+ * greyed with what opens them). Every level is open; the next one to play is marked and done ones are ticked.
  */
 export function Levels({ course, done, onLevel }: { course: Course; done: string[]; onLevel: (id: string) => void }) {
   const all = levels(course)
@@ -16,7 +15,6 @@ export function Levels({ course, done, onLevel }: { course: Course; done: string
   const unit = course.units[chapter]
   const mine = all.filter(l => l.chapter === chapter)
   const chapters = course.units.length
-  const testing = testSession() !== null
   return (
     <section className="levels">
       <header className="chapter-head">
@@ -33,7 +31,7 @@ export function Levels({ course, done, onLevel }: { course: Course; done: string
         {mine.map(l => {
           const i = l.n - 1
           const isDone = done.includes(l.lesson.id)
-          const open = testing || isOpen(all, i, done)        // a test recording session needs every level
+          const open = true                                   // every level can be played (and shown in a demo)
           const isNow = l.lesson.id === now?.lesson.id && !isDone
           const state = isDone ? 'done' : isNow ? 'now' : open ? 'open' : 'locked'
           return (

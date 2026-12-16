@@ -69,7 +69,7 @@ Why this shape:
 | File | Responsibility | Requirements |
 |---|---|---|
 | `Root.tsx` | Which page: dashboard `/`, `/learn` (and every test session), `/sign-to-text`, `/text-to-sign` | FR-17 |
-| `App.tsx`, `Welcome.tsx`, `Levels.tsx`, `lib/levels.ts` | Welcome, chapters and numbered levels; a level opens when the one before is done | FR-01 |
+| `App.tsx`, `Welcome.tsx`, `Levels.tsx`, `lib/levels.ts` | Welcome, chapters and numbered levels; all open, the next one marked | FR-01 |
 | `Lesson.tsx`, `LessonShell.tsx`, `ProgressBar.tsx` | One level: its steps, close, progress, mirror switch; "Level N done" | FR-01, FR-03 |
 | `SignPractice.tsx` | One sign: checked words record and get feedback; other words go to `PractiseAlong` | FR-05, FR-09, FR-10 |
 | `Recorder.tsx`, `lib/coach.ts`, `lib/useCoach.ts` | Camera, live coach, countdown, recording (stops by itself after 6 s; the server refuses more than 10 s) | FR-04, FR-05 |
@@ -162,7 +162,7 @@ signs pass 40/40 as filmed, 34/40 with the elbows cut off, 12/40 framed like a l
 
 ## 6. User interface
 
-Screens: Welcome, Levels (one chapter at a time, locked / open / done), Level (one sign per screen, the action in a
+Screens: Welcome, Levels (one chapter at a time; next / open / done), Level (one sign per screen, the action in a
 bottom bar), Level done, Review. One main button per screen, verdicts in words, no percentages (NFR-07). Look: a
 band of hand-drawn people (Open Peeps, CC0), a cream page (#faf8f5), near-black text (#1d1d1f), pastel surfaces
 only, Inter and Noto Nastaliq Urdu. Level select follows game level screens; one picture and one dark rounded
