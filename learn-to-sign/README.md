@@ -48,7 +48,7 @@ learn-to-sign/
   run_tests.bat                         run every test and write results/SUMMARY.md
   backend/                              Python (FastAPI), one environment: .venv
     requirements.txt
-    server/        app.py: course, reference videos, POST /api/try (127.0.0.1 only); course.py
+    server/        app.py: course, reference videos, POST /api/try, POST /api/recognise (sign to text), pages /, /learn, /sign-to-text (127.0.0.1 only); course.py
     scorer/
       config.py      where every file is; each path can be moved with an environment variable
       points.py      video -> points, with sign-to-text's extractor settings (imported, not copied)

@@ -72,8 +72,8 @@ export function App() {
         )}
         {!inside && (
           <header className="top">
-            <button className="wordmark" onClick={() => setScreen({ kind: 'welcome' })}>Rumooz</button>
-            {screen.kind === 'levels' && <span className="top-note">Learn to sign</span>}
+            <a className="wordmark" href="/">Rumooz</a>
+            <button className="top-note text-btn small" onClick={() => setScreen({ kind: 'welcome' })}>Learn to sign</button>
           </header>
         )}
         {(error || status === null) && !course && <ServerDown onRetry={loadCourse} />}

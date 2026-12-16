@@ -1,4 +1,4 @@
-# Learn-to-sign test results (2026-12-16 13:28)
+# Learn-to-sign test results (2026-12-16 18:24)
 
 * Unit + integration + system (Python): 45 pass, 0 fail, 0 skipped
 * Unit (web): 8 pass, 0 fail, 0 skipped

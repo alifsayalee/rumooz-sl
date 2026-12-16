@@ -104,3 +104,28 @@ def test_IT16_test_session_label_is_logged(settings):
     log = (Path(settings.tries_dir) / "tries.jsonl").read_text(encoding="utf-8").splitlines()
     assert json.loads(log[-1])["session"] == "non_sign"
     assert json.loads(log[-1])["person"] == "waniax"              # only letters, digits, - and _ are kept
+
+
+def test_IT21_sign_to_text_names_the_sign_without_a_target(settings, monkeypatch):
+    """POST /api/recognise: the same checks and model as a lesson try, and the first answer as the word."""
+    import scorer.attempt as attempt
+    real_save = attempt.save_npz
+
+    def save_with_answer(made, path):          # the fake model answers "mother 91 %" for this try
+        out = real_save(made, path)
+        out.with_suffix(".answer.json").write_text(json.dumps({"ok": True, "top": [["mother", 91.0], ["sister", 4.0]]}))
+        return out
+
+    monkeypatch.setattr(attempt, "save_npz", save_with_answer)
+    rec = Recogniser([sys.executable, "-I", str(FAKE)])
+    with client(settings, rec=rec) as c:
+        for _ in range(50):                     # the recogniser starts in the background
+            if c.get("/api/status").json()["recogniser"]["state"] == "ready":
+                break
+            import time
+            time.sleep(0.05)
+        r = c.post("/api/recognise", files={"video": ("try.webm", b"x", "video/webm")})
+        assert r.status_code == 200
+        j = r.json()
+        assert j["verdict"] == "word" and j["word"] == "mother" and j["urdu"] == "ماں"
+        assert j["top"][0][:3] == ["mother", 91.0, "mother"]

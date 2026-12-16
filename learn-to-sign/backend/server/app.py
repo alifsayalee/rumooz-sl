@@ -7,6 +7,8 @@ Endpoints
     GET  /api/status          what is installed: MediaPipe model, word model, reference videos
     GET  /api/course          units -> lessons -> words (with Urdu, video link, tested or not)
     GET  /api/video/{gloss}   HFAD reference video of one word
+    POST /api/recognise       sign to text: a recorded sign -> the word (no target word)
+    GET  /learn, /sign-to-text  the page (the dashboard is at /)
     GET  /api/landmark-model  the MediaPipe Holistic file, for the page's live framing coach
     /avatar, /clips_v4, /clips_v4_miko, /clips_hfad   Waleed's avatar and its sign clips, read straight from
                               text-to-sign (frontend/public/avatar and data/...), so his updates arrive with git pull
@@ -115,10 +117,26 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
             return attempt.run(path, w["word"], w["model_label"], s, rec, points=points, session=session,
                                person=person)
 
+    urdu = {w["model_label"]: w["urdu"] for w in crs.words.values() if w["model_label"] and w["urdu"]}
+
+    @app.post("/api/recognise")
+    def recognise(video: UploadFile = File(...)) -> dict:
+        """Sign to text: which sign was this? (Ali's word model over all 6,420 signs, with the app's checks.)"""
+        data = video.file.read(MAX_UPLOAD_BYTES + 1)
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(413, "recording too large")
+        suffix = ".mp4" if (video.content_type or "").endswith("mp4") else ".webm"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / f"try{suffix}"
+            path.write_bytes(data)
+            return attempt.recognise(path, s, rec, urdu=urdu, points=points)
+
     for url, folder in AVATAR_FILES.items():
         if folder.is_dir():
             app.mount(url, StaticFiles(directory=folder), name=url.strip("/"))
     dist = LEARNING / "frontend" / "dist"
+    for page in ("/learn", "/sign-to-text"):              # pages of the one-page app (Rumooz dashboard)
+        app.add_api_route(page, lambda: FileResponse(dist / "index.html"), methods=["GET"], include_in_schema=False)
     if dist.is_dir():
         app.mount("/", StaticFiles(directory=dist, html=True), name="web")
     return app

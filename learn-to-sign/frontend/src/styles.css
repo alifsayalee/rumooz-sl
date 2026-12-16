@@ -65,6 +65,30 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 .band img { display: block; flex: none; }
 .peep { display: block; }
 
+/* dashboard: the three modules */
+.wordmark { color: var(--ink); text-decoration: none; }
+.top .spacer { flex: 1; }
+.top .text-btn.top-note { padding: 0; color: var(--muted); }
+.modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 100%; max-width: 1000px; margin-top: 18px; }
+.module { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 230px; padding: 26px; border-radius: 24px;
+  text-align: left; color: var(--ink); text-decoration: none; border: 1.5px solid transparent; transition: transform .12s; }
+.module:hover { transform: translateY(-2px); border-color: var(--ink); }
+.module.sky { background: var(--sky); } .module.mint { background: var(--mint); } .module.butter { background: var(--butter); }
+.module.off { background: var(--shade); color: var(--muted); }
+.module-n { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.module b { font-size: 22px; letter-spacing: -0.02em; }
+.module span { color: var(--ink-2); }
+.module .module-go { margin-top: auto; padding: 7px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; }
+.module.off .module-go { background: transparent; color: var(--muted); padding-left: 0; }
+/* sign to text: the answer */
+.answer { width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; background: var(--card); border: 1.5px solid var(--line); display: flex;
+  flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }
+.answer.word { background: var(--mint); border-color: var(--mint); }
+.answer.not_sure, .answer.no_sign { background: var(--butter); border-color: var(--butter); }
+.answer-word { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+.answer-urdu { font-size: 40px; }
+.answer-msg { margin: 0; font-size: 18px; font-weight: 600; max-width: 420px; }
+
 /* welcome: the band, one sentence, one button */
 .welcome { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 56px 24px 64px; text-align: center; }
 .welcome .band { width: 100%; max-width: 1060px; border-bottom: 2px solid var(--ink); margin-bottom: 18px; }
@@ -211,7 +235,7 @@ h1, h2, h3 { letter-spacing: -0.03em; }
   .welcome .band img, .finish .band img { height: 120px !important; }
   .levels { padding: 24px 16px 200px; }
   .chapter-title h1 { font-size: 32px; }
-  .level-row { grid-template-columns: 1fr; }
+  .level-row, .modules { grid-template-columns: 1fr; }
   .level { min-height: 0; }
   .duo, .choices { grid-template-columns: 1fr; }
   .word { font-size: 34px; }

@@ -84,3 +84,58 @@ def _finish(out: dict, s: Settings, t0: float) -> dict:
     with log.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"), **line}, ensure_ascii=False) + "\n")
     return out
+
+
+def display(label: str) -> str:
+    """A recogniser label as a word to show: drop the dataset prefix ("w34:i" -> "i") and underscores."""
+    return label.split(":", 1)[-1].replace("_", " ").strip()
+
+
+def recognise(video: Path, s: Settings, recogniser: Recogniser, urdu: dict[str, str] | None = None,
+              points: Callable[[Path, Settings], Clip] = points_from_video) -> dict:
+    """Sign to text for one try: the same checks, cut and word model as a lesson try, with no target word.
+    The first answer is shown when its share reaches the app's cut-off; below it, "not sure" with the closest
+    signs. Labels the team treats as one sign (same_sign.json) are shown as their group's word."""
+    t0 = time.perf_counter()
+    urdu = urdu or {}
+    out: dict = {"session": "recognise", "verdict": ERROR, "message": "", "word": "", "urdu": "",
+                 "checks": {}, "top": [], "points_file": None, "ms": {}}
+    try:
+        clip = points(video, s)
+        stamp = time.strftime("%Y%m%d_%H%M%S")
+        npz = save_npz(clip, Path(s.tries_dir) / f"{stamp}_recognise.npz")
+        out["points_file"] = npz.name
+        for name, check in (("framing", checks.framing), ("movement", checks.movement)):
+            c = check(clip)
+            out["checks"][name] = c.as_dict()
+            if not c.ok:
+                out.update(verdict=NO_SIGN, message=checks.TOO_CLOSE if checks.too_close(clip) else c.message)
+                return _finish(out, s, t0)
+        if not recogniser.ready:
+            out.update(verdict=NO_MODEL, message="The word model is not installed on this computer.")
+            return _finish(out, s, t0)
+        part, span = sign_part(clip)
+        answer = recogniser.score(npz if span is None else save_npz(part, npz.with_name(npz.stem + ".sign.npz")))
+        if not answer.get("ok"):
+            raise RuntimeError(answer.get("error", "the recogniser gave no answer"))
+        show = {}
+        for g in load_groups(s.same_sign):
+            for t in g["tokens"]:
+                show[t] = g["show"]
+        merged: dict[str, float] = {}
+        for label, share in answer["top"]:
+            key = show.get(label, label)
+            merged[key] = merged.get(key, 0.0) + float(share)
+        top = sorted(merged.items(), key=lambda kv: -kv[1])[:5]
+        out["top"] = [[lab, round(sh, 1), display(lab), urdu.get(lab, "")] for lab, sh in top]
+        first, share = top[0]
+        if share >= s.not_sure_pct:
+            out.update(verdict="word", word=display(first), urdu=urdu.get(first, ""), message="")
+        else:
+            out.update(verdict="not_sure", message="Not sure which sign that was. The closest ones are below.")
+        if out["verdict"] != "word" and checks.too_close(clip):
+            out.update(message=checks.TOO_CLOSE)
+    except Exception as e:  # noqa: BLE001
+        out.update(verdict=ERROR, message="Something went wrong reading that try. Please try again.",
+                   error=f"{type(e).__name__}: {e}")
+    return _finish(out, s, t0)

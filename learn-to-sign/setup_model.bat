@@ -12,7 +12,7 @@ if not exist .venv-model\Scripts\python.exe (py -3.12 -m venv .venv-model 2>nul 
 .venv-model\Scripts\python -m pip install -q numpy || goto :error
 .venv\Scripts\python -m pytest backend\tests\test_real_predictor.py -q || goto :error
 echo Done. Restart run.bat: the status line should no longer say the word model is missing.
-pause
+if not "%RUMOOZ_ALL%"=="1" pause
 exit /b 0
 :error
 echo Stopped at the step above.

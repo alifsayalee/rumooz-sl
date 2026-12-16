@@ -34,7 +34,7 @@ echo [5/5] Tests
 
 echo.
 echo Done. Start the app with run.bat.
-pause
+if not "%RUMOOZ_ALL%"=="1" pause
 exit /b 0
 
 :error
