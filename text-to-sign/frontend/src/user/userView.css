@@ -239,12 +239,19 @@
   .uv-thumb { width: 64px; height: 80px; }
   .uv-check-intro h2 { font-size: 17px; }
   .uv-check-actions .uv-primary { width: auto; padding: 0 16px; }
+  /* photo / text check step: the idle avatar shrinks, the panel scrolls and "Sign this text" stays in reach */
+  .uv-main.doc:has(.uv-check) .uv-stage { height: 30vh; min-height: 190px; }
+  .uv-check { overflow-y: auto; }
+  .uv-check .uv-textarea { min-height: 120px; }
+  .uv-check-actions { position: sticky; bottom: 0; z-index: 1; background: #fff; margin: auto -14px -14px; padding: 10px 14px 14px; border-top: 1px solid var(--line); }
   .uv .uv-secondary { height: 44px; padding: 0 14px; font-size: 14px; }
   .uv-dock.reading .uv-chips { display: none; }
   .uv-dock.reading .uv-controls { flex: 1; justify-content: center; }
   .uv .uv-icon.round { width: 46px; height: 46px; }
   .uv-attach { width: auto; right: 0; }
 }
+.uv-as { flex-basis: 100%; color: var(--ink); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uv-as.muted { color: var(--muted); white-space: normal; }
 .uv .uv-reread { height: 32px; padding: 0 10px 0 6px; margin: 6px 0 0 -6px; font-size: 13px; }
 .uv-toggle + .uv-toggle { border-top: 0; padding-top: 0; }
 .uv-settings { gap: 16px; }
