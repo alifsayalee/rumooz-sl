@@ -25,11 +25,14 @@ def points_from_video(video: Path, s: Settings) -> Clip:
 
 
 def run(video: Path, word: str, target_label: str, s: Settings, recogniser: Recogniser,
-        points: Callable[[Path, Settings], Clip] = points_from_video, session: str = "learn") -> dict:
+        points: Callable[[Path, Settings], Clip] = points_from_video, session: str = "learn",
+        person: str = "") -> dict:
     """word: what the learner sees (e.g. "mother"); target_label: the recogniser's label for that sign;
-    session: "learn" (normal use) or, in a test recording session, "sign" / "non_sign" (what the person did)."""
+    session: "learn" (normal use) or, in a test recording session, "sign" / "non_sign" (what the person did);
+    person: in a test session, who signed (from ?person=), so results can be reported per person."""
     t0 = time.perf_counter()
-    out: dict = {"word": word, "target_label": target_label, "session": session, "verdict": ERROR, "message": "",
+    out: dict = {"word": word, "target_label": target_label, "session": session, "person": person,
+                 "verdict": ERROR, "message": "",
                  "checks": {},
                  "top": [], "decision": None, "points_file": None, "ms": {}}
     try:

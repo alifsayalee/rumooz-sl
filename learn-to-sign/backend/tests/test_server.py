@@ -28,8 +28,8 @@ def client(settings, rec=None, made=None):
     return TestClient(create_app(settings, recogniser=rec, points=points))
 
 
-def send(c, gloss="mother", session="learn"):
-    return c.post("/api/try", data={"gloss": gloss, "session": session},
+def send(c, gloss="mother", session="learn", person=""):
+    return c.post("/api/try", data={"gloss": gloss, "session": session, "person": person},
                   files={"video": ("try.webm", b"x", "video/webm")})
 
 
@@ -99,7 +99,8 @@ def test_IT15_unknown_word_is_refused(settings):
 
 def test_IT16_test_session_label_is_logged(settings):
     with client(settings) as c:
-        assert send(c, session="non_sign").status_code == 200
         assert send(c, session="nonsense").status_code == 422
+        assert send(c, session="non_sign", person="wa/nia ../x").status_code == 200
     log = (Path(settings.tries_dir) / "tries.jsonl").read_text(encoding="utf-8").splitlines()
     assert json.loads(log[-1])["session"] == "non_sign"
+    assert json.loads(log[-1])["person"] == "waniax"              # only letters, digits, - and _ are kept

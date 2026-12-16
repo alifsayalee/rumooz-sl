@@ -112,7 +112,8 @@ All on 13 Dec 2026, in a Linux container, with the files named here.
 The three numbers in `results/SUMMARY.md` use the 853 signs of the 8 people Ali held out of training, scored by this
 module at the 40% cutoff. A wrong sign is one of those signs asked as a different word. A non-sign is that person's
 first frame held still. Scratching, waving, and recordings made in the app by the team are not in those numbers yet.
-Record them with `?test=sign` and `?test=non_sign`, then `.venv\Scripts\python -m evaluation.score_tries`.
+Record them with `?test=sign&person=NAME` and `?test=non_sign&person=NAME` (one name per person, so results are
+reported per person), then `.venv\Scripts\python -m evaluation.score_tries --cut 60`.
 
 Also not tried yet: two or three PSL users rating the same tries; a left-handed signer; a real webcam (the browser
 test used a recorded video as the camera).

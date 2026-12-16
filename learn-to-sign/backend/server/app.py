@@ -73,11 +73,13 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
         return FileResponse(path, media_type="video/mp4")
 
     @app.post("/api/try")
-    def try_sign(gloss: str = Form(...), video: UploadFile = File(...), session: str = Form("learn")) -> dict:
+    def try_sign(gloss: str = Form(...), video: UploadFile = File(...), session: str = Form("learn"),
+                 person: str = Form("")) -> dict:
         if gloss not in crs.words or not crs.words[gloss]["model_label"]:
             raise HTTPException(404, "no such word")
         if session not in SESSIONS:
             raise HTTPException(422, f"session must be one of {sorted(SESSIONS)}")
+        person = "".join(ch for ch in person if ch.isalnum() or ch in "-_")[:30]   # test sessions only: who signed
         data = video.file.read(MAX_UPLOAD_BYTES + 1)
         if len(data) > MAX_UPLOAD_BYTES:
             raise HTTPException(413, "recording too large")
@@ -86,7 +88,8 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
             path = Path(tmp) / f"try{suffix}"
             path.write_bytes(data)
             w = crs.words[gloss]
-            return attempt.run(path, w["word"], w["model_label"], s, rec, points=points, session=session)
+            return attempt.run(path, w["word"], w["model_label"], s, rec, points=points, session=session,
+                               person=person)
 
     dist = LEARNING / "frontend" / "dist"
     if dist.is_dir():

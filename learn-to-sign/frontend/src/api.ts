@@ -14,11 +14,17 @@ export function testSession(): string | null {
   return t === 'sign' || t === 'non_sign' ? t : null
 }
 
+/** In a test session, who is signing (?person=wania): results are reported per person, never pooled blindly. */
+export function testPerson(): string {
+  return (new URLSearchParams(window.location.search).get('person') ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30)
+}
+
 /** Sends one recorded try. The server keeps only the points, never the video. */
 export function sendTry(gloss: string, video: Blob): Promise<TryResult> {
   const form = new FormData()
   form.append('gloss', gloss)
   form.append('session', testSession() ?? 'learn')
+  if (testSession()) form.append('person', testPerson())
   form.append('video', video, video.type.includes('mp4') ? 'try.mp4' : 'try.webm')
   return fetch('/api/try', { method: 'POST', body: form }).then(json<TryResult>)
 }

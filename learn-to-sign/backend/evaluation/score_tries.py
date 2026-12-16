@@ -1,6 +1,6 @@
 r"""Measure the scorer on labelled test tries: how often a real sign passes, how often a non-sign passes.
 
-    python -m evaluation.score_tries [--tries data/tries] [--out ../results/score_tries.md]
+    python -m evaluation.score_tries [--tries data/tries] [--out ../results/score_tries.md] [--cut 60]
 
 Input: the tries saved by the app during TEST recording sessions (page opened with ?test=sign or
 ?test=non_sign, see learn-to-sign/README.md). Every such try has its points file and the label of what the person
@@ -27,6 +27,8 @@ from scorer.decide import PASS, decide, load_groups
 from scorer.points import load_npz
 from scorer.recogniser import Recogniser
 
+from evaluation.word_evidence import wilson
+
 CUTS = list(range(0, 100, 10))
 
 
@@ -37,6 +39,7 @@ class Try:
     target_label: str
     checks_ok: bool
     top: list
+    person: str = ""      # who signed (?person= in the test session)
 
 
 def outcome(t: Try, cut: float, groups: list[dict]) -> str:
@@ -76,6 +79,33 @@ def markdown(rows: list[dict], per_word: dict[str, list[int]], cut: float) -> st
     return "\n".join(out) + "\n"
 
 
+def per_person(tries: list[Try], cut: float, groups: list[dict]) -> list[dict]:
+    """At one cut-off, for each person and for everyone: real signs passed and non-signs passed (false passes),
+    each with its Wilson 95% interval. A person is one group; tries of one person are not independent of each
+    other, so the per-person rows are the ones to read, and the pooled row only summarises them."""
+    rows = []
+    people = sorted({t.person or "?" for t in tries})
+    for who in people + ["all"]:
+        mine = [t for t in tries if who == "all" or (t.person or "?") == who]
+        s = [outcome(t, cut, groups) for t in mine if t.session == "sign"]
+        n = [outcome(t, cut, groups) for t in mine if t.session == "non_sign"]
+        rows.append({"person": who, "signs": len(s), "sign_pass": s.count(PASS),
+                     "sign_ci": wilson(s.count(PASS), len(s)), "non_signs": len(n),
+                     "non_sign_false_pass": n.count(PASS), "non_ci": wilson(n.count(PASS), len(n))})
+    return rows
+
+
+def people_markdown(rows: list[dict], cut: float) -> str:
+    def ci(lo_hi: tuple[float, float], n: int) -> str:
+        return f"{100 * lo_hi[0]:.0f}-{100 * lo_hi[1]:.0f}%" if n else "-"
+    out = [f"Per person at {cut:g}% (95% Wilson interval)", "",
+           "| person | real signs passed | interval | non-signs that passed | interval |", "|---|---|---|---|---|"]
+    out += [f"| {r['person']} | {pct(r['sign_pass'], r['signs'])} of {r['signs']} | {ci(r['sign_ci'], r['signs'])} | "
+            f"{pct(r['non_sign_false_pass'], r['non_signs'])} of {r['non_signs']} | {ci(r['non_ci'], r['non_signs'])} |"
+            for r in rows]
+    return "\n".join(out) + "\n"
+
+
 def load_tries(tries_dir: Path, rec: Recogniser) -> list[Try]:
     log = tries_dir / "tries.jsonl"
     out = []
@@ -89,7 +119,7 @@ def load_tries(tries_dir: Path, rec: Recogniser) -> list[Try]:
         answer = rec.score(npz) if ok else {"ok": True, "top": []}
         if not answer.get("ok"):
             raise RuntimeError(f"{npz.name}: {answer.get('error')}")
-        out.append(Try(e["session"], e["word"], e["target_label"], ok, answer["top"]))
+        out.append(Try(e["session"], e["word"], e["target_label"], ok, answer["top"], e.get("person", "")))
     return out
 
 
@@ -98,6 +128,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tries", default=str(s.tries_dir))
     ap.add_argument("--out", default=str(LEARNING / "results" / "score_tries.md"))
+    ap.add_argument("--cut", type=float, default=s.not_sure_pct,
+                    help="cut-off for the per-word and per-person tables (default: the app's setting)")
     args = ap.parse_args()
     rec = Recogniser.from_settings(s)
     rec.start()
@@ -112,9 +144,10 @@ def main() -> int:
     for t in tries:
         if t.session == "sign":
             p = per_word.setdefault(t.word, [0, 0])
-            p[0] += outcome(t, s.not_sure_pct, groups) == PASS
+            p[0] += outcome(t, args.cut, groups) == PASS
             p[1] += 1
-    text = markdown(table(tries, groups), per_word, s.not_sure_pct)
+    text = markdown(table(tries, groups), per_word, args.cut) + "\n" + people_markdown(
+        per_person(tries, args.cut, groups), args.cut)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(text, encoding="utf-8")
     print(text)
