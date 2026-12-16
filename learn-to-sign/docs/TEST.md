@@ -148,7 +148,7 @@ that). The live coach asks for the elbows before Record.
 | M-01 | Chromium, camera fed with an HFAD "mother" clip; Sign to text, Record | "You signed: mother / ماں" | as expected |
 | M-02 | Level 3 in a fresh browser; reach "friend" (not checked) | teacher + camera mirror, "Copy the teacher", Next; no question | as expected |
 | M-03 | Dashboard; Text to sign card; click "Rumooz" in its corner | Waleed's page fills the window; the corner returns to the dashboard | as expected |
-| M-04 | Wania's Windows laptop: `setup_rumooz.bat`, `start_rumooz.bat`, all three cards; Level 1 "hello" with the avatar | each page opens; the avatar signs; the camera try is recorded | as expected |
+| M-04 | Wania's Windows laptop: `setup_rumooz.bat`, `start_rumooz.bat`, all three cards; level 1 "hello" with the avatar | each page opens; the avatar signs; the camera try is recorded | as expected |
 | M-05 | The freeze commit: learn-to-sign tests; `git diff 5677bc2 -- sign-to-text text-to-sign` (5677bc2 = team main before the dashboard) | 0 failed; the other modules' folders unchanged | 53 of 53 pass; the diff is empty |
 
 ## 6. Requirement-to-test table

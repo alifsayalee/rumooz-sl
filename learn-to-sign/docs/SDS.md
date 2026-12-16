@@ -145,7 +145,7 @@ tea 10 %, water 8 % would make water first among lesson words and pass a wrong s
 From Ali's held-out tests (people the model never saw), per model label at the cut-off: grading is off when the
 Wilson 95 % upper bound of the pass rate is under 80 % ("rejects its correct signs") or when other signs were
 taken for it two or more times ("confused"). At 40 %: 632 of 754 labels on (`results/word_evidence_summary.json`);
-in Level 1, 88 of 121 lesson words are checked. Unchecked words use `PractiseAlong`: teacher plus the camera as a
+in the course (28 levels), 88 of the 121 lesson words are checked. Unchecked words use `PractiseAlong`: teacher plus the camera as a
 mirror, then Next. The learner is never asked to judge their own sign.
 
 ### 5.4 Review (FR-12)

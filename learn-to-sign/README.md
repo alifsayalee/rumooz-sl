@@ -6,7 +6,7 @@ in `../text-to-sign/` (Waleed).
 **What it does.** A hearing learner (a parent, a teacher) watches a real person sign a PSL word, signs it to
 the camera, and the app says whether the sign was right. Signs the learner got wrong come back sooner.
 
-**Status (16 Dec 2026): finished as a stand-alone module.** Level 1: 11 units, 28 lessons (levels), 121 signs
+**Status (16 Dec 2026): finished as a stand-alone module.** The beginner course: 11 chapters, 28 levels, 121 signs in all
 (`content/lessons.json`, made by `backend/scripts/build_lessons.py`). Each sign is one screen, teacher beside camera;
 each level ends with its checked signs again from memory, and missed signs come back in review. A live coach on the
 camera says how to sit before each try. The teacher is the HFAD video or Waleed's avatar (see "The avatar"). Ali's

@@ -18,12 +18,12 @@ words. The learner watches a real signer (or Waleed's avatar), signs the word to
 says whether the sign was right, using the word model of the sign-to-text module (Ali). Missed signs come back in
 spaced review. Everything runs on the learner's own laptop.
 
-In scope: Level 1 (11 chapters, 28 levels, 121 signs), single-word signing, feedback on a recorded try, review,
+In scope: the beginner course (11 chapters, 28 levels, 121 signs in all), single-word signing, feedback on a recorded try, review,
 progress in the browser, test recording sessions and the evaluation scripts, and the sign-to-text page that the
 same server gives the Rumooz dashboard.
 
 Out of scope (version 1.0): signing whole sentences, continuous signing, feedback on which part of a sign was wrong
-(hand shape, place, movement), accounts or a server on the internet, a mobile app, levels after Level 1, a teacher
+(hand shape, place, movement), accounts or a server on the internet, a mobile app, a second (intermediate) course, a teacher
 view of a class. The word model itself is the sign-to-text module's and is not changed here.
 
 ### 1.3 Definitions
@@ -86,7 +86,7 @@ not appear.
 
 | Id | Requirement |
 |---|---|
-| FR-01 | The module shows Level 1 as 28 numbered levels in 11 chapters. Every level can be played; the next level to play is marked and done levels are ticked; "Continue" opens the next level. |
+| FR-01 | The module shows the beginner course as 28 numbered levels in 11 chapters (121 signs in all). Every level can be played; the next level to play is marked and done levels are ticked; "Continue" opens the next level. |
 | FR-02 | For each word the module shows the English word, its Urdu, and a teacher: the HFAD video (with slow and replay) or, where the avatar is set up, Waleed's avatar. |
 | FR-03 | The learner can show the teacher and the camera as a mirror or not; the choice is remembered. |
 | FR-04 | Before a try, a live coach on the camera tells the learner how to sit (in the picture, shoulders and elbows in, centred, hands down) until they are placed like the training videos. |

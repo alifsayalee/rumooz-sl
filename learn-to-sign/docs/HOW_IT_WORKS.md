@@ -52,7 +52,7 @@ They still count as rivals when a try is judged, but they are not taught. Lesson
 - it passed most of those people's correct signs (the 95 % upper bound of its pass rate is at least 80 %), and
 - other signs were not taken for it two or more times.
 
-At 40 %, 632 of the 754 tested signs are checked. In Level 1, 88 of the 121 signs are checked. The other 33 are
+At 40 %, 632 of the 754 tested signs are checked. In the course (all 28 levels together), 88 of the 121 signs are checked. The other 33 are
 everyday words with no HFAD video, which only the avatar shows (hello, thank you, yes, please, eat, drink...), or
 words the model rejects or confuses. For these the screen says **"Copy the teacher: the camera checks most signs,
 but not this one"**, with the camera as a mirror and a Next button. Nothing is recorded and the learner is not asked
