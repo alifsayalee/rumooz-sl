@@ -6,8 +6,11 @@ cd /d "%~dp0"
 set RUMOOZ_ALL=1
 
 echo === 1/3  Sign to text + Learn to sign (word model, checks, web page) ===
-call learn-to-sign\setup.bat || goto :error
-call learn-to-sign\setup_model.bat || goto :error
+rem (each module script moves into its own folder, so come back to this one after it)
+call "%~dp0learn-to-sign\setup.bat" || goto :error
+cd /d "%~dp0"
+call "%~dp0learn-to-sign\setup_model.bat" || goto :error
+cd /d "%~dp0"
 
 echo === 2/3  Text to sign (Waleed's avatar page) ===
 pushd text-to-sign\frontend
