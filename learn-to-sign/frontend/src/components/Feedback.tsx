@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { TryResult, Word } from '../types'
 import { examinerMode } from '../api'
 import { Check, Eye, Minus, Question, Retry } from './icons'
@@ -54,30 +54,49 @@ export function Feedback({ word, result, ownUrl, mirrored, onRetry, onNext }: {
   )
 }
 
-/** A word the app does not grade: the learner's replay beside the teacher, and the learner decides. */
-export function Compare({ word, ownUrl, mirrored, onMatch, onRetry }: {
-  word: Word; ownUrl: string; mirrored: boolean; onMatch: () => void; onRetry: () => void
-}) {
+/**
+ * A word the word model does not check (not in its list, or too often mixed up with another sign in the
+ * evidence): the learner copies the teacher with the camera on as a mirror. Nothing is recorded or judged,
+ * and the learner is not asked to judge it either.
+ */
+export function PractiseAlong({ word, mirrored, onNext }: { word: Word; mirrored: boolean; onNext: () => void }) {
   return (
     <div className="sign-screen">
-      <WordHead word={word} kicker="Compare with the teacher" />
+      <WordHead word={word} kicker="New sign" />
       <div className="duo">
         <figure><Teacher word={word} mirrored={mirrored} /></figure>
         <figure>
-          <OwnReplay url={ownUrl} mirrored={mirrored} />
+          <LiveCamera mirrored={mirrored} />
           <figcaption className="you-tag">You</figcaption>
         </figure>
       </div>
       <Bar tone="info">
         <div className="verdict" role="status">
           <span className="v-icon"><Eye size={28} /></span>
-          <div><h2>Do they match?</h2><p>Watch both. Same hand shape, same place, same movement?</p></div>
+          <div><h2>Copy the teacher</h2><p>Sign along with the video. The camera checks most signs, but not this one.</p></div>
         </div>
-        <div className="bar-actions">
-          <button className="text-btn" onClick={onRetry}>Try again</button>
-          <button className="pill big" onClick={onMatch}>It matches</button>
-        </div>
+        <div className="bar-actions"><button className="pill big" onClick={onNext}>Next</button></div>
       </Bar>
+    </div>
+  )
+}
+
+/** The camera as a mirror only: nothing is recorded or sent. */
+function LiveCamera({ mirrored }: { mirrored: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [off, setOff] = useState(false)
+  useEffect(() => {
+    let stream: MediaStream | null = null
+    let gone = false
+    navigator.mediaDevices?.getUserMedia({ video: true, audio: false })
+      .then(s => { if (gone) { s.getTracks().forEach(x => x.stop()); return } stream = s; if (ref.current) ref.current.srcObject = s })
+      .catch(() => setOff(true))
+    return () => { gone = true; stream?.getTracks().forEach(x => x.stop()) }
+  }, [])
+  if (off) return <div className="camera state"><p>No camera: just copy the teacher.</p></div>
+  return (
+    <div className="camera">
+      <video ref={ref} className="video" autoPlay muted playsInline style={mirrored ? { transform: 'scaleX(-1)' } : undefined} />
     </div>
   )
 }

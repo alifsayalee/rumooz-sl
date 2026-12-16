@@ -35,20 +35,32 @@ function Open-Tunnel([int]$port, [string[]]$extra) {
   $log = Join-Path $env:TEMP "rumooz_tunnel_$port.log"
   Remove-Item "$log*" -Force -ErrorAction SilentlyContinue
   # Start-Process joins the arguments with spaces, so a path with a space in it needs its own quotes
-  $argList = @('tunnel', '--no-autoupdate', '--logfile', ('"' + $log + '"'), '--url', "http://localhost:$port") + $extra
+  # http2 over TCP (port 7844): many home and university networks drop the default QUIC (UDP), and then
+  # cloudflared prints a link that never goes live
+  $argList = @('tunnel', '--no-autoupdate', '--protocol', 'http2', '--logfile', ('"' + $log + '"'),
+               '--url', "http://localhost:$port") + $extra
   $p = Start-Process -FilePath $cf -ArgumentList $argList -NoNewWindow -PassThru `
          -RedirectStandardError "$log.err" -RedirectStandardOutput "$log.out"
   $script:tunnels += $p
+  $url = $null
   for ($i = 0; $i -lt 90; $i++) {
     Start-Sleep -Seconds 1
     if ($p.HasExited) { break }
     foreach ($f in @($log, "$log.err")) {
-      # the link, not Cloudflare's own address (https://api.trycloudflare.com), which shows up in error lines
-      $m = Select-String -Path $f -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' -AllMatches -ErrorAction SilentlyContinue |
-             ForEach-Object { $_.Matches } | Where-Object { $_.Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1
-      if ($m) { return $m.Value }
+      if (-not $url) {
+        # the link, not Cloudflare's own address (https://api.trycloudflare.com), which shows up in error lines
+        $m = Select-String -Path $f -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' -AllMatches -ErrorAction SilentlyContinue |
+               ForEach-Object { $_.Matches } | Where-Object { $_.Value -ne 'https://api.trycloudflare.com' } | Select-Object -First 1
+        if ($m) { $url = $m.Value; Write-Host "  got $url, waiting until Cloudflare connects it ..." }
+      }
+      # the link only works once a connection is registered; before that it does not exist on the internet
+      if ($url -and (Select-String -Path $f -Pattern 'Registered tunnel connection|registered with protocol' -Quiet -ErrorAction SilentlyContinue)) {
+        return $url
+      }
     }
   }
+  Write-Host "  Cloudflare did not connect the link for port $port. Last lines of its log:" -ForegroundColor Yellow
+  foreach ($f in @($log, "$log.err")) { Get-Content $f -Tail 6 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "    $_" } }
   return $null
 }
 
@@ -66,7 +78,7 @@ if (Test-Port 5173) {
 }
 
 $main = Open-Tunnel 8765 @()
-if (-not $main) { Stop-Here 'Cloudflare gave no link. Check the internet connection and run share_rumooz.bat again.' }
+if (-not $main) { Stop-Here 'No working link. This network may block Cloudflare (port 7844): connect the laptop to a phone hotspot and run share_rumooz.bat again.' }
 
 try { Set-Clipboard -Value $main } catch { }
 Write-Host ''
@@ -74,7 +86,7 @@ Write-Host "  Rumooz link (copied): $main" -ForegroundColor Green
 Write-Host ''
 Write-Host 'Send this link. It works while this window and the two start_rumooz windows stay open and the laptop is awake.'
 Write-Host 'Anyone who has the link can use the app. Close this window to stop sharing.'
-Start-Sleep -Seconds 8          # a new link takes a few seconds to reach the internet
+Start-Sleep -Seconds 5          # a new link takes a few seconds to reach every DNS server
 Start-Process $main
 
 try { Wait-Process -Id $script:tunnels[-1].Id }

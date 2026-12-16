@@ -87,7 +87,20 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 .s2t .duo figure { margin: 0; }
 .s2t .lesson-body { display: flex; flex-direction: column; justify-content: center; }
 .try-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 440px; }
-.try-words span { padding: 4px 11px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; }
+.try-words button, .try-words a { padding: 4px 11px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line);
+  font: inherit; font-size: 14px; color: var(--ink); text-decoration: none; cursor: pointer; }
+.try-words button:hover, .try-words a:hover { border-color: var(--ink); }
+.try-words a::after { content: " \2197"; color: var(--muted); font-size: 12px; }
+.answer { position: relative; }
+.answer-back { position: absolute; top: 14px; left: 18px; }
+.how-to { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 8px; }
+.how-to-head { display: flex; align-items: center; justify-content: space-between; }
+.how-to video { width: 100%; flex: 1; min-height: 0; object-fit: contain; border-radius: 14px; background: #000; }
+/* text to sign: Waleed's page inside the Rumooz frame */
+.t2s-page { height: 100vh; display: flex; flex-direction: column; }
+.t2s-page .lesson-top { padding-bottom: 12px; }
+.t2s-frame { flex: 1; width: 100%; border: 0; border-top: 1.5px solid var(--line); background: #fff; }
+.t2s-off { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 24px; }
 /* sign to text: the answer */
 .answer { width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; background: var(--card); border: 1.5px solid var(--line); display: flex;
   flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }

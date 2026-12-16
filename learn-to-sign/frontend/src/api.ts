@@ -49,4 +49,6 @@ export async function recognise(video: Blob): Promise<Recognised> {
   return r.json()
 }
 
-export const getTryWords = () => fetch('/api/recognise/words').then(r => (r.ok ? r.json() : [])) as Promise<string[]>
+/** Ali's demo words: whether this app has the reference video, and the word's page in the PSL dictionary. */
+export interface TryWord { word: string; video: boolean; url: string }
+export const getTryWords = () => fetch('/api/recognise/words').then(r => (r.ok ? r.json() : [])) as Promise<TryWord[]>

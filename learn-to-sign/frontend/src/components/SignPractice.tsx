@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { sendTry, testSession } from '../api'
 import type { Status, TryResult, Word } from '../types'
 import { Bar } from './Bar'
-import { Compare, Feedback } from './Feedback'
+import { PractiseAlong, Feedback } from './Feedback'
 import { MirrorCard } from './MirrorCard'
 import { WordHead } from './WordHead'
 import { Recorder } from './Recorder'
@@ -18,15 +18,14 @@ export interface Practice {
 
 /**
  * One sign: its picture and word, the teacher beside the camera; record; then feedback in the bottom bar.
- * Every word looks the same to the learner. A graded word gets a verdict from the recogniser; any other word
- * gets the learner's own replay beside the teacher and the learner says whether it matched (no verdict is
- * invented). In a test recording session every try goes to the server, so it is saved with its label.
+ * A graded word gets a verdict from the recogniser; any other word is copied along with the teacher, with the
+ * camera as a mirror, and nothing is judged (no verdict is invented, and the learner is not asked for one). In a test recording session every try goes to the server, so it is saved with its label.
  * fromMemory: only the picture and the word until after the try (end-of-lesson recall and review).
  */
 export function SignPractice({ word, practice, fromMemory = false, onResult, onNext }: {
   word: Word; practice: Practice; fromMemory?: boolean; onResult: (verdict: string) => void; onNext: () => void
 }) {
-  const [result, setResult] = useState<TryResult | 'compare' | null>(null)
+  const [result, setResult] = useState<TryResult | null>(null)
   const [ownUrl, setOwnUrl] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -37,7 +36,6 @@ export function SignPractice({ word, practice, fromMemory = false, onResult, onN
 
   async function send(video: Blob) {
     setOwnUrl(URL.createObjectURL(video))     // the video stays in this browser for the replay
-    if (!scored) { setResult('compare'); return }
     setSending(true)
     setError('')
     try {
@@ -54,10 +52,7 @@ export function SignPractice({ word, practice, fromMemory = false, onResult, onN
   if (!practice.mirrorSeen) {
     return <MirrorCard mirrored={mirrored} setMirrored={practice.setMirrored} onDone={practice.onMirrorSeen} />
   }
-  if (result === 'compare') {
-    return <Compare word={word} ownUrl={ownUrl} mirrored={mirrored}
-      onMatch={() => { onResult('pass'); onNext() }} onRetry={() => { onResult('try_again'); setResult(null) }} />
-  }
+  if (!scored) return <PractiseAlong word={word} mirrored={mirrored} onNext={onNext} />
   if (result) {
     return <Feedback word={word} result={result} ownUrl={ownUrl} mirrored={mirrored}
       onRetry={() => setResult(null)} onNext={onNext} />

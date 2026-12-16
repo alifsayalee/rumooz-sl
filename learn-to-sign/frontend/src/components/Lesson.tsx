@@ -44,7 +44,7 @@ export function Lesson({ level, after, practice, onResult, onExit, onDone, onNex
         <p className="eyebrow">Level {level.n} done</p>
         <h1>{lesson.title}</h1>
         <p className="lead">
-          {lesson.words.length} signs{recalled ? `, ${recalled[0]} of ${recalled[1]} from memory` : ''}.
+          {lesson.words.length} signs{recalled && recalled[1] ? `, ${recalled[0]} of ${recalled[1]} from memory` : ''}.
           {after ? ` Level ${after.n} is open.` : ' That was the last level.'}
         </p>
         <button className="pill big" onClick={after ? onNextLevel : onLevels}>{after ? `Play level ${after.n}` : 'All levels'}</button>

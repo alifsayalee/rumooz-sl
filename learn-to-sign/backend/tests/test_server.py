@@ -135,7 +135,11 @@ def test_IT22_sign_to_text_words_to_try(settings):
     """GET /api/recognise/words: Ali's demo words, or an empty list when his file is not there."""
     with client(settings) as c:
         words = c.get("/api/recognise/words").json()
-        assert isinstance(words, list) and all(isinstance(w, str) for w in words)
+        assert isinstance(words, list)
+        assert all(isinstance(w["word"], str) and isinstance(w["video"], bool) for w in words)
+        for w in words:
+            if w["video"]:
+                assert c.get(f"/api/video/{w['word']}").status_code == 200
 
 
 def test_IT23_links_for_a_shared_dashboard(settings):

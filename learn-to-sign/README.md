@@ -29,8 +29,10 @@ Rules the code keeps:
 3. **"Not sure" is an answer.** Below the cut-off (40 %, Ali's laptop-test value) the learner hears "not sure,
    try again", never right or wrong. The cut-off is to be set by measurement (`backend/evaluation/score_tries.py`).
 4. **No percentages, no method on screen.** Pass / try again / not sure only. A word the app does not grade
-   (`results/word_evidence.csv`) gets the learner's replay beside the teacher and "It matches / Try again"; the
-   learner is never told which words are graded. The numbers are shown only in a test session or with `?examiner`.
+   (`results/word_evidence.csv`, or not in the model's list) is copied along with the teacher, the camera on as a
+   mirror, then Next: nothing is recorded or judged, and the learner is not asked to judge it either. Recall from
+   memory at the end of a level uses only the checked signs. The numbers are shown only in a test session or with
+   `?examiner`.
 6. **Sit like the teacher, sign without the waiting.** The recogniser learned from people filmed head to waist in
    short clips. Before a try, a live coach in the browser (MediaPipe, the server's own model file) asks the learner
    to move back until the elbows are in the picture; after a try that is not a pass, a learner who sat too close is

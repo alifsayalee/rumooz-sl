@@ -8,7 +8,7 @@ Endpoints
     GET  /api/course          units -> lessons -> words (with Urdu, video link, tested or not)
     GET  /api/video/{gloss}   HFAD reference video of one word
     POST /api/recognise       sign to text: a recorded sign -> the word (no target word)
-    GET  /learn, /sign-to-text  the page (the dashboard is at /)
+    GET  /learn, /sign-to-text, /text-to-sign  the page (the dashboard is at /)
     GET  /api/landmark-model  the MediaPipe Holistic file, for the page's live framing coach
     /avatar, /clips_v4, /clips_v4_miko, /clips_hfad   Waleed's avatar and its sign clips, read straight from
                               text-to-sign (frontend/public/avatar and data/...), so his updates arrive with git pull
@@ -131,13 +131,23 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
             return {}
 
     @app.get("/api/recognise/words")
-    def recognise_words() -> list[str]:
-        """Words to try on the sign-to-text page: Ali's demo list (sign-to-text/configs/demo/recommended.json)."""
+    def recognise_words() -> list[dict]:
+        """Words to try on the sign-to-text page: Ali's demo list (sign-to-text/configs/demo/recommended.json),
+        each with whether this app has its reference video, and its page in the PSL dictionary."""
         path = Path(s.same_sign).with_name("recommended.json")
         try:
-            return [w["word"] for w in json.loads(path.read_text(encoding="utf-8"))]
-        except (OSError, ValueError, KeyError, TypeError):
+            rows = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
             return []
+        out = []
+        for r in rows:
+            if not isinstance(r, dict) or not r.get("word"):
+                continue
+            w = str(r["word"])
+            info = crs.words.get(w) or {}
+            has = bool(info.get("video")) and (Path(s.hfad_videos) / info["video"]).exists()
+            out.append({"word": w, "video": has, "url": str(r.get("url", ""))})
+        return out
 
     @app.post("/api/recognise")
     def recognise(video: UploadFile = File(...)) -> dict:
@@ -155,7 +165,7 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
         if folder.is_dir():
             app.mount(url, StaticFiles(directory=folder), name=url.strip("/"))
     dist = LEARNING / "frontend" / "dist"
-    for page in ("/learn", "/sign-to-text"):              # pages of the one-page app (Rumooz dashboard)
+    for page in ("/learn", "/sign-to-text", "/text-to-sign"):              # pages of the one-page app (Rumooz dashboard)
         app.add_api_route(page, lambda: FileResponse(dist / "index.html"), methods=["GET"], include_in_schema=False)
     if dist.is_dir():
         app.mount("/", StaticFiles(directory=dist, html=True), name="web")
