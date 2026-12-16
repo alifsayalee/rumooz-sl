@@ -176,7 +176,7 @@ Also not tried yet: two or three PSL users rating the same tries; a left-handed 
 - Look (branch `design-v3`; sources in the Claude Doc "Learn-to-sign: design plan"): one picture, a band of hand-drawn
   people (Open Peeps by Pablo Stanley, CC0, `frontend/src/assets/peeps/README.md`); a warm cream page, near-black
   text and one dark rounded button per screen (Headspace's style); pastels only as surfaces (the band's own fills);
-  levels one chapter at a time, each opening when the one before is done (game level-select screens). Fonts: Inter
+  levels one chapter at a time, the next one marked (game level-select screens). Fonts: Inter
   and Noto Nastaliq Urdu, OFL 1.1.
 - Feedback design: feedback after the try, not during it; the learner's own replay beside the teacher; slow
   motion and replay; pass / try again / not sure without numbers.
