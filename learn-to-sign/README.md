@@ -140,7 +140,8 @@ videos with the word model (only the change counts: the app model has seen these
 
 ## The avatar
 
-The teacher panel shows a Video / Avatar switch when Waleed's avatar is set up on the laptop, and words with no
+The teacher panel shows a Video / Avatar switch when Waleed's avatar is set up on the laptop (Video by default:
+the avatar's form of a sign can differ from HFAD's, see `docs/SDS.md` 5.6), and words with no
 HFAD video (hello, thank you, yes, please, eat, drink...) appear in the lessons only then. Nothing is copied: the
 page imports his player from `../text-to-sign/frontend/src`, and the server serves his `frontend/public/avatar` and
 `data/clips_v4`, `data/clips_v4_miko`, `data/hfad/clips` folders. To set it up, unzip `clips_v4.zip` and

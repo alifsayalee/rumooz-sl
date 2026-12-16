@@ -185,6 +185,7 @@ that). The live coach asks for the elbows before Record.
 
 ## 7. Not tested yet
 
-TC-W1 (correct signs by a PSL signer at a webcam); a usability test with learners (tasks and SUS); two or three PSL
+TC-W1 (correct signs by a PSL signer at a webcam); the avatar's signs shown to the word model
+(`evaluation/avatar_scores.py`, needs Waleed's clips); a learner copying the avatar instead of the video; a usability test with learners (tasks and SUS); two or three PSL
 users rating the same tries against the module's verdicts; a left-handed signer; poor light; non-sign tries by more
 people than the one in section 3.1.

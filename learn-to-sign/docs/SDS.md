@@ -160,6 +160,15 @@ below the picture, shoulders 32 % of the width apart. The coach asks, in order: 
 elbows in, not too far, centred, hands down; then "press Record". The framing ablation shows why: the same 40 HFAD
 signs pass 40/40 as filmed, 34/40 with the elbows cut off, 12/40 framed like a learner too close to a laptop.
 
+### 5.6 Sign variants and the avatar
+
+A PSL word can have more than one form. "new" is two-handed in the HFAD (Lahore) video and one-handed in the PSL
+dictionary (psl.org.pk) clip that Waleed's avatar is built from. The word model learns a word under one label from
+all its training signers (17 people for "new", `content/words.csv` column `people_in_training`), so a form that
+signers in its training used can pass, and a form none of them used is not expected to. All accuracy figures here
+are on human signers; avatar signs shown to the model (`evaluation/avatar_scores.py`) are not measured yet.
+So the teacher is the HFAD video by default, and the avatar is an extra view the learner can switch to.
+
 ## 6. User interface
 
 Screens: Welcome, Levels (one chapter at a time; next / open / done), Level (one sign per screen, the action in a
