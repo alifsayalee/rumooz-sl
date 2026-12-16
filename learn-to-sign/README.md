@@ -14,7 +14,7 @@ word model ships with the repo (`models/model.pt`), so a fresh clone scores trie
 `setup_model.bat`. The same server also gives the Rumooz dashboard its sign-to-text page (`../README.md`).
 
 **Documents** (all in this folder, nothing outside the repo is needed):
-[`docs/SRS.md`](docs/SRS.md) requirements, [`docs/SDS.md`](docs/SDS.md) design,
+[`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) the whole module in plain words, [`docs/SRS.md`](docs/SRS.md) requirements, [`docs/SDS.md`](docs/SDS.md) design,
 [`docs/TEST.md`](docs/TEST.md) test plan, cases, results and the requirement-to-test table,
 [`results/SUMMARY.md`](results/SUMMARY.md) the latest run of every test.
 

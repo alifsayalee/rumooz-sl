@@ -72,7 +72,7 @@ export function SignPractice({ word, practice, fromMemory = false, onResult, onN
         </figure>
       </div>
       {error && (
-        <div className="notice" role="alert"><p><b>Your try could not be sent.</b> Check that run.bat is still open, then record it again.</p></div>
+        <div className="notice" role="alert"><p><b>Your try could not be sent.</b> Check that the app's window (start_rumooz or run.bat) is still open, then record it again.</p></div>
       )}
       {sending && <Bar><button className="text-btn" disabled>Skip</button><button className="pill big" disabled>Checking…</button></Bar>}
     </div>

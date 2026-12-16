@@ -8,7 +8,7 @@ export function ServerDown({ onRetry }: { onRetry: () => void }) {
       <div className="state error">
         <span className="icon"><Retry size={26} /></span>
         <h3>Rumooz is not running on this computer</h3>
-        <p>Start run.bat in the learn-to-sign folder, then try again.</p>
+        <p>Start start_rumooz.bat (or run.bat in the learn-to-sign folder), then try again.</p>
         <button className="pill" onClick={onRetry}>Try again</button>
       </div>
     </div>

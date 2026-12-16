@@ -23,6 +23,9 @@ export function Teacher({ word, mirrored }: { word: Word; mirrored: boolean }) {
             <AvatarTeacher word={word.word} mirrored={mirrored} onMissing={() => setNoAvatarSign(true)} />
           </Suspense>
         : <SignVideo src={word.video} mirrored={mirrored} available={hasVideo} />}
+      {view === 'avatar' && hasVideo && word.graded && (
+        <p className="teacher-note">The camera learned this sign from real signers. If your try does not pass, copy the Video.</p>
+      )}
       {hasVideo && hasAvatar && (
         <div className="seg" role="group" aria-label="Teacher">
           <button className={view === 'video' ? 'on' : ''} aria-pressed={view === 'video'} onClick={() => setChoice('video')}>Video</button>
