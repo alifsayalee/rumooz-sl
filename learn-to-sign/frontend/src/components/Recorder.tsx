@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ADVICE } from '../lib/coach'
-import { UI } from '../lib/pictures'
 import { Bar } from './Bar'
-import { Pic } from './Pic'
 import { useCoach } from '../lib/useCoach'
 import { Camera } from './icons'
 
@@ -104,22 +102,22 @@ export function Recorder({ mirrored, onDone, onSkip }: { mirrored: boolean; onDo
           : <div className={`frame-guide ${advice === 'good' ? 'ok' : ''}`} aria-hidden />}
         {phase === 'ready' && advice && (
           <div className={`coach ${advice === 'good' ? 'ok' : 'fix'}`} role="status" aria-live="polite">
-            <Pic code={advice === 'good' ? UI.check : UI.ruler} size={26} />{ADVICE[advice]}
+            <span className="coach-dot" />{ADVICE[advice]}
           </div>
         )}
         {phase === 'countdown' && <div className="countdown">{count}</div>}
         {phase === 'recording' && <div className="rec-pill"><span className="rec-dot" />Recording</div>}
       </div>
       <Bar>
-        {onSkip ? <button className="btn ghost" onClick={onSkip} disabled={phase === 'countdown' || phase === 'recording'}>Skip</button> : <span />}
+        {onSkip ? <button className="text-btn" onClick={onSkip} disabled={phase === 'countdown' || phase === 'recording'}>Skip</button> : <span />}
         <p className="bar-hint">
           {phase === 'ready' && !advice && 'Sit back so you are seen from head to waist. Hands down to start.'}
           {phase === 'countdown' && 'Get ready: hands down.'}
           {phase === 'recording' && 'Sign it now, then put your hands down.'}
         </p>
         {phase === 'recording'
-          ? <button className="btn red big" onClick={() => recRef.current?.stop()}>Stop</button>
-          : <button className="btn green big" onClick={start} disabled={phase !== 'ready'}><Pic code={UI.camera} size={26} /> Record</button>}
+          ? <button className="pill big stop" onClick={() => recRef.current?.stop()}>Stop</button>
+          : <button className="pill big" onClick={start} disabled={phase !== 'ready'}>Record</button>}
       </Bar>
     </div>
   )

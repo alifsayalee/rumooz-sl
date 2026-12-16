@@ -4,8 +4,6 @@ import { AvatarContext } from '@t2s/avatars'
 import { useAvatarStage } from '@t2s/pages/useAvatarStage'
 import { ClipLoader, planFiles, planSigns, type Clip } from '@t2s/player'
 import synonyms from '@t2s/player/signSynonyms.json'
-import { UI } from '../lib/pictures'
-import { Pic } from './Pic'
 import { clipSource, loadHfadIndex, newHfadLoader, signLibrary, type SignLibrary } from '@t2s/signSources'
 
 /**
@@ -61,11 +59,10 @@ function Stage({ word, mirrored, onMissing }: { word: string; mirrored: boolean;
       <div className="avatar-box">
         <div ref={ref} className={mirrored ? 'avatar-stage mirrored' : 'avatar-stage'} />
         {(status || !clips) && <div className="avatar-wait">Loading the teacher…</div>}
-        <span className="video-tag blue">Avatar</span>
       </div>
       <div className="video-controls">
-        <button className={`chip ${slow ? 'on' : ''}`} aria-pressed={slow} onClick={() => setSlow(!slow)}><Pic code={UI.turtle} size={24} />Slow</button>
-        <button className="chip" onClick={() => clips && seq?.play(clips)}><Pic code={UI.replay} size={24} />Replay</button>
+        <button className={`chip ${slow ? 'on' : ''}`} aria-pressed={slow} onClick={() => setSlow(!slow)}>Slow</button>
+        <button className="chip" onClick={() => clips && seq?.play(clips)}>Replay</button>
       </div>
     </div>
   )

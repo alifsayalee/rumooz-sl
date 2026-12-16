@@ -4,7 +4,6 @@ import type { Status, TryResult, Word } from '../types'
 import { Bar } from './Bar'
 import { Compare, Feedback } from './Feedback'
 import { MirrorCard } from './MirrorCard'
-import { Pic } from './Pic'
 import { WordHead } from './WordHead'
 import { Recorder } from './Recorder'
 import { ModelNotice } from './StatusBar'
@@ -70,7 +69,7 @@ export function SignPractice({ word, practice, fromMemory = false, onResult, onN
       <div className="duo">
         <figure>
           {fromMemory
-            ? <div className="memory-card"><Pic word={word.word} size={120} /><p>The teacher shows it after your try.</p></div>
+            ? <div className="memory-card"><span className="memory-word">{word.word}</span><p>The teacher shows it after your try.</p></div>
             : <Teacher word={word} mirrored={mirrored} />}
         </figure>
         <figure>
@@ -80,7 +79,7 @@ export function SignPractice({ word, practice, fromMemory = false, onResult, onN
       {error && (
         <div className="notice" role="alert"><p><b>Your try could not be sent.</b> Check that run.bat is still open, then record it again.</p></div>
       )}
-      {sending && <Bar><button className="btn ghost" disabled>Skip</button><button className="btn green big" disabled>Checking…</button></Bar>}
+      {sending && <Bar><button className="text-btn" disabled>Skip</button><button className="pill big" disabled>Checking…</button></Bar>}
     </div>
   )
 }

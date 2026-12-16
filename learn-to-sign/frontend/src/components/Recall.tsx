@@ -1,9 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import type { Word } from '../types'
 import { SignPractice, type Practice } from './SignPractice'
-import { UI } from '../lib/pictures'
 import { Bar } from './Bar'
-import { Pic } from './Pic'
 import { Teacher } from './Teacher'
 import { WordHead } from './WordHead'
 
@@ -50,24 +48,23 @@ function SelfCheck({ word, mirrored, onResult, onNext }: {
   const rate = (v: string) => { onResult(v); onNext() }
   return (
     <div className="sign-screen">
-      <WordHead word={word} kicker="Sign it from memory" />
+      <WordHead word={word} kicker="From memory" />
       <div className="duo single">
         <figure>
           {shown
             ? <Teacher word={word} mirrored={mirrored} />
-            : <div className="memory-card"><Pic word={word.word} size={120} /><p>Sign it to yourself, then check with the teacher.</p></div>}
+            : <div className="memory-card"><span className="memory-word">{word.word}</span><p>Sign it to yourself, then check with the teacher.</p></div>}
         </figure>
       </div>
       {shown
         ? <Bar tone="info">
-            <div className="verdict"><span className="v-icon"><Pic code={UI.think} size={30} /></span>
-              <div><h2>Did you remember it?</h2><p>Be honest: it decides when this sign comes back.</p></div></div>
+            <div className="verdict"><div><h2>Did you remember it?</h2><p>Your answer decides when this sign comes back.</p></div></div>
             <div className="bar-actions">
-              <button className="btn ghost" onClick={() => rate('try_again')}>Not yet</button>
-              <button className="btn blue big" onClick={() => rate('pass')}>I got it</button>
+              <button className="text-btn" onClick={() => rate('try_again')}>Not yet</button>
+              <button className="pill big" onClick={() => rate('pass')}>I got it</button>
             </div>
           </Bar>
-        : <Bar><button className="btn ghost" onClick={onNext}>Skip</button><span /><button className="btn green big" onClick={() => setShown(true)}>Show the teacher</button></Bar>}
+        : <Bar><button className="text-btn" onClick={onNext}>Skip</button><span /><button className="pill big" onClick={() => setShown(true)}>Show the teacher</button></Bar>}
     </div>
   )
 }

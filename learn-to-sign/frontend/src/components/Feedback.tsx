@@ -9,7 +9,7 @@ import { Teacher } from './Teacher'
 
 /** Each verdict is shown by an icon, a word and a colour together, so it never rests on colour alone. */
 const VERDICT: Record<string, { title: string; tone: string; icon: ReactNode }> = {
-  pass: { title: 'Nicely done!', tone: 'good', icon: <Check size={30} /> },
+  pass: { title: 'Well done', tone: 'good', icon: <Check size={26} /> },
   not_sure: { title: 'Not sure', tone: 'unsure', icon: <Question size={30} /> },
   try_again: { title: 'Try again', tone: 'bad', icon: <Retry size={28} /> },
   no_sign: { title: 'No sign seen', tone: 'unsure', icon: <Minus size={28} /> },
@@ -46,8 +46,8 @@ export function Feedback({ word, result, ownUrl, mirrored, onRetry, onNext }: {
         </div>
         <div className="bar-actions">
           {passed
-            ? <><button className="btn ghost" onClick={onRetry}>Sign again</button><button className="btn green big" onClick={onNext}>Continue</button></>
-            : <><button className="btn ghost" onClick={onNext}>Skip</button><button className={`btn big ${v.tone === 'bad' ? 'red' : 'amber'}`} onClick={onRetry}>Sign again</button></>}
+            ? <><button className="text-btn" onClick={onRetry}>Sign again</button><button className="pill big" onClick={onNext}>Continue</button></>
+            : <><button className="text-btn" onClick={onNext}>Skip</button><button className="pill big" onClick={onRetry}>Sign again</button></>}
         </div>
       </Bar>
     </div>
@@ -74,8 +74,8 @@ export function Compare({ word, ownUrl, mirrored, onMatch, onRetry }: {
           <div><h2>Do they match?</h2><p>Watch both. Same hand shape, same place, same movement?</p></div>
         </div>
         <div className="bar-actions">
-          <button className="btn ghost" onClick={onRetry}>Try again</button>
-          <button className="btn blue big" onClick={onMatch}>It matches</button>
+          <button className="text-btn" onClick={onRetry}>Try again</button>
+          <button className="pill big" onClick={onMatch}>It matches</button>
         </div>
       </Bar>
     </div>
