@@ -177,7 +177,7 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width: 960, height: 720 } })
     await ctx.addInitScript(STEPPER)
     const page = await ctx.newPage()
-    await page.goto(`${BASE}/?page=letters&avatar=${AVATAR}`)
+    await page.goto(`${BASE}/?page=letters&avatar=${AVATAR}&pipeline=v4`)   // v4: complete signs (Miko plays its own v4 clips when they are there)
     await page.waitForFunction(() => window.__psl?.seq, null, { timeout: 60_000, polling: 200 })
     await page.waitForTimeout(1500)
     // a light plain background, like the walls in the training videos (Jensen's own is black, and MediaPipe
