@@ -37,7 +37,9 @@ def _lesson(client):
     course = client.get("/api/course").json()
     lessons = [lesson for u in course["units"] for lesson in u["lessons"]]
     assert lessons, "the demo has no lesson"
-    return lessons[0]
+    # words only the avatar shows (avatar:...) have no video and no recogniser label, so they are left out here;
+    # they appear in the course only on a laptop where the avatar is set up
+    return {**lessons[0], "words": [w for w in lessons[0]["words"] if not w["gloss"].startswith("avatar:")]}
 
 
 def _wait_ready(client):
