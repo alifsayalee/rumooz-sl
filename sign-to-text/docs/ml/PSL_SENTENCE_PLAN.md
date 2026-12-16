@@ -4767,3 +4767,50 @@ be tested (all HFAD people trained); the model with three people held out has 85
 
 **Not done.** No new live session with a camera (Ali's to start). Documents for the defence are not edited
 (Ali, 9 Dec: "don't change anything yet").
+
+---
+
+## Addendum 79: stage H, part 6 plan: part 4's MIX run with three HFAD people held out, run again with the model saved (16 Dec 2026, 10:01 PKT; written and built before any run of it)
+
+**Why.** Wania (learning module) needs the model file of `H4_MIX_front_HFAD3_27658` (Addendum 75): the model that
+never saw hfad_m1, person205 and person255. Part 4 did not save it (its wrapper refuses `--save-model`); only the two
+part 5 models with everybody were saved. Ali, 16 Dec: "pls retrain model.pt, wania needs it". This is not a new
+experiment: no model choice depends on it and the demo model stays `H5_MIX_front_ALL_27658` (Addendum 78).
+
+**Run (one GPU session, one run, about 45 minutes; kernel `rumooz-psl-sent-h6`, private):**
+
+| Run | What |
+|---|---|
+| `H6_MIX_front_HFAD3_27658` | exactly the recipe of `H4_MIX_front_HFAD3_27658` (6,420 outputs, start `P0_pre`, 27,658 steps, batch 32, the new pack's front clips of the HFAD people not held out added, MIX's clip draw with clip share 0.5, seed 0). ONE change: `model.pt` is saved. |
+
+**Code.** `scripts/psl_sent/h6_train_run.py` (new, a copy of `h5_train_run.py` with `--held-out HFAD3` and the one
+variant MIX): calls part 4's own wrapper (`h4_train_run.patch("MIX")`), then `h_train_run` with `--save-model`. No
+file of stage X, H, part 4 or part 5 is edited. Driver: RUNSET "h6" in `h_kaggle_driver.py`. Tests:
+`tests/test_psl_sent_h6.py`. Before the GPU session: a rehearsal on a no-GPU kernel (20 steps, never scored).
+
+**Checks, fixed now.**
+1. The run record must say: seed 0, clip share 0.5, held `HFAD3`, 18,706 training clips of 6,415 words (the numbers
+   of the part 4 run), model saved; code hashes equal to the local files.
+2. Beside the part 4 run, described only: right answers on the 2,301 held-out clips (part 4: 1,967) and on the
+   34-signer test (part 4: 802 of 853), test 5, and how many clips get a different first answer. Two GPU runs of one
+   recipe and seed need not agree clip by clip (Addendum 77: two seeds differed on 28 of 853 clips). A difference of
+   3 points or more on either test is named plainly; nothing else follows from it.
+
+**Limits known now.** The saved model is a second run of the recipe, not the very model that produced the files of
+Addendum 75; its own answer files are the ones that belong to it.
+
+**Private.** The run trains on the new HFAD pack and on 34-signer clips: the model, score lists and decoded rows stay
+on the private Kaggle output and under `data/raw/hfad_rep7/runs_h6/` (not in git). Sharing the model with the
+teammate is Ali's instruction; no PakSign or 34-signer per-clip rows are shared.
+
+### Addendum 79.1: the rehearsal's finding and the change (16 Dec 2026, 10:03 PKT; before any GPU run)
+
+The first rehearsal (kernel `rumooz-psl-sent-h6-rehearsal`, version 1) ended with exit 2 after 0.3 minutes:
+`REFUSED: --save-model: only X.1's ALL run saves its model`. The frozen `x_train_run.py` saves a model only when
+nobody is held out. The frozen file is not edited. Change in `h6_train_run.py` only: `--save-model` is no longer
+passed on; the wrapper writes `model.pt` itself, right after the training and before the tests are decoded (the
+place where `x_train_run.py` saves), with the same keys (`state_dict`, `tokens`, `settings`, `model_kwargs`). Its
+`settings` holds the run's name, seed, steps and held-out set; the full settings stay in `settings.json`, whose own
+flag `model_saved` stays false. `h6_run.json` records `model_saved` and the model's SHA-256. Training, data, seed and
+tests are untouched. One more check is added to check 1: the saved file loads and gives the run's own first answer
+on sample held-out clips.
