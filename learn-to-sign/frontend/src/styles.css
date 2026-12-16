@@ -80,11 +80,19 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 .module span { color: var(--ink-2); }
 .module .module-go { margin-top: auto; padding: 7px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; }
 .module.off .module-go { background: transparent; color: var(--muted); padding-left: 0; }
+/* sign to text */
+.s2t-head { text-align: center; margin: 4px auto 22px; }
+.s2t-head h1 { margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.03em; }
+.s2t-head p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+.s2t .duo figure { margin: 0; }
+.s2t .lesson-body { display: flex; flex-direction: column; justify-content: center; }
+.try-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 440px; }
+.try-words span { padding: 4px 11px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; }
 /* sign to text: the answer */
 .answer { width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; background: var(--card); border: 1.5px solid var(--line); display: flex;
   flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }
-.answer.word { background: var(--mint); border-color: var(--mint); }
-.answer.not_sure, .answer.no_sign { background: var(--butter); border-color: var(--butter); }
+.answer.v-word { background: var(--mint); border-color: var(--mint); }
+.answer.v-not_sure, .answer.v-no_sign { background: var(--butter); border-color: var(--butter); }
 .answer-word { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
 .answer-urdu { font-size: 40px; }
 .answer-msg { margin: 0; font-size: 18px; font-weight: 600; max-width: 420px; }

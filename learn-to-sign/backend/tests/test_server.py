@@ -129,3 +129,10 @@ def test_IT21_sign_to_text_names_the_sign_without_a_target(settings, monkeypatch
         j = r.json()
         assert j["verdict"] == "word" and j["word"] == "mother" and j["urdu"] == "ماں"
         assert j["top"][0][:3] == ["mother", 91.0, "mother"]
+
+
+def test_IT22_sign_to_text_words_to_try(settings):
+    """GET /api/recognise/words: Ali's demo words, or an empty list when his file is not there."""
+    with client(settings) as c:
+        words = c.get("/api/recognise/words").json()
+        assert isinstance(words, list) and all(isinstance(w, str) for w in words)

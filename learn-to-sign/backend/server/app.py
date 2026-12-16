@@ -17,6 +17,8 @@ Everything else is the built web page (learn-to-sign/frontend/dist), when it exi
 """
 from __future__ import annotations
 
+import json
+
 import tempfile
 import threading
 from contextlib import asynccontextmanager
@@ -118,6 +120,15 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
                                person=person)
 
     urdu = {w["model_label"]: w["urdu"] for w in crs.words.values() if w["model_label"] and w["urdu"]}
+
+    @app.get("/api/recognise/words")
+    def recognise_words() -> list[str]:
+        """Words to try on the sign-to-text page: Ali's demo list (sign-to-text/configs/demo/recommended.json)."""
+        path = Path(s.same_sign).with_name("recommended.json")
+        try:
+            return [w["word"] for w in json.loads(path.read_text(encoding="utf-8"))]
+        except (OSError, ValueError, KeyError, TypeError):
+            return []
 
     @app.post("/api/recognise")
     def recognise(video: UploadFile = File(...)) -> dict:

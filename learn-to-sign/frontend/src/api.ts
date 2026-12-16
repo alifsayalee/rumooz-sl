@@ -48,3 +48,5 @@ export async function recognise(video: Blob): Promise<Recognised> {
   if (!r.ok) throw new Error(`server said ${r.status}`)
   return r.json()
 }
+
+export const getTryWords = () => fetch('/api/recognise/words').then(r => (r.ok ? r.json() : [])) as Promise<string[]>
