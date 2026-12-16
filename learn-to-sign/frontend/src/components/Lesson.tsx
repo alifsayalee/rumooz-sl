@@ -1,61 +1,67 @@
-import { useMemo, useState } from 'react'
-import type { Lesson as LessonT, Word } from '../types'
-import { LearnCard } from './LearnCard'
-import { Quiz } from './Quiz'
-import { SignPractice } from './SignPractice'
+import { useEffect, useMemo, useState } from 'react'
+import type { Word } from '../types'
+import type { Level } from '../lib/levels'
+import { LessonShell } from './LessonShell'
+import { Band } from './Peep'
+import { Recall } from './Recall'
+import { SignPractice, type Practice } from './SignPractice'
 import { WatchSentence } from './WatchSentence'
 
 type Step =
-  | { kind: 'learn'; word: Word }
   | { kind: 'sign'; word: Word }
   | { kind: 'watch'; word: Word }
-  | { kind: 'quiz' }
+  | { kind: 'recall' }
   | { kind: 'done' }
 
 /**
- * One lesson: for each new sign, watch it then sign it; then a short understanding quiz on all of them;
- * then any watch-only sentence; then done. Learners may skip a sign: the recogniser can be wrong, and a
- * lesson should never get stuck on it.
+ * One level: for each new sign, one screen with the teacher beside the camera (watch, then sign); then every
+ * sign again from memory, in a new order (recall, not recognition of the video just seen); then any sentence to
+ * watch; then the level is done and the next one opens. Learners may skip a sign: the recogniser can be wrong,
+ * and a level should never get stuck on it.
  */
-export function Lesson({ lesson, pool, mirrored, onResult, onFinish, onExit }: {
-  lesson: LessonT; pool: Word[]; mirrored: boolean
-  onResult: (gloss: string, verdict: string) => void; onFinish: () => void; onExit: () => void
+export function Lesson({ level, after, practice, onResult, onExit, onDone, onNextLevel, onLevels }: {
+  level: Level; after?: Level; practice: Practice
+  onResult: (gloss: string, verdict: string) => void; onExit: () => void
+  onDone: () => void; onNextLevel: () => void; onLevels: () => void
 }) {
+  const lesson = level.lesson
   const steps = useMemo<Step[]>(() => [
-    ...lesson.words.flatMap(w => [{ kind: 'learn', word: w } as Step, { kind: 'sign', word: w } as Step]),
-    { kind: 'quiz' },
+    ...lesson.words.map(w => ({ kind: 'sign', word: w }) as Step),
+    { kind: 'recall' },
     ...lesson.watch.map(w => ({ kind: 'watch', word: w }) as Step),
     { kind: 'done' },
   ], [lesson])
   const [i, setI] = useState(0)
-  const [quizRight, setQuizRight] = useState<number | null>(null)
+  const [recalled, setRecalled] = useState<[number, number] | null>(null)
   const step = steps[i]
   const next = () => setI(Math.min(i + 1, steps.length - 1))
+  useEffect(() => { if (step.kind === 'done') onDone() }, [step.kind])   // eslint-disable-line react-hooks/exhaustive-deps
 
-  return (
-    <section className="lesson">
-      <header className="lesson-head">
-        <button className="link" onClick={onExit}>← All lessons</button>
+  if (step.kind === 'done') {
+    return (
+      <section className="finish">
+        <Band height={170} />
+        <p className="eyebrow">Level {level.n} done</p>
         <h1>{lesson.title}</h1>
-        <progress value={i} max={steps.length - 1} />
-      </header>
-      {step.kind === 'learn' && <LearnCard key={`l${i}`} word={step.word} mirrored={mirrored} onNext={next} />}
+        <p className="lead">
+          {lesson.words.length} signs{recalled ? `, ${recalled[0]} of ${recalled[1]} from memory` : ''}.
+          {after ? ` Level ${after.n} is open.` : ' That was the last level.'}
+        </p>
+        <button className="pill big" onClick={after ? onNextLevel : onLevels}>{after ? `Play level ${after.n}` : 'All levels'}</button>
+        {after && <button className="text-btn" onClick={onLevels}>All levels</button>}
+      </section>
+    )
+  }
+  return (
+    <LessonShell at={i} total={steps.length - 1} label={`Level ${level.n} · ${lesson.title}`} practice={practice} onExit={onExit}>
       {step.kind === 'sign' && (
-        <SignPractice key={`s${i}`} word={step.word} mirrored={mirrored}
+        <SignPractice key={`s${i}`} word={step.word} practice={practice}
           onResult={v => onResult(step.word.gloss, v)} onNext={next} />
       )}
-      {step.kind === 'quiz' && (
-        <Quiz words={lesson.words} pool={pool} mirrored={mirrored} onDone={r => { setQuizRight(r); next() }} />
+      {step.kind === 'recall' && (
+        <Recall words={lesson.words} practice={practice} onResult={onResult} onDone={(r, n) => { setRecalled([r, n]); next() }} />
       )}
-      {step.kind === 'watch' && <WatchSentence key={`w${i}`} sentence={step.word} mirrored={mirrored} onNext={next} />}
-      {step.kind === 'done' && (
-        <div className="done">
-          <h2>Lesson done</h2>
-          {quizRight !== null && <p>You understood {quizRight} of {lesson.words.length} signs in the quiz.</p>}
-          <p>The signs you practised will come back in <b>Review</b>, sooner if they were hard.</p>
-          <button className="primary big" onClick={onFinish}>Back to lessons</button>
-        </div>
-      )}
-    </section>
+      {step.kind === 'watch' && <WatchSentence key={`w${i}`} sentence={step.word} mirrored={practice.mirrored} onNext={next} />}
+    </LessonShell>
   )
 }

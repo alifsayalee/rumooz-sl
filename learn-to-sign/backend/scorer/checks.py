@@ -80,6 +80,21 @@ def framing(clip: Clip) -> Check:
     return Check(True, "ok", details)
 
 
+TOO_CLOSE = ("Your elbows were out of the picture. Sit back so the camera sees you down to the waist, "
+             "like the teacher, then sign again.")
+
+
+def too_close(clip: Clip) -> bool:
+    """In at least half the frames an elbow or a shoulder is outside the picture: the learner sits too close.
+    The recogniser learned from people filmed head to waist. HFAD videos cropped like a learner close to a
+    laptop (shoulders at the bottom edge) passed 12 of 40 times instead of 40 of 40 (results/framing_ablation.jsonl)."""
+    if not clip.n_frames:
+        return False
+    p = clip.xy75[:, [C.L_SHOULDER, C.R_SHOULDER, 13, 14], :]
+    out = (p[..., 1] > 1.0) | (p[..., 0] < 0.0) | (p[..., 0] > 1.0)
+    return bool(out.any(axis=1).mean() >= 0.5)
+
+
 def movement(clip: Clip) -> Check:
     """A hand went up from rest (Ali's cut rule, one sign per clip, so repeats=False)."""
     seg = C.segment_sign(clip.xy75, fps=clip.fps, width=clip.width, height=clip.height, repeats=False)

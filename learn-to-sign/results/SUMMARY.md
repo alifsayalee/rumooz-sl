@@ -1,7 +1,7 @@
-# Learn-to-sign test results (2026-12-15 12:26)
+# Learn-to-sign test results (2026-12-16 13:28)
 
-* Unit + integration + system (Python): 39 pass, 0 fail, 0 skipped
-* Unit (web): 6 pass, 0 fail, 0 skipped
+* Unit + integration + system (Python): 45 pass, 0 fail, 0 skipped
+* Unit (web): 8 pass, 0 fail, 0 skipped
 * Unseen-people scorer: 3 pass, 0 fail
 
 | Test | Result | What |
@@ -26,8 +26,16 @@
 | UT-31 | PASS | table counts false passes of non signs |
 | UT-32 | PASS | load tries rescores labelled points |
 | UT-33 | PASS | three rates and the word rule |
+| UT-34 | PASS | wilson range matches the abstract |
+| UT-35 | PASS | untested is not failed |
+| UT-36 | PASS | clip verdicts at a cut off |
+| UT-37 | PASS | results per person with intervals |
+| UT-38 | PASS | a learner placed like the training videos is told to record |
+| UT-39 | PASS | sitting too close: elbows below the picture |
 | UT-40 | PASS | a first pass stays in box 1 and is due again today |
+| UT-41 | PASS | sitting too close is named |
 | UT-41 | PASS | passes climb the boxes, a miss falls back to box 1 |
+| UT-42 | PASS | a try is cut to the sign |
 | UT-42 | PASS | not sure and no sign change nothing |
 | UT-43 | PASS | a sign never really tried is not due |
 | UT-50 | PASS | frameAt picks the frame shown at a time |
@@ -37,7 +45,7 @@
 | IT-03 | PASS | lesson words have several signers and are not repeated |
 | IT-04 | PASS | watch only videos exist |
 | IT-05 | PASS | plain word drops sign list marks |
-| IT-06 | PASS | demo lessons use only verified words |
+| IT-06 | PASS | every lesson word is shown and graded follows the evidence |
 | IT-10 | PASS | course and status |
 | IT-11 | PASS | reference video only for known words |
 | IT-12 | PASS | try without model still runs the checks |
@@ -46,7 +54,7 @@
 | IT-15 | PASS | unknown word is refused |
 | IT-16 | PASS | test session label is logged |
 | IT-20 | PASS | real word predictor answers through the slot |
-| ST-01 | PASS | the demo course opens with only verified words |
+| ST-01 | PASS | the course opens with every lesson word |
 | ST-02 | PASS | one lesson has a reference video for every word |
 | ST-03 | PASS | signing every word of the lesson returns feedback |
 | ST-04 | PASS | a non sign and a wrong sign in the lesson do not pass |

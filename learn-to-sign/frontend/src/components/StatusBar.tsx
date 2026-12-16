@@ -1,15 +1,37 @@
 import type { Status } from '../types'
+import { Retry } from './icons'
 
-/** Says plainly what this computer can and cannot do right now. */
-export function StatusBar({ status }: { status: Status | null }) {
-  if (!status) return <div className="status warn">Cannot reach the local server. Start it (learn-to-sign/README.md, "Run").</div>
-  const notes: string[] = []
-  if (!status.landmark_model) notes.push('The MediaPipe model file is missing, so tries cannot be read.')
-  if (!status.reference_videos) notes.push('The HFAD reference videos are not downloaded.')
+/** The page cannot reach the local Python server: nothing works until run.bat is started. */
+export function ServerDown({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="page-error">
+      <div className="state error">
+        <span className="icon"><Retry size={26} /></span>
+        <h3>Rumooz is not running on this computer</h3>
+        <p>Start run.bat in the learn-to-sign folder, then try again.</p>
+        <button className="pill" onClick={onRetry}>Try again</button>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Said plainly before a try when this computer cannot score it: what still works and what does not.
+ * Shown on the practice screen only, never on the home page.
+ */
+export function ModelNotice({ status }: { status: Status | null | undefined }) {
+  if (!status) return null
   const s = status.recogniser.state
-  if (s === 'missing_model') notes.push('The word model is not installed: your tries are checked (are you in the picture, did you sign) but not scored.')
-  else if (s === 'starting') notes.push('The word model is starting…')
-  else if (s === 'failed' || s === 'missing_python') notes.push(`The word model could not start (${s}${status.recogniser.error ? ': ' + status.recogniser.error : ''}).`)
-  if (!notes.length) return null
-  return <div className="status">{notes.map(n => <p key={n}>{n}</p>)}</div>
+  if (!status.landmark_model) {
+    return <div className="notice" role="status"><p><b>Tries can't be read on this computer.</b> The body-points model is missing: run setup.bat again.</p></div>
+  }
+  if (s === 'starting') {
+    return <div className="notice" role="status"><span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} />
+      <p><b>The sign checker is starting.</b> This takes a few seconds the first time.</p></div>
+  }
+  if (s === 'missing_model' || s === 'missing_python' || s === 'failed') {
+    return <div className="notice" role="status"><p><b>Scoring is off on this computer.</b> Your try is still checked (are you in the
+      picture, did you sign), but not marked right or wrong. {s === 'missing_model' ? 'The word model file is not installed.' : 'The word model could not start.'}</p></div>
+  }
+  return null
 }

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import checks
+from .cut import sign_part
 from .config import Settings
 from .decide import decide, load_groups
 from .points import Clip, as_overlay, extract, read_video, save_npz
@@ -25,11 +26,14 @@ def points_from_video(video: Path, s: Settings) -> Clip:
 
 
 def run(video: Path, word: str, target_label: str, s: Settings, recogniser: Recogniser,
-        points: Callable[[Path, Settings], Clip] = points_from_video, session: str = "learn") -> dict:
+        points: Callable[[Path, Settings], Clip] = points_from_video, session: str = "learn",
+        person: str = "") -> dict:
     """word: what the learner sees (e.g. "mother"); target_label: the recogniser's label for that sign;
-    session: "learn" (normal use) or, in a test recording session, "sign" / "non_sign" (what the person did)."""
+    session: "learn" (normal use) or, in a test recording session, "sign" / "non_sign" (what the person did);
+    person: in a test session, who signed (from ?person=), so results can be reported per person."""
     t0 = time.perf_counter()
-    out: dict = {"word": word, "target_label": target_label, "session": session, "verdict": ERROR, "message": "",
+    out: dict = {"word": word, "target_label": target_label, "session": session, "person": person,
+                 "verdict": ERROR, "message": "",
                  "checks": {},
                  "top": [], "decision": None, "points_file": None, "ms": {}}
     try:
@@ -45,7 +49,7 @@ def run(video: Path, word: str, target_label: str, s: Settings, recogniser: Reco
             c = check(clip)
             out["checks"][name] = c.as_dict()
             if not c.ok:
-                out.update(verdict=NO_SIGN, message=c.message)
+                out.update(verdict=NO_SIGN, message=checks.TOO_CLOSE if checks.too_close(clip) else c.message)
                 return _finish(out, s, t0)
 
         if not recogniser.ready:
@@ -54,13 +58,17 @@ def run(video: Path, word: str, target_label: str, s: Settings, recogniser: Reco
             return _finish(out, s, t0)
 
         t1 = time.perf_counter()
-        answer = recogniser.score(npz)
+        part, span = sign_part(clip)                     # the sign without the rest around it (scorer/cut.py)
+        out["cut"] = list(span) if span else None
+        answer = recogniser.score(npz if span is None else save_npz(part, npz.with_name(npz.stem + ".sign.npz")))
         out["ms"]["model"] = round((time.perf_counter() - t1) * 1000)
         if not answer.get("ok"):
             raise RuntimeError(answer.get("error", "the recogniser gave no answer"))
         out["top"] = answer["top"]
         d = decide(answer["top"], target_label, word, s.not_sure_pct, load_groups(s.same_sign))
         out.update(verdict=d.verdict, message=d.message, decision=d.as_dict())
+        if d.verdict != "pass" and checks.too_close(clip):          # the likely reason: say how to fix it
+            out.update(message=checks.TOO_CLOSE, tip="too_close")
     except Exception as e:  # noqa: BLE001  (the learner sees a plain message; the log keeps the error)
         out.update(verdict=ERROR, message="Something went wrong reading that try. Please try again.",
                    error=f"{type(e).__name__}: {e}")

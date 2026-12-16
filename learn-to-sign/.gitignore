@@ -1,6 +1,8 @@
 # on this laptop only: learner tries (points), the word model file, research notes
 data/
-models/
+# the word model ships with the repo (private team repo, 27 MB); any other file in models/ stays local
+models/*
+!models/model.pt
 research/
 # Python environments and caches
 .venv*/

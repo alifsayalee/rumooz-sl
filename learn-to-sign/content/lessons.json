@@ -1,188 +1,453 @@
 {
-  "status": "Draft order, built from beginner sign courses (BSL Level 1, Signing Naturally, ISLRTC basic course: meeting people first, then everyday life) and the parent studies (lessons around daily routines). Only signs with an HFAD reference video and a recogniser label are used; HFAD has no video for salaam or thank you. 'Tested on new people' marks the 45 signs Ali tested on 8 people the model never saw; every word still needs our own recordings (content/tested.csv) before it counts as tested in the app.",
-  "units": [
+ "level": 1,
+ "status": "Level 1 (abstract and method: Lesson order, Levels). Built by backend/scripts/build_lessons.py.",
+ "avatar_words": {
+  "hello": {
+   "urdu": "ہیلو",
+   "roman_urdu": "hello"
+  },
+  "thank you": {
+   "urdu": "شکریہ",
+   "roman_urdu": "shukriya"
+  },
+  "yes": {
+   "urdu": "ہاں",
+   "roman_urdu": "haan"
+  },
+  "please": {
+   "urdu": "مہربانی",
+   "roman_urdu": "meherbani"
+  },
+  "baby": {
+   "urdu": "بچہ",
+   "roman_urdu": "bacha"
+  },
+  "eat": {
+   "urdu": "کھانا",
+   "roman_urdu": "khana"
+  },
+  "drink": {
+   "urdu": "پینا",
+   "roman_urdu": "peena"
+  },
+  "sit": {
+   "urdu": "بیٹھیں",
+   "roman_urdu": "baithein"
+  },
+  "yesterday": {
+   "urdu": "گزشتہ کل",
+   "roman_urdu": "guzishta kal"
+  },
+  "two": {
+   "urdu": "دو",
+   "roman_urdu": "do"
+  },
+  "three": {
+   "urdu": "تین",
+   "roman_urdu": "teen"
+  }
+ },
+ "units": [
+  {
+   "id": "u1",
+   "title": "Meeting people",
+   "goal": "Greet someone and ask who they are.",
+   "lessons": [
     {
-      "id": "meeting",
-      "title": "Meeting people",
-      "goal": "Ask someone's name and say who you are.",
-      "lessons": [
-        {
-          "id": "meeting-1",
-          "title": "You and me",
-          "words": [
-            "aap",
-            "i(me)",
-            "name",
-            "what"
-          ],
-          "watch": [
-            "aap-ka-nam-kya(what)-hy"
-          ]
-        },
-        {
-          "id": "meeting-2",
-          "title": "Who is it?",
-          "words": [
-            "who",
-            "friend",
-            "teacher",
-            "student",
-            "good"
-          ]
-        }
-      ]
+     "id": "u1-1",
+     "title": "Hello",
+     "words": [
+      "avatar:hello",
+      "aap",
+      "good",
+      "avatar:thank you",
+      "avatar:yes"
+     ],
+     "watch": []
     },
     {
-      "id": "family",
-      "title": "My family",
-      "goal": "Name the people at home.",
-      "lessons": [
-        {
-          "id": "family-1",
-          "title": "Parents and siblings",
-          "words": [
-            "mother",
-            "papa",
-            "sister",
-            "brother"
-          ]
-        },
-        {
-          "id": "family-2",
-          "title": "Children",
-          "words": [
-            "son",
-            "daughter",
-            "boy",
-            "girl"
-          ]
-        },
-        {
-          "id": "family-3",
-          "title": "Husband, wife and we",
-          "words": [
-            "husband",
-            "wife",
-            "family",
-            "we"
-          ]
-        }
-      ]
+     "id": "u1-2",
+     "title": "Who are you?",
+     "words": [
+      "who",
+      "what",
+      "name",
+      "we",
+      "not"
+     ],
+     "watch": [
+      "aap-ka-nam-kya(what)-hy"
+     ]
     },
     {
-      "id": "mealtime",
-      "title": "Mealtime",
-      "goal": "Name food and drink at the table.",
-      "lessons": [
-        {
-          "id": "mealtime-1",
-          "title": "At the table",
-          "words": [
-            "milk",
-            "roti",
-            "rice",
-            "bread"
-          ]
-        },
-        {
-          "id": "mealtime-2",
-          "title": "Hot or cold?",
-          "words": [
-            "hot",
-            "cold",
-            "apple",
-            "banana"
-          ]
-        },
-        {
-          "id": "mealtime-3",
-          "title": "More fruit",
-          "words": [
-            "mango",
-            "grape",
-            "melon"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "colours",
-      "title": "Colours",
-      "goal": "Say what colour something is.",
-      "lessons": [
-        {
-          "id": "colours-1",
-          "title": "First colours",
-          "words": [
-            "color",
-            "red",
-            "blue",
-            "yellow"
-          ]
-        },
-        {
-          "id": "colours-2",
-          "title": "Light and dark",
-          "words": [
-            "white",
-            "black",
-            "pink"
-          ]
-        },
-        {
-          "id": "colours-3",
-          "title": "More colours",
-          "words": [
-            "purple",
-            "grey"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "day",
-      "title": "Through the day",
-      "goal": "Ask someone to come, go, look and help.",
-      "lessons": [
-        {
-          "id": "day-1",
-          "title": "Come, go, see",
-          "words": [
-            "aao",
-            "jao",
-            "dekho",
-            "help"
-          ],
-          "watch": [
-            "tm-aao",
-            "main(i)-aaun",
-            "hm(we)-jaein-gy",
-            "wo-aaia(came)"
-          ]
-        },
-        {
-          "id": "day-2",
-          "title": "Doing things",
-          "words": [
-            "make",
-            "find",
-            "use"
-          ],
-          "watch": [
-            "apna(zati)-kam-kro"
-          ]
-        },
-        {
-          "id": "day-3",
-          "title": "How was it?",
-          "words": [
-            "new",
-            "easy",
-            "difficult",
-            "wrong"
-          ]
-        }
-      ]
+     "id": "u1-3",
+     "title": "People you meet",
+     "words": [
+      "friend",
+      "teacher",
+      "student",
+      "welcome(reception)",
+      "avatar:please"
+     ],
+     "watch": []
     }
-  ]
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Family",
+   "goal": "Name the people at home.",
+   "lessons": [
+    {
+     "id": "u2-1",
+     "title": "Parents",
+     "words": [
+      "mother",
+      "papa",
+      "brother",
+      "sister"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u2-2",
+     "title": "Husband and wife",
+     "words": [
+      "wife",
+      "husband",
+      "family",
+      "avatar:baby"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u2-3",
+     "title": "Children",
+     "words": [
+      "daughter",
+      "son",
+      "boy",
+      "girl"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Mealtime",
+   "goal": "Name food and drink at the table.",
+   "lessons": [
+    {
+     "id": "u3-1",
+     "title": "At the table",
+     "words": [
+      "avatar:eat",
+      "avatar:drink",
+      "milk",
+      "rice",
+      "roti"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u3-2",
+     "title": "In the kitchen",
+     "words": [
+      "bread",
+      "egg",
+      "sugar",
+      "salt",
+      "tea"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u3-3",
+     "title": "Fruit",
+     "words": [
+      "apple",
+      "banana",
+      "mango",
+      "grape",
+      "juice"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Colours",
+   "goal": "Say what colour something is.",
+   "lessons": [
+    {
+     "id": "u4-1",
+     "title": "First colours",
+     "words": [
+      "color",
+      "red",
+      "blue",
+      "yellow",
+      "pink"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u4-2",
+     "title": "Light and dark",
+     "words": [
+      "black",
+      "white",
+      "brown",
+      "grey",
+      "purple"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Feelings and health",
+   "goal": "Say how you feel and ask for help.",
+   "lessons": [
+    {
+     "id": "u5-1",
+     "title": "How do you feel?",
+     "words": [
+      "happiness",
+      "unhappy",
+      "angry(displeased)",
+      "worry",
+      "ill"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u5-2",
+     "title": "At the doctor",
+     "words": [
+      "ache",
+      "doctor(physician)",
+      "hospital",
+      "medication"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "title": "School",
+   "goal": "Talk about the school day.",
+   "lessons": [
+    {
+     "id": "u6-1",
+     "title": "In class",
+     "words": [
+      "school",
+      "book",
+      "pen",
+      "pencil",
+      "bag(noun)"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u6-2",
+     "title": "School life",
+     "words": [
+      "classroom",
+      "play(sports)",
+      "examination"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "title": "Doing things",
+   "goal": "Ask someone to come, go, look and help.",
+   "lessons": [
+    {
+     "id": "u7-1",
+     "title": "Help me",
+     "words": [
+      "dekhein",
+      "help",
+      "find",
+      "use",
+      "work"
+     ],
+     "watch": [
+      "apna(zati)-kam-kro"
+     ]
+    },
+    {
+     "id": "u7-2",
+     "title": "Come and go",
+     "words": [
+      "aaein",
+      "jaein",
+      "avatar:sit",
+      "give",
+      "wake"
+     ],
+     "watch": [
+      "tm-aao",
+      "hm(we)-jaein-gy"
+     ]
+    },
+    {
+     "id": "u7-3",
+     "title": "Try it",
+     "words": [
+      "try",
+      "make"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "title": "Describing",
+   "goal": "Say what something is like.",
+   "lessons": [
+    {
+     "id": "u8-1",
+     "title": "Easy or difficult?",
+     "words": [
+      "new",
+      "easy",
+      "difficult",
+      "wrong",
+      "beautiful"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u8-2",
+     "title": "Hot or cold?",
+     "words": [
+      "hot",
+      "cold"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u9",
+   "title": "Around us",
+   "goal": "Name places and animals near home.",
+   "lessons": [
+    {
+     "id": "u9-1",
+     "title": "Places",
+     "words": [
+      "house",
+      "mosque",
+      "market",
+      "shop",
+      "road"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u9-2",
+     "title": "Town and country",
+     "words": [
+      "garden",
+      "city",
+      "village",
+      "zoo"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u9-3",
+     "title": "Animals",
+     "words": [
+      "cat",
+      "dog",
+      "cow"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u10",
+   "title": "Time",
+   "goal": "Say when something happens.",
+   "lessons": [
+    {
+     "id": "u10-1",
+     "title": "Day and night",
+     "words": [
+      "day",
+      "night",
+      "evening",
+      "today",
+      "tomorrow"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u10-2",
+     "title": "Weeks and years",
+     "words": [
+      "week",
+      "month",
+      "year",
+      "avatar:yesterday"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u10-3",
+     "title": "Days of the week",
+     "words": [
+      "sunday",
+      "friday"
+     ],
+     "watch": []
+    }
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Numbers",
+   "goal": "Count from one to ten.",
+   "lessons": [
+    {
+     "id": "u11-1",
+     "title": "One to five",
+     "words": [
+      "1",
+      "avatar:two",
+      "avatar:three",
+      "4",
+      "5"
+     ],
+     "watch": []
+    },
+    {
+     "id": "u11-2",
+     "title": "Six to ten",
+     "words": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "watch": []
+    }
+   ]
+  }
+ ]
 }

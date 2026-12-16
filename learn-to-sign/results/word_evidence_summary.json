@@ -1,0 +1,58 @@
+{
+ "rule": {
+  "max_upper": 0.8,
+  "min_confused": 2
+ },
+ "cuts": {
+  "40": {
+   "clips": {
+    "w34": {
+     "pass": 787,
+     "try_again": 40,
+     "not_sure": 13,
+     "checks": 13
+    },
+    "h4": {
+     "pass": 1947,
+     "try_again": 272,
+     "not_sure": 82
+    }
+   },
+   "words": {
+    "total": 754,
+    "off": 122,
+    "off_rejects": 63,
+    "off_confused": 69,
+    "on": 632,
+    "on_with_teacher_video": 620
+   }
+  },
+  "60": {
+   "clips": {
+    "w34": {
+     "pass": 781,
+     "not_sure": 34,
+     "try_again": 25,
+     "checks": 13
+    },
+    "h4": {
+     "pass": 1861,
+     "try_again": 179,
+     "not_sure": 261
+    }
+   },
+   "words": {
+    "total": 754,
+    "off": 120,
+    "off_rejects": 88,
+    "off_confused": 40,
+    "on": 634,
+    "on_with_teacher_video": 621
+   }
+  }
+ },
+ "sources": {
+  "w34": "results/w34_top5.jsonl (app model, Addendum 77)",
+  "h4": "Ali's heldout_decoded.jsonl, run H4_MIX_front_HFAD3_27658 (Addendum 75), not in git"
+ }
+}

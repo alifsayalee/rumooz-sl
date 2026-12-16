@@ -1,23 +1,43 @@
 import { useEffect, useState } from 'react'
-import { sendTry } from '../api'
-import type { TryResult, Word } from '../types'
-import { Feedback } from './Feedback'
+import { sendTry, testSession } from '../api'
+import type { Status, TryResult, Word } from '../types'
+import { Bar } from './Bar'
+import { Compare, Feedback } from './Feedback'
+import { MirrorCard } from './MirrorCard'
+import { WordHead } from './WordHead'
 import { Recorder } from './Recorder'
-import { SignVideo } from './SignVideo'
+import { ModelNotice } from './StatusBar'
+import { Teacher } from './Teacher'
 
-/** One sign: watch the teacher, record yourself, get feedback, try again or go on. */
-export function SignPractice({ word, mirrored, onResult, onNext }: {
-  word: Word; mirrored: boolean; onResult: (verdict: string) => void; onNext: () => void
+/** Settings the practice screens share (kept by App in this browser). */
+export interface Practice {
+  mirrored: boolean; setMirrored: (on: boolean) => void
+  mirrorSeen: boolean; onMirrorSeen: () => void
+  status: Status | null | undefined
+}
+
+/**
+ * One sign: its picture and word, the teacher beside the camera; record; then feedback in the bottom bar.
+ * Every word looks the same to the learner. A graded word gets a verdict from the recogniser; any other word
+ * gets the learner's own replay beside the teacher and the learner says whether it matched (no verdict is
+ * invented). In a test recording session every try goes to the server, so it is saved with its label.
+ * fromMemory: only the picture and the word until after the try (end-of-lesson recall and review).
+ */
+export function SignPractice({ word, practice, fromMemory = false, onResult, onNext }: {
+  word: Word; practice: Practice; fromMemory?: boolean; onResult: (verdict: string) => void; onNext: () => void
 }) {
-  const [result, setResult] = useState<TryResult | null>(null)
+  const [result, setResult] = useState<TryResult | 'compare' | null>(null)
   const [ownUrl, setOwnUrl] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
+  const { mirrored } = practice
+  const scored = word.graded || testSession() !== null
 
   useEffect(() => () => { if (ownUrl) URL.revokeObjectURL(ownUrl) }, [ownUrl])
 
   async function send(video: Blob) {
     setOwnUrl(URL.createObjectURL(video))     // the video stays in this browser for the replay
+    if (!scored) { setResult('compare'); return }
     setSending(true)
     setError('')
     try {
@@ -31,24 +51,45 @@ export function SignPractice({ word, mirrored, onResult, onNext }: {
     }
   }
 
+  if (!practice.mirrorSeen) {
+    return <MirrorCard mirrored={mirrored} setMirrored={practice.setMirrored} onDone={practice.onMirrorSeen} />
+  }
+  if (result === 'compare') {
+    return <Compare word={word} ownUrl={ownUrl} mirrored={mirrored}
+      onMatch={() => { onResult('pass'); onNext() }} onRetry={() => { onResult('try_again'); setResult(null) }} />
+  }
   if (result) {
     return <Feedback word={word} result={result} ownUrl={ownUrl} mirrored={mirrored}
       onRetry={() => setResult(null)} onNext={onNext} />
   }
   return (
-    <div className="practice">
-      <h2>Your turn: sign <em>{word.word}</em></h2>
-      <div className="compare">
+    <div className="sign-screen">
+      <WordHead word={word} kicker={fromMemory ? 'Sign it from memory' : 'New sign'} />
+      {scored && <ModelNotice status={practice.status} />}
+      <div className="duo">
         <figure>
-          <SignVideo src={word.video} mirrored={mirrored} available={word.video_available} />
-          <figcaption>Teacher</figcaption>
+          {fromMemory
+            ? <div className="memory-card"><span className="memory-word">{word.word}</span><p>The teacher shows it after your try.</p></div>
+            : <Teacher word={word} mirrored={mirrored} />}
         </figure>
         <figure>
-          {sending ? <div className="video waiting">Reading your sign…</div> : <Recorder mirrored={mirrored} onDone={send} />}
+          {sending ? <Scoring /> : <Recorder mirrored={mirrored} onDone={send} onSkip={onNext} />}
         </figure>
       </div>
-      {error && <p className="warn">Could not send the try: {error}</p>}
-      <button className="link" onClick={onNext}>Skip this sign</button>
+      {error && (
+        <div className="notice" role="alert"><p><b>Your try could not be sent.</b> Check that run.bat is still open, then record it again.</p></div>
+      )}
+      {sending && <Bar><button className="text-btn" disabled>Skip</button><button className="pill big" disabled>Checking…</button></Bar>}
+    </div>
+  )
+}
+
+/** Shown while the server reads the try (about 3 seconds on a laptop CPU). */
+function Scoring() {
+  return (
+    <div className="state wait" role="status" aria-live="polite">
+      <span className="spinner" />
+      <h3>Checking your sign…</h3>
     </div>
   )
 }

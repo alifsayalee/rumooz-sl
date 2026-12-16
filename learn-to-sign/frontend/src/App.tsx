@@ -1,24 +1,42 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getCourse, getStatus, testSession } from './api'
-import { CourseMap } from './components/CourseMap'
 import { Lesson } from './components/Lesson'
+import { Levels } from './components/Levels'
 import { Review } from './components/Review'
-import { StatusBar } from './components/StatusBar'
+import { ServerDown } from './components/StatusBar'
+import { Welcome } from './components/Welcome'
+import { current, levels } from './lib/levels'
 import { due, record } from './lib/review'
 import { load, save, type Progress } from './lib/store'
+import { AvatarReady } from './lib/teacherPrefs'
 import type { Course, Status, Word } from './types'
 
-type Screen = { kind: 'course' } | { kind: 'lesson'; id: string } | { kind: 'review'; words: Word[] }
+type Screen =
+  | { kind: 'welcome' } | { kind: 'levels' }
+  | { kind: 'level'; id: string } | { kind: 'review'; words: Word[] }
 
+/** Settings kept in this browser: mirror view, and whether the mirror card was seen. */
+function useFlag(key: string, on: string, initial: boolean) {
+  const [v, setV] = useState(() => { const s = localStorage.getItem(key); return s === null ? initial : s === on })
+  useEffect(() => localStorage.setItem(key, v ? on : 'off'), [key, on, v])
+  return [v, setV] as const
+}
+
+/**
+ * Pages, one task each: Welcome (one button), Levels (one chapter at a time), a Level (one sign at a time),
+ * Level complete (next level). Look: the Claude Doc "Learn-to-sign: design plan".
+ */
 export function App() {
   const [course, setCourse] = useState<Course | null>(null)
-  const [status, setStatus] = useState<Status | null>(null)
+  const [status, setStatus] = useState<Status | null | undefined>(undefined)   // undefined: not asked yet
   const [error, setError] = useState('')
-  const [screen, setScreen] = useState<Screen>({ kind: 'course' })
+  const [screen, setScreen] = useState<Screen>({ kind: 'welcome' })
   const [progress, setProgress] = useState<Progress>(load)
-  const [mirrored, setMirrored] = useState(() => localStorage.getItem('rumooz-mirror') !== 'off')
+  const [mirrored, setMirrored] = useFlag('rumooz-mirror', 'on', true)
+  const [mirrorSeen, setMirrorSeen] = useFlag('rumooz-mirror-card', 'seen', false)
 
-  useEffect(() => { getCourse().then(setCourse).catch(e => setError(String(e))) }, [])
+  const loadCourse = () => { setError(''); getCourse().then(setCourse).catch(e => setError(String(e))) }
+  useEffect(loadCourse, [])
   useEffect(() => {                                   // the word model may still be starting: ask again
     const ask = () => getStatus().then(setStatus).catch(() => setStatus(null))
     ask()
@@ -26,59 +44,59 @@ export function App() {
     return () => clearInterval(t)
   }, [])
   useEffect(() => save(progress), [progress])
-  useEffect(() => localStorage.setItem('rumooz-mirror', mirrored ? 'on' : 'off'), [mirrored])
+  useEffect(() => { window.scrollTo(0, 0) }, [screen])   // braces: scrollTo may return a promise
 
+  const all = useMemo(() => (course ? levels(course) : []), [course])
   const words = useMemo(() => {
     const m = new Map<string, Word>()
-    course?.units.forEach(u => u.lessons.forEach(l => l.words.forEach(w => m.set(w.gloss, w))))
+    all.forEach(l => l.lesson.words.forEach(w => m.set(w.gloss, w)))
     return m
-  }, [course])
-  const pool = useMemo(() => [...words.values()], [words])   // stable: the quiz must not reshuffle on re-render
+  }, [all])
   const dueWords = due(progress.deck, Date.now()).map(g => words.get(g)).filter((w): w is Word => !!w)
+  const next = current(all, progress.lessonsDone)
 
   const onResult = (gloss: string, verdict: string) =>
     setProgress(p => ({ ...p, deck: record(p.deck, gloss, verdict, Date.now()) }))
-  const lesson = screen.kind === 'lesson' ? course?.units.flatMap(u => u.lessons).find(l => l.id === screen.id) : undefined
+  const practice = { mirrored, setMirrored, mirrorSeen, onMirrorSeen: () => setMirrorSeen(true), status }
+  const level = screen.kind === 'level' ? all.find(l => l.lesson.id === screen.id) : undefined
+  const after = level ? all[level.n] : undefined          // the level after this one, if any
+  const inside = screen.kind === 'level' || screen.kind === 'review'
 
   return (
-    <div className="app">
-      <header className="top">
-        <div className="brand">Rumooz <span>learn Pakistan Sign Language</span></div>
-        <label className="mirror">
-          <input type="checkbox" checked={mirrored} onChange={e => setMirrored(e.target.checked)} />
-          Mirror view
-        </label>
-      </header>
-      <p className="mirror-rule">
-        {mirrored
-          ? 'Mirror view is on: the teacher and your camera are shown like a mirror. Move the hand that is on the same side of the screen as the teacher’s.'
-          : 'Mirror view is off: the teacher is shown as you would see them face to face. Their right hand is on your left.'}
-      </p>
-      <StatusBar status={status} />
-      {testSession() && (
-        <div className="status test">
-          Test recording session: every try is saved as <b>{testSession() === 'sign' ? 'a real sign of the word shown' : 'NOT a sign (resting, scratching, waving…)'}</b>.
-        </div>
-      )}
-      {error && <p className="warn">Could not load the lessons: {error}</p>}
-      {course && screen.kind === 'course' && (
-        <CourseMap course={course} done={progress.lessonsDone} dueCount={dueWords.length}
-          onLesson={id => setScreen({ kind: 'lesson', id })} onReview={() => setScreen({ kind: 'review', words: dueWords })} />
-      )}
-      {course && lesson && (
-        <Lesson lesson={lesson} pool={pool} mirrored={mirrored} onResult={onResult}
-          onExit={() => setScreen({ kind: 'course' })}
-          onFinish={() => {
-            setProgress(p => ({ ...p, lessonsDone: [...new Set([...p.lessonsDone, lesson.id])] }))
-            setScreen({ kind: 'course' })
-          }} />
-      )}
-      {course && screen.kind === 'review' && (
-        <Review words={screen.words} mirrored={mirrored} onResult={onResult} onExit={() => setScreen({ kind: 'course' })} />
-      )}
-      <footer className="credit">
-        Sign videos: Hamza Foundation Academy for the Deaf, Lahore (HFAD), CC BY 4.0, via sign-language-translator/sign-language-datasets.
-      </footer>
-    </div>
+    <AvatarReady.Provider value={!!status?.avatar}>
+      <div className="app">
+        {testSession() && (
+          <div className="test-banner">
+            Test recording: every try is saved as <b>{testSession() === 'sign' ? 'a real sign of the word shown' : 'NOT a sign (resting, scratching, waving…)'}</b>.
+          </div>
+        )}
+        {!inside && (
+          <header className="top">
+            <button className="wordmark" onClick={() => setScreen({ kind: 'welcome' })}>Rumooz</button>
+            {screen.kind === 'levels' && <span className="top-note">Learn to sign</span>}
+          </header>
+        )}
+        {(error || status === null) && !course && <ServerDown onRetry={loadCourse} />}
+        {course && screen.kind === 'welcome' && (
+          <Welcome next={next} started={progress.lessonsDone.length > 0} dueCount={dueWords.length}
+            onPlay={() => next && setScreen({ kind: 'level', id: next.lesson.id })}
+            onLevels={() => setScreen({ kind: 'levels' })}
+            onReview={() => setScreen({ kind: 'review', words: dueWords })} />
+        )}
+        {course && screen.kind === 'levels' && (
+          <Levels course={course} done={progress.lessonsDone} onLevel={id => setScreen({ kind: 'level', id })} />
+        )}
+        {course && level && (
+          <Lesson key={level.lesson.id} level={level} after={after} practice={practice} onResult={onResult}
+            onExit={() => setScreen({ kind: 'levels' })}
+            onDone={() => setProgress(p => ({ ...p, lessonsDone: [...new Set([...p.lessonsDone, level.lesson.id])] }))}
+            onNextLevel={() => setScreen(after ? { kind: 'level', id: after.lesson.id } : { kind: 'levels' })}
+            onLevels={() => setScreen({ kind: 'levels' })} />
+        )}
+        {course && screen.kind === 'review' && (
+          <Review words={screen.words} practice={practice} onResult={onResult} onExit={() => setScreen({ kind: 'welcome' })} />
+        )}
+      </div>
+    </AvatarReady.Provider>
   )
 }

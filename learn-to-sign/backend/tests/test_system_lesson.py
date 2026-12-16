@@ -37,7 +37,9 @@ def _lesson(client):
     course = client.get("/api/course").json()
     lessons = [lesson for u in course["units"] for lesson in u["lessons"]]
     assert lessons, "the demo has no lesson"
-    return lessons[0]
+    # words only the avatar shows (avatar:...) have no video and no recogniser label, so they are left out here;
+    # they appear in the course only on a laptop where the avatar is set up
+    return {**lessons[0], "words": [w for w in lessons[0]["words"] if not w["gloss"].startswith("avatar:")]}
 
 
 def _wait_ready(client):
@@ -56,6 +58,8 @@ def _answers(monkeypatch, tops):
 
     def save(made, path):
         out = real_save(made, path)
+        if out.name.endswith(".sign.npz"):          # the cut sign of the same try: same answer (fake_predictor.py)
+            return out
         top = pending.pop(0)
         out.with_suffix(".answer.json").write_text(json.dumps({"ok": True, "top": top}), encoding="utf-8")
         return out
@@ -63,14 +67,14 @@ def _answers(monkeypatch, tops):
     monkeypatch.setattr(attempt, "save_npz", save)
 
 
-def test_ST01_the_demo_course_opens_with_only_verified_words(tmp_path, monkeypatch):
+def test_ST01_the_course_opens_with_every_lesson_word(tmp_path, monkeypatch):
     s = _settings(tmp_path, monkeypatch)
     with TestClient(create_app(s, recogniser=Recogniser([sys.executable, "-I", str(FAKE)]))) as c:
         course = c.get("/api/course").json()
         assert c.get("/api/status").status_code == 200
         words = [w for u in course["units"] for lesson in u["lessons"] for w in lesson["words"]]
         assert words
-        assert all(w["tested"] == "yes" for w in words)
+        assert any(w["graded"] for w in words) and any(not w["graded"] for w in words)
         assert course["status"]
 
 
