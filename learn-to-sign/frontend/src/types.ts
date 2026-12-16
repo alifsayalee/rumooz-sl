@@ -10,6 +10,7 @@ export interface Word {
   in_unseen_people_test: boolean
   people_in_training: number
   tested: string           // our own recordings: "yes", "no" or "" (not yet)
+  graded: boolean          // the camera try gets a verdict (results/word_evidence.csv); else record and compare
   video: string
   video_available: boolean
 }
@@ -23,6 +24,7 @@ export interface Status {
   landmark_model: boolean
   reference_videos: boolean
   not_sure_pct: number
+  avatar: boolean          // Waleed's avatar and its clips are on this computer
 }
 
 export type Verdict = 'pass' | 'not_sure' | 'try_again' | 'no_sign' | 'no_model' | 'error'

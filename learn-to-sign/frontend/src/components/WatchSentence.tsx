@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import type { Word } from '../types'
-import { SignBadge } from './LearnCard'
 import { SignVideo } from './SignVideo'
 
 /** A short sentence to watch and understand (not scored). The meaning is shown when the learner asks. */
@@ -9,7 +8,6 @@ export function WatchSentence({ sentence, mirrored, onNext }: { sentence: Word; 
   return (
     <div className="panel">
       <p className="kicker">Watch a sentence</p>
-      <SignBadge word={sentence} />
       <p className="hint">You know some of these signs now. Watch, guess the meaning, then check.</p>
       <SignVideo src={sentence.video} mirrored={mirrored} available={sentence.video_available} />
       {shown

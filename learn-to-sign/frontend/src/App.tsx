@@ -6,12 +6,13 @@ import { Review } from './components/Review'
 import { ServerDown } from './components/StatusBar'
 import { Hand } from './components/icons'
 import { due, record } from './lib/review'
+import { AvatarReady } from './lib/teacherPrefs'
 import { load, save, type Progress } from './lib/store'
 import type { Course, Status, Word } from './types'
 
 type Screen = { kind: 'course' } | { kind: 'lesson'; id: string } | { kind: 'review'; words: Word[] }
 
-/** Settings kept in this browser: mirror view, whether the mirror card was seen, the examiner view. */
+/** Settings kept in this browser: mirror view, and whether the mirror card was seen. */
 function useFlag(key: string, on: string, initial: boolean) {
   const [v, setV] = useState(() => { const s = localStorage.getItem(key); return s === null ? initial : s === on })
   useEffect(() => localStorage.setItem(key, v ? on : 'off'), [key, on, v])
@@ -26,7 +27,6 @@ export function App() {
   const [progress, setProgress] = useState<Progress>(load)
   const [mirrored, setMirrored] = useFlag('rumooz-mirror', 'on', true)
   const [mirrorSeen, setMirrorSeen] = useFlag('rumooz-mirror-card', 'seen', false)
-  const [examiner, setExaminer] = useFlag('rumooz-examiner', 'on', false)
 
   const loadCourse = () => { setError(''); getCourse().then(setCourse).catch(e => setError(String(e))) }
   useEffect(loadCourse, [])
@@ -43,16 +43,16 @@ export function App() {
     course?.units.forEach(u => u.lessons.forEach(l => l.words.forEach(w => m.set(w.gloss, w))))
     return m
   }, [course])
-  const pool = useMemo(() => [...words.values()], [words])   // stable: the quiz must not reshuffle on re-render
   const dueWords = due(progress.deck, Date.now()).map(g => words.get(g)).filter((w): w is Word => !!w)
 
   const onResult = (gloss: string, verdict: string) =>
     setProgress(p => ({ ...p, deck: record(p.deck, gloss, verdict, Date.now()) }))
   const lesson = screen.kind === 'lesson' ? course?.units.flatMap(u => u.lessons).find(l => l.id === screen.id) : undefined
-  const practice = { mirrored, setMirrored, mirrorSeen, onMirrorSeen: () => setMirrorSeen(true), examiner, setExaminer, status }
+  const practice = { mirrored, setMirrored, mirrorSeen, onMirrorSeen: () => setMirrorSeen(true), status }
   const home = () => setScreen({ kind: 'course' })
 
   return (
+    <AvatarReady.Provider value={!!status?.avatar}>
     <div className="app">
       <header className="top">
         <button className="brand" onClick={home} aria-label="Rumooz home">
@@ -78,7 +78,7 @@ export function App() {
             onLesson={id => setScreen({ kind: 'lesson', id })} onReview={() => setScreen({ kind: 'review', words: dueWords })} />
         )}
         {course && lesson && (
-          <Lesson lesson={lesson} pool={pool} practice={practice} onResult={onResult} onExit={home}
+          <Lesson lesson={lesson} practice={practice} onResult={onResult} onExit={home}
             onFinish={() => {
               setProgress(p => ({ ...p, lessonsDone: [...new Set([...p.lessonsDone, lesson.id])] }))
               home()
@@ -92,7 +92,9 @@ export function App() {
         <p>Sign videos and the moving points on the home page: Hamza Foundation Academy for the Deaf, Lahore (HFAD), CC BY 4.0,
           via sign-language-translator/sign-language-datasets.</p>
         <p>Your camera video stays on this computer: only the body points of each try are kept.</p>
+        {status?.avatar && <p>Avatar and its signs: Waleed's text-to-sign module (psl.org.pk signs by FESF, and HFAD).</p>}
       </footer>
     </div>
+    </AvatarReady.Provider>
   )
 }

@@ -1,34 +1,41 @@
 import { useEffect, useState } from 'react'
-import { sendTry } from '../api'
+import { sendTry, testSession } from '../api'
 import type { Status, TryResult, Word } from '../types'
-import { Feedback } from './Feedback'
+import { Compare, Feedback } from './Feedback'
 import { MirrorCard } from './MirrorCard'
 import { Recorder } from './Recorder'
-import { SignVideo } from './SignVideo'
 import { ModelNotice } from './StatusBar'
+import { Teacher } from './Teacher'
 
 /** Settings the practice screens share (kept by App in this browser). */
 export interface Practice {
   mirrored: boolean; setMirrored: (on: boolean) => void
   mirrorSeen: boolean; onMirrorSeen: () => void
-  examiner: boolean; setExaminer: (on: boolean) => void
   status: Status | null | undefined
 }
 
-/** One sign: watch the teacher, record yourself, get feedback, try again or go on. */
-export function SignPractice({ word, practice, review = false, onResult, onNext }: {
-  word: Word; practice: Practice; review?: boolean; onResult: (verdict: string) => void; onNext: () => void
+/**
+ * One sign: the teacher beside the camera; record; then feedback. Every word looks the same to the learner.
+ * A graded word gets a verdict from the recogniser; any other word gets the learner's own replay beside the
+ * teacher and the learner says whether it matched (no verdict is invented). In a test recording session every
+ * try goes to the server, so it is saved with its label.
+ * fromMemory: the teacher is hidden until after the try (end-of-lesson recall and review).
+ */
+export function SignPractice({ word, practice, fromMemory = false, onResult, onNext }: {
+  word: Word; practice: Practice; fromMemory?: boolean; onResult: (verdict: string) => void; onNext: () => void
 }) {
-  const [result, setResult] = useState<TryResult | null>(null)
+  const [result, setResult] = useState<TryResult | 'compare' | null>(null)
   const [ownUrl, setOwnUrl] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const { mirrored } = practice
+  const scored = word.graded || testSession() !== null
 
   useEffect(() => () => { if (ownUrl) URL.revokeObjectURL(ownUrl) }, [ownUrl])
 
   async function send(video: Blob) {
     setOwnUrl(URL.createObjectURL(video))     // the video stays in this browser for the replay
+    if (!scored) { setResult('compare'); return }
     setSending(true)
     setError('')
     try {
@@ -45,20 +52,25 @@ export function SignPractice({ word, practice, review = false, onResult, onNext 
   if (!practice.mirrorSeen) {
     return <MirrorCard mirrored={mirrored} setMirrored={practice.setMirrored} onDone={practice.onMirrorSeen} />
   }
+  if (result === 'compare') {
+    return <Compare word={word} ownUrl={ownUrl} mirrored={mirrored}
+      onMatch={() => { onResult('pass'); onNext() }} onRetry={() => { onResult('try_again'); setResult(null) }} />
+  }
   if (result) {
     return <Feedback word={word} result={result} ownUrl={ownUrl} mirrored={mirrored}
-      examiner={practice.examiner} setExaminer={practice.setExaminer}
       onRetry={() => setResult(null)} onNext={onNext} />
   }
   return (
     <div className="panel">
-      <p className="kicker">{review ? 'Review: sign it from memory' : 'Your turn'}</p>
-      <h2>Sign <em>{word.word}</em></h2>
-      <ModelNotice status={practice.status} />
+      <p className="kicker">{fromMemory ? 'From memory' : 'Your turn'}</p>
+      <h2>Sign <em>{word.word}</em> <span className="urdu" lang="ur" dir="rtl">{word.urdu}</span></h2>
+      {scored && <ModelNotice status={practice.status} />}
       <div className="compare">
         <figure>
-          <SignVideo src={word.video} mirrored={mirrored} available={word.video_available} />
-          <figcaption>Teacher</figcaption>
+          {fromMemory
+            ? <div className="memory-card"><span>{word.word}</span><span className="urdu" lang="ur" dir="rtl">{word.urdu}</span>
+                <p>The teacher shows it after your try.</p></div>
+            : <Teacher word={word} mirrored={mirrored} />}
         </figure>
         <figure>
           {sending ? <Scoring /> : <Recorder mirrored={mirrored} onDone={send} />}
@@ -74,20 +86,11 @@ export function SignPractice({ word, practice, review = false, onResult, onNext 
 
 /** Shown while the server reads the try (about 3 seconds on a laptop CPU). */
 function Scoring() {
-  const [t, setT] = useState(0)
-  useEffect(() => {
-    const id = setInterval(() => setT(x => x + 1), 900)
-    return () => clearInterval(id)
-  }, [])
-  const steps = ['Finding your hands and body', 'Checking that you signed', 'Comparing with the teacher']
   return (
     <div className="state wait" role="status" aria-live="polite">
       <span className="spinner" />
-      <h3>Reading your sign…</h3>
+      <h3>Checking your sign…</h3>
       <div className="scoring-bar"><div /></div>
-      <ul className="scoring-steps">
-        {steps.map((s, i) => <li key={s} className={i < t ? 'done' : ''}><span>{i < t ? '✓' : '·'}</span>{s}</li>)}
-      </ul>
     </div>
   )
 }

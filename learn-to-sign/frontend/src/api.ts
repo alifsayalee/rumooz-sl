@@ -14,6 +14,12 @@ export function testSession(): string | null {
   return t === 'sign' || t === 'non_sign' ? t : null
 }
 
+/** Model details (top answers, checks, timing) are for the team only: shown in a test session or with ?examiner. */
+export function examinerMode(): boolean {
+  const q = new URLSearchParams(window.location.search)
+  return testSession() !== null || q.has('examiner')
+}
+
 /** In a test session, who is signing (?person=wania): results are reported per person, never pooled blindly. */
 export function testPerson(): string {
   return (new URLSearchParams(window.location.search).get('person') ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30)

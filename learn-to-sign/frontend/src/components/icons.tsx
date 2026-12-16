@@ -9,6 +9,8 @@ export const Retry = ({ size = 28 }: { size?: number }) =>
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...P}><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4.5h4.5" /></svg>
 export const Minus = ({ size = 28 }: { size?: number }) =>
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...P}><path d="M6 12h12" /></svg>
+export const Eye = ({ size = 28 }: { size?: number }) =>
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...P}><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></svg>
 export const Close = ({ size = 20 }: { size?: number }) =>
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...P}><path d="M6 6l12 12M18 6L6 18" /></svg>
 export const Camera = ({ size = 26 }: { size?: number }) =>

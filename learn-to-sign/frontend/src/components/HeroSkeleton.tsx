@@ -79,7 +79,6 @@ export function HeroSkeleton() {
   return (
     <div className="hero-stage">
       <canvas ref={canvasRef} role="img" aria-label={s ? `Moving points of the sign "${s.word}"` : 'Moving sign points'} />
-      <span className="hero-tag">Points from a real signer</span>
       {s && (
         <div className="hero-caption">
           <b>{s.word}</b>

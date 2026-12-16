@@ -63,14 +63,14 @@ def _answers(monkeypatch, tops):
     monkeypatch.setattr(attempt, "save_npz", save)
 
 
-def test_ST01_the_demo_course_opens_with_only_verified_words(tmp_path, monkeypatch):
+def test_ST01_the_course_opens_with_every_lesson_word(tmp_path, monkeypatch):
     s = _settings(tmp_path, monkeypatch)
     with TestClient(create_app(s, recogniser=Recogniser([sys.executable, "-I", str(FAKE)]))) as c:
         course = c.get("/api/course").json()
         assert c.get("/api/status").status_code == 200
         words = [w for u in course["units"] for lesson in u["lessons"] for w in lesson["words"]]
         assert words
-        assert all(w["tested"] == "yes" for w in words)
+        assert any(w["graded"] for w in words) and any(not w["graded"] for w in words)
         assert course["status"]
 
 

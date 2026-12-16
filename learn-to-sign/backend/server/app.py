@@ -7,6 +7,8 @@ Endpoints
     GET  /api/status          what is installed: MediaPipe model, word model, reference videos
     GET  /api/course          units -> lessons -> words (with Urdu, video link, tested or not)
     GET  /api/video/{gloss}   HFAD reference video of one word
+    /avatar, /clips_v4, /clips_v4_miko, /clips_hfad   Waleed's avatar and its sign clips, read straight from
+                              text-to-sign (frontend/public/avatar and data/...), so his updates arrive with git pull
     POST /api/try             form: gloss + video (one try, webm/mp4) [+ session] -> verdict and message
 Everything else is the built web page (learn-to-sign/frontend/dist), when it exists.
 """
@@ -27,6 +29,12 @@ from scorer.recogniser import Recogniser
 
 from .course import Course
 
+TEXT_TO_SIGN = LEARNING.parent / "text-to-sign"
+# URL -> folder of Waleed's module. The clips are not in git: text-to-sign/README.md, "Get the data".
+AVATAR_FILES = {"/avatar": TEXT_TO_SIGN / "frontend" / "public" / "avatar",
+                "/clips_v4": TEXT_TO_SIGN / "data" / "clips_v4",
+                "/clips_v4_miko": TEXT_TO_SIGN / "data" / "clips_v4_miko",
+                "/clips_hfad": TEXT_TO_SIGN / "data" / "hfad" / "clips"}
 MAX_UPLOAD_BYTES = 30 * 1024 * 1024     # a 10 s webcam clip is a few MB
 # "learn" = normal use. In a test recording session (page opened with ?test=sign or ?test=non_sign) every try is
 # labelled with what the person really did, so evaluation/score_tries.py can measure the scorer.
@@ -37,7 +45,7 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
                course: Course | None = None, points=attempt.points_from_video) -> FastAPI:
     s = settings or load_settings()
     rec = recogniser or Recogniser.from_settings(s)
-    crs = course or Course()
+    crs = course or Course(cut=s.not_sure_pct)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -52,7 +60,9 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
         return {"recogniser": rec.status(),
                 "landmark_model": Path(s.task_model).exists(),
                 "reference_videos": Path(s.hfad_videos).is_dir(),
-                "not_sure_pct": s.not_sure_pct}
+                "not_sure_pct": s.not_sure_pct,
+                "avatar": (AVATAR_FILES["/clips_v4"] / "clips_index.json").exists()
+                          and (AVATAR_FILES["/avatar"] / "jensen1.vrm").exists()}
 
     @app.get("/api/course")
     def get_course() -> dict:
@@ -91,6 +101,9 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
             return attempt.run(path, w["word"], w["model_label"], s, rec, points=points, session=session,
                                person=person)
 
+    for url, folder in AVATAR_FILES.items():
+        if folder.is_dir():
+            app.mount(url, StaticFiles(directory=folder), name=url.strip("/"))
     dist = LEARNING / "frontend" / "dist"
     if dist.is_dir():
         app.mount("/", StaticFiles(directory=dist, html=True), name="web")

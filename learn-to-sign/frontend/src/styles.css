@@ -170,6 +170,22 @@ button:focus-visible, input:focus-visible, label:focus-within { outline: 2px sol
 .video-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .video-missing { width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--stage); color: var(--muted); display: flex;
   align-items: center; justify-content: center; padding: 24px; font-size: 14px; }
+/* the teacher: video or Waleed's avatar, with one small switch when both exist */
+.teacher { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.compare .teacher { max-width: none; }
+.seg { display: inline-flex; background: var(--neutral-soft); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink-2); padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(20, 32, 28, 0.15); font-weight: 600; }
+.avatar-box { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--stage); }
+.avatar-stage { position: absolute; inset: 0; }
+.avatar-stage.mirrored { transform: scaleX(-1); }
+.avatar-wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+/* from memory: the word only, where the teacher will be shown after the try */
+.memory-card { width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--accent-soft); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 20px; box-sizing: border-box; }
+.memory-card > span:first-child { font-size: 40px; font-weight: 700; color: var(--ink); }
+.memory-card .urdu { font-size: 28px; }
+.memory-card p { color: var(--muted); margin: 8px 0 0; }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
 .compare figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .compare .sign-video { max-width: none; }

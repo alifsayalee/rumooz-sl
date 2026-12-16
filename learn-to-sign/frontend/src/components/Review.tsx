@@ -4,7 +4,7 @@ import { Close } from './icons'
 import { SignPractice, type Practice } from './SignPractice'
 import { StepDots } from './StepDots'
 
-/** Signs that are due again (lib/review.ts), signed from memory first: the teacher video is shown beside. */
+/** Signs that are due again (lib/review.ts), signed from memory: the teacher is shown after the try. */
 export function Review({ words, practice, onResult, onExit }: {
   words: Word[]; practice: Practice; onResult: (gloss: string, verdict: string) => void; onExit: () => void
 }) {
@@ -27,7 +27,7 @@ export function Review({ words, practice, onResult, onExit }: {
         <h1>Review</h1>
         <StepDots at={i} total={words.length} />
       </header>
-      <SignPractice key={words[i].gloss} word={words[i]} practice={practice} review
+      <SignPractice key={words[i].gloss} word={words[i]} practice={practice} fromMemory
         onResult={v => onResult(words[i].gloss, v)} onNext={() => setI(i + 1)} />
     </section>
   )

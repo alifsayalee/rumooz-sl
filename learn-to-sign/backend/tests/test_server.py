@@ -37,8 +37,8 @@ def test_IT10_course_and_status(settings):
     with client(settings) as c:
         course = c.get("/api/course").json()
         words = {w["gloss"]: w for u in course["units"] for lesson in u["lessons"] for w in lesson["words"]}
-        assert words, "the demo course has no verified words"
-        assert all(w["tested"] == "yes" for w in words.values())
+        assert words and all(isinstance(w["graded"], bool) for w in words.values())
+        assert isinstance(c.get("/api/status").json()["avatar"], bool)
         if "mother" in words:
             assert words["mother"]["video_available"] and words["mother"]["urdu"] == "ماں"
         if "sister" in words:

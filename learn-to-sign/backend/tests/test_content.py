@@ -42,16 +42,13 @@ def test_IT04_watch_only_videos_exist():
     assert course.glosses("watch") and all(g in course.words for g in course.glosses("watch"))
 
 
-def test_IT06_demo_lessons_use_only_verified_words():
+def test_IT06_every_lesson_word_is_shown_and_graded_follows_the_evidence():
     course = Course()
     demo = course.as_dict()
-    glosses = [w["gloss"] for u in demo["units"] for lesson in u["lessons"] for w in lesson["words"]]
-    assert glosses, "the demo has no verified words"
-    assert set(glosses) <= set(course.glosses())
-    assert all(course.tested[g]["result"] == "yes" for g in glosses)
-    for u in demo["units"]:
-        for lesson in u["lessons"]:
-            assert lesson["words"], lesson["id"]
+    words = {w["gloss"]: w for u in demo["units"] for lesson in u["lessons"] for w in lesson["words"]}
+    assert set(words) == set(course.glosses())                 # no word is dropped by a rule
+    assert words["rice"]["graded"] and not words["roti"]["graded"]   # word_evidence.csv at 60%: rice on, roti off
+    assert words["papa"]["graded"]                              # papa shares father's row (same_sign.json)
 
 
 def test_IT05_plain_word_drops_sign_list_marks():

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import type { TryResult, Word } from '../types'
-import { Check, Minus, Question, Retry } from './icons'
+import { examinerMode } from '../api'
+import { Check, Eye, Minus, Question, Retry } from './icons'
 import { OwnReplay } from './OwnReplay'
-import { SignVideo } from './SignVideo'
+import { Teacher } from './Teacher'
 
 /** Each verdict is shown by an icon, a word and a colour together, so it never rests on colour alone. */
 const VERDICT: Record<string, { title: string; look: string; icon: ReactNode }> = {
@@ -18,14 +19,14 @@ const CHECK_NAMES: Record<string, string> = { framing: 'In the picture', movemen
 const TIME_NAMES: Record<string, string> = { points: 'Reading body points', model: 'Word model', total: 'Total' }
 
 /**
- * Feedback after the try (never during it): the verdict, large, with one sentence; then the teacher's video
- * beside the learner's own replay so they can compare. Learners never see percentages: those are in the
- * Examiner view, off by default.
+ * Feedback after the try (never during it): the verdict, large, with one sentence; then the teacher beside the
+ * learner's own replay so they can compare. Learners never see percentages or body points: those are for the
+ * team, shown only in a test session or with ?examiner in the address.
  */
-export function Feedback({ word, result, ownUrl, mirrored, examiner, setExaminer, onRetry, onNext }: {
-  word: Word; result: TryResult; ownUrl: string; mirrored: boolean
-  examiner: boolean; setExaminer: (on: boolean) => void; onRetry: () => void; onNext: () => void
+export function Feedback({ word, result, ownUrl, mirrored, onRetry, onNext }: {
+  word: Word; result: TryResult; ownUrl: string; mirrored: boolean; onRetry: () => void; onNext: () => void
 }) {
+  const examiner = examinerMode()
   const v = VERDICT[result.verdict] ?? VERDICT.error
   const passed = result.verdict === 'pass'
   return (
@@ -39,12 +40,11 @@ export function Feedback({ word, result, ownUrl, mirrored, examiner, setExaminer
       </div>
       <div className="compare">
         <figure>
-          <SignVideo src={word.video} mirrored={mirrored} available={word.video_available} />
-          <figcaption>Teacher</figcaption>
+          <Teacher word={word} mirrored={mirrored} />
         </figure>
         <figure>
-          <OwnReplay url={ownUrl} overlay={result.overlay} mirrored={mirrored} />
-          <figcaption>You, with the points the computer saw</figcaption>
+          <OwnReplay url={ownUrl} overlay={examiner ? result.overlay : undefined} mirrored={mirrored} />
+          <figcaption>You</figcaption>
         </figure>
       </div>
       <div className="actions">
@@ -53,11 +53,33 @@ export function Feedback({ word, result, ownUrl, mirrored, examiner, setExaminer
           : <><button className="btn primary big" onClick={onRetry}>Sign it again</button><button className="btn big" onClick={onNext}>Next</button></>}
       </div>
       {examiner && <ExaminerView word={word} result={result} />}
-      <div className="feedback-foot">
-        <label className="switch">
-          <input type="checkbox" checked={examiner} onChange={e => setExaminer(e.target.checked)} />
-          <span>Examiner view</span>
-        </label>
+    </div>
+  )
+}
+
+/** A word the app does not grade: the learner's replay beside the teacher, and the learner decides. */
+export function Compare({ word, ownUrl, mirrored, onMatch, onRetry }: {
+  word: Word; ownUrl: string; mirrored: boolean; onMatch: () => void; onRetry: () => void
+}) {
+  return (
+    <div className="panel feedback">
+      <div className="verdict neutral" role="status">
+        <span className="v-icon"><Eye size={32} /></span>
+        <div className="v-text">
+          <h2>Compare</h2>
+          <p>Watch both. Do your hands match the teacher's?</p>
+        </div>
+      </div>
+      <div className="compare">
+        <figure><Teacher word={word} mirrored={mirrored} /></figure>
+        <figure>
+          <OwnReplay url={ownUrl} mirrored={mirrored} />
+          <figcaption>You</figcaption>
+        </figure>
+      </div>
+      <div className="actions">
+        <button className="btn primary big" onClick={onMatch}>It matches</button>
+        <button className="btn big" onClick={onRetry}>Try again</button>
       </div>
     </div>
   )
