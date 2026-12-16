@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { ADVICE } from '../lib/coach'
+import { useCoach } from '../lib/useCoach'
 import { Camera } from './icons'
 
 const MAX_SECONDS = 6          // one word; the server refuses more than 10 s
@@ -16,7 +18,9 @@ function recorderType(): string {
 /**
  * The learner's camera. Shown as a mirror (like looking in a mirror); the recording itself is not
  * mirrored, the same as the recogniser's training videos. Records one try: countdown, then up to
- * MAX_SECONDS, ended by the Stop button or the time limit.
+ * MAX_SECONDS, ended by the Stop button or the time limit. Before the try a live coach (lib/useCoach.ts)
+ * says how to sit: the recogniser learned from people filmed head to waist, and a learner sitting close to a
+ * laptop (elbows out of the picture) is the most common reason for "not sure".
  */
 export function Recorder({ mirrored, onDone }: { mirrored: boolean; onDone: (video: Blob) => void }) {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -26,6 +30,7 @@ export function Recorder({ mirrored, onDone }: { mirrored: boolean; onDone: (vid
   const [phase, setPhase] = useState<Phase>('starting')
   const [count, setCount] = useState(COUNTDOWN)
   const [attempt, setAttempt] = useState(0)
+  const advice = useCoach(videoRef, phase === 'ready')
 
   useEffect(() => {
     let stopped = false
@@ -93,13 +98,16 @@ export function Recorder({ mirrored, onDone }: { mirrored: boolean; onDone: (vid
         <video ref={videoRef} className={mirrored ? 'video mirrored' : 'video'} autoPlay muted playsInline />
         {phase === 'starting'
           ? <div className="state wait" style={{ position: 'absolute', inset: 0 }}><span className="spinner" /><p>Opening the camera…</p></div>
-          : <div className="frame-guide" aria-hidden />}
+          : <div className={`frame-guide ${advice === 'good' ? 'ok' : ''}`} aria-hidden />}
+        {phase === 'ready' && advice && (
+          <div className={`coach ${advice === 'good' ? 'ok' : 'fix'}`} role="status" aria-live="polite">{ADVICE[advice]}</div>
+        )}
         {phase === 'countdown' && <div className="countdown">{count}</div>}
         {phase === 'recording' && <div className="rec-pill"><span className="rec-dot" />Recording</div>}
       </div>
       {phase === 'ready' && (
         <>
-          <p className="hint">Head, shoulders and both hands inside the box. Hands down to start.</p>
+          {!advice && <p className="hint">Sit back so you are seen from head to waist, elbows too. Hands down to start.</p>}
           <button className="btn primary big" onClick={start}>Record my sign</button>
         </>
       )}

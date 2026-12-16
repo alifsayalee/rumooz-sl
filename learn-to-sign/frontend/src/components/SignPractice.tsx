@@ -62,8 +62,9 @@ export function SignPractice({ word, practice, fromMemory = false, onResult, onN
   }
   return (
     <div className="panel">
-      <p className="kicker">{fromMemory ? 'From memory' : 'Your turn'}</p>
+      <p className="kicker">{fromMemory ? 'From memory' : 'New sign'}</p>
       <h2>Sign <em>{word.word}</em> <span className="urdu" lang="ur" dir="rtl">{word.urdu}</span></h2>
+      {word.roman_urdu && !fromMemory && <span className="roman">{word.roman_urdu}</span>}
       {scored && <ModelNotice status={practice.status} />}
       <div className="compare">
         <figure>

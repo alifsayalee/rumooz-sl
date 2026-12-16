@@ -7,6 +7,7 @@ Endpoints
     GET  /api/status          what is installed: MediaPipe model, word model, reference videos
     GET  /api/course          units -> lessons -> words (with Urdu, video link, tested or not)
     GET  /api/video/{gloss}   HFAD reference video of one word
+    GET  /api/landmark-model  the MediaPipe Holistic file, for the page's live framing coach
     /avatar, /clips_v4, /clips_v4_miko, /clips_hfad   Waleed's avatar and its sign clips, read straight from
                               text-to-sign (frontend/public/avatar and data/...), so his updates arrive with git pull
     POST /api/try             form: gloss + video (one try, webm/mp4) [+ session] -> verdict and message
@@ -35,7 +36,13 @@ AVATAR_FILES = {"/avatar": TEXT_TO_SIGN / "frontend" / "public" / "avatar",
                 "/clips_v4": TEXT_TO_SIGN / "data" / "clips_v4",
                 "/clips_v4_miko": TEXT_TO_SIGN / "data" / "clips_v4_miko",
                 "/clips_hfad": TEXT_TO_SIGN / "data" / "hfad" / "clips"}
-MAX_UPLOAD_BYTES = 30 * 1024 * 1024     # a 10 s webcam clip is a few MB
+MAX_UPLOAD_BYTES = 30 * 1024 * 1024
+
+
+def avatar_ready() -> bool:
+    """Waleed's avatar file and its clip index are on this computer (checked on every request: the clips can be
+    unzipped while the server runs)."""
+    return (AVATAR_FILES["/clips_v4"] / "clips_index.json").exists() and (AVATAR_FILES["/avatar"] / "jensen1.vrm").exists()     # a 10 s webcam clip is a few MB
 # "learn" = normal use. In a test recording session (page opened with ?test=sign or ?test=non_sign) every try is
 # labelled with what the person really did, so evaluation/score_tries.py can measure the scorer.
 SESSIONS = {"learn", "sign", "non_sign"}
@@ -61,17 +68,24 @@ def create_app(settings: Settings | None = None, recogniser: Recogniser | None =
                 "landmark_model": Path(s.task_model).exists(),
                 "reference_videos": Path(s.hfad_videos).is_dir(),
                 "not_sure_pct": s.not_sure_pct,
-                "avatar": (AVATAR_FILES["/clips_v4"] / "clips_index.json").exists()
-                          and (AVATAR_FILES["/avatar"] / "jensen1.vrm").exists()}
+                "avatar": avatar_ready()}
 
     @app.get("/api/course")
     def get_course() -> dict:
-        out = crs.as_dict()
+        out = crs.as_dict(avatar=avatar_ready())
         for u in out["units"]:
             for lesson in u["lessons"]:
                 for w in lesson["words"] + lesson["watch"]:
-                    w["video_available"] = (Path(s.hfad_videos) / crs.words[w["gloss"]]["video"]).exists()
+                    w["video_available"] = (not crs.is_avatar(w["gloss"])
+                                            and (Path(s.hfad_videos) / crs.words[w["gloss"]]["video"]).exists())
         return out
+
+    @app.get("/api/landmark-model")
+    def landmark_model() -> FileResponse:
+        """The MediaPipe Holistic file the server reads tries with; the page's live framing coach uses it too."""
+        if not Path(s.task_model).exists():
+            raise HTTPException(404, "MediaPipe model missing (setup.bat)")
+        return FileResponse(s.task_model, media_type="application/octet-stream")
 
     @app.get("/api/video/{gloss}")
     def video(gloss: str) -> FileResponse:

@@ -86,11 +86,12 @@ button:focus-visible, input:focus-visible, label:focus-within { outline: 2px sol
 .test-banner { background: #eef2ff; border-bottom: 1px solid #c7d2fe; padding: 8px 28px; font-size: 14px; text-align: center; }
 
 /* ---------- home ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center;
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px 32px; box-shadow: var(--shadow); }
 .hero h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; }
 .hero-lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 460px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.level { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .next-up { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 .next-up b { color: var(--ink); font-weight: 600; }
 .review-chip { height: 52px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--ground);
@@ -170,6 +171,12 @@ button:focus-visible, input:focus-visible, label:focus-within { outline: 2px sol
 .video-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .video-missing { width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--stage); color: var(--muted); display: flex;
   align-items: center; justify-content: center; padding: 24px; font-size: 14px; }
+/* live framing coach on the camera, before a try */
+.coach { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: calc(100% - 24px); box-sizing: border-box;
+  padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.coach.fix { background: var(--unsure-soft); color: var(--unsure); }
+.coach.ok { background: var(--pass-soft); color: var(--pass); }
+.frame-guide.ok { border-color: #3ccf9a; }
 /* the teacher: video or Waleed's avatar, with one small switch when both exist */
 .teacher { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .compare .teacher { max-width: none; }

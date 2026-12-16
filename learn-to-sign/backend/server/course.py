@@ -13,6 +13,7 @@ from pathlib import Path
 LEARNING = Path(__file__).resolve().parents[2]
 CONTENT = LEARNING / "content"
 EVIDENCE = LEARNING / "results" / "word_evidence.csv"
+AVATAR = "avatar:"
 SAME_SIGN = LEARNING.parent / "sign-to-text" / "configs" / "demo" / "same_sign.json"
 
 
@@ -34,9 +35,14 @@ class Course:
         self.grading = self._grading(evidence, cut)
         self.tested = {r["gloss"]: r for r in _rows(content / "tested.csv")}
         self.plan = json.loads((content / "lessons.json").read_text(encoding="utf-8"))
-        no_label = [g for g in self.glosses() if g not in self.words or not self.words[g]["model_label"]]
+        self.avatar_words = self.plan.get("avatar_words", {})
+        no_label = [g for g in self.glosses() if not self.is_avatar(g)
+                    and (g not in self.words or not self.words[g]["model_label"])]
         if no_label:
             raise ValueError(f"lessons.json asks learners to sign words the recogniser cannot score: {no_label}")
+        no_avatar = [g for g in self.glosses() if self.is_avatar(g) and g[len(AVATAR):] not in self.avatar_words]
+        if no_avatar:
+            raise ValueError(f"lessons.json has avatar words with no entry in avatar_words: {no_avatar}")
         unknown = [g for g in self.glosses("watch") if g not in self.words]
         if unknown:
             raise ValueError(f"lessons.json shows videos that are not in words.csv: {unknown}")
@@ -57,6 +63,11 @@ class Course:
                         on.setdefault(token, on[g["show"]])
         return on
 
+    @staticmethod
+    def is_avatar(gloss: str) -> bool:
+        """A word only Waleed's avatar shows (no HFAD video): "avatar:<word>". Never graded."""
+        return gloss.startswith(AVATAR)
+
     def graded(self, gloss: str) -> bool:
         label = self.words[gloss]["model_label"]
         if not label:
@@ -71,6 +82,12 @@ class Course:
         return [g for lesson in self.lessons() for g in lesson.get(part, [])]
 
     def word(self, gloss: str) -> dict:
+        if self.is_avatar(gloss):
+            w = gloss[len(AVATAR):]
+            a = self.avatar_words[w]
+            return {"gloss": gloss, "word": w, "urdu": a.get("urdu", ""), "roman_urdu": a.get("roman_urdu", ""),
+                    "meanings": w, "model_label": "", "in_unseen_people_test": False, "people_in_training": 0,
+                    "tested": "", "graded": False, "video": "", "avatar_only": True}
         r = self.words[gloss]
         t = self.tested.get(gloss, {})
         shown = r["meanings"].split("|")[0].strip() if r["kind"] == "sentence" else plain(r["word"])
@@ -84,11 +101,17 @@ class Course:
         """Glosses that passed the unseen-people check (content/tested.csv, result yes)."""
         return {g for g, r in self.tested.items() if (r.get("result") or "").strip().lower() == "yes"}
 
-    def as_dict(self) -> dict:
-        """Every unit and lesson as planned; each word says whether its camera try is graded."""
+    def as_dict(self, avatar: bool = False) -> dict:
+        """Every unit and lesson as planned; each word says whether its camera try is graded. Avatar-only words
+        are left out where the avatar is not set up (avatar=False), and a lesson left empty is dropped."""
         units = []
         for u in self.plan["units"]:
-            lessons = [{**lesson, "words": [self.word(g) for g in lesson["words"]],
-                        "watch": [self.word(g) for g in lesson.get("watch", [])]} for lesson in u["lessons"]]
-            units.append({**{k: v for k, v in u.items() if k != "lessons"}, "lessons": lessons})
+            lessons = []
+            for lesson in u["lessons"]:
+                keep = [g for g in lesson["words"] if avatar or not self.is_avatar(g)]
+                if keep:
+                    lessons.append({**lesson, "words": [self.word(g) for g in keep],
+                                    "watch": [self.word(g) for g in lesson.get("watch", [])]})
+            if lessons:
+                units.append({**{k: v for k, v in u.items() if k != "lessons"}, "lessons": lessons})
         return {"status": "Graded words follow results/word_evidence.csv.", "units": units}

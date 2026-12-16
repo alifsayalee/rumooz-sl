@@ -1,0 +1,120 @@
+{"word": "aaey", "label": "aaey", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "aaey", "share": 99.9}
+{"word": "aaey", "label": "aaey", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "aaey", "share": 99.9}
+{"word": "aaey", "label": "aaey", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "airplane", "label": "airplane", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "airplane", "share": 100.0}
+{"word": "airplane", "label": "airplane", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "airplane", "share": 100.0}
+{"word": "airplane", "label": "airplane", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "airplane", "share": 99.4}
+{"word": "angry", "label": "angry", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "angry", "share": 100.0}
+{"word": "angry", "label": "angry", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "angry", "share": 51.7}
+{"word": "angry", "label": "angry", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "at", "label": "at", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "at", "share": 100.0}
+{"word": "at", "label": "at", "crop": "mid", "framing": "no_hands", "movement": "ok", "verdict": "stopped"}
+{"word": "at", "label": "at", "crop": "close", "framing": "no_hands", "movement": "ok", "verdict": "stopped"}
+{"word": "benefit", "label": "benefit", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "benefit", "share": 99.0}
+{"word": "benefit", "label": "benefit", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "country", "share": 59.8}
+{"word": "benefit", "label": "benefit", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "brothers wife", "label": "brothers wife", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "brothers wife", "share": 100.0}
+{"word": "brothers wife", "label": "brothers wife", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "brothers wife", "share": 93.1}
+{"word": "brothers wife", "label": "brothers wife", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "try_again", "first": "daughter", "share": 82.6}
+{"word": "canal", "label": "canal", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "canal", "share": 100.0}
+{"word": "canal", "label": "canal", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "canal", "share": 100.0}
+{"word": "canal", "label": "canal", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "river", "share": 47.2}
+{"word": "chicken meat", "label": "chicken meat", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "chicken meat", "share": 99.4}
+{"word": "chicken meat", "label": "chicken meat", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "chicken meat", "share": 94.3}
+{"word": "chicken meat", "label": "chicken meat", "crop": "close", "framing": "no_hands", "movement": "ok", "verdict": "stopped"}
+{"word": "collection", "label": "collection", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "collection", "share": 100.0}
+{"word": "collection", "label": "collection", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "collection", "share": 99.9}
+{"word": "collection", "label": "collection", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "crowd", "label": "crowd", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "crowd", "share": 100.0}
+{"word": "crowd", "label": "crowd", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "crowd", "share": 100.0}
+{"word": "crowd", "label": "crowd", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "see", "label": "see", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "see", "share": 100.0}
+{"word": "see", "label": "see", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "see", "share": 99.9}
+{"word": "see", "label": "see", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "see", "share": 100.0}
+{"word": "does (krti)", "label": "does (krti)", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "does (krti)", "share": 100.0}
+{"word": "does (krti)", "label": "does (krti)", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "does (krti)", "share": 99.9}
+{"word": "does (krti)", "label": "does (krti)", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "does (krti)", "share": 97.5}
+{"word": "emergency", "label": "emergency", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "emergency", "share": 100.0}
+{"word": "emergency", "label": "emergency", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "emergency", "share": 96.5}
+{"word": "emergency", "label": "emergency", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "does (krta)", "share": 24.8}
+{"word": "faith", "label": "faith", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "faith", "share": 100.0}
+{"word": "faith", "label": "faith", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "faith", "share": 100.0}
+{"word": "faith", "label": "faith", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "faith", "share": 56.5}
+{"word": "find", "label": "find", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "find", "share": 100.0}
+{"word": "find", "label": "find", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "find", "share": 99.9}
+{"word": "find", "label": "find", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "find", "share": 100.0}
+{"word": "garden", "label": "garden", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "garden", "share": 100.0}
+{"word": "garden", "label": "garden", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "garden", "share": 100.0}
+{"word": "garden", "label": "garden", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "garden", "share": 89.2}
+{"word": "grave", "label": "grave", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "grave", "share": 100.0}
+{"word": "grave", "label": "grave", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "choice", "share": 53.8}
+{"word": "grave", "label": "grave", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "sad", "share": 42.7}
+{"word": "happy talk", "label": "happy talk", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "happy talk", "share": 100.0}
+{"word": "happy talk", "label": "happy talk", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "happy talk", "share": 100.0}
+{"word": "happy talk", "label": "happy talk", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "see", "share": 15.5}
+{"word": "our", "label": "our", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "our", "share": 100.0}
+{"word": "our", "label": "our", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "our", "share": 100.0}
+{"word": "our", "label": "our", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "imam", "label": "imam", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "imam", "share": 100.0}
+{"word": "imam", "label": "imam", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "imam", "share": 99.9}
+{"word": "imam", "label": "imam", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "try_again", "first": "fajr", "share": 90.9}
+{"word": "is", "label": "is", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "is", "share": 100.0}
+{"word": "is", "label": "is", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "is", "share": 99.9}
+{"word": "is", "label": "is", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "is", "share": 91.6}
+{"word": "june", "label": "june", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "june", "share": 100.0}
+{"word": "june", "label": "june", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "june", "share": 99.5}
+{"word": "june", "label": "june", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "work", "share": 10.4}
+{"word": "do", "label": "do", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "do", "share": 99.8}
+{"word": "do", "label": "do", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "do", "share": 99.7}
+{"word": "do", "label": "do", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "ny", "share": 53.3}
+{"word": "lion", "label": "lion", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "lion", "share": 100.0}
+{"word": "lion", "label": "lion", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "lion", "share": 99.9}
+{"word": "lion", "label": "lion", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "orange [colors]", "share": 51.6}
+{"word": "mine [pronouns]", "label": "mine [pronouns]", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "mine [pronouns]", "share": 100.0}
+{"word": "mine [pronouns]", "label": "mine [pronouns]", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "mine [pronouns]", "share": 99.8}
+{"word": "mine [pronouns]", "label": "mine [pronouns]", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "try_again", "first": "rha", "share": 95.4}
+{"word": "moon", "label": "moon", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "moon", "share": 100.0}
+{"word": "moon", "label": "moon", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "moon", "share": 99.9}
+{"word": "moon", "label": "moon", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "moon", "share": 100.0}
+{"word": "new", "label": "new", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "new", "share": 99.7}
+{"word": "new", "label": "new", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "new", "share": 98.2}
+{"word": "new", "label": "new", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "old woman", "label": "old woman", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "old woman", "share": 99.9}
+{"word": "old woman", "label": "old woman", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "old woman", "share": 98.7}
+{"word": "old woman", "label": "old woman", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "old woman", "share": 45.0}
+{"word": "people", "label": "people", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "people", "share": 100.0}
+{"word": "people", "label": "people", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "people", "share": 100.0}
+{"word": "people", "label": "people", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "chchi", "share": 36.4}
+{"word": "post office", "label": "post office", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "post office", "share": 100.0}
+{"word": "post office", "label": "post office", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "post office", "share": 100.0}
+{"word": "post office", "label": "post office", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "monitor", "share": 23.8}
+{"word": "purpose", "label": "purpose", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "purpose", "share": 100.0}
+{"word": "purpose", "label": "purpose", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "purpose", "share": 100.0}
+{"word": "purpose", "label": "purpose", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "purpose", "share": 96.8}
+{"word": "restaurant", "label": "restaurant", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "restaurant", "share": 100.0}
+{"word": "restaurant", "label": "restaurant", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "restaurant", "share": 99.6}
+{"word": "restaurant", "label": "restaurant", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "good", "share": 25.5}
+{"word": "sahiwal", "label": "sahiwal", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "sahiwal", "share": 99.9}
+{"word": "sahiwal", "label": "sahiwal", "crop": "mid", "framing": "no_hands", "movement": "ok", "verdict": "stopped"}
+{"word": "sahiwal", "label": "sahiwal", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "second", "label": "second", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "second", "share": 98.8}
+{"word": "second", "label": "second", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "friend", "share": 35.5}
+{"word": "second", "label": "second", "crop": "close", "framing": "no_hands", "movement": "no_hands", "verdict": "stopped"}
+{"word": "sisters son", "label": "sisters son", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "sisters son", "share": 99.7}
+{"word": "sisters son", "label": "sisters son", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "sisters son", "share": 99.8}
+{"word": "sisters son", "label": "sisters son", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "sisters son", "share": 86.4}
+{"word": "stadium", "label": "stadium", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "stadium", "share": 100.0}
+{"word": "stadium", "label": "stadium", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "stadium", "share": 100.0}
+{"word": "stadium", "label": "stadium", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "rat", "share": 43.2}
+{"word": "sunday", "label": "sunday", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "sunday", "share": 100.0}
+{"word": "sunday", "label": "sunday", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "sunday", "share": 100.0}
+{"word": "sunday", "label": "sunday", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "sunday", "share": 97.1}
+{"word": "you", "label": "you", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "you", "share": 99.9}
+{"word": "you", "label": "you", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "you", "share": 99.8}
+{"word": "you", "label": "you", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "you", "share": 98.8}
+{"word": "tree", "label": "tree", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "tree", "share": 99.9}
+{"word": "tree", "label": "tree", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "tree", "share": 100.0}
+{"word": "tree", "label": "tree", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "not_sure", "first": "expensive", "share": 37.5}
+{"word": "urdu", "label": "urdu", "crop": "as_is", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "urdu", "share": 99.9}
+{"word": "urdu", "label": "urdu", "crop": "mid", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "urdu", "share": 99.7}
+{"word": "urdu", "label": "urdu", "crop": "close", "framing": "ok", "movement": "ok", "verdict": "pass", "first": "urdu", "share": 74.8}

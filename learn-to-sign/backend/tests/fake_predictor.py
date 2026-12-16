@@ -13,6 +13,8 @@ for line in sys.stdin:
     if path == "quit":
         break
     answer = Path(path).with_suffix(".answer.json")
+    if not answer.exists() and path.endswith(".sign.npz"):          # the cut sign of a try (scorer/cut.py)
+        answer = Path(path[: -len(".sign.npz")] + ".answer.json")
     if answer.exists():
         print(answer.read_text(encoding="utf-8").strip(), flush=True)
     else:

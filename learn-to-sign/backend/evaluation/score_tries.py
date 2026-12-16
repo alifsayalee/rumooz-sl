@@ -24,7 +24,8 @@ from pathlib import Path
 from scorer import checks
 from scorer.config import LEARNING, load_settings
 from scorer.decide import PASS, decide, load_groups
-from scorer.points import load_npz
+from scorer.cut import sign_part
+from scorer.points import load_npz, save_npz
 from scorer.recogniser import Recogniser
 
 from evaluation.word_evidence import wilson
@@ -116,7 +117,9 @@ def load_tries(tries_dir: Path, rec: Recogniser) -> list[Try]:
         npz = tries_dir / e["points_file"]
         clip = load_npz(npz)
         ok = checks.framing(clip).ok and checks.movement(clip).ok
-        answer = rec.score(npz) if ok else {"ok": True, "top": []}
+        part, span = sign_part(clip)                 # as the app does (scorer/cut.py)
+        scored = npz if span is None else save_npz(part, npz.with_name(npz.stem + ".sign.npz"))
+        answer = rec.score(scored) if ok else {"ok": True, "top": []}
         if not answer.get("ok"):
             raise RuntimeError(f"{npz.name}: {answer.get('error')}")
         out.append(Try(e["session"], e["word"], e["target_label"], ok, answer["top"], e.get("person", "")))

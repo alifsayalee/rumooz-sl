@@ -56,6 +56,8 @@ def _answers(monkeypatch, tops):
 
     def save(made, path):
         out = real_save(made, path)
+        if out.name.endswith(".sign.npz"):          # the cut sign of the same try: same answer (fake_predictor.py)
+            return out
         top = pending.pop(0)
         out.with_suffix(".answer.json").write_text(json.dumps({"ok": True, "top": top}), encoding="utf-8")
         return out

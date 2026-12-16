@@ -1,21 +1,20 @@
 import { useMemo, useState } from 'react'
 import type { Lesson as LessonT, Word } from '../types'
 import { Close } from './icons'
-import { LearnCard } from './LearnCard'
 import { Recall } from './Recall'
 import { SignPractice, type Practice } from './SignPractice'
 import { StepDots } from './StepDots'
 import { WatchSentence } from './WatchSentence'
 
 type Step =
-  | { kind: 'learn'; word: Word }
   | { kind: 'sign'; word: Word }
   | { kind: 'watch'; word: Word }
   | { kind: 'recall' }
   | { kind: 'done' }
 
 /**
- * One lesson: for each new sign, watch it then sign it; then every sign again from memory, in a new order
+ * One lesson: for each new sign, one screen with the teacher beside the camera (watch, then sign); then every
+ * sign again from memory, in a new order
  * (recall, not recognition of the video just seen); then any sentence to watch; then done. One task per
  * screen. Learners may skip a sign: the recogniser can be wrong, and a lesson should never get stuck on it.
  */
@@ -24,7 +23,7 @@ export function Lesson({ lesson, practice, onResult, onFinish, onExit }: {
   onResult: (gloss: string, verdict: string) => void; onFinish: () => void; onExit: () => void
 }) {
   const steps = useMemo<Step[]>(() => [
-    ...lesson.words.flatMap(w => [{ kind: 'learn', word: w } as Step, { kind: 'sign', word: w } as Step]),
+    ...lesson.words.map(w => ({ kind: 'sign', word: w }) as Step),
     { kind: 'recall' },
     ...lesson.watch.map(w => ({ kind: 'watch', word: w }) as Step),
     { kind: 'done' },
@@ -42,7 +41,6 @@ export function Lesson({ lesson, practice, onResult, onFinish, onExit }: {
         <h1>{lesson.title}</h1>
         <StepDots at={i} total={steps.length} />
       </header>
-      {step.kind === 'learn' && <LearnCard key={`l${i}`} word={step.word} mirrored={mirrored} onNext={next} />}
       {step.kind === 'sign' && (
         <SignPractice key={`s${i}`} word={step.word} practice={practice}
           onResult={v => onResult(step.word.gloss, v)} onNext={next} />

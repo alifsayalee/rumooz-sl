@@ -6,7 +6,10 @@ in `../text-to-sign/` (Waleed).
 **What it does.** A hearing learner (a parent, a teacher) watches a real person sign a PSL word, signs it to
 the camera, and the app says whether the sign was right. Signs the learner got wrong come back sooner.
 
-**Status (15 Dec 2026).** Everything runs. Scoring a sign needs the word model file (`model.pt`), which is not
+**Status (16 Dec 2026).** Everything runs. Level 1: 11 units, 28 lessons, 121 signs (`content/lessons.json`, made by
+`backend/scripts/build_lessons.py`). Each sign is one screen, teacher beside camera; the lesson ends with every sign
+again from memory. A live coach on the camera says how to sit before each try. The teacher can be the HFAD video or
+Waleed's avatar (see "The avatar"). Scoring a sign needs the word model file (`model.pt`), which is not
 in git (see "The word model"). Without it the app still shows the lessons and reference videos, records the try,
 finds the body points and runs the "did they sign" checks; it then says "recorded, not scored".
 
@@ -25,8 +28,13 @@ Rules the code keeps:
    for someone scratching their nose.
 3. **"Not sure" is an answer.** Below the cut-off (40 %, Ali's laptop-test value) the learner hears "not sure,
    try again", never right or wrong. The cut-off is to be set by measurement (`backend/evaluation/score_tries.py`).
-4. **No percentages for learners.** Pass / try again / not sure only. "Details (for testing)" shows the
-   numbers to the team.
+4. **No percentages, no method on screen.** Pass / try again / not sure only. A word the app does not grade
+   (`results/word_evidence.csv`) gets the learner's replay beside the teacher and "It matches / Try again"; the
+   learner is never told which words are graded. The numbers are shown only in a test session or with `?examiner`.
+6. **Sit like the teacher, sign without the waiting.** The recogniser learned from people filmed head to waist in
+   short clips. Before a try, a live coach in the browser (MediaPipe, the server's own model file) asks the learner
+   to move back until the elbows are in the picture; after a try that is not a pass, a learner who sat too close is
+   told so. A try is cut to the sign (Ali's `segment_sign`) before the model reads it. Both measured: "Framing and rest".
 5. **The video never leaves this computer.** The browser sends the try to the local server, which takes the
    points and deletes the video at once. Only points (`data/tries/*.npz`) and one log line per try
    (`data/tries/tries.jsonl`) are kept.
@@ -107,6 +115,26 @@ All on 13 Dec 2026, in a Linux container, with the files named here.
 | Tests | `results/SUMMARY.md` (run `run_tests.bat`). |
 | Scorer on 8 people the model never saw | `results/SUMMARY.md` and `content/tested.csv`. The demo lessons show only the words that passed. |
 
+## Framing and rest (16 Dec 2026)
+
+Wania's first webcam tries, sitting close to a laptop, came back "not sure". Two causes were measured on HFAD
+videos with the word model (only the change counts: the app model has seen these signers):
+
+| Experiment | Result |
+|---|---|
+| 40 graded words, as is / top 75% kept (elbows out) / top 55% kept (shoulders at the edge, like a learner close to a laptop) | pass 40/40, 34/40, 12/40 (`results/framing_ablation.jsonl`, `evaluation/framing_ablation.py`) |
+| One sign ("you") with 3.5 s of rest before and 3 s after, whole / cut to the sign | "prostrate" 80% / "you" 100%; a 6 s try sent to the server now passes at 100% |
+| 40 graded words, with 2 s of rest added on each side, whole / cut | `results/rest_ablation.jsonl`, `evaluation/rest_ablation.py` |
+| Where HFAD signers sit (20 videos, at rest) | shoulders at 57% of the height, elbows at 93%, wrists below the picture, shoulders 32% of the width apart: the coach's rules (`frontend/src/lib/coach.ts`) |
+
+## The avatar
+
+The teacher panel shows a Video / Avatar switch when Waleed's avatar is set up on the laptop, and words with no
+HFAD video (hello, thank you, yes, please, eat, drink...) appear in the lessons only then. Nothing is copied: the
+page imports his player from `../text-to-sign/frontend/src`, and the server serves his `frontend/public/avatar` and
+`data/clips_v4`, `data/clips_v4_miko`, `data/hfad/clips` folders. To set it up, unzip `clips_v4.zip` and
+`hfad_clips.zip` from the team Drive into those folders (text-to-sign/README.md, "Get the data") and restart run.bat.
+
 ## What is still not measured
 
 The three numbers in `results/SUMMARY.md` use the 853 signs of the 8 people Ali held out of training, scored by this
@@ -115,10 +143,8 @@ first frame held still. Scratching, waving, and recordings made in the app by th
 Record them with `?test=sign&person=NAME` and `?test=non_sign&person=NAME` (one name per person, so results are
 reported per person), then `.venv\Scripts\python -m evaluation.score_tries --cut 60`.
 
-Also not tried yet: two or three PSL users rating the same tries; a left-handed signer; a real webcam (the browser
-test used a recorded video as the camera).
-
-Also not tried yet: a left-handed signer; a real webcam (the browser test used a recorded video as the camera).
+Also not tried yet: two or three PSL users rating the same tries; a left-handed signer; the avatar in the browser
+(its clips are not in git, so it was built and type-checked here but not seen playing).
 
 ## Sources and credits
 

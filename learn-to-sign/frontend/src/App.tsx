@@ -89,7 +89,7 @@ export function App() {
         )}
       </main>
       <footer className="credit">
-        <p>Sign videos and the moving points on the home page: Hamza Foundation Academy for the Deaf, Lahore (HFAD), CC BY 4.0,
+        <p>Teacher videos: Hamza Foundation Academy for the Deaf, Lahore (HFAD), CC BY 4.0,
           via sign-language-translator/sign-language-datasets.</p>
         <p>Your camera video stays on this computer: only the body points of each try are kept.</p>
         {status?.avatar && <p>Avatar and its signs: Waleed's text-to-sign module (psl.org.pk signs by FESF, and HFAD).</p>}

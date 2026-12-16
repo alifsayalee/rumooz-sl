@@ -39,3 +39,19 @@ def test_UT07_hands_never_down_asks_to_start_at_rest():
     c = clip(rest_h=-0.5, up_h=0.5)
     assert checks.movement(c).code in ("no_rest_seen", "no_motion")
     assert checks.movement(c).message
+
+
+def test_UT41_sitting_too_close_is_named():
+    from scorer.checks import too_close
+    c = clip()
+    assert not too_close(c)
+    c.xy75[:, 13, 1] = 1.2                      # left elbow below the picture in every frame
+    assert too_close(c)
+
+
+def test_UT42_a_try_is_cut_to_the_sign():
+    from scorer.cut import sign_part
+    part, span = sign_part(clip(n=120, rise=(50, 70), hand_seen=(45, 75)))
+    assert span and span[0] <= 50 and span[1] >= 69 and part.n_frames < 120
+    still = clip(rise=None)
+    assert sign_part(still)[1] is None                # nothing to cut: scored whole

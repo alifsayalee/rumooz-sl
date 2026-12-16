@@ -1,6 +1,5 @@
 import type { Course } from '../types'
 import { Check } from './icons'
-import { HeroSkeleton } from './HeroSkeleton'
 
 /**
  * Home: one Continue button (the first lesson not done yet), the review count, and all lessons as a path
@@ -18,7 +17,7 @@ export function Home({ course, done, dueCount, onLesson, onReview }: {
       <div className="hero">
         <div>
           <h1>Learn Pakistan Sign Language, one sign at a time.</h1>
-          <p className="hero-lead">Watch a real signer, sign it to your camera, and find out straight away if you got it.</p>
+          <p className="hero-lead">Watch the teacher, sign it to your camera, and see straight away if you got it. Five signs a lesson.</p>
           <div className="hero-actions">
             {next && (
               <button className="btn primary big" onClick={() => onLesson(next.id)}>{started ? 'Continue' : 'Start learning'}</button>
@@ -29,10 +28,10 @@ export function Home({ course, done, dueCount, onLesson, onReview }: {
           </div>
           {next && <p className="next-up">Next: <b>{next.title}</b> · {next.words.map(w => w.word).join(', ')}</p>}
         </div>
-        <HeroSkeleton />
       </div>
 
       <div className="path">
+        <p className="level">Level 1 · Beginner</p>
         {course.units.map((u, n) => (
           <div key={u.id} className="unit">
             <p className="unit-no">Unit {n + 1}</p>
