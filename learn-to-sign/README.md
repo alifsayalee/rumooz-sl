@@ -155,5 +155,11 @@ Also not tried yet: two or three PSL users rating the same tries; a left-handed 
 - Lesson order: beginner sign-language courses (BSL Level 1, Signing Naturally, the ISLRTC basic course) start
   with meeting people and introductions; studies with parents of deaf children organise lessons around daily
   routines. HFAD has no video for salaam or thank you, so Unit 1 uses you, I, name, what, who, friend.
+- Look (branch `design-v2`; plan in the Claude Doc "Learn-to-sign: design plan"): patterns from Duolingo (one
+  winding path, rounded shapes, one bright green, a bottom bar that turns the verdict's colour, confetti at the
+  end of a lesson), Lingvano (real signers, a mirror, a picture for every sign) and Hand Talk (an avatar teacher).
+  Pictures: Microsoft Fluent Emoji 3D, MIT (`frontend/public/emoji/LICENSE.txt`); people: Open Peeps by Pablo
+  Stanley, CC0 (`frontend/src/assets/peeps/README.md`); fonts: Nunito and Noto Nastaliq Urdu, OFL 1.1;
+  confetti: canvas-confetti, ISC.
 - Feedback design: feedback after the try, not during it; the learner's own replay beside the teacher; slow
   motion and replay; pass / try again / not sure without numbers.

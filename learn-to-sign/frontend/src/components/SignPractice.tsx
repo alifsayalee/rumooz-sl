@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { sendTry, testSession } from '../api'
 import type { Status, TryResult, Word } from '../types'
+import { Bar } from './Bar'
 import { Compare, Feedback } from './Feedback'
 import { MirrorCard } from './MirrorCard'
+import { Pic } from './Pic'
+import { WordHead } from './WordHead'
 import { Recorder } from './Recorder'
 import { ModelNotice } from './StatusBar'
 import { Teacher } from './Teacher'
@@ -15,11 +18,11 @@ export interface Practice {
 }
 
 /**
- * One sign: the teacher beside the camera; record; then feedback. Every word looks the same to the learner.
- * A graded word gets a verdict from the recogniser; any other word gets the learner's own replay beside the
- * teacher and the learner says whether it matched (no verdict is invented). In a test recording session every
- * try goes to the server, so it is saved with its label.
- * fromMemory: the teacher is hidden until after the try (end-of-lesson recall and review).
+ * One sign: its picture and word, the teacher beside the camera; record; then feedback in the bottom bar.
+ * Every word looks the same to the learner. A graded word gets a verdict from the recogniser; any other word
+ * gets the learner's own replay beside the teacher and the learner says whether it matched (no verdict is
+ * invented). In a test recording session every try goes to the server, so it is saved with its label.
+ * fromMemory: only the picture and the word until after the try (end-of-lesson recall and review).
  */
 export function SignPractice({ word, practice, fromMemory = false, onResult, onNext }: {
   word: Word; practice: Practice; fromMemory?: boolean; onResult: (verdict: string) => void; onNext: () => void
@@ -61,26 +64,23 @@ export function SignPractice({ word, practice, fromMemory = false, onResult, onN
       onRetry={() => setResult(null)} onNext={onNext} />
   }
   return (
-    <div className="panel">
-      <p className="kicker">{fromMemory ? 'From memory' : 'New sign'}</p>
-      <h2>Sign <em>{word.word}</em> <span className="urdu" lang="ur" dir="rtl">{word.urdu}</span></h2>
-      {word.roman_urdu && !fromMemory && <span className="roman">{word.roman_urdu}</span>}
+    <div className="sign-screen">
+      <WordHead word={word} kicker={fromMemory ? 'Sign it from memory' : 'New sign'} />
       {scored && <ModelNotice status={practice.status} />}
-      <div className="compare">
+      <div className="duo">
         <figure>
           {fromMemory
-            ? <div className="memory-card"><span>{word.word}</span><span className="urdu" lang="ur" dir="rtl">{word.urdu}</span>
-                <p>The teacher shows it after your try.</p></div>
+            ? <div className="memory-card"><Pic word={word.word} size={120} /><p>The teacher shows it after your try.</p></div>
             : <Teacher word={word} mirrored={mirrored} />}
         </figure>
         <figure>
-          {sending ? <Scoring /> : <Recorder mirrored={mirrored} onDone={send} />}
+          {sending ? <Scoring /> : <Recorder mirrored={mirrored} onDone={send} onSkip={onNext} />}
         </figure>
       </div>
       {error && (
         <div className="notice" role="alert"><p><b>Your try could not be sent.</b> Check that run.bat is still open, then record it again.</p></div>
       )}
-      <button className="link" onClick={onNext}>Skip this sign</button>
+      {sending && <Bar><button className="btn ghost" disabled>Skip</button><button className="btn green big" disabled>Checking…</button></Bar>}
     </div>
   )
 }
@@ -91,7 +91,6 @@ function Scoring() {
     <div className="state wait" role="status" aria-live="polite">
       <span className="spinner" />
       <h3>Checking your sign…</h3>
-      <div className="scoring-bar"><div /></div>
     </div>
   )
 }

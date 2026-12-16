@@ -1,7 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
 import type { Word } from '../types'
 import { SignPractice, type Practice } from './SignPractice'
+import { UI } from '../lib/pictures'
+import { Bar } from './Bar'
+import { Pic } from './Pic'
 import { Teacher } from './Teacher'
+import { WordHead } from './WordHead'
 
 function shuffle<T>(xs: T[]): T[] {
   const a = [...xs]
@@ -45,21 +49,25 @@ function SelfCheck({ word, mirrored, onResult, onNext }: {
   const [shown, setShown] = useState(false)
   const rate = (v: string) => { onResult(v); onNext() }
   return (
-    <div className="panel">
-      <p className="kicker">From memory</p>
-      <h2>Sign <em>{word.word}</em> <span className="urdu" lang="ur" dir="rtl">{word.urdu}</span></h2>
+    <div className="sign-screen">
+      <WordHead word={word} kicker="Sign it from memory" />
+      <div className="duo single">
+        <figure>
+          {shown
+            ? <Teacher word={word} mirrored={mirrored} />
+            : <div className="memory-card"><Pic word={word.word} size={120} /><p>Sign it to yourself, then check with the teacher.</p></div>}
+        </figure>
+      </div>
       {shown
-        ? <>
-            <Teacher word={word} mirrored={mirrored} />
-            <div className="actions">
-              <button className="btn primary big" onClick={() => rate('pass')}>I got it</button>
-              <button className="btn big" onClick={() => rate('try_again')}>Not yet</button>
+        ? <Bar tone="info">
+            <div className="verdict"><span className="v-icon"><Pic code={UI.think} size={30} /></span>
+              <div><h2>Did you remember it?</h2><p>Be honest: it decides when this sign comes back.</p></div></div>
+            <div className="bar-actions">
+              <button className="btn ghost" onClick={() => rate('try_again')}>Not yet</button>
+              <button className="btn blue big" onClick={() => rate('pass')}>I got it</button>
             </div>
-          </>
-        : <>
-            <div className="memory-card"><span>{word.word}</span><p>Sign it to yourself, then check with the teacher.</p></div>
-            <button className="btn primary big" onClick={() => setShown(true)}>Show the teacher</button>
-          </>}
+          </Bar>
+        : <Bar><button className="btn ghost" onClick={onNext}>Skip</button><span /><button className="btn green big" onClick={() => setShown(true)}>Show the teacher</button></Bar>}
     </div>
   )
 }
