@@ -6,12 +6,17 @@ in `../text-to-sign/` (Waleed).
 **What it does.** A hearing learner (a parent, a teacher) watches a real person sign a PSL word, signs it to
 the camera, and the app says whether the sign was right. Signs the learner got wrong come back sooner.
 
-**Status (16 Dec 2026).** Everything runs. Level 1: 11 units, 28 lessons, 121 signs (`content/lessons.json`, made by
-`backend/scripts/build_lessons.py`). Each sign is one screen, teacher beside camera; the lesson ends with every sign
-again from memory. A live coach on the camera says how to sit before each try. The teacher can be the HFAD video or
-Waleed's avatar (see "The avatar"). Scoring a sign needs the word model file (`model.pt`), which is not
-in git (see "The word model"). Without it the app still shows the lessons and reference videos, records the try,
-finds the body points and runs the "did they sign" checks; it then says "recorded, not scored".
+**Status (16 Dec 2026): finished as a stand-alone module.** Level 1: 11 units, 28 lessons (levels), 121 signs
+(`content/lessons.json`, made by `backend/scripts/build_lessons.py`). Each sign is one screen, teacher beside camera;
+each level ends with its checked signs again from memory, and missed signs come back in review. A live coach on the
+camera says how to sit before each try. The teacher is the HFAD video or Waleed's avatar (see "The avatar"). Ali's
+word model ships with the repo (`models/model.pt`), so a fresh clone scores tries after `setup.bat` and
+`setup_model.bat`. The same server also gives the Rumooz dashboard its sign-to-text page (`../README.md`).
+
+**Documents** (all in this folder, nothing outside the repo is needed):
+[`docs/SRS.md`](docs/SRS.md) requirements, [`docs/SDS.md`](docs/SDS.md) design,
+[`docs/TEST.md`](docs/TEST.md) test plan, cases, results and the requirement-to-test table,
+[`results/SUMMARY.md`](results/SUMMARY.md) the latest run of every test.
 
 ## How one try is scored
 
@@ -33,11 +38,11 @@ Rules the code keeps:
    mirror, then Next: nothing is recorded or judged, and the learner is not asked to judge it either. Recall from
    memory at the end of a level uses only the checked signs. The numbers are shown only in a test session or with
    `?examiner`.
-6. **Sit like the teacher, sign without the waiting.** The recogniser learned from people filmed head to waist in
+5. **Sit like the teacher, sign without the waiting.** The recogniser learned from people filmed head to waist in
    short clips. Before a try, a live coach in the browser (MediaPipe, the server's own model file) asks the learner
    to move back until the elbows are in the picture; after a try that is not a pass, a learner who sat too close is
    told so. A try is cut to the sign (Ali's `segment_sign`) before the model reads it. Both measured: "Framing and rest".
-5. **The video never leaves this computer.** The browser sends the try to the local server, which takes the
+6. **The video never leaves this computer.** The browser sends the try to the local server, which takes the
    points and deletes the video at once. Only points (`data/tries/*.npz`) and one log line per try
    (`data/tries/tries.jsonl`) are kept.
 
@@ -50,7 +55,8 @@ learn-to-sign/
   run_tests.bat                         run every test and write results/SUMMARY.md
   backend/                              Python (FastAPI), one environment: .venv
     requirements.txt
-    server/        app.py: course, reference videos, POST /api/try, POST /api/recognise (sign to text), pages /, /learn, /sign-to-text (127.0.0.1 only); course.py
+    server/        app.py: course, reference videos, POST /api/try, POST /api/recognise (sign to text), pages
+                   /, /learn, /sign-to-text, /text-to-sign (127.0.0.1 only); course.py: lessons + evidence
     scorer/
       config.py      where every file is; each path can be moved with an environment variable
       points.py      video -> points, with sign-to-text's extractor settings (imported, not copied)
@@ -74,6 +80,7 @@ learn-to-sign/
   results/
     SUMMARY.md     every test id, pass or fail, and the three unseen-people numbers
   readme/          the diagram of one try
+  docs/            SRS.md, SDS.md, TEST.md: requirements, design, tests (with the requirement-to-test table)
 
 Only on the laptop (git-ignored): .venv, .venv-model, data/, research/
 ```

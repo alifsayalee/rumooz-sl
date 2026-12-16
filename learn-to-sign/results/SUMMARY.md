@@ -1,7 +1,7 @@
-# Learn-to-sign test results (2026-12-16 19:19)
+# Learn-to-sign test results (2026-12-16 20:21)
 
 * Unit + integration + system (Python): 48 pass, 0 fail, 0 skipped
-* Unit (web): 8 pass, 0 fail, 0 skipped
+* Unit (web): 10 pass, 0 fail, 0 skipped
 * Unseen-people scorer: 3 pass, 0 fail
 
 | Test | Result | What |
@@ -33,11 +33,13 @@
 | UT-38 | PASS | a learner placed like the training videos is told to record |
 | UT-39 | PASS | sitting too close: elbows below the picture |
 | UT-40 | PASS | a first pass stays in box 1 and is due again today |
-| UT-41 | PASS | sitting too close is named |
 | UT-41 | PASS | passes climb the boxes, a miss falls back to box 1 |
-| UT-42 | PASS | a try is cut to the sign |
 | UT-42 | PASS | not sure and no sign change nothing |
 | UT-43 | PASS | a sign never really tried is not due |
+| UT-44 | PASS | too far, off to the side, hands up, nobody |
+| UT-45 | PASS | levels are numbered across chapters and open one after another |
+| UT-46 | PASS | sitting too close is named |
+| UT-47 | PASS | a try is cut to the sign |
 | UT-50 | PASS | frameAt picks the frame shown at a time |
 | UT-51 | PASS | bones stay inside the 75-point layout |
 | IT-01 | PASS | words csv is up to date |

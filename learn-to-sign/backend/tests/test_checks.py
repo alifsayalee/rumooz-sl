@@ -41,7 +41,7 @@ def test_UT07_hands_never_down_asks_to_start_at_rest():
     assert checks.movement(c).message
 
 
-def test_UT41_sitting_too_close_is_named():
+def test_UT46_sitting_too_close_is_named():
     from scorer.checks import too_close
     c = clip()
     assert not too_close(c)
@@ -49,7 +49,7 @@ def test_UT41_sitting_too_close_is_named():
     assert too_close(c)
 
 
-def test_UT42_a_try_is_cut_to_the_sign():
+def test_UT47_a_try_is_cut_to_the_sign():
     from scorer.cut import sign_part
     part, span = sign_part(clip(n=120, rise=(50, 70), hand_seen=(45, 75)))
     assert span and span[0] <= 50 and span[1] >= 69 and part.n_frames < 120

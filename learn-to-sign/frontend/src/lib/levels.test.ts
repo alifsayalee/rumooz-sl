@@ -8,7 +8,7 @@ const course = { status: '', units: [
   { id: 'u2', title: 'B', goal: '', lessons: [lesson('b1')] },
 ] }
 
-test('UT43 levels are numbered across chapters and open one after another', () => {
+test('UT-45 levels are numbered across chapters and open one after another', () => {
   const all = levels(course)
   assert.deepEqual(all.map(l => [l.n, l.lesson.id, l.chapter]), [[1, 'a1', 0], [2, 'a2', 0], [3, 'b1', 1]])
   assert.deepEqual(all.map((_, i) => isOpen(all, i, [])), [true, false, false])

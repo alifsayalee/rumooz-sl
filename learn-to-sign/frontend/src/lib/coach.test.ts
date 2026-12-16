@@ -10,14 +10,14 @@ function person(over: Partial<Record<number, P>> = {}): P[] {
   return p
 }
 
-test('UT38 a learner placed like the training videos is told to record', () => {
+test('UT-38 a learner placed like the training videos is told to record', () => {
   assert.equal(advise(person()), 'good')
 })
-test('UT39 sitting too close: elbows below the picture', () => {
+test('UT-39 sitting too close: elbows below the picture', () => {
   assert.equal(advise(person({ 13: { x: 0.75, y: 1.1 }, 14: { x: 0.25, y: 1.05 } })), 'show_elbows')
   assert.equal(advise(person({ 11: { x: 0.8, y: 0.99 } })), 'show_shoulders')
 })
-test('UT40 too far, off to the side, hands up, nobody', () => {
+test('UT-44 too far, off to the side, hands up, nobody', () => {
   assert.equal(advise(person({ 11: { x: 0.56, y: 0.5 }, 12: { x: 0.46, y: 0.5 } })), 'come_closer')
   assert.equal(advise(person({ 0: { x: 0.85, y: 0.3 } })), 'center')
   assert.equal(advise(person({ 15: { x: 0.6, y: 0.4 } })), 'hands_down')

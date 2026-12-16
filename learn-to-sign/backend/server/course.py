@@ -1,8 +1,8 @@
 """The course as the web page sees it: lessons.json + words.csv + the per-word evidence, joined by HFAD gloss.
 
 Every lesson word is shown. A word is "graded" (the camera try gets pass / not sure / try again) when
-results/word_evidence.csv keeps grading on for its sign at the app's cut-off; otherwise the learner records
-and compares with the teacher, with no verdict. The learner is never shown which is which, or why."""
+results/word_evidence.csv keeps grading on for its sign at the app's cut-off; otherwise the learner copies the
+teacher with the camera as a mirror: nothing is recorded or judged, and the learner is not asked to judge it."""
 from __future__ import annotations
 
 import csv
