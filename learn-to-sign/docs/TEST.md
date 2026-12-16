@@ -113,9 +113,24 @@ phone, drinking, touching the face, covering a cough). Then, from `learn-to-sign
 
 **Results.** See section 3.1 (filled from `results/score_tries.md`).
 
-### 3.1 Results
+### 3.1 Results (16 Dec 2026, Wania's laptop webcam, evening room light)
 
-Pending: the tries of 16 Dec are added with `results/score_tries.md`.
+| Id | Tester | Tries | Outcome at the 40 % cut-off | Target | Result |
+|---|---|---|---|---|---|
+| TC-W2 | Wania | 23 everyday movements over 12 words (Levels 14, 17, 19, including the from-memory rounds) | **0 passed** (0 %, 95 % Wilson interval 0 to 14 %): 13 stopped by the checks ("no sign"), 4 "not sure", 6 "try again" | <= 5 % pass | PASS on the point estimate; 23 tries are too few to show the 5 % bound with confidence (the interval reaches 14 %) |
+| TC-W1 | none yet | 0 | not run | >= 80 % per person | NOT RUN: the tester has never learned PSL, so her copies cannot stand for correct signs; it needs a PSL signer |
+
+No non-sign passed at any cut-off from 0 % to 90 % (`results/score_tries.md`). A "try again" on a non-sign
+means the model named a different word with a share of at least 40 %: not a false pass, but the learner is told
+"that looked like a different sign" rather than "no sign seen". The tries are in `results/webcam_test/tries.jsonl`
+(session `non_sign`, person `wania`) with their points (`results/webcam_test/*.npz`); no video was kept. Anyone can
+score them again: from `backend/`, `python -m evaluation.score_tries --tries ../results/webcam_test`; rescored in a
+second environment (Linux, the same model file) it gives the same 0 of 23. Median time from
+upload to answer: 5.0 s for these 5- to 6-second tries on the laptop's CPU.
+
+Observed while trying TC-W1 (not scored): sitting close to the laptop, with the elbows out of the picture, her
+copies of "you" came back "try again" or "not sure", the case E-01 measures (12 of 40 pass when framed like
+that). The live coach asks for the elbows before Record.
 
 ## 4. Experiments
 
@@ -134,7 +149,7 @@ Pending: the tries of 16 Dec are added with `results/score_tries.md`.
 | M-02 | Level 3 in a fresh browser; reach "friend" (not checked) | teacher + camera mirror, "Copy the teacher", Next; no question | as expected |
 | M-03 | Dashboard; Text to sign card; click "Rumooz" in its corner | Waleed's page fills the window; the corner returns to the dashboard | as expected |
 | M-04 | Wania's Windows laptop: `setup_rumooz.bat`, `start_rumooz.bat`, all three cards; Level 1 "hello" with the avatar | each page opens; the avatar signs; the camera try is recorded | as expected |
-| M-05 | Team repository at the freeze, on Wania's laptop: learn-to-sign tests; `git diff 5677bc2 -- sign-to-text text-to-sign` | 0 failed; the other modules' folders unchanged by this module's work | see section 3.1 |
+| M-05 | The freeze commit: learn-to-sign tests; `git diff 5677bc2 -- sign-to-text text-to-sign` (5677bc2 = team main before the dashboard) | 0 failed; the other modules' folders unchanged | 53 of 53 pass; the diff is empty |
 
 ## 6. Requirement-to-test table
 
@@ -170,5 +185,6 @@ Pending: the tries of 16 Dec are added with `results/score_tries.md`.
 
 ## 7. Not tested yet
 
-A usability test with learners (tasks and SUS); two or three PSL users rating the same tries against the module's
-verdicts; a left-handed signer; poor light; webcam tests on more than the people listed in section 3.1.
+TC-W1 (correct signs by a PSL signer at a webcam); a usability test with learners (tasks and SUS); two or three PSL
+users rating the same tries against the module's verdicts; a left-handed signer; poor light; non-sign tries by more
+people than the one in section 3.1.

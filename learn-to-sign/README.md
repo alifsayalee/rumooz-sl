@@ -150,7 +150,8 @@ page imports his player from `../text-to-sign/frontend/src`, and the server serv
 
 The three numbers in `results/SUMMARY.md` use the 853 signs of the 8 people Ali held out of training, scored by this
 module at the 40% cutoff. A wrong sign is one of those signs asked as a different word. A non-sign is that person's
-first frame held still. Scratching, waving, and recordings made in the app by the team are not in those numbers yet.
+first frame held still. Everyday movements were added on 16 Dec: 23 by Wania at her laptop webcam, 0 passed
+(`results/score_tries.md`, `docs/TEST.md` section 3). Correct signs at a webcam by a PSL signer are not measured yet.
 Record them with `?test=sign&person=NAME` and `?test=non_sign&person=NAME` (one name per person, so results are
 reported per person), then `.venv\Scripts\python -m evaluation.score_tries --cut 60`.
 
