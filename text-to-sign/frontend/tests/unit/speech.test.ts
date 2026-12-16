@@ -105,3 +105,57 @@ test('UT-65 a pasted key that is not a Groq key is refused before anything is sa
   assert.equal(groq.length, 0)
   assert.equal(fs.existsSync(path.join(tmp, '.env.local')), false)
 })
+
+// ---- typed text (POST /api/text), FR-17
+/** fake Groq chat: one answer (status + content), or a network failure; records each request body */
+let sent: any[] = []
+function fakeChat(answer: { status?: number; content?: string; throws?: boolean }) {
+  groq = []; sent = []
+  globalThis.fetch = (async (url: string, init?: RequestInit) => {
+    groq.push(String(url)); sent.push(JSON.parse(String(init?.body ?? '{}')))
+    if (answer.throws) throw new Error('network down')
+    const st = answer.status ?? 200
+    return new Response(JSON.stringify(st >= 400 ? { error: { message: 'Rate limit reached. Please try again in 7.5s' } }
+      : { choices: [{ message: { content: answer.content } }] }), { status: st })
+  }) as typeof fetch
+}
+
+test('UT-82 typed text goes to the Groq text model and comes back as English (Roman Urdu, Urdu, typos)', async () => {
+  fakeChat({ content: '"I am going to the hospital tomorrow."' })
+  const r = await call('/api/text', 'POST', JSON.stringify({ text: 'main kal hospital ja raha hoon' }))
+  assert.equal(r.status, 200)
+  assert.equal(r.body.english, 'I am going to the hospital tomorrow.')   // quotes stripped
+  assert.equal(r.body.original, 'main kal hospital ja raha hoon')
+  assert.equal(groq.length, 1)
+  assert.match(groq[0], /chat\/completions$/)
+  assert.equal(sent[0].messages[1].content, 'main kal hospital ja raha hoon')
+  assert.match(sent[0].messages[0].content, /Pakistan Sign Language/)    // the typed-text prompt, not the speech one
+  assert.equal(r.raw.includes(KEY), false)                                  // NFR-09: key never in the reply
+})
+
+test('UT-83 typed-text route errors come back at once, so the browser can sign the typed text instead', async () => {
+  fakeChat({ content: 'x' })
+  delete process.env.GROQ_API_KEY
+  let r = await call('/api/text', 'POST', JSON.stringify({ text: 'hello' }))
+  assert.equal(r.status, 401); assert.equal(r.body.needKey, true)
+  process.env.GROQ_API_KEY = KEY
+  r = await call('/api/text', 'POST', JSON.stringify({ text: '   ' }))
+  assert.equal(r.status, 400)
+  r = await call('/api/text', 'POST', 'not json')
+  assert.equal(r.status, 400)
+  r = await call('/api/text', 'POST', JSON.stringify({ text: 'a'.repeat(2001) }))
+  assert.equal(r.status, 413)
+  r = await call('/api/text', 'GET')
+  assert.equal(r.status, 405)
+  assert.equal(groq.length, 0)            // none of these reached Groq
+  fakeChat({ status: 429 })
+  const t0 = Date.now()
+  r = await call('/api/text', 'POST', JSON.stringify({ text: 'hello' }))
+  assert.equal(r.status, 429); assert.ok(Date.now() - t0 < 1000, 'no waiting on the rate limit')
+  fakeChat({ throws: true })
+  r = await call('/api/text', 'POST', JSON.stringify({ text: 'hello' }))
+  assert.equal(r.status, 502)
+  fakeChat({ content: '' })
+  r = await call('/api/text', 'POST', JSON.stringify({ text: 'hello' }))
+  assert.equal(r.status, 502)
+})

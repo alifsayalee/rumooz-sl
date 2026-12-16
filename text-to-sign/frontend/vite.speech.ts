@@ -1,5 +1,7 @@
 // SPEECH: POST /api/speech      (audio in -> English text out)
 // PHOTO TEXT: POST /api/ocr     (photo in -> its text, in English, out) - a Groq vision model reads the photo
+// TYPED TEXT: POST /api/text   ({ text } in -> { english } out) - the text model turns typed Urdu, Roman Urdu,
+//         mixed text or spelling slips into simple English; the browser signs the typed text as it is if this fails
 //         GET  /api/speech/key  -> { hasKey, fromEnv }   (never returns the key itself)
 //         POST /api/speech/key  { key }  -> checks the key with Groq, then saves it to frontend/.env.local
 // Sends the audio to Groq's Whisper large-v3 *translation* endpoint, which turns Urdu, English
@@ -46,17 +48,29 @@ export function looksUntranslated(text: string): boolean {
   return hits >= 2 || hits / words.length >= 0.34
 }
 
+const SPEECH_PROMPT = 'You translate what a Pakistani speaker said (Urdu, Roman Urdu, or Urdu mixed with English) ' +
+  'into short, simple, natural English. Keep the meaning exactly; keep names as they are. ' +
+  'Reply with only the English sentence, no quotes, no notes.'
+
+// ---- typed text (POST /api/text). Everything typed in the user view goes through the text model first.
+export const TYPED_MAX_CHARS = 2000
+export const TYPED_PROMPT = 'You prepare typed text for a Pakistan Sign Language avatar. The text may be English, Urdu script, ' +
+  'Roman Urdu, or a mix of these. Rewrite it as short, simple, natural English with exactly the same meaning: translate ' +
+  'anything that is not English, fix spelling mistakes, and keep names, numbers and the order of the ideas. Do not add, ' +
+  'answer or explain anything. If it is already simple, correct English, return it unchanged. ' +
+  'Reply with only the English text, no quotes, no notes.'
+/** output budget for a typed text: the English plus a little reasoning (gpt-oss reasons even on "low") */
+export const typedTokens = (text: string) => Math.min(1500, 300 + Math.ceil(text.length / 2))
+
 /** Urdu / Roman Urdu / mixed text -> simple English, with a small text model on Groq */
-async function translateText(key: string, text: string): Promise<string> {
+async function translateText(key: string, text: string, system = SPEECH_PROMPT, maxTokens = 400): Promise<string> {
   const body: Record<string, unknown> = {
     model: TEXT_MODEL,
     temperature: 0,
-    max_completion_tokens: 400,
+    max_completion_tokens: maxTokens,
     reasoning_effort: 'low',
     messages: [
-      { role: 'system', content: 'You translate what a Pakistani speaker said (Urdu, Roman Urdu, or Urdu mixed with English) ' +
-        'into short, simple, natural English. Keep the meaning exactly; keep names as they are. ' +
-        'Reply with only the English sentence, no quotes, no notes.' },
+      { role: 'system', content: system },
       { role: 'user', content: text },
     ],
   }
@@ -68,7 +82,7 @@ async function translateText(key: string, text: string): Promise<string> {
     r = await call(body)
   }
   const data = (await r.json().catch(() => ({}))) as { choices?: { message?: { content?: string } }[]; error?: { message?: string } }
-  if (!r.ok) throw new Error(data.error?.message ?? `Groq returned ${r.status}`)
+  if (!r.ok) throw Object.assign(new Error(data.error?.message ?? `Groq returned ${r.status}`), { status: r.status })
   return (data.choices?.[0]?.message?.content ?? '').trim().replace(/^["']|["']$/g, '')
 }
 // ---- photo text (POST /api/ocr): a Groq vision model reads the text in a photo (much better than in-browser
@@ -200,6 +214,30 @@ export function speechApi(): Plugin {
           const status = (e as { status?: number }).status
           if (status === 401) return json(res, 401, { error: 'Groq rejected the saved API key', needKey: true })
           json(res, status && status >= 400 && status < 600 ? status : 502, { error: (e as Error).message })
+        }
+      })
+
+      // typed text -> simple English (src/user/typedText.ts). Body: JSON { text }. Errors come back at once (no waiting
+      // on Groq's rate limit), because the browser then signs the typed text as it is.
+      server.middlewares.use('/api/text', async (req, res) => {
+        if (req.method !== 'POST') return json(res, 405, { error: 'POST { "text": "..." } to this URL' })
+        const key = currentKey()
+        if (!key) return json(res, 401, { error: 'No Groq API key yet', needKey: true })
+        let raw: Buffer | null
+        try { raw = await readBody(req, 64 * 1024) } catch { return json(res, 400, { error: 'Could not read the text' }) }
+        if (raw === null) return json(res, 413, { error: `Text is over ${TYPED_MAX_CHARS} characters` })
+        let text = ''
+        try { text = String(JSON.parse(raw.toString('utf-8') || '{}').text ?? '').trim() } catch { return json(res, 400, { error: 'Send JSON: { "text": "..." }' }) }
+        if (!text) return json(res, 400, { error: 'No text received' })
+        if (text.length > TYPED_MAX_CHARS) return json(res, 413, { error: `Text is over ${TYPED_MAX_CHARS} characters` })
+        try {
+          const english = await translateText(key, text, TYPED_PROMPT, typedTokens(text))
+          if (!english) return json(res, 502, { error: 'Groq returned no text' })
+          json(res, 200, { english, original: text, model: TEXT_MODEL })
+        } catch (e) {
+          const status = (e as { status?: number }).status
+          if (status === 401) return json(res, 401, { error: 'Groq rejected the saved API key', needKey: true })
+          json(res, status && status >= 400 && status < 600 ? status : 502, { error: status ? (e as Error).message : `Could not reach Groq: ${(e as Error).message}` })
         }
       })
 

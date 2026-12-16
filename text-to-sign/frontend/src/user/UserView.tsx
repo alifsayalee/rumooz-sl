@@ -9,6 +9,7 @@ import { IMAGE_EXT, MAX_OCR_PAGES, extractText, textParagraphs } from '../docume
 import { readPhotoText } from './photoText'
 import CameraCapture, { preferNativeCamera } from '../document/CameraCapture'
 import { useSpeech, MAX_SECONDS } from '../speech/useSpeech'
+import { typedToEnglish } from './typedText'
 import { useReadAlong } from './useReadAlong'
 import '../pages/documentReader.css'   // only for the camera window (CameraCapture)
 import './userView.css'
@@ -43,9 +44,9 @@ export const BACKGROUNDS = [
   { name: 'Sky', hex: '#dbe7f5' }, { name: 'Sand', hex: '#f1e6d6' }, { name: 'Charcoal', hex: '#1f2529' },
 ]
 
-type Settings = { speed: number; letterSpeed: number; hands: 1 | 2; captions: boolean; bg: string | null; pslOrder: boolean }
+type Settings = { speed: number; letterSpeed: number; hands: 1 | 2; captions: boolean; bg: string | null; pslOrder: boolean; groqText: boolean }
 const SETTINGS_KEY = 'psl-user-settings'
-const DEFAULTS: Settings = { speed: 1, letterSpeed: 1, hands: 1, captions: true, bg: null, pslOrder: true }
+const DEFAULTS: Settings = { speed: 1, letterSpeed: 1, hands: 1, captions: true, bg: null, pslOrder: true, groqText: true }
 
 function loadSettings(): Settings {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') } } catch { return DEFAULTS }
@@ -98,6 +99,9 @@ export default function UserView({ onAvatar, onTesting, settingsOpen, setSetting
   const [paused, setPaused] = useState(false)
   const [loading, setLoading] = useState(false)
   const [note, setNote] = useState('')
+  const [translating, setTranslating] = useState(false)   // typed text is with Groq
+  const [asEnglish, setAsEnglish] = useState('')           // Groq's English for the typed text, when it differs
+  const [groqWhy, setGroqWhy] = useState('')               // why the typed text was signed without Groq
   const lastClips = useRef<Clip[]>([])
   const bar = useRef<HTMLDivElement>(null)
 
@@ -199,9 +203,22 @@ export default function UserView({ onAvatar, onTesting, settingsOpen, setSetting
     setPaused(false)
   }
 
-  async function signText(source = text) {
+  /** typed text: Groq first (Urdu, Roman Urdu, mixed, spelling -> simple English); if Groq fails, the text as typed */
+  async function signTyped() {
+    const typed = text.trim()
+    if (!lib || !seq || !typed || translating) return
+    if (!settings.groqText) { signText(typed); return }     // Settings: typed text signed as typed, nothing sent
+    setTranslating(true)
+    const { english, why } = await typedToEnglish(typed)
+    setTranslating(false)
+    signText(english ?? typed, english && english.toLowerCase() !== typed.toLowerCase() ? english : '', why)
+  }
+
+  async function signText(source = text, readAs = '', notGroq = '') {
     if (!lib || !seq || !source.trim()) return
     setNote('')
+    setAsEnglish(readAs)
+    setGroqWhy(notGroq)
     const all = planSigns(source, lib.index, lib.lookup, settings.hands, { dropFillers: true, pslOrder: settings.pslOrder })
     const steps = all.filter((s): s is Shown => s.kind === 'word' || (s.kind === 'spell' && s.letters.length > 0))
     const missing = [...new Set(all.flatMap((s) => (s.kind === 'spell' ? s.missing : [])))]
@@ -354,7 +371,7 @@ export default function UserView({ onAvatar, onTesting, settingsOpen, setSetting
   const captionWord = curStep?.kind === 'word' ? curStep.text.toUpperCase() : shownClip ? (shownClip.english ?? shownClip.gloss).toUpperCase() : ''
   const speedLabel = `${+settings.speed.toFixed(2)}×`
   const stateLabel = status || loadError || (!lib ? 'Loading signs…' : (loading || ra.loading) ? 'Loading signs…'
-    : speech.state === 'sending' ? 'Translating…' : '')
+    : (speech.state === 'sending' || translating) ? 'Translating…' : '')
   const nSent = ra.sentences.length
   const docProgress = nSent ? (ra.finished ? 1 : ra.cur / nSent) : 0
 
@@ -584,11 +601,11 @@ export default function UserView({ onAvatar, onTesting, settingsOpen, setSetting
                 <label htmlFor="uv-text" className="uv-sr">Text to sign</label>
                 <input id="uv-text" className="uv-input" type="text" dir="auto" value={text} autoComplete="off"
                        placeholder={speech.state === 'sending' ? 'Translating what you said…' : 'Type in English or Urdu…'}
-                       onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && signText()} />
+                       onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && signTyped()} />
                 <button className="uv-mic" aria-label="Speak" disabled={!ready || speech.state !== 'idle'} onClick={speech.start}>
                   <Icon name="mic" size={22} />
                 </button>
-                <button className="uv-primary" aria-label="Sign" disabled={!ready || !text.trim() || loading} onClick={() => signText()}>
+                <button className="uv-primary" aria-label="Sign" disabled={!ready || !text.trim() || loading || translating} onClick={() => signTyped()}>
                   <Icon name="play" fill="#fff" stroke="none" size={16} /><span>Sign</span>
                 </button>
               </div>
@@ -598,6 +615,8 @@ export default function UserView({ onAvatar, onTesting, settingsOpen, setSetting
                 <span>Speak Urdu, English or both · stops by itself after {MAX_SECONDS} seconds</span>
               ) : plan ? (
                 <>
+                  {asEnglish && <span className="uv-as" title="Groq turned what you typed into this English before signing">Signed as “{asEnglish}”</span>}
+                  {groqWhy && <span className="uv-as muted">Signed as typed: {groqWhy}</span>}
                   <span className="uv-key"><span className="uv-swatch word" />Word sign</span>
                   <span className="uv-key"><span className="uv-swatch spell" />Spelled letter by letter</span>
                   <span className="uv-grow" />
@@ -666,6 +685,11 @@ export default function UserView({ onAvatar, onTesting, settingsOpen, setSetting
                 </label>
               </div>
             </Field>
+
+            <label className="uv-toggle">
+              <span><b>Translate typed text with Groq</b><small>Urdu, Roman Urdu and spelling are turned into simple English online before signing. Off: signed exactly as typed, and nothing is sent.</small></span>
+              <input type="checkbox" checked={settings.groqText} onChange={(e) => set({ groqText: e.target.checked })} />
+            </label>
 
             <label className="uv-toggle">
               <span><b>PSL word order</b><small>Time first, verb last, question word at the end. Off: signs follow the English order.</small></span>
