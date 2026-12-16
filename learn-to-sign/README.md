@@ -71,7 +71,7 @@ learn-to-sign/
     SUMMARY.md     every test id, pass or fail, and the three unseen-people numbers
   readme/          the diagram of one try
 
-Only on the laptop (git-ignored): .venv, .venv-model, models/model.pt, data/, research/
+Only on the laptop (git-ignored): .venv, .venv-model, data/, research/
 ```
 
 ## Set up and run (Windows)
@@ -89,8 +89,8 @@ http://localhost:5174 (changes show at once; `/api` goes to the Python server).
 
 ## The word model
 
-1. Put Ali's file at `learn-to-sign/models/model.pt` (the folder is git-ignored). It must be
-   `H5_MIX_front_ALL_27658/model.pt` (`../sign-to-text/docs/ml/PSL_SENTENCE_PLAN.md`, Addendum 78).
+1. The model comes with the repo: `learn-to-sign/models/model.pt` is Ali's `H5_MIX_front_ALL_27658/model.pt`
+   (`../sign-to-text/docs/ml/PSL_SENTENCE_PLAN.md`, Addendum 78; 27 MB, 6,420 signs, sha256 starts 690b2208).
 2. Double-click `setup_model.bat`. It makes a second small environment with CPU torch (the model's side) and
    runs `backend/tests/test_real_predictor.py`.
 3. Restart `run.bat`. The status line no longer says the model is missing.
