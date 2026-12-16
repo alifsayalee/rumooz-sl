@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Close } from './icons'
 
 const LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname)
 const LOCAL_T2S = `${window.location.protocol}//${window.location.hostname}:5173/`
@@ -13,7 +12,10 @@ export function textToSignUrl(): Promise<string> {
 export const isUp = (url: string) => fetch(url, { mode: 'no-cors' }).then(() => true).catch(() => false)
 export const isLocal = LOCAL
 
-/** Text to sign: Waleed's page as it is, inside the Rumooz frame, so there is a way back to the dashboard. */
+/**
+ * Text to sign: Waleed's page as it is, filling the window. His page is not changed: a link laid over the
+ * "Rumooz" name in its top-left corner goes back to the dashboard.
+ */
 export function TextToSign() {
   const [url, setUrl] = useState('')
   const [up, setUp] = useState<boolean | null>(null)
@@ -22,17 +24,18 @@ export function TextToSign() {
   }, [])
   return (
     <div className="t2s-page">
-      <header className="lesson-top">
-        <a className="close" href="/" aria-label="Back to Rumooz"><Close size={24} /></a>
-        <div className="lesson-progress"><span className="lesson-label">Text to sign</span></div>
-        {up && <a className="text-btn small" href={url} target="_blank" rel="noreferrer">Open in a new tab</a>}
-      </header>
-      {up && <iframe className="t2s-frame" src={url} title="Text to sign"
-        allow="microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen" />}
+      {up && (
+        <>
+          <iframe className="t2s-frame" src={url} title="Text to sign"
+            allow="microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen" />
+          <a className="t2s-home" href="/" aria-label="Rumooz home" title="Rumooz home" />
+        </>
+      )}
       {up === false && (
         <div className="t2s-off">
           <h2>Text to sign is not running</h2>
           <p className="muted">{LOCAL ? 'Start it with start_rumooz.bat: its window is called "text to sign (5173)".' : 'It is not shared right now.'}</p>
+          <a className="pill" href="/">Rumooz home</a>
         </div>
       )}
       {up === null && <div className="t2s-off"><span className="spinner" /></div>}
