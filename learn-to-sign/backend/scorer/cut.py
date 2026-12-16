@@ -3,7 +3,8 @@
 A learner's try is a few seconds of camera with one sign in it, mostly rest before and after. The word model
 learned from clips that hold little more than the sign, and it reads long rest badly: the same HFAD sign of
 "you" with 3.5 s of rest added before and 3 s after was read as "prostrate" (80%); cut back to the sign it
-was "you" (100%). evaluation/rest_ablation.py measures this on 40 words. So a try is cut with Ali's own
+was "you" (100%). On 40 words with 2 s of rest added on each side: 31/40 pass whole, 40/40 cut, and
+cutting clips without added rest changes nothing (40/40); evaluation/rest_ablation.py. So a try is cut with Ali's own
 `segment_sign` (sign-to-text/scripts/psl_sent/psl_data_common.py, which pads the cut a little) before the
 model reads it. A try the rule cannot cut is scored whole.
 """

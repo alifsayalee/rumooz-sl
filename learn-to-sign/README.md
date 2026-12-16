@@ -124,7 +124,7 @@ videos with the word model (only the change counts: the app model has seen these
 |---|---|
 | 40 graded words, as is / top 75% kept (elbows out) / top 55% kept (shoulders at the edge, like a learner close to a laptop) | pass 40/40, 34/40, 12/40 (`results/framing_ablation.jsonl`, `evaluation/framing_ablation.py`) |
 | One sign ("you") with 3.5 s of rest before and 3 s after, whole / cut to the sign | "prostrate" 80% / "you" 100%; a 6 s try sent to the server now passes at 100% |
-| 40 graded words, with 2 s of rest added on each side, whole / cut | `results/rest_ablation.jsonl`, `evaluation/rest_ablation.py` |
+| 40 graded words, with 2 s of rest added on each side, whole / cut | pass 31/40 / 40/40; the same words without added rest pass 40/40 whole and cut, so cutting costs nothing (`results/rest_ablation.jsonl`, `evaluation/rest_ablation.py`) |
 | Where HFAD signers sit (20 videos, at rest) | shoulders at 57% of the height, elbows at 93%, wrists below the picture, shoulders 32% of the width apart: the coach's rules (`frontend/src/lib/coach.ts`) |
 
 ## The avatar

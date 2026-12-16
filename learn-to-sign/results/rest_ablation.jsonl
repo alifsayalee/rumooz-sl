@@ -1,0 +1,160 @@
+{"word": "aaey", "clip": "as_is", "scored": "whole", "frames": 47, "verdict": "pass", "first": "aaey", "share": 99.9}
+{"word": "aaey", "clip": "as_is", "scored": "cut", "frames": 45, "verdict": "pass", "first": "aaey", "share": 99.8}
+{"word": "aaey", "clip": "padded", "scored": "whole", "frames": 147, "verdict": "not_sure", "first": "aaey", "share": 58.9}
+{"word": "aaey", "clip": "padded", "scored": "cut", "frames": 46, "verdict": "pass", "first": "aaey", "share": 99.2}
+{"word": "airplane", "clip": "as_is", "scored": "whole", "frames": 43, "verdict": "pass", "first": "airplane", "share": 100.0}
+{"word": "airplane", "clip": "as_is", "scored": "cut", "frames": 39, "verdict": "pass", "first": "airplane", "share": 100.0}
+{"word": "airplane", "clip": "padded", "scored": "whole", "frames": 143, "verdict": "pass", "first": "airplane", "share": 87.9}
+{"word": "airplane", "clip": "padded", "scored": "cut", "frames": 40, "verdict": "pass", "first": "airplane", "share": 100.0}
+{"word": "angry", "clip": "as_is", "scored": "whole", "frames": 41, "verdict": "pass", "first": "angry", "share": 100.0}
+{"word": "angry", "clip": "as_is", "scored": "cut", "frames": 36, "verdict": "pass", "first": "angry", "share": 100.0}
+{"word": "angry", "clip": "padded", "scored": "whole", "frames": 141, "verdict": "pass", "first": "angry", "share": 85.7}
+{"word": "angry", "clip": "padded", "scored": "cut", "frames": 38, "verdict": "pass", "first": "angry", "share": 99.6}
+{"word": "at", "clip": "as_is", "scored": "whole", "frames": 39, "verdict": "pass", "first": "at", "share": 100.0}
+{"word": "at", "clip": "as_is", "scored": "cut", "frames": 34, "verdict": "pass", "first": "at", "share": 100.0}
+{"word": "at", "clip": "padded", "scored": "whole", "frames": 139, "verdict": "pass", "first": "at", "share": 91.7}
+{"word": "at", "clip": "padded", "scored": "cut", "frames": 53, "verdict": "pass", "first": "at", "share": 100.0}
+{"word": "benefit", "clip": "as_is", "scored": "whole", "frames": 45, "verdict": "pass", "first": "benefit", "share": 99.0}
+{"word": "benefit", "clip": "as_is", "scored": "cut", "frames": 42, "verdict": "pass", "first": "benefit", "share": 99.3}
+{"word": "benefit", "clip": "padded", "scored": "whole", "frames": 145, "verdict": "try_again", "first": "profit", "share": 76.8}
+{"word": "benefit", "clip": "padded", "scored": "cut", "frames": 41, "verdict": "pass", "first": "benefit", "share": 99.4}
+{"word": "brothers wife", "clip": "as_is", "scored": "whole", "frames": 62, "verdict": "pass", "first": "brothers wife", "share": 100.0}
+{"word": "brothers wife", "clip": "as_is", "scored": "cut", "frames": 60, "verdict": "pass", "first": "brothers wife", "share": 100.0}
+{"word": "brothers wife", "clip": "padded", "scored": "whole", "frames": 162, "verdict": "pass", "first": "brothers wife", "share": 95.8}
+{"word": "brothers wife", "clip": "padded", "scored": "cut", "frames": 60, "verdict": "pass", "first": "brothers wife", "share": 100.0}
+{"word": "canal", "clip": "as_is", "scored": "whole", "frames": 58, "verdict": "pass", "first": "canal", "share": 100.0}
+{"word": "canal", "clip": "as_is", "scored": "cut", "frames": 56, "verdict": "pass", "first": "canal", "share": 100.0}
+{"word": "canal", "clip": "padded", "scored": "whole", "frames": 158, "verdict": "pass", "first": "canal", "share": 99.4}
+{"word": "canal", "clip": "padded", "scored": "cut", "frames": 109, "verdict": "pass", "first": "canal", "share": 100.0}
+{"word": "chicken meat", "clip": "as_is", "scored": "whole", "frames": 77, "verdict": "pass", "first": "chicken meat", "share": 99.4}
+{"word": "chicken meat", "clip": "as_is", "scored": "cut", "frames": 73, "verdict": "pass", "first": "chicken meat", "share": 99.3}
+{"word": "chicken meat", "clip": "padded", "scored": "whole", "frames": 177, "verdict": "pass", "first": "chicken meat", "share": 75.4}
+{"word": "chicken meat", "clip": "padded", "scored": "cut", "frames": 74, "verdict": "pass", "first": "chicken meat", "share": 96.2}
+{"word": "collection", "clip": "as_is", "scored": "whole", "frames": 48, "verdict": "pass", "first": "collection", "share": 100.0}
+{"word": "collection", "clip": "as_is", "scored": "cut", "frames": 46, "verdict": "pass", "first": "collection", "share": 100.0}
+{"word": "collection", "clip": "padded", "scored": "whole", "frames": 148, "verdict": "pass", "first": "collection", "share": 99.7}
+{"word": "collection", "clip": "padded", "scored": "cut", "frames": 70, "verdict": "pass", "first": "collection", "share": 100.0}
+{"word": "crowd", "clip": "as_is", "scored": "whole", "frames": 51, "verdict": "pass", "first": "crowd", "share": 100.0}
+{"word": "crowd", "clip": "as_is", "scored": "cut", "frames": 45, "verdict": "pass", "first": "crowd", "share": 100.0}
+{"word": "crowd", "clip": "padded", "scored": "whole", "frames": 151, "verdict": "not_sure", "first": "scald", "share": 35.2}
+{"word": "crowd", "clip": "padded", "scored": "cut", "frames": 45, "verdict": "pass", "first": "crowd", "share": 100.0}
+{"word": "see", "clip": "as_is", "scored": "whole", "frames": 49, "verdict": "pass", "first": "see", "share": 100.0}
+{"word": "see", "clip": "as_is", "scored": "cut", "frames": 45, "verdict": "pass", "first": "see", "share": 100.0}
+{"word": "see", "clip": "padded", "scored": "whole", "frames": 149, "verdict": "pass", "first": "see", "share": 99.8}
+{"word": "see", "clip": "padded", "scored": "cut", "frames": 46, "verdict": "pass", "first": "see", "share": 100.0}
+{"word": "does (krti)", "clip": "as_is", "scored": "whole", "frames": 70, "verdict": "pass", "first": "does (krti)", "share": 100.0}
+{"word": "does (krti)", "clip": "as_is", "scored": "cut", "frames": 67, "verdict": "pass", "first": "does (krti)", "share": 100.0}
+{"word": "does (krti)", "clip": "padded", "scored": "whole", "frames": 170, "verdict": "pass", "first": "does (krti)", "share": 77.3}
+{"word": "does (krti)", "clip": "padded", "scored": "cut", "frames": 66, "verdict": "pass", "first": "does (krti)", "share": 100.0}
+{"word": "emergency", "clip": "as_is", "scored": "whole", "frames": 67, "verdict": "pass", "first": "emergency", "share": 100.0}
+{"word": "emergency", "clip": "as_is", "scored": "cut", "frames": 62, "verdict": "pass", "first": "emergency", "share": 100.0}
+{"word": "emergency", "clip": "padded", "scored": "whole", "frames": 167, "verdict": "pass", "first": "emergency", "share": 99.6}
+{"word": "emergency", "clip": "padded", "scored": "cut", "frames": 62, "verdict": "pass", "first": "emergency", "share": 100.0}
+{"word": "faith", "clip": "as_is", "scored": "whole", "frames": 70, "verdict": "pass", "first": "faith", "share": 100.0}
+{"word": "faith", "clip": "as_is", "scored": "cut", "frames": 66, "verdict": "pass", "first": "faith", "share": 100.0}
+{"word": "faith", "clip": "padded", "scored": "whole", "frames": 170, "verdict": "not_sure", "first": "faith", "share": 35.5}
+{"word": "faith", "clip": "padded", "scored": "cut", "frames": 68, "verdict": "pass", "first": "faith", "share": 100.0}
+{"word": "find", "clip": "as_is", "scored": "whole", "frames": 50, "verdict": "pass", "first": "find", "share": 100.0}
+{"word": "find", "clip": "as_is", "scored": "cut", "frames": 43, "verdict": "pass", "first": "find", "share": 100.0}
+{"word": "find", "clip": "padded", "scored": "whole", "frames": 150, "verdict": "pass", "first": "find", "share": 86.0}
+{"word": "find", "clip": "padded", "scored": "cut", "frames": 46, "verdict": "pass", "first": "find", "share": 100.0}
+{"word": "garden", "clip": "as_is", "scored": "whole", "frames": 56, "verdict": "pass", "first": "garden", "share": 100.0}
+{"word": "garden", "clip": "as_is", "scored": "cut", "frames": 52, "verdict": "pass", "first": "garden", "share": 100.0}
+{"word": "garden", "clip": "padded", "scored": "whole", "frames": 156, "verdict": "pass", "first": "garden", "share": 99.8}
+{"word": "garden", "clip": "padded", "scored": "cut", "frames": 52, "verdict": "pass", "first": "garden", "share": 100.0}
+{"word": "grave", "clip": "as_is", "scored": "whole", "frames": 68, "verdict": "pass", "first": "grave", "share": 100.0}
+{"word": "grave", "clip": "as_is", "scored": "cut", "frames": 64, "verdict": "pass", "first": "grave", "share": 100.0}
+{"word": "grave", "clip": "padded", "scored": "whole", "frames": 168, "verdict": "pass", "first": "grave", "share": 99.9}
+{"word": "grave", "clip": "padded", "scored": "cut", "frames": 64, "verdict": "pass", "first": "grave", "share": 100.0}
+{"word": "happy talk", "clip": "as_is", "scored": "whole", "frames": 54, "verdict": "pass", "first": "happy talk", "share": 100.0}
+{"word": "happy talk", "clip": "as_is", "scored": "cut", "frames": 51, "verdict": "pass", "first": "happy talk", "share": 100.0}
+{"word": "happy talk", "clip": "padded", "scored": "whole", "frames": 154, "verdict": "pass", "first": "happy talk", "share": 97.8}
+{"word": "happy talk", "clip": "padded", "scored": "cut", "frames": 53, "verdict": "pass", "first": "happy talk", "share": 100.0}
+{"word": "our", "clip": "as_is", "scored": "whole", "frames": 51, "verdict": "pass", "first": "our", "share": 100.0}
+{"word": "our", "clip": "as_is", "scored": "cut", "frames": 47, "verdict": "pass", "first": "our", "share": 100.0}
+{"word": "our", "clip": "padded", "scored": "whole", "frames": 151, "verdict": "pass", "first": "our", "share": 99.6}
+{"word": "our", "clip": "padded", "scored": "cut", "frames": 48, "verdict": "pass", "first": "our", "share": 100.0}
+{"word": "imam", "clip": "as_is", "scored": "whole", "frames": 68, "verdict": "pass", "first": "imam", "share": 100.0}
+{"word": "imam", "clip": "as_is", "scored": "cut", "frames": 63, "verdict": "pass", "first": "imam", "share": 100.0}
+{"word": "imam", "clip": "padded", "scored": "whole", "frames": 168, "verdict": "pass", "first": "imam", "share": 99.3}
+{"word": "imam", "clip": "padded", "scored": "cut", "frames": 64, "verdict": "pass", "first": "imam", "share": 100.0}
+{"word": "is", "clip": "as_is", "scored": "whole", "frames": 51, "verdict": "pass", "first": "is", "share": 100.0}
+{"word": "is", "clip": "as_is", "scored": "cut", "frames": 46, "verdict": "pass", "first": "is", "share": 100.0}
+{"word": "is", "clip": "padded", "scored": "whole", "frames": 151, "verdict": "pass", "first": "is", "share": 99.4}
+{"word": "is", "clip": "padded", "scored": "cut", "frames": 48, "verdict": "pass", "first": "is", "share": 100.0}
+{"word": "june", "clip": "as_is", "scored": "whole", "frames": 65, "verdict": "pass", "first": "june", "share": 100.0}
+{"word": "june", "clip": "as_is", "scored": "cut", "frames": 60, "verdict": "pass", "first": "june", "share": 100.0}
+{"word": "june", "clip": "padded", "scored": "whole", "frames": 165, "verdict": "not_sure", "first": "gulistan e jauar", "share": 44.2}
+{"word": "june", "clip": "padded", "scored": "cut", "frames": 62, "verdict": "pass", "first": "june", "share": 99.9}
+{"word": "do", "clip": "as_is", "scored": "whole", "frames": 76, "verdict": "pass", "first": "do", "share": 99.8}
+{"word": "do", "clip": "as_is", "scored": "cut", "frames": 71, "verdict": "pass", "first": "do", "share": 99.8}
+{"word": "do", "clip": "padded", "scored": "whole", "frames": 176, "verdict": "pass", "first": "do", "share": 99.8}
+{"word": "do", "clip": "padded", "scored": "cut", "frames": 72, "verdict": "pass", "first": "do", "share": 99.8}
+{"word": "lion", "clip": "as_is", "scored": "whole", "frames": 40, "verdict": "pass", "first": "lion", "share": 100.0}
+{"word": "lion", "clip": "as_is", "scored": "cut", "frames": 39, "verdict": "pass", "first": "lion", "share": 99.9}
+{"word": "lion", "clip": "padded", "scored": "whole", "frames": 140, "verdict": "pass", "first": "lion", "share": 97.7}
+{"word": "lion", "clip": "padded", "scored": "cut", "frames": 39, "verdict": "pass", "first": "lion", "share": 100.0}
+{"word": "mine [pronouns]", "clip": "as_is", "scored": "whole", "frames": 58, "verdict": "pass", "first": "mine [pronouns]", "share": 100.0}
+{"word": "mine [pronouns]", "clip": "as_is", "scored": "cut", "frames": 55, "verdict": "pass", "first": "mine [pronouns]", "share": 100.0}
+{"word": "mine [pronouns]", "clip": "padded", "scored": "whole", "frames": 158, "verdict": "pass", "first": "mine [pronouns]", "share": 99.1}
+{"word": "mine [pronouns]", "clip": "padded", "scored": "cut", "frames": 55, "verdict": "pass", "first": "mine [pronouns]", "share": 100.0}
+{"word": "moon", "clip": "as_is", "scored": "whole", "frames": 50, "verdict": "pass", "first": "moon", "share": 100.0}
+{"word": "moon", "clip": "as_is", "scored": "cut", "frames": 47, "verdict": "pass", "first": "moon", "share": 100.0}
+{"word": "moon", "clip": "padded", "scored": "whole", "frames": 150, "verdict": "pass", "first": "moon", "share": 94.3}
+{"word": "moon", "clip": "padded", "scored": "cut", "frames": 49, "verdict": "pass", "first": "moon", "share": 100.0}
+{"word": "new", "clip": "as_is", "scored": "whole", "frames": 47, "verdict": "pass", "first": "new", "share": 99.7}
+{"word": "new", "clip": "as_is", "scored": "cut", "frames": 41, "verdict": "pass", "first": "new", "share": 99.5}
+{"word": "new", "clip": "padded", "scored": "whole", "frames": 147, "verdict": "pass", "first": "new", "share": 96.0}
+{"word": "new", "clip": "padded", "scored": "cut", "frames": 47, "verdict": "pass", "first": "new", "share": 99.9}
+{"word": "old woman", "clip": "as_is", "scored": "whole", "frames": 50, "verdict": "pass", "first": "old woman", "share": 99.9}
+{"word": "old woman", "clip": "as_is", "scored": "cut", "frames": 46, "verdict": "pass", "first": "old woman", "share": 99.9}
+{"word": "old woman", "clip": "padded", "scored": "whole", "frames": 150, "verdict": "not_sure", "first": "old woman", "share": 44.5}
+{"word": "old woman", "clip": "padded", "scored": "cut", "frames": 48, "verdict": "pass", "first": "old woman", "share": 99.9}
+{"word": "people", "clip": "as_is", "scored": "whole", "frames": 52, "verdict": "pass", "first": "people", "share": 100.0}
+{"word": "people", "clip": "as_is", "scored": "cut", "frames": 50, "verdict": "pass", "first": "people", "share": 100.0}
+{"word": "people", "clip": "padded", "scored": "whole", "frames": 152, "verdict": "pass", "first": "people", "share": 99.8}
+{"word": "people", "clip": "padded", "scored": "cut", "frames": 51, "verdict": "pass", "first": "people", "share": 100.0}
+{"word": "post office", "clip": "as_is", "scored": "whole", "frames": 52, "verdict": "pass", "first": "post office", "share": 100.0}
+{"word": "post office", "clip": "as_is", "scored": "cut", "frames": 49, "verdict": "pass", "first": "post office", "share": 100.0}
+{"word": "post office", "clip": "padded", "scored": "whole", "frames": 152, "verdict": "pass", "first": "post office", "share": 88.4}
+{"word": "post office", "clip": "padded", "scored": "cut", "frames": 50, "verdict": "pass", "first": "post office", "share": 100.0}
+{"word": "purpose", "clip": "as_is", "scored": "whole", "frames": 43, "verdict": "pass", "first": "purpose", "share": 100.0}
+{"word": "purpose", "clip": "as_is", "scored": "cut", "frames": 39, "verdict": "pass", "first": "purpose", "share": 100.0}
+{"word": "purpose", "clip": "padded", "scored": "whole", "frames": 143, "verdict": "not_sure", "first": "zero", "share": 42.5}
+{"word": "purpose", "clip": "padded", "scored": "cut", "frames": 40, "verdict": "pass", "first": "purpose", "share": 100.0}
+{"word": "restaurant", "clip": "as_is", "scored": "whole", "frames": 51, "verdict": "pass", "first": "restaurant", "share": 100.0}
+{"word": "restaurant", "clip": "as_is", "scored": "cut", "frames": 47, "verdict": "pass", "first": "restaurant", "share": 99.9}
+{"word": "restaurant", "clip": "padded", "scored": "whole", "frames": 151, "verdict": "pass", "first": "restaurant", "share": 81.2}
+{"word": "restaurant", "clip": "padded", "scored": "cut", "frames": 49, "verdict": "pass", "first": "restaurant", "share": 99.9}
+{"word": "sahiwal", "clip": "as_is", "scored": "whole", "frames": 61, "verdict": "pass", "first": "sahiwal", "share": 99.9}
+{"word": "sahiwal", "clip": "as_is", "scored": "cut", "frames": 56, "verdict": "pass", "first": "sahiwal", "share": 99.9}
+{"word": "sahiwal", "clip": "padded", "scored": "whole", "frames": 161, "verdict": "not_sure", "first": "sahiwal", "share": 42.5}
+{"word": "sahiwal", "clip": "padded", "scored": "cut", "frames": 57, "verdict": "pass", "first": "sahiwal", "share": 100.0}
+{"word": "second", "clip": "as_is", "scored": "whole", "frames": 54, "verdict": "pass", "first": "second", "share": 98.8}
+{"word": "second", "clip": "as_is", "scored": "cut", "frames": 53, "verdict": "pass", "first": "second", "share": 98.8}
+{"word": "second", "clip": "padded", "scored": "whole", "frames": 154, "verdict": "pass", "first": "second", "share": 72.2}
+{"word": "second", "clip": "padded", "scored": "cut", "frames": 59, "verdict": "pass", "first": "second", "share": 97.0}
+{"word": "sisters son", "clip": "as_is", "scored": "whole", "frames": 73, "verdict": "pass", "first": "sisters son", "share": 99.7}
+{"word": "sisters son", "clip": "as_is", "scored": "cut", "frames": 69, "verdict": "pass", "first": "sisters son", "share": 99.6}
+{"word": "sisters son", "clip": "padded", "scored": "whole", "frames": 173, "verdict": "not_sure", "first": "sisters son", "share": 50.4}
+{"word": "sisters son", "clip": "padded", "scored": "cut", "frames": 70, "verdict": "pass", "first": "sisters son", "share": 99.1}
+{"word": "stadium", "clip": "as_is", "scored": "whole", "frames": 39, "verdict": "pass", "first": "stadium", "share": 100.0}
+{"word": "stadium", "clip": "as_is", "scored": "cut", "frames": 34, "verdict": "pass", "first": "stadium", "share": 100.0}
+{"word": "stadium", "clip": "padded", "scored": "whole", "frames": 139, "verdict": "pass", "first": "stadium", "share": 98.6}
+{"word": "stadium", "clip": "padded", "scored": "cut", "frames": 34, "verdict": "pass", "first": "stadium", "share": 100.0}
+{"word": "sunday", "clip": "as_is", "scored": "whole", "frames": 59, "verdict": "pass", "first": "sunday", "share": 100.0}
+{"word": "sunday", "clip": "as_is", "scored": "cut", "frames": 53, "verdict": "pass", "first": "sunday", "share": 100.0}
+{"word": "sunday", "clip": "padded", "scored": "whole", "frames": 159, "verdict": "pass", "first": "sunday", "share": 96.3}
+{"word": "sunday", "clip": "padded", "scored": "cut", "frames": 115, "verdict": "pass", "first": "sunday", "share": 99.1}
+{"word": "you", "clip": "as_is", "scored": "whole", "frames": 38, "verdict": "pass", "first": "you", "share": 99.9}
+{"word": "you", "clip": "as_is", "scored": "cut", "frames": 35, "verdict": "pass", "first": "you", "share": 99.9}
+{"word": "you", "clip": "padded", "scored": "whole", "frames": 138, "verdict": "pass", "first": "you", "share": 98.9}
+{"word": "you", "clip": "padded", "scored": "cut", "frames": 36, "verdict": "pass", "first": "you", "share": 99.9}
+{"word": "tree", "clip": "as_is", "scored": "whole", "frames": 51, "verdict": "pass", "first": "tree", "share": 99.9}
+{"word": "tree", "clip": "as_is", "scored": "cut", "frames": 51, "verdict": "pass", "first": "tree", "share": 99.9}
+{"word": "tree", "clip": "padded", "scored": "whole", "frames": 151, "verdict": "pass", "first": "tree", "share": 95.6}
+{"word": "tree", "clip": "padded", "scored": "cut", "frames": 53, "verdict": "pass", "first": "tree", "share": 100.0}
+{"word": "urdu", "clip": "as_is", "scored": "whole", "frames": 43, "verdict": "pass", "first": "urdu", "share": 99.9}
+{"word": "urdu", "clip": "as_is", "scored": "cut", "frames": 41, "verdict": "pass", "first": "urdu", "share": 99.8}
+{"word": "urdu", "clip": "padded", "scored": "whole", "frames": 143, "verdict": "pass", "first": "urdu", "share": 97.9}
+{"word": "urdu", "clip": "padded", "scored": "cut", "frames": 43, "verdict": "pass", "first": "urdu", "share": 99.9}
